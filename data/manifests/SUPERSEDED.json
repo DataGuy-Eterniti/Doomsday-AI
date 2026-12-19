@@ -1,0 +1,15 @@
+{
+  "superseded": [
+    {
+      "reason": "Superseded by E003-20261219T132228Z. Numeric results are identical (seeded; verified by deep comparison). Only the 12 figure files (4 figures x PNG/SVG/PDF) differ because figure layout was corrected (label collisions) and a small-n MAD note was added to benford_test. All non-figure artefacts of these runs still verify.",
+      "run_id": "E003-20261219T131816Z",
+      "superseded_by": "E003-20261219T132228Z"
+    },
+    {
+      "reason": "Superseded by E003-20261219T132228Z. Numeric results are identical (seeded; verified by deep comparison). Only the 12 figure files (4 figures x PNG/SVG/PDF) differ because figure layout was corrected (label collisions) and a small-n MAD note was added to benford_test. All non-figure artefacts of these runs still verify.",
+      "run_id": "E003-20261219T132053Z",
+      "superseded_by": "E003-20261219T132228Z"
+    }
+  ],
+  "updated_at_utc": "2026-12-19T13:24:38.803Z"
+}

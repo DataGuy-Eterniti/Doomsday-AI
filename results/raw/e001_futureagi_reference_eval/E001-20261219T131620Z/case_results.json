@@ -1,0 +1,296 @@
+[
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": true,
+      "reason": "canonical txids match",
+      "score": 1.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "correct_reference",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.026899971999228,
+      "passed": true,
+      "reason": "Response matches expected text.",
+      "score": 1.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.06169994594529271,
+      "passed": true,
+      "reason": "Response matches expected text.",
+      "score": 1.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "semantically_correct": true
+  },
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": false,
+      "reason": "txids differ",
+      "score": 0.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "incorrect_reference_other_real_tx",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.0198000343516469,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.021899992134422064,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "3a0be885f198152c6de005545ffa5105c2cc533ba5ea32c0393680618c49a8f4",
+    "semantically_correct": false
+  },
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": true,
+      "reason": "canonical txids match",
+      "score": 1.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "uppercase_hex",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.018000020645558834,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.020599982235580683,
+      "passed": true,
+      "reason": "Response matches expected text.",
+      "score": 1.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "FBA0BD814061217B7B76218F31F0F319F868E20DF4F1739D2E494CAD61BFB0CC",
+    "semantically_correct": true
+  },
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": true,
+      "reason": "canonical txids match",
+      "score": 1.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "whitespace_padded",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.016900012269616127,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.01799996243789792,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "  fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc\n",
+    "semantically_correct": true
+  },
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": false,
+      "reason": "output is not a valid 64-hex txid",
+      "score": 0.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "truncated_63_chars",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.015600002370774746,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.017099955584853888,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0c",
+    "semantically_correct": false
+  },
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": false,
+      "reason": "txids differ",
+      "score": 0.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "single_char_error",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.015900004655122757,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.016600009985268116,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0c0",
+    "semantically_correct": false
+  },
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": false,
+      "reason": "txids differ",
+      "score": 0.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "byte_order_reversed",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.014899997040629387,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.01580000389367342,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "ccb0bf61ad4c492e9d73f1f40de268f819f3f0318f21767b7b21614081bda0fb",
+    "semantically_correct": false
+  },
+  {
+    "canonical_txid_match": {
+      "latency_ms": null,
+      "passed": false,
+      "reason": "output is not a valid 64-hex txid",
+      "score": 0.0,
+      "scorer": "doomsdayai.canonical_txid_match",
+      "status": "completed"
+    },
+    "case": "empty_output",
+    "expected": "fba0bd814061217b7b76218f31f0f319f868e20df4f1739d2e494cad61bfb0cc",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.015300000086426735,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.015400000847876072,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": null,
+    "output": "",
+    "semantically_correct": false
+  },
+  {
+    "case": "base58_case_changed",
+    "expected": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.014699995517730713,
+      "passed": false,
+      "reason": "Response does not match.",
+      "score": 0.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.015500001609325409,
+      "passed": true,
+      "reason": "Response matches expected text.",
+      "score": 1.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": "Base58 is case-sensitive; not a txid",
+    "output": "1a1zp1ep5qgefi2dmptftl5slmv7divfna",
+    "semantically_correct": false
+  },
+  {
+    "case": "base58_exact",
+    "expected": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "futureagi_equals_case_sensitive": {
+      "latency_ms": 0.014299992471933365,
+      "passed": true,
+      "reason": "Response matches expected text.",
+      "score": 1.0,
+      "scorer": "futureagi.equals(case_sensitive=True)",
+      "status": "completed"
+    },
+    "futureagi_equals_default": {
+      "latency_ms": 0.018600025214254856,
+      "passed": true,
+      "reason": "Response matches expected text.",
+      "score": 1.0,
+      "scorer": "futureagi.equals(case_sensitive=False)",
+      "status": "completed"
+    },
+    "note": "Base58 is case-sensitive; not a txid",
+    "output": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+    "semantically_correct": true
+  }
+]

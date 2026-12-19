@@ -1,0 +1,14 @@
+# E002 - Verified Bitcoin block snapshot (read-only, bounded)
+experiment: E002_bitcoin_snapshot
+api:
+  base_url: https://blockstream.info/api   # documented Esplora API, no key required
+  max_requests: 60          # hard budget for the whole run
+  timeout_s: 60
+  min_interval_s: 1.0       # politeness: <= 1 request/second
+  max_retries: 3
+  max_response_bytes: 8388608   # 8 MiB; max consensus block size is ~4 MB
+blocks:
+  n_blocks: 6               # consecutive blocks
+  min_confirmations: 6      # newest block sampled has >= 6 confirmations (reorg safety)
+  heights: null             # set an explicit list to reproduce a previous snapshot exactly
+enriched_pages_per_block: 2 # 25 txs/page with fee + prevout data from /block/:hash/txs

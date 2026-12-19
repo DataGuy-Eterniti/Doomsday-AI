@@ -1,0 +1,27 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/
+data/processed/
+models/
+checkpoints/
+*.pem
+*.key
+secrets/
+node_modules/
+.vercel/
+
+# Phase 2: local runtime state and tooling
+data/state/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+.claude/settings.local.json
+.coverage
+htmlcov/

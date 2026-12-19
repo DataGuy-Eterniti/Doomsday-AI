@@ -1,0 +1,18 @@
+# E003 - Benford's Law: synthetic controls, calibration study, real Bitcoin outputs
+experiment: E003_benford
+seed: 20261219
+controls:            # synthetic datasets with known ground truth (n each)
+  n: 10000
+calibration:
+  tests: [first]
+  sample_sizes: [100, 300, 1000, 3000, 10000, 30000]
+  replicates: 200
+  alpha: 0.05
+  distributions:
+    benford_exact: {kind: log_uniform, decades: 6}          # null hypothesis true
+    lognormal_sigma1: {kind: lognormal, sigma: 1.0}         # population MAD ~0.0034 (close conformity)
+bitcoin:
+  source: latest_e002          # or an explicit data/manifests/E002-*.json path
+  tests: [first, second, first_two]
+  exclude_top_k_repeated: 10   # sensitivity analysis: drop the k most frequent exact amounts
+  min_script_type_n: 110       # Cochran minimum for the first-digit test

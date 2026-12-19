@@ -1,0 +1,108 @@
+{
+  "artefacts": [
+    {
+      "bytes": 9503,
+      "path": "results/raw/e001_futureagi_reference_eval/E001-20261219T131620Z/case_results.json",
+      "sha256": "1c75aebf63c0f31d89feddc3f9db4d915661c79a088a2a608adaddab7ed05b33"
+    },
+    {
+      "bytes": 1292,
+      "path": "results/processed/e001_futureagi_reference_eval/E001-20261219T131620Z_summary.json",
+      "sha256": "85d96757a24a4c2aeeb246157d8233c48908c084ac5fb103877ff1995fddc514"
+    }
+  ],
+  "config": {
+    "cases": [
+      "correct_reference",
+      "incorrect_reference_other_real_tx",
+      "uppercase_hex",
+      "whitespace_padded",
+      "truncated_63_chars",
+      "single_char_error",
+      "byte_order_reversed",
+      "empty_output",
+      "base58_case_changed",
+      "base58_exact"
+    ],
+    "e002_manifest": "data/manifests/E002-20261219T131428Z.json"
+  },
+  "environment": {
+    "git": {
+      "commit": "none (repository has no commits)",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E001_futureagi_reference_eval",
+  "finished_at_utc": "2026-12-19T13:16:27.412Z",
+  "run_id": "E001-20261219T131620Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-19T13:16:20.299Z",
+  "summary": {
+    "agent_learning_kit_version": "0.3.8",
+    "base58_cases": {
+      "futureagi_equals_case_sensitive": {
+        "accuracy": 1.0,
+        "agree_with_ground_truth": 2,
+        "disagreements": [],
+        "n": 2
+      },
+      "futureagi_equals_default": {
+        "accuracy": 0.5,
+        "agree_with_ground_truth": 1,
+        "disagreements": [
+          "base58_case_changed"
+        ],
+        "n": 2
+      }
+    },
+    "baseline_replication": {
+      "correct_reference_score": 1.0,
+      "incorrect_reference_score": 0.0,
+      "replicates_prior_verification": true
+    },
+    "cost_usd": 0.0,
+    "engine": "local (fi.evals.evaluate, metric 'equals')",
+    "network_connection_attempts_during_eval": 0,
+    "run_id": "E001-20261219T131620Z",
+    "source_evidence": "E002-20261219T131428Z",
+    "txid_cases": {
+      "canonical_txid_match": {
+        "accuracy": 1.0,
+        "agree_with_ground_truth": 8,
+        "disagreements": [],
+        "n": 8
+      },
+      "futureagi_equals_case_sensitive": {
+        "accuracy": 0.75,
+        "agree_with_ground_truth": 6,
+        "disagreements": [
+          "uppercase_hex",
+          "whitespace_padded"
+        ],
+        "n": 8
+      },
+      "futureagi_equals_default": {
+        "accuracy": 0.875,
+        "agree_with_ground_truth": 7,
+        "disagreements": [
+          "whitespace_padded"
+        ],
+        "n": 8
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Direct dependencies used by DOOMSDAYAI code. Exact resolved versions: requirements.lock
+agent-learning-kit==0.3.8   # Future AGI SDK (fi.evals local metrics)
+numpy
+pandas
+requests
+PyYAML
+# Phase 1 additions (installed 2026-12-19)
+matplotlib    # scientific figures (results/figures)
+scipy         # test oracle only for chi-square / normal tails; prerequisite for scikit-learn
+pytest        # automated tests

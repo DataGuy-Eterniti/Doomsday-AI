@@ -1,0 +1,70 @@
+{
+  "figures": [
+    {
+      "bytes": 187938,
+      "path": "results/figures/fig_e003_btc_first_digit.png",
+      "sha256": "99faeabad52ae54fdda9b59acbd0b13d306a3c000e8c4de235ce64c4feab4f46"
+    },
+    {
+      "bytes": 34521,
+      "path": "results/figures/fig_e003_btc_first_digit.svg",
+      "sha256": "697510eef49f4ff2e81625b6b09f40886492a01e8eb386b097a0f9c7d0578326"
+    },
+    {
+      "bytes": 44262,
+      "path": "results/figures/fig_e003_btc_first_digit.pdf",
+      "sha256": "5985adf64196fd6068d6fda42e8fee2b98ce7311f341cab045a4706ea8e14690"
+    },
+    {
+      "bytes": 127376,
+      "path": "results/figures/fig_e003_btc_first_two_digits.png",
+      "sha256": "e8b865e406d49ddad52001536d40345b39a736c6e822254b584ab13390deb2d9"
+    },
+    {
+      "bytes": 41393,
+      "path": "results/figures/fig_e003_btc_first_two_digits.svg",
+      "sha256": "13002770add38eda8bb9da52423a2150ce191cd071f6ed6edfa8cfc6999cabe6"
+    },
+    {
+      "bytes": 36540,
+      "path": "results/figures/fig_e003_btc_first_two_digits.pdf",
+      "sha256": "e0c9fb063c690d2c27cc8290ba8e2070a70cb96104d877c59df1162d7b8ccf44"
+    },
+    {
+      "bytes": 184374,
+      "path": "results/figures/fig_e003_calibration_chi2_vs_mad.png",
+      "sha256": "deb63d3e0e2b06dddf3c52d5c99c26cfa2f423a3ea706ee3d6003eb4d8d75197"
+    },
+    {
+      "bytes": 37022,
+      "path": "results/figures/fig_e003_calibration_chi2_vs_mad.svg",
+      "sha256": "e9375ca31534232ddc1004bcb8170de93c29edbb3d2079a2913a57484ea2a0d2"
+    },
+    {
+      "bytes": 44611,
+      "path": "results/figures/fig_e003_calibration_chi2_vs_mad.pdf",
+      "sha256": "4b775ff1daf34820d656c1225b8bbbcfb211b035dc2fd589be7c82b2f5b318f0"
+    },
+    {
+      "bytes": 132835,
+      "path": "results/figures/fig_e003_btc_mad_by_script_type.png",
+      "sha256": "9d4978f6b3136eb863eb6e5489f91108af90827beb245a3e1ef007d09f81ef2e"
+    },
+    {
+      "bytes": 14010,
+      "path": "results/figures/fig_e003_btc_mad_by_script_type.svg",
+      "sha256": "7ee76dfdfe87fe70686eddecc1f1787515da4efa8eb8fa56652e08f46cbae065"
+    },
+    {
+      "bytes": 39637,
+      "path": "results/figures/fig_e003_btc_mad_by_script_type.pdf",
+      "sha256": "e7c795f52caad6507e00954cc3a027d85dc81ff7c3899d3d6fe5b0a31509ce20"
+    }
+  ],
+  "generated_at_utc": "2026-12-19T13:24:17.524Z",
+  "source_summary": {
+    "bytes": 316722,
+    "path": "results/processed/e003_benford/E003-20261219T132228Z/summary.json",
+    "sha256": "10c0bdfd75411ddb7216796bf0cec4e44293f41b7a39e2870d9b5d98e72e100a"
+  }
+}

@@ -1,0 +1,18 @@
+[project]
+name = "doomsdayai"
+version = "0.1.0"
+description = "Agentic financial crime detection and prevention-support engine (Future AGI Hacks, Eterniti Squad)"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers -m \"not network\""
+markers = [
+    "network: hits live public APIs (opt in with: pytest -m network)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:fi.*",
+    "ignore::DeprecationWarning:google.*",
+]

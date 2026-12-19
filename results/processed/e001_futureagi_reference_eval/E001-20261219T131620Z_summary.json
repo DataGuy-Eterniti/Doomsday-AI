@@ -1,0 +1,54 @@
+{
+  "agent_learning_kit_version": "0.3.8",
+  "base58_cases": {
+    "futureagi_equals_case_sensitive": {
+      "accuracy": 1.0,
+      "agree_with_ground_truth": 2,
+      "disagreements": [],
+      "n": 2
+    },
+    "futureagi_equals_default": {
+      "accuracy": 0.5,
+      "agree_with_ground_truth": 1,
+      "disagreements": [
+        "base58_case_changed"
+      ],
+      "n": 2
+    }
+  },
+  "baseline_replication": {
+    "correct_reference_score": 1.0,
+    "incorrect_reference_score": 0.0,
+    "replicates_prior_verification": true
+  },
+  "cost_usd": 0.0,
+  "engine": "local (fi.evals.evaluate, metric 'equals')",
+  "network_connection_attempts_during_eval": 0,
+  "run_id": "E001-20261219T131620Z",
+  "source_evidence": "E002-20261219T131428Z",
+  "txid_cases": {
+    "canonical_txid_match": {
+      "accuracy": 1.0,
+      "agree_with_ground_truth": 8,
+      "disagreements": [],
+      "n": 8
+    },
+    "futureagi_equals_case_sensitive": {
+      "accuracy": 0.75,
+      "agree_with_ground_truth": 6,
+      "disagreements": [
+        "uppercase_hex",
+        "whitespace_padded"
+      ],
+      "n": 8
+    },
+    "futureagi_equals_default": {
+      "accuracy": 0.875,
+      "agree_with_ground_truth": 7,
+      "disagreements": [
+        "whitespace_padded"
+      ],
+      "n": 8
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "artefacts": [
+    {
+      "bytes": 315888,
+      "path": "results/processed/e003_benford/E003-20261219T131816Z/summary.json",
+      "sha256": "8c3ec9bf74ca808c82536cfa66502f58cf90bd0207c9fe79f1ef9ba7c38d520b"
+    },
+    {
+      "bytes": 241863,
+      "path": "results/raw/e003_benford/E003-20261219T131816Z/calibration_replicates.csv",
+      "sha256": "122c2c633e65a8678aeca5d757dcb33f8ef70a16cdca25cf8c81f99c9f647e90"
+    },
+    {
+      "bytes": 188004,
+      "path": "results/figures/fig_e003_btc_first_digit.png",
+      "sha256": "19ef6d587ee4143dfe08e4120f01161d6c06dbf00571ed7deb51c679d9004868"
+    },
+    {
+      "bytes": 34521,
+      "path": "results/figures/fig_e003_btc_first_digit.svg",
+      "sha256": "3e703d2d494a321899d8e28f87601cb4b075823ad4a2fd8dc7fb6f3ac6acc2ce"
+    },
+    {
+      "bytes": 44263,
+      "path": "results/figures/fig_e003_btc_first_digit.pdf",
+      "sha256": "33b2f015c24d6f4a51ca6a27262f1e5865d4f394d0feddf01324777ce6c44ea6"
+    },
+    {
+      "bytes": 127380,
+      "path": "results/figures/fig_e003_btc_first_two_digits.png",
+      "sha256": "c53938d76c2a38b6d645aede317bc7b15f5ab9a0b60ffe31fc67f16ec64174f8"
+    },
+    {
+      "bytes": 41393,
+      "path": "results/figures/fig_e003_btc_first_two_digits.svg",
+      "sha256": "0c9d3a643a237e919cbddd988efabef7b4453ad13ee8f4001f08a86d6ffd8794"
+    },
+    {
+      "bytes": 36540,
+      "path": "results/figures/fig_e003_btc_first_two_digits.pdf",
+      "sha256": "0917b31efff7bfe2ffa3a75378cdb1e5e471359185c3a3838b399329b5d14644"
+    },
+    {
+      "bytes": 194045,
+      "path": "results/figures/fig_e003_calibration_chi2_vs_mad.png",
+      "sha256": "4c441fa5459074311a994c3bec83e2fb124b416893d02240b16391e187a1d0fe"
+    },
+    {
+      "bytes": 37616,
+      "path": "results/figures/fig_e003_calibration_chi2_vs_mad.svg",
+      "sha256": "b22ef1bda8c2bbede8bff708c5460f29adf92d1465f24bea44a2a03d866f73b8"
+    },
+    {
+      "bytes": 44637,
+      "path": "results/figures/fig_e003_calibration_chi2_vs_mad.pdf",
+      "sha256": "7fed212fbde59a599c5aad4cdf02315da5131f8d89ca2796382a41045795665b"
+    },
+    {
+      "bytes": 131917,
+      "path": "results/figures/fig_e003_btc_mad_by_script_type.png",
+      "sha256": "67cb8832e0114e2ba176260a053e0c4b3c470b899eb20d62cc7d93e3a75ac670"
+    },
+    {
+      "bytes": 13636,
+      "path": "results/figures/fig_e003_btc_mad_by_script_type.svg",
+      "sha256": "7511946c7d3d569deaa43b5b4e224eb872ebc786896c66eb6f734aa8bcb647d3"
+    },
+    {
+      "bytes": 39637,
+      "path": "results/figures/fig_e003_btc_mad_by_script_type.pdf",
+      "sha256": "c8dcaec3166a9b858d34946855ba9531182202004f98ea29528e0d63b4c4f251"
+    }
+  ],
+  "config": {
+    "bitcoin": {
+      "exclude_top_k_repeated": 10,
+      "min_script_type_n": 110,
+      "source": "latest_e002",
+      "tests": [
+        "first",
+        "second",
+        "first_two"
+      ]
+    },
+    "calibration": {
+      "alpha": 0.05,
+      "distributions": {
+        "benford_exact": {
+          "decades": 6,
+          "kind": "log_uniform"
+        },
+        "lognormal_sigma1": {
+          "kind": "lognormal",
+          "sigma": 1.0
+        }
+      },
+      "replicates": 200,
+      "sample_sizes": [
+        100,
+        300,
+        1000,
+        3000,
+        10000,
+        30000
+      ],
+      "tests": [
+        "first"
+      ]
+    },
+    "controls": {
+      "n": 10000
+    },
+    "experiment": "E003_benford",
+    "seed": 20261219
+  },
+  "environment": {
+    "git": {
+      "commit": "none (repository has no commits)",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E003_benford",
+  "finished_at_utc": "2026-12-19T13:19:10.263Z",
+  "run_id": "E003-20261219T131816Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "source_e002_manifest": "data/manifests/E002-20261219T131428Z.json",
+  "started_at_utc": "2026-12-19T13:18:16.692Z"
+}

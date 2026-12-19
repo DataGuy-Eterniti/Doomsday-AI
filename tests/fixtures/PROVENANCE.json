@@ -1,0 +1,86 @@
+{
+  "api_docs": "https://github.com/Blockstream/esplora/blob/master/API.md",
+  "fixtures": [
+    {
+      "block_hash": "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+      "file": "block_000000_genesis.hex",
+      "height": 0,
+      "sha256_raw_bytes": "5299fac924b5a2fc19a88876a0042c19ac4d11fe69c3f66e47516e26185f9e99"
+    },
+    {
+      "block_hash": "00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee",
+      "file": "block_000170_first_p2p_tx.hex",
+      "height": 170,
+      "sha256_raw_bytes": "32b4d091e14125788d35a2dfd2ed559994262e8f34c0edfdb510f605900c661e"
+    },
+    {
+      "file": "segwit_tx.hex",
+      "sha256_raw_bytes": "f9797d8c0f8419ede68e4839b4c10c742d17b2d1170880f769afd2c26a0b129a",
+      "txid": "a582ab31372072171fa8440a1011d964855c986b7ab6ec71b3c4625f37d4195f"
+    }
+  ],
+  "request_log": [
+    {
+      "attempt": 1,
+      "bytes": 64,
+      "elapsed_ms": 1407.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T13:08:41.398Z",
+      "sha256": "09f663de96be771f50cab5ded00256ffe63773e2eaa9a604092951cc3d7c6621",
+      "status": 200,
+      "url": "https://blockstream.info/api/block-height/0"
+    },
+    {
+      "attempt": 1,
+      "bytes": 285,
+      "elapsed_ms": 281.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T13:08:42.796Z",
+      "sha256": "5299fac924b5a2fc19a88876a0042c19ac4d11fe69c3f66e47516e26185f9e99",
+      "status": 200,
+      "url": "https://blockstream.info/api/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f/raw"
+    },
+    {
+      "attempt": 1,
+      "bytes": 64,
+      "elapsed_ms": 296.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T13:08:43.304Z",
+      "sha256": "ae59d7b141296afd0b686ec1afa513a5aa791eeb04d563ff1b96db6ecd4571e8",
+      "status": 200,
+      "url": "https://blockstream.info/api/block-height/170"
+    },
+    {
+      "attempt": 1,
+      "bytes": 490,
+      "elapsed_ms": 312.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T13:08:43.801Z",
+      "sha256": "32b4d091e14125788d35a2dfd2ed559994262e8f34c0edfdb510f605900c661e",
+      "status": 200,
+      "url": "https://blockstream.info/api/block/00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee/raw"
+    },
+    {
+      "attempt": 1,
+      "bytes": 382,
+      "elapsed_ms": 328.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T13:08:44.304Z",
+      "sha256": "5581e1fded83478cb847bb83e6288b7fb31465e430bcec49c1c752838d13ec00",
+      "status": 200,
+      "url": "https://blockstream.info/api/tx/a582ab31372072171fa8440a1011d964855c986b7ab6ec71b3c4625f37d4195f/hex"
+    },
+    {
+      "attempt": 1,
+      "bytes": 1219,
+      "elapsed_ms": 281.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T13:08:44.803Z",
+      "sha256": "b72428a28952a59301f16a255d299465d5c1fea754a172b6e8165b801d0693b9",
+      "status": 200,
+      "url": "https://blockstream.info/api/tx/a582ab31372072171fa8440a1011d964855c986b7ab6ec71b3c4625f37d4195f"
+    }
+  ],
+  "retrieved_at_utc": "2026-12-19T13:08:45.092Z",
+  "source": "https://blockstream.info/api"
+}

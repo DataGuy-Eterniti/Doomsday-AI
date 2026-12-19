@@ -1,0 +1,19 @@
+{
+  "all_blocks_verified": true,
+  "bytes_downloaded": 12517680,
+  "heights": [
+    980788,
+    980789,
+    980790,
+    980791,
+    980792,
+    980793
+  ],
+  "n_blocks": 6,
+  "n_fee_sample": 300,
+  "n_outputs": 64832,
+  "n_transactions": 27669,
+  "requests_made": 43,
+  "run_id": "E002-20261219T131428Z",
+  "tip_height_at_retrieval": 980798
+}
