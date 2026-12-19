@@ -1,6 +1,6 @@
 # DOOMSDAYAI technical architecture
 
-Status as of the Phase 1 checkpoint (2026-12-19). Each component is labelled
+Status as of the Phase 2 checkpoint (2026-12-19). Each component is labelled
 **[implemented]**, **[partial]** or **[planned]**. Only implemented components have tests and evidence.
 
 ## 1. Design goals
@@ -37,22 +37,34 @@ flowchart LR
     GRAPH[graph investigation]:::planned
     INTEL[historical intelligence]:::planned
   end
+  subgraph Monitoring
+    MON[monitoring/ block monitor<br/>6 conf, budget, SQLite checkpoint]
+    SIG[detection/signals.py<br/>empirical baselines]
+  end
   subgraph Agents
-    INV[agents/ investigation agent<br/>evidence-cited reports]:::planned
+    INV[agents/investigator.py<br/>planner + tools + case memory]
+    VER[agents/verification.py<br/>re-fetch + claim checks]
+    CASE[compliance/cases.py<br/>pending → approved/dismissed]
   end
   subgraph Assurance
-    FAGI[evaluation/ Future AGI evals]
+    FAGI[evaluation/ + E005<br/>Future AGI local evals]
+    TRACE[observability/tracing.py<br/>local spans; FI OTel if keys]
   end
   API[api/ FastAPI integration]:::planned
   UI[web/ command center]:::planned
 
   BTC --> CONN --> VERIFY --> PROV --> STORE
+  CONN --> MON --> SIG --> INV
+  BEN --> SIG
+  INV --> VER --> CASE
+  CONN -.re-fetch.-> VER
+  INV -.spans.-> TRACE
+  VER --> FAGI
   PSP --> PSPC --> PROV
   HIST --> INTEL
   STORE --> BEN & ML & GRAPH
-  BEN & ML & GRAPH & INTEL --> INV
-  INV --> FAGI
-  INV --> API --> UI
+  ML & GRAPH & INTEL --> INV
+  CASE --> API --> UI
   classDef planned stroke-dasharray: 5 5,color:#666
 ```
 
@@ -98,18 +110,43 @@ canonical JSON, environment snapshots (Python, key packages, git state), manifes
 validating canonical txid matcher. Later phases will add evaluations of investigation reports:
 groundedness against cited evidence, hallucinated-txid detection and task completion.
 
-### 3.6 Planned components
+### 3.6 Phase 2 components [implemented]
+
+| Component | File | Behaviour |
+|---|---|---|
+| Model providers | `src/llm/` | Groq or Gemini free tier through the OpenAI-compatible API; keys come from `.env` and never appear in errors or logs. Paid providers are refused unless `ALLOW_PAID_INFERENCE=true`. No key means the deterministic planner. Call budget is `LLM_MAX_CALLS`. |
+| Block monitor | `src/monitoring/` | Polls the tip and ingests only final blocks (6+ confirmations). Backfills on first run, then works from a SQLite checkpoint. Skips duplicates, checks prev-hash continuity and verifies every block. Per-poll request budget; health status; offline replay source. |
+| Signals | `src/detection/signals.py` | `benford_theoretical` (INFO only, never alerts), `empirical_digit_profile` (Jensen–Shannon divergence vs a rolling per-script-type baseline, bootstrap threshold), `amount_outliers` (robust log z plus a Poisson tail), `repeated_amounts` (robust z AND above every reference max). Each returns a score and evidence, or INSUFFICIENT_EVIDENCE. |
+| Evidence store | `src/agents/evidence.py` | Bounded, cached tx/block/address fetches in SQLite (immutable items cached; addresses have a 10-minute TTL; unconfirmed txs are never cached). `fresh=True` bypasses the cache for verification. |
+| Tools and case memory | `src/agents/tools.py` | `get_signals`, `fetch_block`, `fetch_tx`, `fetch_address_history`, `verify_claim`. A per-case evidence list (E1…, each with SHA-256) and a tool-call budget. Errors come back as observations, not crashes. |
+| Investigator | `src/agents/investigator.py` | Uses the LLM planner (JSON tool-call protocol, one revision pass after verification feedback) or the deterministic planner. Produces a structured note (JSON plus text) in which every claim carries `refs` (type, id, field, value). |
+| Claim verifier | `src/agents/verification.py` | Re-fetches every cited item. Outcomes: VERIFIED / CONTRADICTED / UNSUPPORTED / UNVERIFIABLE. Identifiers are case-sensitive. Numbers and ids in the text must be backed by references; field binding; allegation, overclaiming, action and uncertainty policy. Unsupported claims are removed. If nothing verifies, the note becomes "insufficient evidence". |
+| Case store | `src/compliance/cases.py` | Cases start `pending`. Only a named human analyst with a reason can move a case to `approved` or `dismissed`, and those states are final. The audit log is append-only (SQLite triggers). |
+| Tracing | `src/observability/tracing.py` | Local spans are always recorded (AGENT, TOOL, LLM, GUARDRAIL, CHAIN). Future AGI OTel export happens only when both FI keys are present, and is reported as unverified until spans are seen in the UI. |
+| CLI | `src/cli.py` | `run-e2e`, `monitor`, `signals`, `investigate`, `cases list/show/audit/approve/dismiss`. |
+
+### 3.7 Planned components
 | Component | Plan | Phase |
 |---|---|---|
 | ML anomaly detection | CPU models (Isolation Forest, robust z-scores, gradient boosting where labels exist) on per-tx and per-address features. Benford features added as an ablation arm | 2 |
 | Historical illicit-tx intelligence | Public labelled datasets (candidates: Elliptic / Elliptic++; licence review required) | 2 |
 | Graph investigation | Transaction-graph expansion from flagged txids (bounded hops), with clustering heuristics documented as heuristics | 3 |
-| Investigation agent | Collects evidence, runs detectors and writes a report whose claims cite txids and manifest hashes. Evaluated with Future AGI | 3 |
 | Fintech integration API | FastAPI (already installed): `/v1/screen/tx`, `/v1/investigations`, webhooks | 3 |
 | Command center | `web/` dashboard for alerts, evidence chain and report review | 4 |
 | Processor connectors | Webhook receiver and read-only ledger DB connector (Postgres), with synthetic sandbox data for demos | 3 |
 
-## 4. Data flow and evidence chain (implemented path)
+## 4. Data flow and evidence chain (implemented paths)
+
+Agent path (Phase 2, `python -m src.cli run-e2e`):
+
+```
+live poll (final blocks) ─▶ verify block ─▶ SQLite outputs ─▶ signals (+ evidence)
+   └─▶ ALERT ─▶ investigator: plan ▸ tools (bounded, cached) ▸ case memory ▸ draft note
+   └─▶ verifier: re-fetch every cited item ▸ remove or flag unsupported ▸ final note
+   └─▶ case = pending ─▶ named analyst approves or dismisses (audit log) ─▶ E004 manifest
+```
+
+Phase 1 research path:
 
 ```
 tip height ─▶ heights (≥6 confirmations) ─▶ hash ─▶ raw block ─▶ verify (hash, Merkle, PoW)
@@ -119,6 +156,10 @@ tip height ─▶ heights (≥6 confirmations) ─▶ hash ─▶ raw block ─�
 
 ## 5. Security and privacy
 
-- There are no secrets in code. `.env` is git-ignored and Phase 1 needs no keys.
-- Only pseudonymous public ledger data is stored (txids, amounts, script types). No addresses or off-chain identities.
+- There are no secrets in code. `.env` is git-ignored. Keys are read without mutating the environment (except FI
+  keys, which are set for the current process only when tracing is enabled) and are never logged.
+- Only pseudonymous public ledger data is stored. Since Phase 2 this **includes addresses**: the evidence cache and
+  case notes hold address statistics and transaction JSON. No off-chain identity or attribution is stored or inferred.
+- With an LLM key configured, tool observations (public ledger data) are sent to the chosen free-tier provider. No
+  key, no transmission.
 - Outputs are labelled anomaly indicators, not determinations of wrongdoing.

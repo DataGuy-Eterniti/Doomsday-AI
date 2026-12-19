@@ -1,0 +1,32 @@
+DEMONSTRATION CASE (no ALERT in this run)
+CASE CASE-980799-repeated_amounts-572987  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Signal repeated_amounts is NORMAL (not an alert); opened for analyst review.
+
+Block 980799  0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7
+Signal  0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts
+Planner deterministic-template (no LLM)
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal repeated_amounts on block height 980799 has status NORMAL over 10574 outputs, score 5.5546 against threshold 3.5.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] The most repeated amount is 6250000 sats, appearing in 194 outputs.
+        cites: signal:0000000000000000...evidence.value_sats, signal:0000000000000000...evidence.count
+  [C3] Block 0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7 at height 980799 contains 4900 transactions.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count
+  [C4] Transaction 05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199 is confirmed at height 980799 with 50 inputs and 52 outputs totalling 702139568 sats; fee 10605 sats.
+        cites: tx:05887b3777a49d5b...block_height, tx:05887b3777a49d5b...n_inputs, tx:05887b3777a49d5b...n_outputs, tx:05887b3777a49d5b...total_output_sats, tx:05887b3777a49d5b...fee
+  [C5] Address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has 1057029 confirmed transactions and has received 281597536661573 sats in total.
+        cites: address:bc1qr35hws365juz...tx_count, address:bc1qr35hws365juz...funded_txo_sum
+
+ASSESSMENT:
+  Most repeated non-dust amount: 6250000 sats x 194 outputs (reference block maxima [11, 37, 47, 54, 63, 96, 399]; robust z = 5.55; same amount repeated >= 25 times in 5/7 reference blocks). The cited transactions are listed for review. Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts.
+
+UNCERTAINTY:
+  This is a statistical indicator against a short rolling baseline of recent blocks. No ownership attribution or off-chain information was used.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 5/5 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

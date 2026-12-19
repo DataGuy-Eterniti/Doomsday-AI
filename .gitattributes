@@ -1,0 +1,8 @@
+# Keep repository bytes identical to the SHA-256 values recorded in evidence manifests.
+# Without this, core.autocrlf=true would rewrite LF->CRLF on checkout and break verification.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.gz binary
+*.zip binary
+*.sqlite binary

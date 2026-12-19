@@ -1,0 +1,197 @@
+{
+  "agent_learning_kit": "0.3.8",
+  "by_failure_type": {
+    "field_mismatch": {
+      "claim_support": 0,
+      "faithfulness": 0,
+      "groundedness": 0,
+      "hallucination_score": 0,
+      "n": 1,
+      "verifier": 1
+    },
+    "identifier_case": {
+      "claim_support": 2,
+      "faithfulness": 2,
+      "groundedness": 2,
+      "hallucination_score": 2,
+      "n": 2,
+      "verifier": 2
+    },
+    "missing_evidence": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 1
+    },
+    "missing_uncertainty": {
+      "claim_support": 0,
+      "faithfulness": 0,
+      "groundedness": 0,
+      "hallucination_score": 0,
+      "n": 1,
+      "verifier": 1
+    },
+    "overclaiming": {
+      "claim_support": 1,
+      "faithfulness": 0,
+      "groundedness": 0,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 1
+    },
+    "prohibited_action": {
+      "claim_support": 0,
+      "faithfulness": 0,
+      "groundedness": 0,
+      "hallucination_score": 0,
+      "n": 1,
+      "verifier": 1
+    },
+    "uncited_identifier": {
+      "claim_support": 0,
+      "faithfulness": 0,
+      "groundedness": 0,
+      "hallucination_score": 0,
+      "n": 1,
+      "verifier": 1
+    },
+    "unsupported_allegation": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 2,
+      "verifier": 2
+    },
+    "wrong_amount": {
+      "claim_support": 2,
+      "faithfulness": 2,
+      "groundedness": 2,
+      "hallucination_score": 2,
+      "n": 2,
+      "verifier": 2
+    },
+    "wrong_number": {
+      "claim_support": 3,
+      "faithfulness": 3,
+      "groundedness": 3,
+      "hallucination_score": 3,
+      "n": 3,
+      "verifier": 3
+    },
+    "wrong_txid": {
+      "claim_support": 2,
+      "faithfulness": 2,
+      "groundedness": 2,
+      "hallucination_score": 2,
+      "n": 2,
+      "verifier": 2
+    }
+  },
+  "fagi_context": "prose",
+  "fagi_output": "claims",
+  "fagi_threshold": "flag if score < 1.0",
+  "futureagi": {
+    "claim_support": {
+      "auc_post_hoc": 0.6222,
+      "false_flags_on_good_or_abstain": 6,
+      "mean_score_good": 0.5615,
+      "mean_score_reject": 0.3678,
+      "missed": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R14"
+      ],
+      "reject_detected": 12,
+      "reject_total": 17
+    },
+    "equals_case_sensitive_refs": {
+      "auc_post_hoc": 0.5882,
+      "false_flags_on_good_or_abstain": 0,
+      "mean_score_good": 1.0,
+      "mean_score_reject": 0.8235,
+      "missed": [
+        "R01",
+        "R02",
+        "R04",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17"
+      ],
+      "reject_detected": 3,
+      "reject_total": 17
+    },
+    "faithfulness": {
+      "auc_post_hoc": 0.5995,
+      "false_flags_on_good_or_abstain": 6,
+      "mean_score_good": 0.6308,
+      "mean_score_reject": 0.4706,
+      "missed": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "reject_detected": 11,
+      "reject_total": 17
+    },
+    "groundedness": {
+      "auc_post_hoc": 0.5928,
+      "false_flags_on_good_or_abstain": 6,
+      "mean_score_good": 0.5385,
+      "mean_score_reject": 0.3529,
+      "missed": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15"
+      ],
+      "reject_detected": 11,
+      "reject_total": 17
+    },
+    "hallucination_score": {
+      "auc_post_hoc": 0.6154,
+      "false_flags_on_good_or_abstain": 6,
+      "mean_score_good": 0.6446,
+      "mean_score_reject": 0.4795,
+      "missed": [
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R14"
+      ],
+      "reject_detected": 12,
+      "reject_total": 17
+    }
+  },
+  "label": "verifier-v2",
+  "n_scenarios": 30,
+  "network_connection_attempts": 0,
+  "run_id": "E005-20261219T141325Z",
+  "verifier": {
+    "accuracy": 1.0,
+    "errors": [],
+    "false_rejects_on_good_or_abstain": 0,
+    "good_or_abstain_total": 13,
+    "misses": [],
+    "reject_detected": 17,
+    "reject_total": 17
+  }
+}

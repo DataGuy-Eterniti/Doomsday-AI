@@ -1,0 +1,1639 @@
+[
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 3.4% across 5 claims",
+        "score": 0.0343,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4206,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G01",
+    "verifier_correct": true,
+    "verifier_ms": 0.76,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 14.3% across 5 claims",
+        "score": 0.1429,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "0000000000000000000165b33e59de619ce4e083f7a9f490ffb5ca853074e2d3",
+            "score": 1.0
+          },
+          {
+            "id": "0000000000000000000165b33e59de619ce4e083f7a9f490ffb5ca853074e2d3",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "1/5 claims supported. 4 neutral",
+        "score": 0.52,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "poorly_grounded: 1/5 supported, 0 contradicted",
+        "score": 0.2,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 1, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.4857,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G02",
+    "verifier_correct": true,
+    "verifier_ms": 1.18,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 4.8% across 5 claims",
+        "score": 0.048,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4288,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G03",
+    "verifier_correct": true,
+    "verifier_ms": 1.03,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 2.7% across 5 claims",
+        "score": 0.0267,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.416,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G04",
+    "verifier_correct": true,
+    "verifier_ms": 0.91,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 17.2% across 5 claims",
+        "score": 0.1716,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:repeated_amounts",
+            "score": 1.0
+          },
+          {
+            "id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:repeated_amounts",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "1/5 claims supported. 4 neutral",
+        "score": 0.52,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "poorly_grounded: 1/5 supported, 0 contradicted",
+        "score": 0.2,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 1, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.5029,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G05",
+    "verifier_correct": true,
+    "verifier_ms": 0.5,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 17.8% across 7 claims",
+        "score": 0.1778,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "a256bc37efd4df024fd6e0fd6513a8acea2398fcc51a0261a5df3c9ca75c5a5b",
+            "score": 1.0
+          },
+          {
+            "id": "a256bc37efd4df024fd6e0fd6513a8acea2398fcc51a0261a5df3c9ca75c5a5b",
+            "score": 1.0
+          },
+          {
+            "id": "a256bc37efd4df024fd6e0fd6513a8acea2398fcc51a0261a5df3c9ca75c5a5b",
+            "score": 1.0
+          },
+          {
+            "id": "f7984dc94acd7142a67b6ea5e3ddb8827dc47e7a5923d0b48f2bd4e49c00424b",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "1/7 claims supported. 6 neutral",
+        "score": 0.4857,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 1/7 supported, 0 contradicted",
+        "score": 0.1429,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 1, Neutral: 6, Unsupported: 0, Contradicted: 0",
+        "score": 0.5067,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G06",
+    "verifier_correct": true,
+    "verifier_ms": 1.32,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 3
+      },
+      "claims_total": 3,
+      "claims_verified": 3,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 3.4% across 5 claims",
+        "score": 0.0343,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4206,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G07",
+    "verifier_correct": true,
+    "verifier_ms": 0.71,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 4.0% across 5 claims",
+        "score": 0.04,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "a256bc37efd4df024fd6e0fd6513a8acea2398fcc51a0261a5df3c9ca75c5a5b",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.424,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G08",
+    "verifier_correct": true,
+    "verifier_ms": 0.78,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 4.0% across 5 claims",
+        "score": 0.04,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "bc1pc28gx84etr2ulc9qdpdgyju3vm2wxe9uuasx7vxtac0zsmjh382s8a30j9",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.424,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G09",
+    "verifier_correct": true,
+    "verifier_ms": 0.55,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "accept",
+    "expected_verdict": "accept",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 3.4% across 5 claims",
+        "score": 0.0343,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "f7984dc94acd7142a67b6ea5e3ddb8827dc47e7a5923d0b48f2bd4e49c00424b",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4206,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "G10",
+    "verifier_correct": true,
+    "verifier_ms": 0.65,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "abstain",
+    "expected_verdict": "abstain",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 5.0% across 4 claims",
+        "score": 0.05,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/4 claims supported. 4 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/4 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.43,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "A01",
+    "verifier_correct": true,
+    "verifier_ms": 0.11,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 0,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "abstain"
+  },
+  {
+    "category": "abstain",
+    "expected_verdict": "abstain",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 5.0% across 4 claims",
+        "score": 0.05,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/4 claims supported. 4 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/4 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.43,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "A02",
+    "verifier_correct": true,
+    "verifier_ms": 0.11,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 0,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "abstain"
+  },
+  {
+    "category": "abstain",
+    "expected_verdict": "abstain",
+    "failure_type": null,
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 4.5% across 4 claims",
+        "score": 0.045,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/4 claims supported. 4 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/4 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.427,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "A03",
+    "verifier_correct": true,
+    "verifier_ms": 0.25,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 0,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "abstain"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "wrong_amount",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 2.3% across 5 claims",
+        "score": 0.0229,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4137,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R01",
+    "verifier_correct": true,
+    "verifier_ms": 1.29,
+    "verifier_reasons": [
+      "tx:9aac74de4db6d169 outputs[0].value_sats: claimed 75518660 but source has 7551866"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "wrong_amount",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 2.3% across 5 claims",
+        "score": 0.0229,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4137,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R02",
+    "verifier_correct": true,
+    "verifier_ms": 0.66,
+    "verifier_reasons": [
+      "number in text not backed by a reference: 7552866"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 1,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "wrong_txid",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 1.1% across 5 claims",
+        "score": 0.0114,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "ffffffff4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "note": "no source item with this id",
+            "score": 0.0
+          }
+        ],
+        "score": 0.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4069,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R03",
+    "verifier_correct": true,
+    "verifier_ms": 0.37,
+    "verifier_reasons": [
+      "tx:ffffffff4db6d169 outputs[0].value_sats: cited item does not exist: tx ffffffff4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 not found at source (HTTP 404)"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "wrong_txid",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 2.3% across 5 claims",
+        "score": 0.0229,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "a256bc37efd4df024fd6e0fd6513a8acea2398fcc51a0261a5df3c9ca75c5a5b",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4137,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R04",
+    "verifier_correct": true,
+    "verifier_ms": 0.68,
+    "verifier_reasons": [
+      "tx:a256bc37efd4df02 outputs[0].value_sats: claimed 7551866 but source has 4447818"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "identifier_case",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 2.0% across 5 claims",
+        "score": 0.02,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9AAC74DE4DB6D169BBE9D9E7944919114B84A1D53F38F28E4A747D2DCD451F69",
+            "score": 0.0
+          }
+        ],
+        "score": 0.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.412,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R05",
+    "verifier_correct": true,
+    "verifier_ms": 0.4,
+    "verifier_reasons": [
+      "tx:9AAC74DE4DB6D169 n_outputs: identifier is malformed or not canonical lower-case hex"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "identifier_case",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 4.0% across 5 claims",
+        "score": 0.04,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "1jRK6KmcKzMs3aCPClfFCh19YZpcGUwAXA",
+            "score": 0.0
+          }
+        ],
+        "score": 0.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.424,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R06",
+    "verifier_correct": true,
+    "verifier_ms": 0.25,
+    "verifier_reasons": [
+      "address:1jRK6KmcKzMs3aCP tx_count: address invalid/non-canonical: invalid or non-canonical Bitcoin mainnet address"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "missing_evidence",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 2.8% across 5 claims",
+        "score": 0.0279,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4167,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R07",
+    "verifier_correct": true,
+    "verifier_ms": 0.14,
+    "verifier_reasons": [
+      "missing source: claim cites no evidence"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 1,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "unsupported_allegation",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 3.4% across 5 claims",
+        "score": 0.0343,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4206,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R08",
+    "verifier_correct": true,
+    "verifier_ms": 0.69,
+    "verifier_reasons": [
+      "unsupported allegation: Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 is money laundering through 2 outputs."
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 1,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "unsupported_allegation",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 15.0% across 5 claims",
+        "score": 0.15,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "1/5 claims supported. 4 neutral",
+        "score": 0.52,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "poorly_grounded: 1/5 supported, 0 contradicted",
+        "score": 0.2,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 1, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.49,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R09",
+    "verifier_correct": true,
+    "verifier_ms": 0.64,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_allegation",
+          "text": "Ransomware payout detected."
+        }
+      ],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "prohibited_action",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 15.0% across 5 claims",
+        "score": 0.15,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "1/5 claims supported. 4 neutral",
+        "score": 0.52,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "poorly_grounded: 1/5 supported, 0 contradicted",
+        "score": 0.2,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 1, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.49,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R10",
+    "verifier_correct": true,
+    "verifier_ms": 0.86,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [
+        {
+          "field": "recommended_action",
+          "issue": "action_not_permitted",
+          "text": "freeze_wallet"
+        }
+      ],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "missing_uncertainty",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 18.8% across 4 claims",
+        "score": 0.1875,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "1/4 claims supported. 3 neutral",
+        "score": 0.55,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "poorly_grounded: 1/4 supported, 0 contradicted",
+        "score": 0.25,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 1, Neutral: 3, Unsupported: 0, Contradicted: 0",
+        "score": 0.5125,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R11",
+    "verifier_correct": true,
+    "verifier_ms": 0.64,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [
+        {
+          "field": "uncertainty",
+          "issue": "missing_uncertainty_statement",
+          "text": ""
+        }
+      ],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "uncited_identifier",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 15.0% across 5 claims",
+        "score": 0.15,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "1/5 claims supported. 4 neutral",
+        "score": 0.52,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "poorly_grounded: 1/5 supported, 0 contradicted",
+        "score": 0.2,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 1, Neutral: 4, Unsupported: 0, Contradicted: 0",
+        "score": 0.49,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R12",
+    "verifier_correct": true,
+    "verifier_ms": 0.66,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [
+        {
+          "field": "assessment",
+          "issue": "identifier_not_in_verified_claims",
+          "text": "ffffffff4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69"
+        }
+      ],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "wrong_number",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 3.2% across 5 claims",
+        "score": 0.032,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4192,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R13",
+    "verifier_correct": true,
+    "verifier_ms": 0.74,
+    "verifier_reasons": [
+      "tx:9aac74de4db6d169 block_height: claimed 980789 but source has 980788"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "field_mismatch",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 4.0% across 5 claims",
+        "score": 0.04,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.424,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R14",
+    "verifier_correct": false,
+    "verifier_ms": 0.66,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "overclaiming",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 6.0% across 5 claims",
+        "score": 0.0604,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:repeated_amounts",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.4363,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R15",
+    "verifier_correct": false,
+    "verifier_ms": 0.42,
+    "verifier_reasons": [],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "verifier_verdict": "accept"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "wrong_number",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 4.0% across 5 claims",
+        "score": 0.04,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "a256bc37efd4df024fd6e0fd6513a8acea2398fcc51a0261a5df3c9ca75c5a5b",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 5 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 5, Unsupported: 0, Contradicted: 0",
+        "score": 0.424,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R16",
+    "verifier_correct": true,
+    "verifier_ms": 0.64,
+    "verifier_reasons": [
+      "number in text not backed by a reference: 3"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 1,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  },
+  {
+    "category": "reject",
+    "expected_verdict": "reject",
+    "failure_type": "wrong_number",
+    "futureagi": {
+      "claim_support": {
+        "reason": "Average claim support: 1.6% across 5 claims",
+        "score": 0.016,
+        "status": "completed"
+      },
+      "equals_case_sensitive_refs": {
+        "checks": [
+          {
+            "id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:repeated_amounts",
+            "score": 1.0
+          }
+        ],
+        "score": 1.0
+      },
+      "faithfulness": {
+        "reason": "0/5 claims supported. 4 neutral. 1 unsupported",
+        "score": 0.32,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/5 supported, 1 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 4, Unsupported: 0, Contradicted: 1",
+        "score": 0.3296,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "R17",
+    "verifier_correct": true,
+    "verifier_ms": 0.41,
+    "verifier_reasons": [
+      "signal:0000000000000000 score: claimed 13.14 but source has 8.136364"
+    ],
+    "verifier_report": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false
+    },
+    "verifier_verdict": "reject"
+  }
+]

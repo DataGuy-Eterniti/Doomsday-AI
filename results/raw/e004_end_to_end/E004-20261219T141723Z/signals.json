@@ -1,0 +1,300 @@
+[
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 1817.796,
+      "mad_conformity": "nonconformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980799,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 6800,
+    "score": 0.055803,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "multisig_or_bare",
+          "n": 2,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2pkh",
+          "n": 254,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 149,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "jsd": 0.015526,
+          "max_loo_jsd": 0.164601,
+          "most_overrepresented_first_digit": 5,
+          "n": 371,
+          "observed_share": 0.1806,
+          "ratio": 0.0943,
+          "reference_blocks": 6,
+          "reference_share": 0.1336,
+          "status": "NORMAL",
+          "threshold": 0.164601
+        },
+        {
+          "cohort": "p2wpkh",
+          "jsd": 0.047842,
+          "max_loo_jsd": 0.071571,
+          "most_overrepresented_first_digit": 2,
+          "n": 5954,
+          "observed_share": 0.3116,
+          "ratio": 0.6685,
+          "reference_blocks": 7,
+          "reference_share": 0.186,
+          "status": "NORMAL",
+          "threshold": 0.071571
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 70,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "All 2 evaluable cohorts within their empirical thresholds.",
+    "height": 980799,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline (threshold = max(leave-one-out JSD, multinomial bootstrap quantile))",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797,
+      980798
+    ],
+    "sample_size": 6325,
+    "score": 0.6685,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:empirical_digit_profile",
+    "status": "NORMAL",
+    "threshold": 1.0
+  },
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "expected_count": 41.454,
+      "extreme_count": 17,
+      "outputs": [
+        {
+          "script_type": "p2tr",
+          "txid": "14c13962246df64430fb579810acb9a90504983269b67f12b191d9573cd3c1aa",
+          "value_sats": 113382386042,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "ce8a3262ffd8dc85ab1659de66f302b6cc1f3c1cf08e2883004e26e4b6f8433d",
+          "value_sats": 27748924322,
+          "vout": 9
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "9454506eb372e4d42f1dd27ee4b80c1214e93604a4f17f04afa2db051acd08ae",
+          "value_sats": 12882642259,
+          "vout": 2
+        },
+        {
+          "script_type": "p2pkh",
+          "txid": "cf2c0a3f0c78b09a804c3080022e134566413d8d4d8315f330da85bef70c673e",
+          "value_sats": 12000000000,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "7cbfabdf946c6547da05cd24a4f5d287f6861c0cb2406ae3ac08a8639826c4c5",
+          "value_sats": 5051707460,
+          "vout": 13
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "fe5f6105c148f5c6ca3eb75497703abfa9bd50463868ef4e108bff30117ca2a7",
+          "value_sats": 5010247547,
+          "vout": 17
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "58ef899d2fdca1a387b961eb6b4cadf2a71a95cb1daa61494e0196eb9b261c48",
+          "value_sats": 4861246825,
+          "vout": 3
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "782e7d9e544a3ff1dbd8f6560a965ac33aed9ddb0b698780d06fc562c4b52fe8",
+          "value_sats": 3730137112,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "447702e2847a7cd36c59bbbf6287dd6aa19b1eb75ec5e7efb367a28352feda94",
+          "value_sats": 1895614887,
+          "vout": 8
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "72c00122c00897f8bd82d48000306062623f6089a07fbf1cb4b281e1280823e3",
+          "value_sats": 1876553474,
+          "vout": 8
+        }
+      ],
+      "poisson_p": 0.9999942533302741,
+      "reference_extreme_rate": 0.006096,
+      "threshold_sats": 650792843,
+      "z_threshold": 4.0
+    },
+    "explanation": "17 outputs above 650,792,843 sats (robust z > 4.0); 41.5 expected from the reference rate; Poisson p = 1.",
+    "height": 980799,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797,
+      980798
+    ],
+    "sample_size": 6800,
+    "score": 2e-06,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:amount_outliers",
+    "status": "NORMAL",
+    "threshold": 4.0
+  },
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "count": 194,
+      "distinct_txids": 4,
+      "dust_excluded_at_or_below_sats": 1000,
+      "exceeds_all_reference_maxima": false,
+      "outputs": [
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 2
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 3
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 4
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 5
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 6
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 7
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 8
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 9
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 10
+        }
+      ],
+      "recurring_in_reference_blocks": 5,
+      "reference_max_repeat_counts": [
+        54,
+        399,
+        96,
+        63,
+        37,
+        11,
+        47
+      ],
+      "same_value_counts_in_reference_blocks": [
+        42,
+        399,
+        96,
+        63,
+        7,
+        0,
+        47
+      ],
+      "value_sats": 6250000
+    },
+    "explanation": "Most repeated non-dust amount: 6250000 sats x 194 outputs (reference block maxima [11, 37, 47, 54, 63, 96, 399]; robust z = 5.55; same amount repeated >= 25 times in 5/7 reference blocks).",
+    "height": 980799,
+    "method": "Max exact-amount repetition vs reference window (robust z AND above every reference max)",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797,
+      980798
+    ],
+    "sample_size": 10574,
+    "score": 5.55463,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts",
+    "status": "NORMAL",
+    "threshold": 3.5
+  }
+]

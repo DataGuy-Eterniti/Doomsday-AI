@@ -1,0 +1,1370 @@
+[
+  {
+    "block_hash": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 2350.407,
+      "mad_conformity": "nonconformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980792,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 6844,
+    "score": 0.057031,
+    "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "p2pkh",
+          "n": 100,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 49,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "n": 409,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wpkh",
+          "n": 6276,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 10,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "No script-type cohort has enough outputs in this block and the reference window.",
+    "height": 980792,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline",
+    "name": "empirical_digit_profile",
+    "reference_heights": [],
+    "sample_size": 12696,
+    "score": null,
+    "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:empirical_digit_profile",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks or outputs for a robust baseline.",
+    "height": 980792,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [],
+    "sample_size": 6844,
+    "score": null,
+    "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:amount_outliers",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks.",
+    "height": 980792,
+    "method": "Max exact-amount repetition vs reference window",
+    "name": "repeated_amounts",
+    "reference_heights": [],
+    "sample_size": 12696,
+    "score": null,
+    "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:repeated_amounts",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 327.938,
+      "mad_conformity": "acceptable_conformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980793,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 9521,
+    "score": 0.011865,
+    "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "p2pkh",
+          "n": 786,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 571,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "n": 405,
+          "reference_blocks": 1,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wpkh",
+          "n": 7515,
+          "reference_blocks": 1,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 244,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "No script-type cohort has enough outputs in this block and the reference window.",
+    "height": 980793,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792
+    ],
+    "sample_size": 9724,
+    "score": null,
+    "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:empirical_digit_profile",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks or outputs for a robust baseline.",
+    "height": 980793,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792
+    ],
+    "sample_size": 9521,
+    "score": null,
+    "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks.",
+    "height": 980793,
+    "method": "Max exact-amount repetition vs reference window",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792
+    ],
+    "sample_size": 9724,
+    "score": null,
+    "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:repeated_amounts",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 120.316,
+      "mad_conformity": "acceptable_conformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980794,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 6801,
+    "score": 0.010992,
+    "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "multisig_or_bare",
+          "n": 5,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "nonstandard",
+          "n": 2,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2pkh",
+          "n": 494,
+          "reference_blocks": 1,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 301,
+          "reference_blocks": 1,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "n": 1129,
+          "reference_blocks": 2,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wpkh",
+          "n": 4704,
+          "reference_blocks": 2,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 166,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "No script-type cohort has enough outputs in this block and the reference window.",
+    "height": 980794,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792,
+      980793
+    ],
+    "sample_size": 6933,
+    "score": null,
+    "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:empirical_digit_profile",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks or outputs for a robust baseline.",
+    "height": 980794,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792,
+      980793
+    ],
+    "sample_size": 6801,
+    "score": null,
+    "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:amount_outliers",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks.",
+    "height": 980794,
+    "method": "Max exact-amount repetition vs reference window",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792,
+      980793
+    ],
+    "sample_size": 6933,
+    "score": null,
+    "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:repeated_amounts",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 227.068,
+      "mad_conformity": "marginally_acceptable"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980795,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 9380,
+    "score": 0.014515,
+    "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "p2pkh",
+          "n": 2205,
+          "reference_blocks": 2,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 533,
+          "reference_blocks": 2,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "n": 981,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wpkh",
+          "n": 5448,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 213,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "No script-type cohort has enough outputs in this block and the reference window.",
+    "height": 980795,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792,
+      980793,
+      980794
+    ],
+    "sample_size": 9496,
+    "score": null,
+    "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks or outputs for a robust baseline.",
+    "height": 980795,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792,
+      980793,
+      980794
+    ],
+    "sample_size": 9380,
+    "score": null,
+    "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:amount_outliers",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks.",
+    "height": 980795,
+    "method": "Max exact-amount repetition vs reference window",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792,
+      980793,
+      980794
+    ],
+    "sample_size": 9496,
+    "score": null,
+    "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:repeated_amounts",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable_with_warnings",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 133.684,
+      "mad_conformity": "nonconformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980796,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 3146,
+    "score": 0.019869,
+    "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "p2pkh",
+          "n": 167,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 112,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "n": 998,
+          "reference_blocks": 4,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wpkh",
+          "n": 1797,
+          "reference_blocks": 4,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 72,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "No script-type cohort has enough outputs in this block and the reference window.",
+    "height": 980796,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795
+    ],
+    "sample_size": 3413,
+    "score": null,
+    "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:empirical_digit_profile",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks or outputs for a robust baseline.",
+    "height": 980796,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795
+    ],
+    "sample_size": 3146,
+    "score": null,
+    "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:amount_outliers",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {},
+    "explanation": "Not enough reference blocks.",
+    "height": 980796,
+    "method": "Max exact-amount repetition vs reference window",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795
+    ],
+    "sample_size": 3413,
+    "score": null,
+    "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:repeated_amounts",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable_with_warnings",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 161.79,
+      "mad_conformity": "nonconformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980797,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 2184,
+    "score": 0.024273,
+    "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "p2pkh",
+          "n": 42,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 41,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "jsd": 0.134812,
+          "max_loo_jsd": 0.169229,
+          "most_overrepresented_first_digit": 1,
+          "n": 959,
+          "observed_share": 0.5109,
+          "ratio": 0.7966,
+          "reference_blocks": 5,
+          "reference_share": 0.2524,
+          "status": "NORMAL",
+          "threshold": 0.169229
+        },
+        {
+          "cohort": "p2wpkh",
+          "jsd": 0.048615,
+          "max_loo_jsd": 0.109262,
+          "most_overrepresented_first_digit": 2,
+          "n": 1132,
+          "observed_share": 0.3083,
+          "ratio": 0.4449,
+          "reference_blocks": 5,
+          "reference_share": 0.1798,
+          "status": "NORMAL",
+          "threshold": 0.109262
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 10,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "All 2 evaluable cohorts within their empirical thresholds.",
+    "height": 980797,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline (threshold = max(leave-one-out JSD, multinomial bootstrap quantile))",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796
+    ],
+    "sample_size": 2091,
+    "score": 0.7966,
+    "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:empirical_digit_profile",
+    "status": "NORMAL",
+    "threshold": 1.0
+  },
+  {
+    "block_hash": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "expected_count": 14.747,
+      "extreme_count": 3,
+      "outputs": [
+        {
+          "script_type": "p2wpkh",
+          "txid": "cc562a880d180d4c4d472b9a6ba07048a194b844bd46758e94a44ed9d5cda181",
+          "value_sats": 11796528394,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "7feec5231d0c980841e398ff3131228db60136219e77976982c5a096c4069a13",
+          "value_sats": 3746048136,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "76e6042ae7ad0a5becedcce44c33db4690cb918d1081346b7e9f6db04db4e563",
+          "value_sats": 1905909670,
+          "vout": 6
+        }
+      ],
+      "poisson_p": 0.9999509503638759,
+      "reference_extreme_rate": 0.006752,
+      "threshold_sats": 775029608,
+      "z_threshold": 4.0
+    },
+    "explanation": "3 outputs above 775,029,608 sats (robust z > 4.0); 14.7 expected from the reference rate; Poisson p = 1.",
+    "height": 980797,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796
+    ],
+    "sample_size": 2184,
+    "score": 2.1e-05,
+    "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:amount_outliers",
+    "status": "NORMAL",
+    "threshold": 4.0
+  },
+  {
+    "block_hash": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "count": 11,
+      "distinct_txids": 11,
+      "dust_excluded_at_or_below_sats": 1000,
+      "exceeds_all_reference_maxima": false,
+      "outputs": [
+        {
+          "script_type": "p2wpkh",
+          "txid": "b3d20944c00faef276b3ce891931bfaedfaa7ccad3a0a0a46c4502f3de63688e",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "ee167377082e88254fe86a719e050991f35d9e7f5571edda70bbf0d03b2b3487",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "94288bd7f1743976ac9c49d8507c5118877704abd56e24a820739d4f943b7d40",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "5df0748239b6ac5dedbee72834e5312d15ce2492eb9ca25bfd6d411e422388b5",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "8ac15e76134275f1b4bcde1a66697c30cef15bab40059f03903cd1215f9213f9",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "46e95205687f69d189a90ad4826eb347f87b48865aad72a96c1cf6b4b618c0ff",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "d7b4f9658a60871b40bd8b2520b5ccb2d81e6b9885b6adb0ed4871436d31f168",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "050f1b6e17c850d828213f4fc29ea9c993c88098e7487a4c968548362912ccd6",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "57b3f57e00ff5a5d9de1c8797bce1b6fbbdb38516db6478b8c41cf4fec508404",
+          "value_sats": 28347,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "b68e26cf2c3fe17e332ee473bf6ef82f0c6116fdc70321ac3cfd837767ef380f",
+          "value_sats": 28347,
+          "vout": 0
+        }
+      ],
+      "recurring_in_reference_blocks": 0,
+      "reference_max_repeat_counts": [
+        54,
+        399,
+        96,
+        63,
+        37
+      ],
+      "same_value_counts_in_reference_blocks": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "value_sats": 28347
+    },
+    "explanation": "Most repeated non-dust amount: 28347 sats x 11 outputs (reference block maxima [37, 54, 63, 96, 399]; robust z = -1.35; same amount repeated >= 25 times in 0/5 reference blocks).",
+    "height": 980797,
+    "method": "Max exact-amount repetition vs reference window (robust z AND above every reference max)",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796
+    ],
+    "sample_size": 3281,
+    "score": -1.348982,
+    "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:repeated_amounts",
+    "status": "NORMAL",
+    "threshold": 3.5
+  },
+  {
+    "block_hash": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 2852.968,
+      "mad_conformity": "nonconformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980798,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 7890,
+    "score": 0.060199,
+    "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "p2a",
+          "n": 115,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2pkh",
+          "n": 65,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 32,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "n": 54,
+          "reference_blocks": 6,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2wpkh",
+          "jsd": 0.067206,
+          "max_loo_jsd": 0.106763,
+          "most_overrepresented_first_digit": 1,
+          "n": 7605,
+          "observed_share": 0.5133,
+          "ratio": 0.6295,
+          "reference_blocks": 6,
+          "reference_share": 0.3394,
+          "status": "NORMAL",
+          "threshold": 0.106763
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 19,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "All 1 evaluable cohorts within their empirical thresholds.",
+    "height": 980798,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline (threshold = max(leave-one-out JSD, multinomial bootstrap quantile))",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797
+    ],
+    "sample_size": 7605,
+    "score": 0.6295,
+    "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:empirical_digit_profile",
+    "status": "NORMAL",
+    "threshold": 1.0
+  },
+  {
+    "block_hash": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "expected_count": 45.828,
+      "extreme_count": 12,
+      "outputs": [
+        {
+          "script_type": "p2tr",
+          "txid": "19df816fa834be904d13c8f7056025a6f1d71aa7cf157a3ceb119d83e0a5be7d",
+          "value_sats": 113381598970,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "52ec2face80683524ea5a6c6f122d4d56cfbd1437585bc8612e6f35b6d5b7747",
+          "value_sats": 15794015114,
+          "vout": 10
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "06b2371915f646a050f48a3ab12cae349e22cb25b25ffed555647ffd885ad506",
+          "value_sats": 12896095855,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "8ad57d3fb486be88fbd9d6b5b1625f45b9d6358af4768f3cb2d1a91e0d2202e6",
+          "value_sats": 5436204251,
+          "vout": 20
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "4c6bac08a17b519c4635da1c6719509144408d39a052f4cc7830f8aee2599313",
+          "value_sats": 5155369961,
+          "vout": 2
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "b226edfbbda0bbd201e5283f013154b52d213b9601c4fa68c53185da1718b870",
+          "value_sats": 3877983361,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "d22609493a83960352628a48fe1f9936edd24084199d57275d5378d11238e52c",
+          "value_sats": 1928684271,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "9ec56202abd24a19cf9d8cd7d440becdd38477a41cd0a930f17ef1c4cb71abb8",
+          "value_sats": 1904885320,
+          "vout": 8
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "429862ab2637c013259c227ab111d8503686536f4d5cefa0e9658ca22fb85734",
+          "value_sats": 1891488949,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "54cdd2d006ecb64c4ea65e3d7313a7e6e5444335afbcaabed6aeebead850ee7d",
+          "value_sats": 1069573700,
+          "vout": 1
+        }
+      ],
+      "poisson_p": 0.9999999992347297,
+      "reference_extreme_rate": 0.005808,
+      "threshold_sats": 936268248,
+      "z_threshold": 4.0
+    },
+    "explanation": "12 outputs above 936,268,248 sats (robust z > 4.0); 45.8 expected from the reference rate; Poisson p = 1.",
+    "height": 980798,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797
+    ],
+    "sample_size": 7890,
+    "score": 0.0,
+    "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:amount_outliers",
+    "status": "NORMAL",
+    "threshold": 4.0
+  },
+  {
+    "block_hash": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "count": 47,
+      "distinct_txids": 1,
+      "dust_excluded_at_or_below_sats": 1000,
+      "exceeds_all_reference_maxima": false,
+      "outputs": [
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 3
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 4
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 5
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 6
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 7
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 8
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 9
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 10
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 11
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "92486aeb8f2fb03f3fbf94db07c81f724af1feffaeb80b6ea5002e3f147b6dcb",
+          "value_sats": 6250000,
+          "vout": 12
+        }
+      ],
+      "recurring_in_reference_blocks": 4,
+      "reference_max_repeat_counts": [
+        54,
+        399,
+        96,
+        63,
+        37,
+        11
+      ],
+      "same_value_counts_in_reference_blocks": [
+        42,
+        399,
+        96,
+        63,
+        7,
+        0
+      ],
+      "value_sats": 6250000
+    },
+    "explanation": "Most repeated non-dust amount: 6250000 sats x 47 outputs (reference block maxima [11, 37, 54, 63, 96, 399]; robust z = -0.26; same amount repeated >= 25 times in 4/6 reference blocks).",
+    "height": 980798,
+    "method": "Max exact-amount repetition vs reference window (robust z AND above every reference max)",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797
+    ],
+    "sample_size": 15037,
+    "score": -0.262937,
+    "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:repeated_amounts",
+    "status": "NORMAL",
+    "threshold": 3.5
+  },
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "applicability": "applicable",
+      "benford_caveat": "Benford's Law deviations are statistical anomaly indicators, not proof of fraud. Legitimate structural effects (fixed amounts, thresholds, rounding, protocol limits) commonly cause nonconformity; findings require corroborating evidence.",
+      "chi2": 1817.796,
+      "mad_conformity": "nonconformity"
+    },
+    "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+    "height": 980799,
+    "method": "Benford first digit, MAD (Nigrini 2012)",
+    "name": "benford_theoretical",
+    "reference_heights": [],
+    "sample_size": 6800,
+    "score": 0.055803,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:benford_theoretical",
+    "status": "INFO",
+    "threshold": null
+  },
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "cohorts": [
+        {
+          "cohort": "multisig_or_bare",
+          "n": 2,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2pkh",
+          "n": 254,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2sh",
+          "n": 149,
+          "reference_blocks": 3,
+          "status": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "cohort": "p2tr",
+          "jsd": 0.015526,
+          "max_loo_jsd": 0.164601,
+          "most_overrepresented_first_digit": 5,
+          "n": 371,
+          "observed_share": 0.1806,
+          "ratio": 0.0943,
+          "reference_blocks": 6,
+          "reference_share": 0.1336,
+          "status": "NORMAL",
+          "threshold": 0.164601
+        },
+        {
+          "cohort": "p2wpkh",
+          "jsd": 0.047842,
+          "max_loo_jsd": 0.071571,
+          "most_overrepresented_first_digit": 2,
+          "n": 5954,
+          "observed_share": 0.3116,
+          "ratio": 0.6685,
+          "reference_blocks": 7,
+          "reference_share": 0.186,
+          "status": "NORMAL",
+          "threshold": 0.071571
+        },
+        {
+          "cohort": "p2wsh",
+          "n": 70,
+          "reference_blocks": 0,
+          "status": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    "explanation": "All 2 evaluable cohorts within their empirical thresholds.",
+    "height": 980799,
+    "method": "First-digit Jensen-Shannon divergence vs rolling empirical baseline (threshold = max(leave-one-out JSD, multinomial bootstrap quantile))",
+    "name": "empirical_digit_profile",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797,
+      980798
+    ],
+    "sample_size": 6325,
+    "score": 0.6685,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:empirical_digit_profile",
+    "status": "NORMAL",
+    "threshold": 1.0
+  },
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "expected_count": 41.454,
+      "extreme_count": 17,
+      "outputs": [
+        {
+          "script_type": "p2tr",
+          "txid": "14c13962246df64430fb579810acb9a90504983269b67f12b191d9573cd3c1aa",
+          "value_sats": 113382386042,
+          "vout": 0
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "ce8a3262ffd8dc85ab1659de66f302b6cc1f3c1cf08e2883004e26e4b6f8433d",
+          "value_sats": 27748924322,
+          "vout": 9
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "9454506eb372e4d42f1dd27ee4b80c1214e93604a4f17f04afa2db051acd08ae",
+          "value_sats": 12882642259,
+          "vout": 2
+        },
+        {
+          "script_type": "p2pkh",
+          "txid": "cf2c0a3f0c78b09a804c3080022e134566413d8d4d8315f330da85bef70c673e",
+          "value_sats": 12000000000,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "7cbfabdf946c6547da05cd24a4f5d287f6861c0cb2406ae3ac08a8639826c4c5",
+          "value_sats": 5051707460,
+          "vout": 13
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "fe5f6105c148f5c6ca3eb75497703abfa9bd50463868ef4e108bff30117ca2a7",
+          "value_sats": 5010247547,
+          "vout": 17
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "58ef899d2fdca1a387b961eb6b4cadf2a71a95cb1daa61494e0196eb9b261c48",
+          "value_sats": 4861246825,
+          "vout": 3
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "782e7d9e544a3ff1dbd8f6560a965ac33aed9ddb0b698780d06fc562c4b52fe8",
+          "value_sats": 3730137112,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "447702e2847a7cd36c59bbbf6287dd6aa19b1eb75ec5e7efb367a28352feda94",
+          "value_sats": 1895614887,
+          "vout": 8
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "72c00122c00897f8bd82d48000306062623f6089a07fbf1cb4b281e1280823e3",
+          "value_sats": 1876553474,
+          "vout": 8
+        }
+      ],
+      "poisson_p": 0.9999942533302741,
+      "reference_extreme_rate": 0.006096,
+      "threshold_sats": 650792843,
+      "z_threshold": 4.0
+    },
+    "explanation": "17 outputs above 650,792,843 sats (robust z > 4.0); 41.5 expected from the reference rate; Poisson p = 1.",
+    "height": 980799,
+    "method": "Robust log10-amount z-score vs reference window; Poisson count test",
+    "name": "amount_outliers",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797,
+      980798
+    ],
+    "sample_size": 6800,
+    "score": 2e-06,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:amount_outliers",
+    "status": "NORMAL",
+    "threshold": 4.0
+  },
+  {
+    "block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "caveat": "Statistical anomaly indicator for analyst triage only. Unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). It is not evidence of wrongdoing.",
+    "evidence": {
+      "count": 194,
+      "distinct_txids": 4,
+      "dust_excluded_at_or_below_sats": 1000,
+      "exceeds_all_reference_maxima": false,
+      "outputs": [
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 1
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 2
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 3
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 4
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 5
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 6
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 7
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 8
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 9
+        },
+        {
+          "script_type": "p2wpkh",
+          "txid": "05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199",
+          "value_sats": 6250000,
+          "vout": 10
+        }
+      ],
+      "recurring_in_reference_blocks": 5,
+      "reference_max_repeat_counts": [
+        54,
+        399,
+        96,
+        63,
+        37,
+        11,
+        47
+      ],
+      "same_value_counts_in_reference_blocks": [
+        42,
+        399,
+        96,
+        63,
+        7,
+        0,
+        47
+      ],
+      "value_sats": 6250000
+    },
+    "explanation": "Most repeated non-dust amount: 6250000 sats x 194 outputs (reference block maxima [11, 37, 47, 54, 63, 96, 399]; robust z = 5.55; same amount repeated >= 25 times in 5/7 reference blocks).",
+    "height": 980799,
+    "method": "Max exact-amount repetition vs reference window (robust z AND above every reference max)",
+    "name": "repeated_amounts",
+    "reference_heights": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797,
+      980798
+    ],
+    "sample_size": 10574,
+    "score": 5.55463,
+    "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts",
+    "status": "NORMAL",
+    "threshold": 3.5
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "attrs": {},
+    "duration_ms": 26261.08,
+    "input": null,
+    "kind": "CHAIN",
+    "name": "monitor.poll",
+    "output": "{\"duplicates_skipped\": 0, \"error\": null, \"final_height\": 980799, \"ingested\": [980792, 980793, 980794, 980795, 980796, 980797, 980798, 980799], \"ok\": true, \"requests\": 17, \"tip_height\": 980804}",
+    "parent_id": "94000dab632a4883",
+    "span_id": "9bd9484f1ec749ac",
+    "start_utc": "2026-12-19T14:15:41.580Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 5287.26,
+    "input": null,
+    "kind": "CHAIN",
+    "name": "signals.compute",
+    "output": "{\"alerts\": 0, \"n\": 32}",
+    "parent_id": "94000dab632a4883",
+    "span_id": "67a3d2f970d84669",
+    "start_utc": "2026-12-19T14:16:07.841Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 31549.17,
+    "input": "{\"run_id\": \"E004-20261219T141541Z\"}",
+    "kind": "CHAIN",
+    "name": "pipeline.e2e",
+    "parent_id": null,
+    "span_id": "94000dab632a4883",
+    "start_utc": "2026-12-19T14:15:41.580Z",
+    "status": "ok"
+  }
+]

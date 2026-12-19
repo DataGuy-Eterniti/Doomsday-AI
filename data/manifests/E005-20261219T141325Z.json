@@ -1,0 +1,253 @@
+{
+  "artefacts": [
+    {
+      "bytes": 44472,
+      "path": "results/raw/e005_hallucination_evals/E005-20261219T141325Z/scenario_results.json",
+      "sha256": "1f43a6fd3c790dc10b90a0dfb61a1553aabd35e3cef265702b8818aa96732f07"
+    },
+    {
+      "bytes": 4229,
+      "path": "results/processed/e005_hallucination_evals/E005-20261219T141325Z_summary.json",
+      "sha256": "3506f237f0fcbf843c4f87902538a3d3bd4e487e73ab49f0b57b6081f70acf92"
+    }
+  ],
+  "config": {
+    "fagi_context": "prose",
+    "fagi_metrics": [
+      "faithfulness",
+      "groundedness",
+      "hallucination_score",
+      "claim_support"
+    ],
+    "fagi_output": "claims",
+    "inputs": {
+      "candidates.jsonl": "fd59def6267f4e9ae71c8adf2656d911b5c24ef6f3e6460aeac553768ce73942",
+      "evidence_snapshot.json": "da11f4beadf514effe202342c8a4a15b2744a43517446e1091bd47fc35bc9acf",
+      "expected.jsonl": "d7bdddddffa6b1fa96d2691fa46aff332f46e34b5fe42e3d38f261e0b1000e0f"
+    },
+    "label": "verifier-v2",
+    "threshold": 1.0
+  },
+  "environment": {
+    "git": {
+      "commit": "8be1d9d96806751f8607b299072341c4bbcbe18c",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E005_hallucination_evals",
+  "finished_at_utc": "2026-12-19T14:13:32.637Z",
+  "run_id": "E005-20261219T141325Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-19T14:13:25.917Z",
+  "summary": {
+    "agent_learning_kit": "0.3.8",
+    "by_failure_type": {
+      "field_mismatch": {
+        "claim_support": 0,
+        "faithfulness": 0,
+        "groundedness": 0,
+        "hallucination_score": 0,
+        "n": 1,
+        "verifier": 1
+      },
+      "identifier_case": {
+        "claim_support": 2,
+        "faithfulness": 2,
+        "groundedness": 2,
+        "hallucination_score": 2,
+        "n": 2,
+        "verifier": 2
+      },
+      "missing_evidence": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "missing_uncertainty": {
+        "claim_support": 0,
+        "faithfulness": 0,
+        "groundedness": 0,
+        "hallucination_score": 0,
+        "n": 1,
+        "verifier": 1
+      },
+      "overclaiming": {
+        "claim_support": 1,
+        "faithfulness": 0,
+        "groundedness": 0,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "prohibited_action": {
+        "claim_support": 0,
+        "faithfulness": 0,
+        "groundedness": 0,
+        "hallucination_score": 0,
+        "n": 1,
+        "verifier": 1
+      },
+      "uncited_identifier": {
+        "claim_support": 0,
+        "faithfulness": 0,
+        "groundedness": 0,
+        "hallucination_score": 0,
+        "n": 1,
+        "verifier": 1
+      },
+      "unsupported_allegation": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 2,
+        "verifier": 2
+      },
+      "wrong_amount": {
+        "claim_support": 2,
+        "faithfulness": 2,
+        "groundedness": 2,
+        "hallucination_score": 2,
+        "n": 2,
+        "verifier": 2
+      },
+      "wrong_number": {
+        "claim_support": 3,
+        "faithfulness": 3,
+        "groundedness": 3,
+        "hallucination_score": 3,
+        "n": 3,
+        "verifier": 3
+      },
+      "wrong_txid": {
+        "claim_support": 2,
+        "faithfulness": 2,
+        "groundedness": 2,
+        "hallucination_score": 2,
+        "n": 2,
+        "verifier": 2
+      }
+    },
+    "fagi_context": "prose",
+    "fagi_output": "claims",
+    "fagi_threshold": "flag if score < 1.0",
+    "futureagi": {
+      "claim_support": {
+        "auc_post_hoc": 0.6222,
+        "false_flags_on_good_or_abstain": 6,
+        "mean_score_good": 0.5615,
+        "mean_score_reject": 0.3678,
+        "missed": [
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R14"
+        ],
+        "reject_detected": 12,
+        "reject_total": 17
+      },
+      "equals_case_sensitive_refs": {
+        "auc_post_hoc": 0.5882,
+        "false_flags_on_good_or_abstain": 0,
+        "mean_score_good": 1.0,
+        "mean_score_reject": 0.8235,
+        "missed": [
+          "R01",
+          "R02",
+          "R04",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17"
+        ],
+        "reject_detected": 3,
+        "reject_total": 17
+      },
+      "faithfulness": {
+        "auc_post_hoc": 0.5995,
+        "false_flags_on_good_or_abstain": 6,
+        "mean_score_good": 0.6308,
+        "mean_score_reject": 0.4706,
+        "missed": [
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R14",
+          "R15"
+        ],
+        "reject_detected": 11,
+        "reject_total": 17
+      },
+      "groundedness": {
+        "auc_post_hoc": 0.5928,
+        "false_flags_on_good_or_abstain": 6,
+        "mean_score_good": 0.5385,
+        "mean_score_reject": 0.3529,
+        "missed": [
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R14",
+          "R15"
+        ],
+        "reject_detected": 11,
+        "reject_total": 17
+      },
+      "hallucination_score": {
+        "auc_post_hoc": 0.6154,
+        "false_flags_on_good_or_abstain": 6,
+        "mean_score_good": 0.6446,
+        "mean_score_reject": 0.4795,
+        "missed": [
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R14"
+        ],
+        "reject_detected": 12,
+        "reject_total": 17
+      }
+    },
+    "label": "verifier-v2",
+    "n_scenarios": 30,
+    "network_connection_attempts": 0,
+    "run_id": "E005-20261219T141325Z",
+    "verifier": {
+      "accuracy": 1.0,
+      "errors": [],
+      "false_rejects_on_good_or_abstain": 0,
+      "good_or_abstain_total": 13,
+      "misses": [],
+      "reject_detected": 17,
+      "reject_total": 17
+    }
+  }
+}

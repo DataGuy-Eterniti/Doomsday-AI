@@ -1,0 +1,13 @@
+[
+  {
+    "action": "case_opened",
+    "actor": "system:doomsdayai-agent",
+    "case_id": "CASE-980799-repeated_amounts-572987",
+    "from_status": null,
+    "id": 1,
+    "payload_sha256": "40d0393c5373bd8bbee0c7ca59ff81c4128036c5a7704eb846284683c2fd8128",
+    "reason": "verification passed=True; 5/5 claims verified",
+    "to_status": "pending",
+    "ts": "2026-12-19T14:17:31.048Z"
+  }
+]

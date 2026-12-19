@@ -60,5 +60,31 @@ def main() -> None:
     print(f"wrote {len(records)} fixtures using {client.requests_made} requests")
 
 
+CHAIN_DIR = HERE / "chain"
+CHAIN_HEIGHTS = range(0, 12)
+
+
+def fetch_chain() -> None:
+    """Consecutive early blocks 0-11 (~215 bytes each) for offline monitor replay tests."""
+    client = EsploraClient(EsploraConfig(max_requests=2 * len(CHAIN_HEIGHTS) + 2))
+    CHAIN_DIR.mkdir(exist_ok=True)
+    records = []
+    for h in CHAIN_HEIGHTS:
+        bh = client.block_hash_at(h)
+        raw = client.block_raw(bh)
+        name = f"{h:06d}_{bh}.hex"
+        (CHAIN_DIR / name).write_text(raw.hex() + "\n", encoding="ascii")
+        records.append({"file": name, "height": h, "block_hash": bh,
+                        "sha256_raw_bytes": sha256_bytes(raw)})
+    write_json(CHAIN_DIR / "PROVENANCE.json", {
+        "source": client.config.base_url, "api_docs": ESPLORA_API_DOCS,
+        "retrieved_at_utc": utc_now_iso(), "fixtures": records,
+        "request_log": [r.to_dict() for r in client.request_log],
+    })
+    print(f"wrote {len(records)} chain blocks using {client.requests_made} requests")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    fetch_chain() if "--chain" in sys.argv else main()

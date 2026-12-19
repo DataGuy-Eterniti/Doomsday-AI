@@ -1,0 +1,99 @@
+{
+  "artefacts": [
+    {
+      "bytes": 43188,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141723Z/CASE-980799-repeated_amounts-572987.json",
+      "sha256": "8d032dae11fc608aa376d1df9e5e118b4165b5dd63542d6102c9016f01ef2249"
+    },
+    {
+      "bytes": 2651,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141723Z/CASE-980799-repeated_amounts-572987.txt",
+      "sha256": "5b81f9d4a28c7f5abc6a3c5fe8a0840269b35ba632da53d5f16a5576a698136e"
+    },
+    {
+      "bytes": 2802,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141723Z/summary.json",
+      "sha256": "4dc1c9edd96e936e3f87ae2b5e6c435ad864b09ea452d466a3c8c90f773b38af"
+    },
+    {
+      "bytes": 10252,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141723Z/signals.json",
+      "sha256": "c2d67ce10a505fd68ca4d52136c5183510dd4df08a29aa85986d490f199295d5"
+    },
+    {
+      "bytes": 3957,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141723Z/trace.json",
+      "sha256": "3068f9eaf1debb5b43efc505b96ee7221a244cacf2c82b8e15dc45a2e5ce89ef"
+    },
+    {
+      "bytes": 391,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141723Z/audit_log.json",
+      "sha256": "da7567a90f35be95166631fc008ad864fc5196e5908b2c60d1e370987c4ba860"
+    },
+    {
+      "bytes": 2935,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141723Z/request_log.json",
+      "sha256": "8ddfc43174915fc9a34af2f5e0927272013196cdf1c6ec5efff9ef0b2c996c09"
+    }
+  ],
+  "config": {
+    "backfill": 8,
+    "db": "data\\state\\E004-20261219T141541Z.sqlite",
+    "demo_if_no_alert": true,
+    "evidence_budget": 30,
+    "max_cases": 3,
+    "poll_budget": 40
+  },
+  "environment": {
+    "git": {
+      "commit": "8be1d9d96806751f8607b299072341c4bbcbe18c",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E004_end_to_end",
+  "finished_at_utc": "2026-12-19T14:17:31.145Z",
+  "run_id": "E004-20261219T141723Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-19T14:17:23.404Z",
+  "summary": {
+    "alerts": 0,
+    "cases": [
+      {
+        "case_id": "CASE-980799-repeated_amounts-572987",
+        "claims_total": 5,
+        "claims_verified": 5,
+        "demonstration": true,
+        "llm_calls": 0,
+        "passed": true,
+        "planner": "deterministic-template (no LLM)",
+        "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts",
+        "status": "pending"
+      }
+    ],
+    "outcome": "no ALERT signals in this run; demonstration case opened",
+    "requests": {
+      "evidence": 7,
+      "monitor": 1
+    },
+    "tracing": {
+      "export_verified": false,
+      "flush_result": null,
+      "future_agi": "disabled",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not set"
+    }
+  }
+}

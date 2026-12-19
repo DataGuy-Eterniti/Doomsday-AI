@@ -6,11 +6,12 @@ dataset has recorded provenance, every run produces a checksummed manifest, and 
 | Document | Contents |
 |---|---|
 | [protocol.md](protocol.md) | Research questions, hypotheses, planned controlled comparisons, success criteria |
-| [datasets.md](datasets.md) | Dataset register: source, licence/terms, retrieval, checksums, personal-data assessment |
+| [DATASET_REGISTER.md](DATASET_REGISTER.md) | Dataset register: source, licence/terms, retrieval, checksums, personal-data assessment |
 | [experiment_log.md](experiment_log.md) | Chronological log of every run, with run IDs, configs, manifest SHA-256s and outcomes |
 | [limitations.md](limitations.md) | Limitations, threats to validity and negative findings |
 | [ai_assistance.md](ai_assistance.md) | Human authorship and AI-assistance disclosure |
 | [plotting/](plotting/) | Figure code. Figures are rendered only from saved results JSON |
+| [../evals/e005/](../evals/e005/README.md) | Hallucination-control eval set (30 scenarios), method and results; Future AGI vs deterministic checks |
 
 Evidence locations:
 

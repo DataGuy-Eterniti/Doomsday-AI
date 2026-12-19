@@ -249,3 +249,51 @@ def test_client_exposes_no_write_methods():
     client, session, _ = make_client([FakeResponse(200, b"1")])
     client.tip_height()
     assert all(method == "GET" for method, _ in session.calls)
+
+
+# ------------------------------------------------- addresses (Phase 2)
+GENESIS_ADDR = "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"
+BECH32_ADDR = "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3"
+
+
+@pytest.mark.parametrize("good", [GENESIS_ADDR, BECH32_ADDR, "3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy"])
+def test_validate_address_accepts_canonical_and_never_changes_case(good):
+    from src.connectors.bitcoin import validate_address
+    assert validate_address(good) == good
+
+
+@pytest.mark.parametrize("bad", [
+    GENESIS_ADDR.lower(),            # Base58 is case-sensitive: lower-casing makes a different (invalid) string
+    BECH32_ADDR.upper(),             # bech32 must be canonical lower case; never silently normalised
+    "bc1Qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3",
+    f" {GENESIS_ADDR}", f"{GENESIS_ADDR}\n",
+    "0A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa",   # bad prefix
+    "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfN0",   # '0' is not Base58
+    "tb1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3",  # testnet
+    "../../tx", "", None, 123,
+])
+def test_validate_address_rejects(bad):
+    from src.connectors.bitcoin import validate_address
+    with pytest.raises(ValueError):
+        validate_address(bad)
+
+
+def test_address_endpoints_urls_and_no_network_on_invalid():
+    stats = {"address": GENESIS_ADDR, "chain_stats": {"tx_count": 1}, "mempool_stats": {}}
+    client, session, _ = make_client([FakeResponse(200, json.dumps(stats).encode()),
+                                      FakeResponse(200, json.dumps([]).encode())])
+    assert client.address(GENESIS_ADDR)["chain_stats"]["tx_count"] == 1
+    assert client.address_txs(BECH32_ADDR) == []
+    with pytest.raises(ValueError):
+        client.address(GENESIS_ADDR.lower())
+    assert [u for _, u in session.calls] == [
+        f"https://blockstream.info/api/address/{GENESIS_ADDR}",
+        f"https://blockstream.info/api/address/{BECH32_ADDR}/txs",
+    ]
+
+
+def test_upstream_error_carries_status():
+    client, _, _ = make_client([FakeResponse(404, b"Transaction not found")])
+    with pytest.raises(UpstreamError) as exc:
+        client.tx(TXID)
+    assert exc.value.status == 404

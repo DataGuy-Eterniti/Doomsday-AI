@@ -1,0 +1,347 @@
+{
+  "alerts": 0,
+  "cases": [],
+  "db_path": "data/state/E004-20261219T141541Z.sqlite",
+  "health": {
+    "blocks_behind_final": 0,
+    "blocks_stored": 8,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "last_poll_at": "2026-12-19T14:16:07.809Z",
+    "last_success_at": "2026-12-19T14:16:07.809Z",
+    "latest_block_age_s": 3708.1,
+    "latest_block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "latest_block_time_utc": "2026-12-19T13:14:25Z",
+    "latest_height": 980799,
+    "status": "healthy"
+  },
+  "outcome": "no ALERT signals in this run; no case opened",
+  "poll": {
+    "duplicates_skipped": 0,
+    "error": null,
+    "final_height": 980799,
+    "ingested": [
+      980792,
+      980793,
+      980794,
+      980795,
+      980796,
+      980797,
+      980798,
+      980799
+    ],
+    "ok": true,
+    "requests": 17,
+    "tip_height": 980804
+  },
+  "requests": {
+    "evidence": 0,
+    "monitor": 17
+  },
+  "run_id": "E004-20261219T141541Z",
+  "settings": {
+    "allow_paid_inference": false,
+    "fi_credentials_present": false,
+    "keys_present": [],
+    "llm_max_calls": 40,
+    "llm_model": null,
+    "llm_provider": "offline"
+  },
+  "signals": [
+    {
+      "height": 980792,
+      "name": "benford_theoretical",
+      "sample_size": 6844,
+      "score": 0.057031,
+      "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980792,
+      "name": "empirical_digit_profile",
+      "sample_size": 12696,
+      "score": null,
+      "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:empirical_digit_profile",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980792,
+      "name": "amount_outliers",
+      "sample_size": 6844,
+      "score": null,
+      "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:amount_outliers",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980792,
+      "name": "repeated_amounts",
+      "sample_size": 12696,
+      "score": null,
+      "signal_id": "000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339:repeated_amounts",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980793,
+      "name": "benford_theoretical",
+      "sample_size": 9521,
+      "score": 0.011865,
+      "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980793,
+      "name": "empirical_digit_profile",
+      "sample_size": 9724,
+      "score": null,
+      "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:empirical_digit_profile",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980793,
+      "name": "amount_outliers",
+      "sample_size": 9521,
+      "score": null,
+      "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980793,
+      "name": "repeated_amounts",
+      "sample_size": 9724,
+      "score": null,
+      "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:repeated_amounts",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980794,
+      "name": "benford_theoretical",
+      "sample_size": 6801,
+      "score": 0.010992,
+      "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980794,
+      "name": "empirical_digit_profile",
+      "sample_size": 6933,
+      "score": null,
+      "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:empirical_digit_profile",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980794,
+      "name": "amount_outliers",
+      "sample_size": 6801,
+      "score": null,
+      "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:amount_outliers",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980794,
+      "name": "repeated_amounts",
+      "sample_size": 6933,
+      "score": null,
+      "signal_id": "000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4:repeated_amounts",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980795,
+      "name": "benford_theoretical",
+      "sample_size": 9380,
+      "score": 0.014515,
+      "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980795,
+      "name": "empirical_digit_profile",
+      "sample_size": 9496,
+      "score": null,
+      "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980795,
+      "name": "amount_outliers",
+      "sample_size": 9380,
+      "score": null,
+      "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:amount_outliers",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980795,
+      "name": "repeated_amounts",
+      "sample_size": 9496,
+      "score": null,
+      "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:repeated_amounts",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980796,
+      "name": "benford_theoretical",
+      "sample_size": 3146,
+      "score": 0.019869,
+      "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980796,
+      "name": "empirical_digit_profile",
+      "sample_size": 3413,
+      "score": null,
+      "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:empirical_digit_profile",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980796,
+      "name": "amount_outliers",
+      "sample_size": 3146,
+      "score": null,
+      "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:amount_outliers",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980796,
+      "name": "repeated_amounts",
+      "sample_size": 3413,
+      "score": null,
+      "signal_id": "00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2:repeated_amounts",
+      "status": "INSUFFICIENT_EVIDENCE",
+      "threshold": null
+    },
+    {
+      "height": 980797,
+      "name": "benford_theoretical",
+      "sample_size": 2184,
+      "score": 0.024273,
+      "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980797,
+      "name": "empirical_digit_profile",
+      "sample_size": 2091,
+      "score": 0.7966,
+      "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:empirical_digit_profile",
+      "status": "NORMAL",
+      "threshold": 1.0
+    },
+    {
+      "height": 980797,
+      "name": "amount_outliers",
+      "sample_size": 2184,
+      "score": 2.1e-05,
+      "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:amount_outliers",
+      "status": "NORMAL",
+      "threshold": 4.0
+    },
+    {
+      "height": 980797,
+      "name": "repeated_amounts",
+      "sample_size": 3281,
+      "score": -1.348982,
+      "signal_id": "0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919:repeated_amounts",
+      "status": "NORMAL",
+      "threshold": 3.5
+    },
+    {
+      "height": 980798,
+      "name": "benford_theoretical",
+      "sample_size": 7890,
+      "score": 0.060199,
+      "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980798,
+      "name": "empirical_digit_profile",
+      "sample_size": 7605,
+      "score": 0.6295,
+      "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:empirical_digit_profile",
+      "status": "NORMAL",
+      "threshold": 1.0
+    },
+    {
+      "height": 980798,
+      "name": "amount_outliers",
+      "sample_size": 7890,
+      "score": 0.0,
+      "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:amount_outliers",
+      "status": "NORMAL",
+      "threshold": 4.0
+    },
+    {
+      "height": 980798,
+      "name": "repeated_amounts",
+      "sample_size": 15037,
+      "score": -0.262937,
+      "signal_id": "00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9:repeated_amounts",
+      "status": "NORMAL",
+      "threshold": 3.5
+    },
+    {
+      "height": 980799,
+      "name": "benford_theoretical",
+      "sample_size": 6800,
+      "score": 0.055803,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980799,
+      "name": "empirical_digit_profile",
+      "sample_size": 6325,
+      "score": 0.6685,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:empirical_digit_profile",
+      "status": "NORMAL",
+      "threshold": 1.0
+    },
+    {
+      "height": 980799,
+      "name": "amount_outliers",
+      "sample_size": 6800,
+      "score": 2e-06,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:amount_outliers",
+      "status": "NORMAL",
+      "threshold": 4.0
+    },
+    {
+      "height": 980799,
+      "name": "repeated_amounts",
+      "sample_size": 10574,
+      "score": 5.55463,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts",
+      "status": "NORMAL",
+      "threshold": 3.5
+    }
+  ],
+  "started_at_utc": "2026-12-19T14:15:41.382Z",
+  "tracing": {
+    "export_verified": false,
+    "flush_result": null,
+    "future_agi": "disabled",
+    "reason": "FI_API_KEY/FI_SECRET_KEY not set"
+  }
+}

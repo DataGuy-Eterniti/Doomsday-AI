@@ -53,6 +53,10 @@ class ResponseTooLarge(BitcoinConnectorError):
 class UpstreamError(BitcoinConnectorError):
     """Raised for non-success HTTP responses after retries are exhausted."""
 
+    def __init__(self, message: str, status: int | None = None):
+        super().__init__(message)
+        self.status = status
+
 
 def validate_hex64(value: str, kind: str = "hash") -> str:
     """Return the canonical (lower-case) form of a 64-hex-char txid/block hash or raise."""
@@ -62,6 +66,26 @@ def validate_hex64(value: str, kind: str = "hash") -> str:
     if not _HEX64.match(v):
         raise ValueError(f"invalid {kind}: expected 64 hexadecimal characters")
     return v
+
+
+_BASE58_ADDR = re.compile(r"^[13][1-9A-HJ-NP-Za-km-z]{25,34}$")
+_BECH32_ADDR = re.compile(r"^bc1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{8,87}$")
+
+
+def validate_address(value: str) -> str:
+    """Validate a mainnet address *without* changing its case.
+
+    Base58 addresses are case-sensitive, so they are never normalised. Bech32/bech32m
+    addresses must be in canonical lower case. Mixed or upper case is rejected rather than
+    silently lower-cased, so that a mis-cased citation can never match by accident.
+    """
+    if not isinstance(value, str):
+        raise ValueError("address must be a string")
+    if value != value.strip():
+        raise ValueError("address must not contain surrounding whitespace")
+    if _BASE58_ADDR.match(value) or _BECH32_ADDR.match(value):
+        return value
+    raise ValueError("invalid or non-canonical Bitcoin mainnet address")
 
 
 def validate_height(height: int) -> int:
@@ -182,7 +206,7 @@ class EsploraClient:
             if status in _RETRY_STATUSES and attempt <= self.config.max_retries:
                 self.sleep(self.config.backoff_base_s * 2 ** (attempt - 1))
                 continue
-            raise UpstreamError(f"GET {url} returned HTTP {status}: {body[:200]!r}")
+            raise UpstreamError(f"GET {url} returned HTTP {status}: {body[:200]!r}", status=status)
 
     def _read_capped(self, resp: requests.Response) -> bytes:
         cap = self.config.max_response_bytes
@@ -269,3 +293,11 @@ class EsploraClient:
 
     def tx_status(self, txid: str) -> dict[str, Any]:
         return self._get_json(f"/tx/{validate_hex64(txid, 'txid')}/status")
+
+    def address(self, address: str) -> dict[str, Any]:
+        """Address stats (chain_stats / mempool_stats)."""
+        return self._get_json(f"/address/{validate_address(address)}")
+
+    def address_txs(self, address: str) -> list[dict[str, Any]]:
+        """Most recent transactions for an address (Esplora: up to 50 mempool + 25 confirmed)."""
+        return self._get_json(f"/address/{validate_address(address)}/txs")

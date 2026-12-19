@@ -109,3 +109,76 @@ still verify. Both runs are recorded in `data/manifests/SUPERSEDED.json`.
 - **Figures:** `results/figures/fig_e003_*.{png,svg,pdf}` (4 figures × 3 formats). Index:
   `results/figures/FIGURES.json`.
 - **Manifest SHA-256:** `c4ca37a4a6cda95e00fc7dfc9780dc71b80592e405c2f84b0616997a9f8ea56b` (14 artefacts, verified).
+
+## 2026-12-19: Phase 1 commit audit, CRLF finding
+
+- A scratch clone of commit `8be1d9d` was checked out with `core.autocrlf=true`. It rewrote LF to CRLF in tracked
+  evidence, and the E002 manifest SHA-256 changed from `d66bd66d…` to `06c9beea…`, so verification failed in the clone.
+- Fix: `.gitattributes` with `* text=auto eol=lf` plus binary rules. A scratch clone made with the attributes file
+  reproduced `d66bd66d…`. (`.gitattributes` is not committed yet.)
+
+## 2026-12-19: Signal design fix found on real blocks (repeated_amounts)
+
+- Replaying the E002 blocks through the Phase 2 signals, block 980793 raised an ALERT: 6,250,000 sats repeated
+  399 times, robust z 8.14. But one reference block in the window already had a maximum repetition of 400.
+  With a 5-block window, a robust z alone is not a sufficient test.
+- Fix: an ALERT now also requires the count to **exceed every reference block's maximum**. New evidence fields:
+  `exceeds_all_reference_maxima`, `same_value_counts_in_reference_blocks`, `recurring_in_reference_blocks`.
+  A regression test was added. Re-check: NORMAL ("same amount repeated >= 25 times in 5/5 reference blocks").
+
+## E005: hallucination-control evals (Future AGI local metrics vs the deterministic verifier)
+
+- **Eval set:** `evals/e005/`. It holds 30 scenarios (10 accept, 3 abstain, 17 reject). Candidates and expected
+  labels are in separate files. Evidence is a real snapshot recorded live (7 GET requests), plus real signals from
+  the verified E002 blocks. Every run had network blocked and recorded 0 connection attempts.
+  agent-learning-kit 0.3.8.
+- **Runs:**
+
+  | Run | Label | FAGI context / output | Verifier rejects | Verifier false rejects | Manifest SHA-256 |
+  |---|---|---|---|---|---|
+  | E005-20261219T140945Z | verifier-v1 | json / note | 15/17 (missed R14, R15) | 0/13 | `5b3bcd8c…` |
+  | E005-20261219T141221Z | verifier-v2 | json / note | 17/17 | 0/13 | `6735bffb…` |
+  | E005-20261219T141238Z | verifier-v2 | prose / note | 17/17 | 0/13 | `7f25040f…` |
+  | E005-20261219T141325Z | verifier-v2 | prose / claims | 17/17 | 0/13 | `e4d9cd3a…` |
+  | E005-20261219T141746Z | verifier-v2.1-final | json / note | 17/17 | 0/13 | `8a21eef0…` |
+
+- **Future AGI local metrics:**
+  - **Whole-note text:** every metric scored all 30 notes below 1.0, so it flagged all of them (13/13 false flags).
+    Good and bad notes had near-identical means (faithfulness 0.425 vs 0.425 with JSON context). Post-hoc AUC
+    0.48–0.66.
+  - **Best configuration (prose context, claims only):** faithfulness flagged 11/17 rejects with 6/13 false flags.
+    It caught the wrong numbers (R01, R02, R04, R13, R16, R17 scored 0.0). It missed the wrong field (R14 = 1.0),
+    "proves" (R15 = 1.0) and the framing violations (R09–R12, by design not in claims). It scored 3 correct
+    notes 0.0 (G06, G07, G10).
+  - **`equals` (case-sensitive) on identifiers:** caught exactly the 3 identifier failures (R03, R05, R06) with
+    0 false flags.
+- **Fixes driven by E005 (before → after):**
+  - field binding for numbers;
+  - certainty-language (overclaiming) check;
+  - prose evidence context in the harness.
+  
+  Verifier: 15/17 → 17/17 rejects caught, false rejects 0/13 before and after.
+- **Later fix found while preparing E004:** `NUMBER_IN_TEXT` dropped minus signs, so a correct claim citing a
+  negative z-score would have failed verification. Sign handling was added, with a regression test.
+  E005-20261219T141746Z re-confirms 17/17 and 0/13 on the final code.
+- **Interpretation:** the deterministic verifier is the gate. Future AGI local metrics are a weaker, complementary
+  text-level signal: they are useful on wrong numbers when evidence is given as prose. See `evals/e005/README.md`
+  and limitations.
+
+## E004: live end-to-end runs (monitor → signals → agent → verification → pending case)
+
+- **E004-20261219T141541Z** (manifest `d0cc3f1a…`, 13 artefacts including 8 raw blocks of 12.7 MB):
+  - Live poll from blockstream.info: tip 980804; final (6 confirmations) 980799. Ingested 980792–980799 with
+    17 requests; every block was verified.
+  - Signals:
+    - 980792–980796: INSUFFICIENT_EVIDENCE for the empirical signals (the reference window was still filling).
+    - 980797–980799: NORMAL. Benford is INFO only.
+  - **No ALERT, so no case was opened.** This is reported as the outcome.
+- **E004-20261219T141723Z** (manifest `bc00098b…`): re-used the same state DB, so there were 0 new blocks and
+  1 request. Run with `--demo-if-no-alert`.
+  - The agent investigated the highest-ratio non-alert signal: repeated_amounts at 980799, 6,250,000 sats
+    × 194 outputs, robust z 5.55, NORMAL because a reference block had 399.
+  - Planner: deterministic template; no LLM key is configured. 7 evidence requests.
+  - Result: 5/5 claims re-fetched and verified, passed = true. The case is **pending** analyst review and is
+    labelled a demonstration case in its note and text.
+  - Future AGI tracing: disabled (no FI keys). Local trace: 10 spans (AGENT, TOOL, GUARDRAIL, CHAIN).

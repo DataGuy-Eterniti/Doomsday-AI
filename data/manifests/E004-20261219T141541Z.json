@@ -1,0 +1,116 @@
+{
+  "artefacts": [
+    {
+      "bytes": 10550,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141541Z/summary.json",
+      "sha256": "c42e6f82a111cf7eff34f101ef065b362663e536071b69b6ddcf2027a37f6148"
+    },
+    {
+      "bytes": 51552,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141541Z/signals.json",
+      "sha256": "e4d343b197bb2ae1bb3b43cdbb98c8888a1c567d370201ca03bf27360f6c8e16"
+    },
+    {
+      "bytes": 1073,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141541Z/trace.json",
+      "sha256": "9f6f2e45a13994acfe273cec2d5f3c2f908e0c9b35ec01ebd83bfda2a1ea1c3c"
+    },
+    {
+      "bytes": 3,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141541Z/audit_log.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "bytes": 6017,
+      "path": "results/raw/e004_end_to_end/E004-20261219T141541Z/request_log.json",
+      "sha256": "99669011bf9c4b863c7a4419805574b78e62ecabb72ca08b6a0bb31234e68d3e"
+    },
+    {
+      "bytes": 1018993,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980792_000000000000000000011c4c1e23474d4f5304081bb5efa04206c7daa6201339.raw.gz",
+      "sha256": "37b975f8c53add556b592e0d3afba0ca74ccb69c659d8457da725ebb8fcf7df3"
+    },
+    {
+      "bytes": 1334521,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980793_0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf.raw.gz",
+      "sha256": "b8397b629673ef420c9a083cbdfdf76ac6fd3d1d4a4c08efb5fbc5d032495a8b"
+    },
+    {
+      "bytes": 1321578,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980794_000000000000000000017c8ebff5ce4fa752511fb5e76fbb7894d090b11094e4.raw.gz",
+      "sha256": "ac5d2204ee7126ccfa05c044f691219b8855e7c2da7c31ae1df8dd549780e891"
+    },
+    {
+      "bytes": 1364287,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980795_00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40.raw.gz",
+      "sha256": "6a9cf6299fd56764e1b54c75b1350488916fe4f85e1f683241df0f3d0d34e88b"
+    },
+    {
+      "bytes": 2414819,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980796_00000000000000000001be65a2889a576052aa36e3363853f16d79727c9f34c2.raw.gz",
+      "sha256": "1b00306e6129deb5cd48641e7160daa5632d1fec39bf7e4e85e00594ad662880"
+    },
+    {
+      "bytes": 2947324,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980797_0000000000000000000049c0637001e13e3d5499f9fe25575bc1876fb0c4d919.raw.gz",
+      "sha256": "e84092b3afe1e65fe5c1569c05482047de0a956fe565d5bdbf3b45323ccdbe05"
+    },
+    {
+      "bytes": 902767,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980798_00000000000000000000639aafae281e70c51a42a826248e9002c6569889d7c9.raw.gz",
+      "sha256": "651bc1f6d6634705e7788cd5d0484fb3c19b79d3a4eff02fa3ed5a243aaa67ab"
+    },
+    {
+      "bytes": 1343851,
+      "path": "data/raw/monitor/E004-20261219T141541Z/block_980799_0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7.raw.gz",
+      "sha256": "cb84081d569c7aa0d48b380078f495c82a0019a15f94086e5daab3a47993aeba"
+    }
+  ],
+  "config": {
+    "backfill": 8,
+    "demo_if_no_alert": false,
+    "evidence_budget": 30,
+    "max_cases": 3,
+    "poll_budget": 40
+  },
+  "environment": {
+    "git": {
+      "commit": "8be1d9d96806751f8607b299072341c4bbcbe18c",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E004_end_to_end",
+  "finished_at_utc": "2026-12-19T14:16:13.151Z",
+  "run_id": "E004-20261219T141541Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-19T14:15:41.382Z",
+  "summary": {
+    "alerts": 0,
+    "cases": [],
+    "outcome": "no ALERT signals in this run; no case opened",
+    "requests": {
+      "evidence": 0,
+      "monitor": 17
+    },
+    "tracing": {
+      "export_verified": false,
+      "flush_result": null,
+      "future_agi": "disabled",
+      "reason": "FI_API_KEY/FI_SECRET_KEY not set"
+    }
+  }
+}

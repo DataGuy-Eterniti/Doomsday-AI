@@ -1,0 +1,130 @@
+[
+  {
+    "attrs": {},
+    "duration_ms": 1438.78,
+    "input": null,
+    "kind": "CHAIN",
+    "name": "monitor.poll",
+    "output": "{\"duplicates_skipped\": 0, \"error\": null, \"final_height\": 980799, \"ingested\": [], \"ok\": true, \"requests\": 1, \"tip_height\": 980804}",
+    "parent_id": "6e1c6429d27443e5",
+    "span_id": "2bbaedd1d1914ce8",
+    "start_utc": "2026-12-19T14:17:23.413Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 611.5,
+    "input": null,
+    "kind": "CHAIN",
+    "name": "signals.compute",
+    "output": "{\"alerts\": 0, \"n\": 4}",
+    "parent_id": "6e1c6429d27443e5",
+    "span_id": "1211909177f54d38",
+    "start_utc": "2026-12-19T14:17:24.852Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "get_signals"
+    },
+    "duration_ms": 1.11,
+    "input": "{\"block_hash\": \"0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7\"}",
+    "kind": "TOOL",
+    "name": "tool.get_signals",
+    "output": "{\"error\": null, \"evidence_id\": \"E1\", \"ok\": true}",
+    "parent_id": "40c1451301144575",
+    "span_id": "b1cdaab7b3b744ab",
+    "start_utc": "2026-12-19T14:17:25.466Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "fetch_block"
+    },
+    "duration_ms": 1714.04,
+    "input": "{\"block\": \"0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7\"}",
+    "kind": "TOOL",
+    "name": "tool.fetch_block",
+    "output": "{\"error\": null, \"evidence_id\": \"E2\", \"ok\": true}",
+    "parent_id": "40c1451301144575",
+    "span_id": "2b654e83d94e41a4",
+    "start_utc": "2026-12-19T14:17:25.466Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "fetch_tx"
+    },
+    "duration_ms": 424.66,
+    "input": "{\"txid\": \"05887b3777a49d5baa6fd07628934fcdf0a214b04e27b0f345ac252c4267e199\"}",
+    "kind": "TOOL",
+    "name": "tool.fetch_tx",
+    "output": "{\"error\": null, \"evidence_id\": \"E3\", \"ok\": true}",
+    "parent_id": "40c1451301144575",
+    "span_id": "71b1080b61fd463e",
+    "start_utc": "2026-12-19T14:17:27.181Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "fetch_address_history"
+    },
+    "duration_ms": 1792.67,
+    "input": "{\"address\": \"bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3\"}",
+    "kind": "TOOL",
+    "name": "tool.fetch_address_history",
+    "output": "{\"error\": null, \"evidence_id\": \"E4\", \"ok\": true}",
+    "parent_id": "40c1451301144575",
+    "span_id": "67bfee519e14415d",
+    "start_utc": "2026-12-19T14:17:27.606Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 0.08,
+    "input": null,
+    "kind": "CHAIN",
+    "name": "agent.write_note",
+    "parent_id": "40c1451301144575",
+    "span_id": "a5aaf148b9e1405a",
+    "start_utc": "2026-12-19T14:17:29.395Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 1639.3,
+    "input": "{\"claims\": 5}",
+    "kind": "GUARDRAIL",
+    "name": "verify.note",
+    "output": "{\"claims_total\": 5, \"claims_verified\": 5, \"passed\": true}",
+    "parent_id": "40c1451301144575",
+    "span_id": "26064e2e4ab946ad",
+    "start_utc": "2026-12-19T14:17:29.395Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "case.id": "CASE-980799-repeated_amounts-572987"
+    },
+    "duration_ms": 5572.84,
+    "input": "{\"case_id\": \"CASE-980799-repeated_amounts-572987\", \"signal_id\": \"0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts\"}",
+    "kind": "AGENT",
+    "name": "agent.investigate",
+    "output": "{\"claims_verified\": 5, \"passed\": true}",
+    "parent_id": "6e1c6429d27443e5",
+    "span_id": "40c1451301144575",
+    "start_utc": "2026-12-19T14:17:25.466Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 7680.85,
+    "input": "{\"run_id\": \"E004-20261219T141723Z\"}",
+    "kind": "CHAIN",
+    "name": "pipeline.e2e",
+    "parent_id": null,
+    "span_id": "6e1c6429d27443e5",
+    "start_utc": "2026-12-19T14:17:23.413Z",
+    "status": "ok"
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "alerts": 0,
+  "cases": [
+    {
+      "case_id": "CASE-980799-repeated_amounts-572987",
+      "claims_total": 5,
+      "claims_verified": 5,
+      "demonstration": true,
+      "llm_calls": 0,
+      "passed": true,
+      "planner": "deterministic-template (no LLM)",
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts",
+      "status": "pending"
+    }
+  ],
+  "db_path": "data\\state\\E004-20261219T141541Z.sqlite",
+  "health": {
+    "blocks_behind_final": 0,
+    "blocks_stored": 8,
+    "consecutive_failures": 0,
+    "last_error": null,
+    "last_poll_at": "2026-12-19T14:17:24.831Z",
+    "last_success_at": "2026-12-19T14:17:24.831Z",
+    "latest_block_age_s": 3786.1,
+    "latest_block_hash": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7",
+    "latest_block_time_utc": "2026-12-19T13:14:25Z",
+    "latest_height": 980799,
+    "status": "healthy"
+  },
+  "outcome": "no ALERT signals in this run; demonstration case opened",
+  "poll": {
+    "duplicates_skipped": 0,
+    "error": null,
+    "final_height": 980799,
+    "ingested": [],
+    "ok": true,
+    "requests": 1,
+    "tip_height": 980804
+  },
+  "requests": {
+    "evidence": 7,
+    "monitor": 1
+  },
+  "run_id": "E004-20261219T141723Z",
+  "settings": {
+    "allow_paid_inference": false,
+    "fi_credentials_present": false,
+    "keys_present": [],
+    "llm_max_calls": 40,
+    "llm_model": null,
+    "llm_provider": "offline"
+  },
+  "signals": [
+    {
+      "height": 980799,
+      "name": "benford_theoretical",
+      "sample_size": 6800,
+      "score": 0.055803,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:benford_theoretical",
+      "status": "INFO",
+      "threshold": null
+    },
+    {
+      "height": 980799,
+      "name": "empirical_digit_profile",
+      "sample_size": 6325,
+      "score": 0.6685,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:empirical_digit_profile",
+      "status": "NORMAL",
+      "threshold": 1.0
+    },
+    {
+      "height": 980799,
+      "name": "amount_outliers",
+      "sample_size": 6800,
+      "score": 2e-06,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:amount_outliers",
+      "status": "NORMAL",
+      "threshold": 4.0
+    },
+    {
+      "height": 980799,
+      "name": "repeated_amounts",
+      "sample_size": 10574,
+      "score": 5.55463,
+      "signal_id": "0000000000000000000132153cef3114ba2d2f885a3ada403b65a57813f8ffd7:repeated_amounts",
+      "status": "NORMAL",
+      "threshold": 3.5
+    }
+  ],
+  "started_at_utc": "2026-12-19T14:17:23.404Z",
+  "tracing": {
+    "export_verified": false,
+    "flush_result": null,
+    "future_agi": "disabled",
+    "reason": "FI_API_KEY/FI_SECRET_KEY not set"
+  }
+}

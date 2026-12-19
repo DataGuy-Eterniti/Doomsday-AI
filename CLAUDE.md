@@ -38,7 +38,10 @@ Internal submission target is **2027-01-05**. The final deadline is **2027-01-07
 .venv\Scripts\python.exe -m experiments.e002_bitcoin_snapshot      # verified block snapshot
 .venv\Scripts\python.exe -m experiments.e001_futureagi_reference_eval  # needs E002
 .venv\Scripts\python.exe -m experiments.e003_benford                 # needs E002; renders figures
-.venv\Scripts\python.exe -m tests.fixtures.fetch_fixtures            # regenerate test fixtures
+.venv\Scripts\python.exe -m tests.fixtures.fetch_fixtures            # regenerate test fixtures (--chain: heights 0-11)
+.venv\Scripts\python.exe -m src.cli run-e2e [--demo-if-no-alert]        # E004 live end-to-end -> pending case
+.venv\Scripts\python.exe -m src.cli cases list|show|audit|approve|dismiss --db data/state/<run>.sqlite
+.venv\Scripts\python.exe -m experiments.e005_hallucination_evals record|build|run --label X  # run is offline
 ```
 
 ## Layout
@@ -51,6 +54,15 @@ Internal submission target is **2027-01-05**. The final deadline is **2027-01-07
 | `src/forensics/applicability.py` | Sample-size and applicability validation (Cochran minimums, magnitude span, duplication) |
 | `src/forensics/stats.py` | Closed-form chi² / normal tails (cross-checked against SciPy in tests) |
 | `src/evaluation/reference_match.py` | Future AGI `equals` wrapper and canonical txid matcher |
+| `src/llm/` | Settings from `.env` (no secrets in repr/logs); Groq/Gemini free-tier OpenAI-compatible providers; echo/scripted |
+| `src/state.py` | SQLite state: blocks, outputs, polls, signals, cases, append-only audit_log, evidence cache |
+| `src/monitoring/` | Block monitor (6 conf final, backfill, checkpoint, continuity, health) and live/replay sources |
+| `src/detection/signals.py` | Per-block signals with evidence or INSUFFICIENT_EVIDENCE |
+| `src/agents/` | Evidence store, tools and case memory, investigator (LLM or deterministic planner), claim verifier |
+| `src/compliance/cases.py` | Case lifecycle pending -> approved/dismissed by a named human, with audit log |
+| `src/observability/tracing.py` | Local spans; Future AGI OTel export only with both FI keys (unverified until seen in UI) |
+| `src/cli.py` | CLI and `run-e2e` (E004) |
+| `evals/e005/` | Hallucination eval set; the expected labels file is separate from candidates |
 | `src/provenance.py` | Timestamps, SHA-256, deterministic gzip, run manifests, manifest verification |
 | `experiments/` | Numbered experiments (E001, E002, ...). Each writes a manifest to `data/manifests/` |
 | `configs/` | YAML configs for experiments |
@@ -79,6 +91,13 @@ Internal submission target is **2027-01-05**. The final deadline is **2027-01-07
 - MAD conformity labels are unreliable below n ≈ 1,000 (E003 calibration). Chi-square has excess power above
   about 10,000. `benford_test` adds notes for both cases.
 - `mempool.space` timed out from this network on 2026-12-19. `blockstream.info` works.
+- Future AGI local `faithfulness`/`groundedness`/`hallucination_score`/`claim_support` cannot gate case notes (E005):
+  they flag every whole note, and miss field swaps and overclaiming. The deterministic verifier is the gate.
+  Give them prose evidence and claim sentences only if you use them at all.
+- `.gitattributes` forces LF. Without it, `core.autocrlf=true` changes evidence bytes and breaks manifest checks.
+- Signals: `amount_outliers.score` is -log10(p), threshold 4.0. `repeated_amounts` needs the count to exceed every
+  reference max.
+- Never approve or dismiss cases on the analyst's behalf; that decision belongs to a human.
 - PowerShell writes files with a UTF-8 BOM by default. Write project files from Python or with the editor tools.
 
 ## Code conventions

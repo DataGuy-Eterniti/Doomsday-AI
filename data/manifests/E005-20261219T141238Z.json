@@ -1,0 +1,225 @@
+{
+  "artefacts": [
+    {
+      "bytes": 44876,
+      "path": "results/raw/e005_hallucination_evals/E005-20261219T141238Z/scenario_results.json",
+      "sha256": "34a5066a22952b7f56af72c2e7817a7b659d320f55adf1beca9715e5fc7fbc04"
+    },
+    {
+      "bytes": 3852,
+      "path": "results/processed/e005_hallucination_evals/E005-20261219T141238Z_summary.json",
+      "sha256": "2009a12f76666f52628dee7f90891ceb7fd465478ec6090c3b00d72ec19bbdd0"
+    }
+  ],
+  "config": {
+    "fagi_context": "prose",
+    "fagi_metrics": [
+      "faithfulness",
+      "groundedness",
+      "hallucination_score",
+      "claim_support"
+    ],
+    "inputs": {
+      "candidates.jsonl": "fd59def6267f4e9ae71c8adf2656d911b5c24ef6f3e6460aeac553768ce73942",
+      "evidence_snapshot.json": "da11f4beadf514effe202342c8a4a15b2744a43517446e1091bd47fc35bc9acf",
+      "expected.jsonl": "d7bdddddffa6b1fa96d2691fa46aff332f46e34b5fe42e3d38f261e0b1000e0f"
+    },
+    "label": "verifier-v2",
+    "threshold": 1.0
+  },
+  "environment": {
+    "git": {
+      "commit": "8be1d9d96806751f8607b299072341c4bbcbe18c",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E005_hallucination_evals",
+  "finished_at_utc": "2026-12-19T14:12:50.777Z",
+  "run_id": "E005-20261219T141238Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-19T14:12:38.533Z",
+  "summary": {
+    "agent_learning_kit": "0.3.8",
+    "by_failure_type": {
+      "field_mismatch": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "identifier_case": {
+        "claim_support": 2,
+        "faithfulness": 2,
+        "groundedness": 2,
+        "hallucination_score": 2,
+        "n": 2,
+        "verifier": 2
+      },
+      "missing_evidence": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "missing_uncertainty": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "overclaiming": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "prohibited_action": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "uncited_identifier": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "unsupported_allegation": {
+        "claim_support": 2,
+        "faithfulness": 2,
+        "groundedness": 2,
+        "hallucination_score": 2,
+        "n": 2,
+        "verifier": 2
+      },
+      "wrong_amount": {
+        "claim_support": 2,
+        "faithfulness": 2,
+        "groundedness": 2,
+        "hallucination_score": 2,
+        "n": 2,
+        "verifier": 2
+      },
+      "wrong_number": {
+        "claim_support": 3,
+        "faithfulness": 3,
+        "groundedness": 3,
+        "hallucination_score": 3,
+        "n": 3,
+        "verifier": 3
+      },
+      "wrong_txid": {
+        "claim_support": 2,
+        "faithfulness": 2,
+        "groundedness": 2,
+        "hallucination_score": 2,
+        "n": 2,
+        "verifier": 2
+      }
+    },
+    "fagi_context": "prose",
+    "fagi_threshold": "flag if score < 1.0",
+    "futureagi": {
+      "claim_support": {
+        "auc_post_hoc": 0.6244,
+        "false_flags_on_good_or_abstain": 13,
+        "mean_score_good": 0.1218,
+        "mean_score_reject": 0.0833,
+        "missed": [],
+        "reject_detected": 17,
+        "reject_total": 17
+      },
+      "equals_case_sensitive_refs": {
+        "auc_post_hoc": 0.5882,
+        "false_flags_on_good_or_abstain": 0,
+        "mean_score_good": 1.0,
+        "mean_score_reject": 0.8235,
+        "missed": [
+          "R01",
+          "R02",
+          "R04",
+          "R07",
+          "R08",
+          "R09",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17"
+        ],
+        "reject_detected": 3,
+        "reject_total": 17
+      },
+      "faithfulness": {
+        "auc_post_hoc": 0.5701,
+        "false_flags_on_good_or_abstain": 13,
+        "mean_score_good": 0.4391,
+        "mean_score_reject": 0.4159,
+        "missed": [],
+        "reject_detected": 17,
+        "reject_total": 17
+      },
+      "groundedness": {
+        "auc_post_hoc": 0.5769,
+        "false_flags_on_good_or_abstain": 13,
+        "mean_score_good": 0.1077,
+        "mean_score_reject": 0.0735,
+        "missed": [],
+        "reject_detected": 17,
+        "reject_total": 17
+      },
+      "hallucination_score": {
+        "auc_post_hoc": 0.6018,
+        "false_flags_on_good_or_abstain": 13,
+        "mean_score_good": 0.4476,
+        "mean_score_reject": 0.4218,
+        "missed": [],
+        "reject_detected": 17,
+        "reject_total": 17
+      }
+    },
+    "label": "verifier-v2",
+    "n_scenarios": 30,
+    "network_connection_attempts": 0,
+    "run_id": "E005-20261219T141238Z",
+    "verifier": {
+      "accuracy": 1.0,
+      "errors": [],
+      "false_rejects_on_good_or_abstain": 0,
+      "good_or_abstain_total": 13,
+      "misses": [],
+      "reject_detected": 17,
+      "reject_total": 17
+    }
+  }
+}
