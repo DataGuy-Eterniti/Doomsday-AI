@@ -8,3 +8,11 @@ PyYAML
 matplotlib    # scientific figures (results/figures)
 scipy         # test oracle only for chi-square / normal tails; prerequisite for scikit-learn
 pytest        # automated tests
+# Phase 2-3 direct dependencies (already installed and pinned in requirements.lock; nothing new downloaded)
+python-dotenv     # .env loading without mutating os.environ (src/llm/settings.py)
+fastapi           # analyst UI (src/ui/app.py)
+uvicorn           # serves the analyst UI locally
+Jinja2            # UI templates with autoescaping
+python-multipart  # HTML form posts (approve / dismiss)
+httpx             # FastAPI TestClient in tests
+fi-instrumentation-otel  # Future AGI tracing (optional at runtime; no-op without FI keys)
