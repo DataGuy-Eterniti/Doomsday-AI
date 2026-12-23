@@ -361,6 +361,8 @@ class ClaimVerifier:
             res.reasons.append(f"unsupported allegation: {s[:120]}")
         for s in overclaim_sentences(text):
             res.reasons.append(f"overclaiming certainty a statistical signal cannot support: {s[:120]}")
+        for f in _assertion_flags(text, res.refs, already=allegation_sentences(text)):
+            res.reasons.append(f"{f['issue'].replace('_', ' ')}: {f['text'][:120]} ({f['reason']})")
         for word, token, value, field_re in field_bindings(text):
             backing = [r for r in res.refs if _ref_supports(r, value, token)]
             if backing and not any(field_re.search(_generic_path(r.field)) for r in backing):
@@ -391,6 +393,7 @@ class ClaimVerifier:
         kept = [claim for claim, result in zip(claims, results) if result.outcome == VERIFIED]
 
         narrative_flags = []
+        verified_refs = [ref for r in results if r.outcome == VERIFIED for ref in r.refs]
         backed_ids = {ref.id for r in results if r.outcome == VERIFIED for ref in r.refs}
         backed_ids |= {str(ref.actual) for r in results if r.outcome == VERIFIED
                        for ref in r.refs if isinstance(ref.actual, str)}
@@ -423,6 +426,8 @@ class ClaimVerifier:
                 narrative_flags.append({"field": key, "issue": "unsupported_allegation", "text": s[:200]})
             for s in overclaim_sentences(text):
                 narrative_flags.append({"field": key, "issue": "overclaiming_certainty", "text": s[:200]})
+            for f in _assertion_flags(text, verified_refs, already=allegation_sentences(text)):
+                narrative_flags.append({"field": key, **f})
             for ident in HEX64_ANYCASE.findall(text) + ADDRESS_IN_TEXT.findall(text):
                 if ident not in backed_ids:
                     narrative_flags.append({"field": key, "issue": "identifier_not_in_verified_claims",
@@ -462,6 +467,13 @@ class ClaimVerifier:
             "passed": not removed and not narrative_flags and bool(kept),
         }
         return {"report": report, "note": clean}
+
+
+def _assertion_flags(text: str, refs, already: list[str]) -> list[dict]:
+    """Evidence-aware assertion checks (Phase 7). Skips allegations the older word check already reported."""
+    from src.agents.assertions import EvidenceContext, assess_assertions   # imported here: it imports this module
+    flags = assess_assertions(text, EvidenceContext.from_refs(refs))
+    return [f for f in flags if not (f["issue"] == "unsupported_allegation" and any(f["text"] in s for s in already))]
 
 
 def _redact(text: str, flags: list[dict], key: str) -> str:

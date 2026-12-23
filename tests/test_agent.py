@@ -86,7 +86,7 @@ GOOD_NOTE = {
     "headline": "Repeated amount pattern needs review.",
     "claims": [{"id": "C1", "text": f"Transaction {TXID} output 0 pays {OUT0} sats.",
                 "refs": [{"type": "tx", "id": TXID, "field": "outputs[0].value_sats", "value": OUT0}]}],
-    "assessment": "Pattern is consistent with batch payouts; no ownership information was used.",
+    "assessment": "The values alone cannot distinguish batch payouts from other causes; no ownership information was used.",
     "uncertainty": "Short baseline.", "recommended_action": "analyst_review", "insufficient_evidence": False,
 }
 HALLUCINATED_NOTE = {

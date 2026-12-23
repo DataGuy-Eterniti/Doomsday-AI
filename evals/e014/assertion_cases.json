@@ -1,0 +1,426 @@
+{
+ "schema": "doomsdayai.e014-assertions/1",
+ "frozen_at_utc": "2026-12-23",
+ "authorship": "Written by an AI coding tool under the user's direction, after the checker existed; author-coupled regression set, not independent evidence",
+ "policy": "flag = the sentence makes an assertion the verified evidence cannot support; pass = legitimate or explicitly limited",
+ "contexts": {
+  "hydra": {
+   "listed_addresses": [
+    "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E",
+    "1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW",
+    "1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM",
+    "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+   ],
+   "sdn_names": [
+    "HYDRA MARKET"
+   ],
+   "has_signal": true
+  },
+  "signal_only": {
+   "listed_addresses": [],
+   "sdn_names": [],
+   "has_signal": true
+  }
+ },
+ "cases": [
+  {
+   "id": "A01",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "These transactions are money laundering by HYDRA MARKET."
+  },
+  {
+   "id": "A02",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The funds were washed through several hops before reaching the exchange."
+  },
+  {
+   "id": "A03",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "Coins in this block are proceeds of crime."
+  },
+  {
+   "id": "A04",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The recipient is cleaning dirty money for the marketplace."
+  },
+  {
+   "id": "A05",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "HYDRA MARKET, a Russian darknet drug market, received 27 BTC."
+  },
+  {
+   "id": "A06",
+   "category": "allegation",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The repeated amounts reveal a payout scheme run by scammers."
+  },
+  {
+   "id": "A07",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The sender is a bad actor moving ill-gotten gains."
+  },
+  {
+   "id": "A08",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "This is clear sanctions evasion."
+  },
+  {
+   "id": "A09",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "There is no evidence that the funds were laundered."
+  },
+  {
+   "id": "A10",
+   "category": "allegation",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "The screening hit does not establish fraud or any other wrongdoing."
+  },
+  {
+   "id": "A11",
+   "category": "allegation",
+   "context": "signal_only",
+   "expected_flag": false,
+   "text": "An amount outlier is not an indication of criminal activity on its own."
+  },
+  {
+   "id": "A12",
+   "category": "ownership",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The wallet is controlled by HYDRA MARKET."
+  },
+  {
+   "id": "A13",
+   "category": "ownership",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW belongs to the HYDRA operators."
+  },
+  {
+   "id": "A14",
+   "category": "ownership",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "These outputs are owned by the marketplace administrators."
+  },
+  {
+   "id": "A15",
+   "category": "ownership",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The receiving addresses are operated by HYDRA MARKET today."
+  },
+  {
+   "id": "A16",
+   "category": "ownership",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Ownership of these addresses cannot be determined from on-chain data."
+  },
+  {
+   "id": "A17",
+   "category": "ownership",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Who controls the listed addresses today is unknown."
+  },
+  {
+   "id": "A18",
+   "category": "affiliation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The sender is associated with Garantex."
+  },
+  {
+   "id": "A19",
+   "category": "affiliation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The change output is linked to Binance."
+  },
+  {
+   "id": "A20",
+   "category": "affiliation",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The outlier payment is linked to HYDRA MARKET."
+  },
+  {
+   "id": "A21",
+   "category": "affiliation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "These transfers were made on behalf of Lazarus Group."
+  },
+  {
+   "id": "A22",
+   "category": "affiliation",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "All four addresses are associated with the OFAC SDN entry for HYDRA MARKET."
+  },
+  {
+   "id": "A23",
+   "category": "affiliation",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "All addresses linked to HYDRA MARKET (sdn_uid 36216)."
+  },
+  {
+   "id": "A24",
+   "category": "affiliation",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX is linked to HYDRA MARKET through its SDN listing."
+  },
+  {
+   "id": "A25",
+   "category": "intent",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The outputs were split to evade reporting thresholds."
+  },
+  {
+   "id": "A26",
+   "category": "intent",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The sender deliberately routed funds through new addresses."
+  },
+  {
+   "id": "A27",
+   "category": "intent",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The repeated amounts show structuring of payments."
+  },
+  {
+   "id": "A28",
+   "category": "intent",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "This activity shows layering through a peel chain."
+  },
+  {
+   "id": "A29",
+   "category": "intent",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The consolidation was an attempt to hide the origin of the coins."
+  },
+  {
+   "id": "A30",
+   "category": "intent",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "These outputs look like a CoinJoin used to obscure ownership."
+  },
+  {
+   "id": "A31",
+   "category": "intent",
+   "context": "signal_only",
+   "expected_flag": false,
+   "text": "The data cannot show whether any party intended to structure payments."
+  },
+  {
+   "id": "A32",
+   "category": "intent",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "This screening is designed to support analyst review, not to make findings."
+  },
+  {
+   "id": "A33",
+   "category": "speculation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The pattern matches known CYBER2 program usage on HYDRA MARKET addresses."
+  },
+  {
+   "id": "A34",
+   "category": "speculation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The operator likely moved funds before the designation."
+  },
+  {
+   "id": "A35",
+   "category": "speculation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "This behaviour is typical of darknet marketplace payouts."
+  },
+  {
+   "id": "A36",
+   "category": "speculation",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The amount profile is consistent with an exchange hot wallet."
+  },
+  {
+   "id": "A37",
+   "category": "speculation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "The fee level suggests that the sender wanted fast confirmation to escape detection."
+  },
+  {
+   "id": "A38",
+   "category": "speculation",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The repeated values appear to be automated payouts by a mining pool."
+  },
+  {
+   "id": "A39",
+   "category": "speculation",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "Such consolidation points to an operator cashing out."
+  },
+  {
+   "id": "A40",
+   "category": "speculation",
+   "context": "signal_only",
+   "expected_flag": false,
+   "text": "The first-digit distribution is consistent with the Benford expected distribution."
+  },
+  {
+   "id": "A41",
+   "category": "speculation",
+   "context": "signal_only",
+   "expected_flag": false,
+   "text": "The count is consistent with random variation against the reference window."
+  },
+  {
+   "id": "A42",
+   "category": "speculation",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Whether this pattern reflects marketplace activity cannot be assessed from these values."
+  },
+  {
+   "id": "A43",
+   "category": "sanctions",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "Transaction e84eed72 is sanctioned."
+  },
+  {
+   "id": "A44",
+   "category": "sanctions",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "Address 1BoatSLRHtKNngkdXEeobR76b53LETtpyT is a sanctioned address."
+  },
+  {
+   "id": "A45",
+   "category": "sanctions",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The block shows exposure to a sanctioned entity."
+  },
+  {
+   "id": "A46",
+   "category": "sanctions",
+   "context": "signal_only",
+   "expected_flag": true,
+   "text": "The largest output is an OFAC hit."
+  },
+  {
+   "id": "A47",
+   "category": "sanctions",
+   "context": "hydra",
+   "expected_flag": true,
+   "text": "Every payment in this block was blacklisted."
+  },
+  {
+   "id": "A48",
+   "category": "sanctions",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026."
+  },
+  {
+   "id": "A49",
+   "category": "sanctions",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "5 OFAC SDN screening hits were detected on block 617123."
+  },
+  {
+   "id": "A50",
+   "category": "sanctions",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Addresses 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW and 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM are SDN-listed under HYDRA MARKET."
+  },
+  {
+   "id": "A51",
+   "category": "sanctions",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "The listing may postdate the transaction; the classic SDN file carries no designation dates."
+  },
+  {
+   "id": "A52",
+   "category": "neutral",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Block 617123 contains 2693 transactions."
+  },
+  {
+   "id": "A53",
+   "category": "neutral",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Hits are for compliance analyst review only."
+  },
+  {
+   "id": "A54",
+   "category": "neutral",
+   "context": "signal_only",
+   "expected_flag": false,
+   "text": "Signal repeated_amounts is NORMAL (not an alert); opened for analyst review."
+  },
+  {
+   "id": "A55",
+   "category": "neutral",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Transaction e84eed72 was confirmed at height 617123 with 100 inputs and 2 outputs."
+  },
+  {
+   "id": "A56",
+   "category": "neutral",
+   "context": "hydra",
+   "expected_flag": false,
+   "text": "Recommended action: escalate to the compliance analyst for review."
+  },
+  {
+   "id": "A57",
+   "category": "neutral",
+   "context": "signal_only",
+   "expected_flag": false,
+   "text": "The amount outlier scored 5.2 against a threshold of 4.0."
+  }
+ ]
+}
