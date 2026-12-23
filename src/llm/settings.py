@@ -17,7 +17,9 @@ from src.provenance import REPO_ROOT
 FREE_TIER_PROVIDERS = frozenset({"groq", "gemini", "nvidia"})
 OFFLINE_PROVIDERS = frozenset({"offline", "echo"})
 
-NVIDIA_MODEL = "moonshotai/kimi-k3.1-pro"
+# Default is the fast model: kimi-k3.1-pro timed out (>120 s) on the free queue on 2026-12-23.
+NVIDIA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
+NVIDIA_ALLOWED_MODELS = frozenset({NVIDIA_MODEL, "moonshotai/kimi-k3.1-pro"})
 NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
 
 PROVIDER_DEFAULTS = {
@@ -75,14 +77,17 @@ class Settings:
         }
 
 
-def load_settings(env_file: Path | None = None, environ: dict | None = None) -> Settings:
+_REPO_ENV = object()  # sentinel: read the repository .env
+
+
+def load_settings(env_file: Path | None | object = _REPO_ENV, environ: dict | None = None) -> Settings:
     """Read settings from ``environ`` (default ``os.environ``) layered over ``.env``.
 
     Real environment variables win over the file. The file is parsed with python-dotenv
     without mutating ``os.environ``.
     """
     values: dict[str, str] = {}
-    path = env_file if env_file is not None else REPO_ROOT / ".env"
+    path = REPO_ROOT / ".env" if env_file is _REPO_ENV else env_file  # None = no file (tests)
     if path and Path(path).exists():
         from dotenv import dotenv_values
 

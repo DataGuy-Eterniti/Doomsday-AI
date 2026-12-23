@@ -331,3 +331,27 @@ and the agent fell back to the deterministic planner: 1 attempted LLM call, 0 re
 case pending. Separate 20-token probes of four models also returned 403, so the key cannot run inference
 (it may be expired or out of credits). **No live LLM output has been produced yet.** Evidence:
 `results/raw/e010_live_planner/E010-20261223T195247Z/`, `data/manifests/E010-20261223T195247Z.json`.
+
+## E010 live runs with a new NVIDIA free-tier key, 2026-12-23
+
+The user added a new key to `.env`. `moonshotai/kimi-k3.1-pro` did not answer a 20-token probe within 120 s on the
+free queue, so the default NVIDIA model became `nvidia/nemotron-3.5-lightning-30b-a3b` (probe: HTTP 200 in 2.4 s).
+All runs use the E008 sanctions screening hit (block 617123). Each run is capped at 12 LLM calls.
+
+| Run | Change before the run | LLM replies | Planner outcome | Claims verified | Passed |
+|---|---|---:|---|---:|---|
+| E010-20261223T205040Z | none | 2 | empty completion (reasoning used the budget) → deterministic fallback | 12/12 (fallback note) | yes (fallback) |
+| E010-20261223T205312Z | thinking disabled (`enable_thinking: false`) | 9 | **fully live** | 0/5 | no |
+| E010-20261223T205521Z | worked citation example added to the prompt | 8 | unusable final reply → fallback | 12/12 (fallback note) | yes (fallback) |
+| E010-20261223T205626Z | `LLM_MAX_TOKENS` 1800 → 4096 | 9 | **fully live** | 0/2 | no |
+| E010-20261223T205904Z | prompt: `[i]` means a real index; `sdn_name` is a sanctions field | 10 | **fully live** | 0/2 | no |
+
+**Finding:** the live model chose sensible tools (screen the hit addresses, fetch the block and transactions), and
+most cited values were correct. But every live note broke a citation rule: an uncited block height, a literal
+`[i]` index, `sdn_name` cited on the signal, or an invented reference type `screen_address`. The verifier removed
+every such claim, so **no unsupported claim reached a case in any run**. The verifier was not loosened. A 30B
+model on the free tier is not reliable enough to write fully cited notes yet. No live run has passed verification.
+
+Code changes in this session: NVIDIA allow-list (`NVIDIA_ALLOWED_MODELS`), thinking disabled for Nemotron, clearer
+citation rules in the planner prompt, and a test-isolation fix (`load_settings(env_file=None)` used to read the
+real `.env`, so tests broke once `.env` existed).

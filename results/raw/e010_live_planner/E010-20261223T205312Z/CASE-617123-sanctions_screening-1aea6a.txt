@@ -1,0 +1,29 @@
+CASE CASE-617123-sanctions_screening-1aea6a  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Insufficient evidence: no claim in the draft note could be verified.
+
+Block 617123  00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be
+Signal  00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b
+
+VERIFIED FINDINGS (each re-fetched from source):
+  (none - insufficient evidence)
+
+ASSESSMENT:
+  Confirmed sanctions screening hit with 5 addresses matching HYDRA MARKET on OFAC SDN list. Hit status is SCREENING_HIT with score 5.0 exceeding threshold 1.0. All matches confirmed against list published 12/18/2026. This requires analyst review per protocol.
+
+UNCERTAINTY:
+  Low - all 5 hits confirmed as exact matches to HYDRA MARKET sdn_uid 36216. Uncertainty is about the context/ownership of the transactions, not the match itself.
+
+RECOMMENDED ACTION: insufficient_evidence  (no automated blocking, freezing or filing)
+
+REMOVED / FLAGGED BY VERIFIER:
+  [C1] UNSUPPORTED: identifier in text not backed by a reference (case-sensitive): 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be; number in text not backed by a reference: 617123
+  [C2] UNSUPPORTED: signal:0000000000000000 evidence.hits[i].sdn_uid: field 'evidence.hits[i].sdn_uid' is not verifiable for signal
+  [C3] UNSUPPORTED: address:3ES6pqCueDPCnC4h listed: field 'listed' is not verifiable for address; address:3ES6pqCueDPCnC4h sdn_name: field 'sdn_name' is not verifiable for address; address:1Hhe61Bwxs8Hd2Wx listed: field
+  [C4] UNSUPPORTED: signal:0000000000000000 list_version: field 'list_version' is not verifiable for signal; identifier in text not backed by a reference (case-sensitive): 85678d080394baa053f1cd85ad69e1a3586d781ea17e371e
+  [C5] UNSUPPORTED: signal:0000000000000000 caveat: field 'caveat' is not verifiable for signal
+
+Verification: 0/5 claims verified; passed=False
+
+Automated sanctions-screening note for analyst review. A screening hit is an exact match between a blockchain address and an address published on the OFAC SDN list. It is not a determination that any party acted unlawfully, and the listing may postdate the transaction.

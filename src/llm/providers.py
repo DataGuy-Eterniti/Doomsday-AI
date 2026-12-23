@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 import requests
 
-from src.llm.settings import FREE_TIER_PROVIDERS, NVIDIA_BASE_URL, NVIDIA_MODEL, OFFLINE_PROVIDERS, PROVIDER_DEFAULTS, Settings
+from src.llm.settings import FREE_TIER_PROVIDERS, NVIDIA_ALLOWED_MODELS, NVIDIA_BASE_URL, NVIDIA_MODEL, OFFLINE_PROVIDERS, PROVIDER_DEFAULTS, Settings
 
 
 class LLMError(RuntimeError):
@@ -112,7 +112,7 @@ class OpenAICompatibleProvider(_Budgeted):
         if not self.api_key:
             raise LLMError(f"no API key configured for provider {self.name!r}")
         if self.name == "nvidia":
-            if self.base_url != NVIDIA_BASE_URL or self.model != NVIDIA_MODEL:
+            if self.base_url != NVIDIA_BASE_URL or self.model not in NVIDIA_ALLOWED_MODELS:
                 raise PaidInferenceBlocked("NVIDIA endpoint/model not allowlisted")
             if (not self.api_key.startswith("nvapi-") or len(self.api_key) < 20
                     or any(char.isspace() for char in self.api_key)):
@@ -137,6 +137,10 @@ class OpenAICompatibleProvider(_Budgeted):
             body.pop("temperature")
             # This model-specific API reference does not list response_format.
             # The investigator already requests JSON and validates it locally.
+            if "nemotron" in self.model:
+                # Reasoning models can spend the whole budget thinking and return empty content
+                # (observed in E010-20261223T205040Z). The planner needs direct JSON answers.
+                body["chat_template_kwargs"] = {"enable_thinking": False}
         elif json_mode:
             body["response_format"] = {"type": "json_object"}
         url = self.base_url.rstrip("/") + "/chat/completions"
@@ -203,7 +207,7 @@ def get_provider(settings: Settings, **overrides: Any):
             raise PaidInferenceBlocked(
                 "NVIDIA requires a confirmed free endpoint and ALLOW_PAID_INFERENCE=false"
             )
-        if settings.llm_model not in (None, NVIDIA_MODEL):
+        if settings.llm_model is not None and settings.llm_model not in NVIDIA_ALLOWED_MODELS:
             raise PaidInferenceBlocked("NVIDIA model not allowlisted")
         if not 1 <= settings.llm_max_calls <= 12 or not 1 <= settings.llm_max_tokens <= 4096:
             raise LLMError("NVIDIA requires LLM_MAX_CALLS=1..12 and LLM_MAX_TOKENS=1..4096")

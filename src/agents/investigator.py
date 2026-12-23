@@ -46,7 +46,13 @@ RULES
   Valid fields: tx: block_height, block_hash, fee, n_inputs, n_outputs, total_output_sats, outputs[i].value_sats, outputs[i].address, inputs[i].value_sats, inputs[i].address;
   block: height, tx_count, timestamp; address: tx_count, funded_txo_sum, spent_txo_sum; signal (id = signal_id): status, score, threshold, sample_size, evidence.count, evidence.value_sats, evidence.hit_count, evidence.hits[i].address, evidence.hits[i].txid, evidence.hits[i].value_sats, evidence.hits[i].sdn_uid;
   sanctions (id = the exact address): listed, sdn_uid, sdn_name, list_publish_date.
+  In field paths, [i] stands for a real index: write evidence.hits[0].address, never evidence.hits[i].address.
+  Use only the fields listed above. sdn_name is a sanctions field: cite it as {"type": "sanctions", "id": "<address>", "field": "sdn_name", ...}.
 - Every number or identifier in a claim's text must appear in that claim's refs. Copy identifiers exactly (case-sensitive).
+  Example: text "Block <HASH> at height <H> has <N> screening hits" needs refs
+  [{"type": "block", "id": "<HASH>", "field": "height", "value": <H>},
+   {"type": "signal", "id": "<SIGNAL_ID>", "field": "evidence.hit_count", "value": <N>}].
+  Keep claim text short. If you cannot cite a number or identifier, leave it out of the text.
 - Do not allege crime (no laundering, ransomware, fraud, theft, etc.). Unusual patterns have legitimate explanations; say so.
 - A sanctions screening hit is "an exact match with an address published on the OFAC SDN list", for analyst review.
   Never state or imply that anyone violated or evaded sanctions. Note that the listing may postdate the transaction.

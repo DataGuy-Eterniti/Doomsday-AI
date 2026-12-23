@@ -1,0 +1,276 @@
+{
+  "case_id": "CASE-617123-sanctions_screening-1499b3",
+  "llm_calls": 10,
+  "plan": [
+    "invalid JSON"
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+  "planner_log": [
+    {
+      "at": "2026-12-23T20:59:04.411Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T20:59:08.636Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 172,
+      "kind": "llm_reply",
+      "latency_ms": 4219.000000011874,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2772,
+      "raw_excerpt": "{\"thought\": \"Investigate the block hash 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be to understand the context of the 5 OFAC SDN matching addresses in the signal evidence.\", \"action\": {\"tool\": \"get_signals\", \"args\": {\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"}}},",
+      "seq": 2,
+      "thought": "invalid JSON",
+      "tool": "__invalid__"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T20:59:10.347Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 111,
+      "kind": "llm_reply",
+      "latency_ms": 1718.9999999827705,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2997,
+      "raw_excerpt": "{\"thought\": \"Investigate the block hash to understand the context of the 5 OFAC SDN matching addresses in the signal evidence.\", \"action\": {\"tool\": \"get_signals\", \"args\": {\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"}}},",
+      "seq": 3,
+      "thought": "invalid JSON",
+      "tool": "__invalid__"
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T20:59:12.159Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 111,
+      "kind": "llm_reply",
+      "latency_ms": 1812.000000005355,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3161,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Investigate the block hash to understand the context of the 5 OFAC SDN matching addresses in the signal evidence.",
+      "tool": "get_signals"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T20:59:15.896Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 93,
+      "kind": "llm_reply",
+      "latency_ms": 3735.000000015134,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4010,
+      "raw_excerpt": "{\"thought\": \"Retrieve the signal details and verify the block context. The signal shows 5 OFAC SDN matches in block 617123 with 5158 addresses screened, 5 hits involving HYDRA MARKET addresses. Need to confirm block details and examine the matching addresses.\", \"action\": {\"tool\": \"fetch_block\", \"args\": {\"block\": \"617123\"}}},",
+      "seq": 5,
+      "thought": "invalid JSON",
+      "tool": "__invalid__"
+    },
+    {
+      "args": {
+        "block": "617123"
+      },
+      "at": "2026-12-23T20:59:17.413Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 93,
+      "kind": "llm_reply",
+      "latency_ms": 1514.999999984866,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4156,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Retrieve the signal details and verify the block context. The signal shows 5 OFAC SDN matches in block 617123 with 5158 addresses screened, 5 hits involving HYDRA MARKET addresses. Need to confirm block details and examine the matching addresses.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T20:59:20.725Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 126,
+      "kind": "llm_reply",
+      "latency_ms": 1968.9999999827705,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4544,
+      "raw_excerpt": "{\"thought\": \"Block 617123 confirmed: height 617123, timestamp 1581545664, 2693 transactions. Now I need to screen the 5 OFAC SDN matching addresses from the signal evidence against the SDN list to verify the exact matches and gather details for the case note.\", \"action\": {\"tool\": \"screen_address\", \"args\": {\"address\": \"3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E\"}}},",
+      "seq": 7,
+      "thought": "invalid JSON",
+      "tool": "__invalid__"
+    },
+    {
+      "args": {
+        "address": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"
+      },
+      "at": "2026-12-23T20:59:22.521Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 126,
+      "kind": "llm_reply",
+      "latency_ms": 1797.000000020489,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4723,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "Block 617123 confirmed: height 617123, timestamp 1581545664, 2693 transactions. Now I need to screen the 5 OFAC SDN matching addresses from the signal evidence against the SDN list to verify the exact matches and gather details for the case note.",
+      "tool": "screen_address"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T20:59:24.811Z",
+      "call": 8,
+      "case_note_claims": null,
+      "completion_tokens": 162,
+      "kind": "llm_reply",
+      "latency_ms": 2280.9999999881256,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4983,
+      "raw_excerpt": "{\"thought\": \"The first address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E is confirmed as an exact match to HYDRA MARKET on the OFAC SDN list published 12/18/2026. Now I need to screen the remaining 4 addresses from the signal evidence to verify all hits.\", \"action\": {\"tool\": \"screen_address\", \"args\": {\"address\": \"1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW\"}}},",
+      "seq": 9,
+      "thought": "invalid JSON",
+      "tool": "__invalid__"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T20:59:51.785Z",
+      "call": 9,
+      "case_note_claims": 6,
+      "completion_tokens": 2672,
+      "kind": "llm_reply",
+      "latency_ms": 26983.99999999674,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5187,
+      "raw_excerpt": null,
+      "seq": 10,
+      "thought": "Screened the first address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E and confirmed it matches HYDRA MARKET on the OFAC SDN list published 12/18/2026. Need to screen remaining addresses but step limit was reached. I have sufficient information to write a case note summarizing the sanctions screening hit signal.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-23T20:59:52.093Z",
+      "claims_total": 6,
+      "claims_verified": 1,
+      "flags": [],
+      "kind": "verification",
+      "passed": false,
+      "seq": 11
+    },
+    {
+      "at": "2026-12-23T20:59:52.093Z",
+      "kind": "verifier_feedback",
+      "problems": [
+        {
+          "claim_id": "C2",
+          "outcome": "UNSUPPORTED",
+          "reasons": [
+            "number in text not backed by a reference: 36216",
+            "number in text not backed by a reference: 12",
+            "number in text not backed by a reference: 18",
+            "number in text not backed by a reference: 2026"
+          ]
+        },
+        {
+          "claim_id": "C3",
+          "outcome": "UNSUPPORTED",
+          "reasons": [
+            "number in text not backed by a reference: 12",
+            "number in text not backed by a reference: 18",
+            "number in text not backed by a reference: 2026"
+          ]
+        },
+        {
+          "claim_id": "C4",
+          "outcome": "UNSUPPORTED",
+          "reasons": [
+            "signal:0000000000000000 evidence.coverage.outputs_total: field 'evidence.coverage.outputs_total' is not verifiable for signal",
+            "signal:0000000000000000 evidence.coverage.outputs_with_address: field 'evidence.coverage.outputs_with_address' is not verifiable for signal",
+            "signal:0000000000000000 evidence.coverage.input_txs_screened: field 'evidence.coverage.input_txs_screened' is not verifiable for signal",
+            "number 25 is described as 'transactions' but is backed by field(s) ['evidence.coverage.input_txs_screened']"
+          ]
+        },
+        {
+          "claim_id": "C5",
+          "outcome": "UNSUPPORTED",
+          "reasons": [
+            "signal:0000000000000000 evidence.hits: field 'evidence.hits' is not verifiable for signal",
+            "number in text not backed by a reference: 5",
+            "number in text not backed by a reference: 36216"
+          ]
+        },
+        {
+          "claim_id": "C6",
+          "outcome": "UNSUPPORTED",
+          "reasons": [
+            "signal:0000000000000000 explanation: field 'explanation' is not verifiable for signal"
+          ]
+        }
+      ],
+      "seq": 12
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T21:00:03.182Z",
+      "call": 10,
+      "case_note_claims": 2,
+      "completion_tokens": 948,
+      "kind": "llm_reply",
+      "latency_ms": 11093.99999998277,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5708,
+      "raw_excerpt": null,
+      "seq": 13,
+      "thought": "Construct corrected case note with only verifiable claims from observations. The observations confirm: 1) Block 617123 with 2693 txs, 2) Signal status SCREENING_HIT with 5 OFAC SDN matches, 3) All 5 hits are HYDRA MARKET (sdn_uid 36216), 4) List published 12/18/2026. I need to drop unsupported claims about sample_size numbers, tx counts, and field paths not directly verifiable.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-23T21:00:03.195Z",
+      "claims_verified": 0,
+      "kind": "revision_verified",
+      "passed": false,
+      "seq": 14
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T20:59:12.159Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the block hash to understand the context of the 5 OFAC SDN matching addresses in the signal evidence.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "617123"
+      },
+      "at": "2026-12-23T20:59:17.413Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Retrieve the signal details and verify the block context. The signal shows 5 OFAC SDN matches in block 617123 with 5158 addresses screened, 5 hits involving HYDRA MARKET addresses. Need to confirm block details and examine the matching addresses.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "address": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"
+      },
+      "at": "2026-12-23T20:59:22.521Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block 617123 confirmed: height 617123, timestamp 1581545664, 2693 transactions. Now I need to screen the 5 OFAC SDN matching addresses from the signal evidence against the SDN list to verify the exact matches and gather details for the case note.",
+      "tool": "screen_address"
+    }
+  ]
+}

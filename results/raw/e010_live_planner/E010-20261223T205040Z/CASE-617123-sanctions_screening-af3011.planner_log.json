@@ -1,0 +1,172 @@
+{
+  "case_id": "CASE-617123-sanctions_screening-af3011",
+  "llm_calls": 3,
+  "plan": [
+    "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+    "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM) [fallback after LLM failure]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T20:50:40.865Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "address": "1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"
+      },
+      "at": "2026-12-23T20:51:08.545Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 1531,
+      "kind": "llm_reply",
+      "latency_ms": 27671.999999991385,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2589,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Plan: Screen the Bitcoin address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW from the signal against the OFAC SDN list using the screen_address tool to confirm the exact-match hit, then fetch the associated transaction for context.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T20:51:16.475Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 371,
+      "kind": "llm_reply",
+      "latency_ms": 7937.999999994645,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2843,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Plan: Fetch the transaction details for the flagged output txid 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f to get full context (inputs, outputs, values, addresses).",
+      "tool": "fetch_tx"
+    },
+    {
+      "at": "2026-12-23T20:51:37.681Z",
+      "from_planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "kind": "fallback",
+      "reason": "LLMError: planner unavailable; deterministic fallback",
+      "seq": 4,
+      "to_planner": "deterministic-template (no LLM)"
+    },
+    {
+      "at": "2026-12-23T20:51:37.681Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 5,
+      "steps": [
+        "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+        "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-23T20:51:40.023Z",
+      "claims": 12,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 6
+    },
+    {
+      "at": "2026-12-23T20:51:42.737Z",
+      "claims_total": 12,
+      "claims_verified": 12,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 7
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "address": "1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"
+      },
+      "at": "2026-12-23T20:51:08.545Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Plan: Screen the Bitcoin address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW from the signal against the OFAC SDN list using the screen_address tool to confirm the exact-match hit, then fetch the associated transaction for context.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T20:51:16.475Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Plan: Fetch the transaction details for the flagged output txid 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f to get full context (inputs, outputs, values, addresses).",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T20:51:37.681Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T20:51:37.682Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T20:51:37.682Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T20:51:37.685Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "39o84TYrCitfjT978QRzHgUcBBfwxtVkqK"
+      },
+      "at": "2026-12-23T20:51:37.687Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "deterministic follow-up: first output address of a fetched transaction",
+      "tool": "fetch_address_history"
+    }
+  ]
+}
