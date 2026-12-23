@@ -113,3 +113,30 @@ def test_failed_sanctions_listing_is_not_counted_as_a_match():
     g = build_graph(rs)
     assert g["counts"]["sdn_matches"] == 0
     assert next(e for e in g["edges"] if e["kind"] == "listed")["status"] == "UNSUPPORTED"
+
+
+def test_planner_labels():
+    from src.ui.app import planner_label
+    assert planner_label("deterministic-template (no LLM)") == "Deterministic template (no LLM)"
+    assert planner_label("deterministic-template (no LLM) [fallback after LLM failure]") == \
+        "Deterministic template · fallback after LLM failure"
+    assert planner_label("llm:test") == "Live LLM · test"
+    assert planner_label("llm:nvidia:nvidia/nemotron-x [claims compiled from tool evidence]") == \
+        "Live LLM · nvidia/nemotron-x · claims compiled from evidence"
+    assert "did not finish" in planner_label("llm:nvidia:m [claims and narrative from template: LLM did not finish its note]")
+
+
+def test_queue_lists_a_case_copied_into_two_databases_once(tmp_path):
+    paths = []
+    for n in ("a", "b"):
+        p = str(tmp_path / f"{n}.sqlite")
+        db = StateDB(p)
+        ver = {"passed": True, "claims_total": 5, "claims_verified": 5, "narrative_flags": [], "results": results()}
+        note = {"headline": "Same case", "height": 617123, "block_hash": BLOCK, "claims": []}
+        CaseStore(db).create("CASE-DUP", BLOCK + ":sanctions_screening", BLOCK, note, ver, {"steps": []}, "llm:test")
+        db.conn.close()
+        paths.append(p)
+    c = TestClient(create_app(paths, access=AccessConfig("a.analyst", "test-password-123456")))
+    c.auth = ("a.analyst", "test-password-123456")
+    q = c.get("/?status=all").text
+    assert q.count('href="/cases/CASE-DUP"') == 1 and "all <b>1</b>" in q

@@ -30,14 +30,16 @@ EXPLORER = "https://blockstream.info"
 from src.ui.console import BASE
 
 QUEUE = """{% extends "base" %}{% block body %}
-<div class="pagehead"><div><h1>Investigations</h1><p>Review recorded evidence and case outcomes.</p></div></div><div class="card">
-<div class="tabs">{% for s in ["pending","approved","dismissed","all"] %}<a class="{{ 'on' if s==status }}" href="/?status={{ s }}">{{ s }} ({{ counts.get(s, 0) }})</a>{% endfor %}</div></div>
-<div class="card"><div class="tablewrap"><table><tr><th>Case</th><th>Status</th><th>Signal</th><th>Headline</th><th>Verification</th><th>Planner</th><th>Opened (UTC)</th></tr>
-{% for c in cases %}<tr><td class="queueid mono"><a href="/cases/{{ c.case_id }}">{{ c.case_id }}</a>{% if c.demo %}<br><span class="badge pending">demonstration</span>{% endif %}</td>
-<td><span class="badge {{ c.status }}">{{ c.status }}</span></td><td>{{ c.signal_name }}<br><span class="muted">{{ c.signal_status }} · block {{ c.height }}</span></td>
-<td>{{ c.headline }}</td><td><span class="badge {{ 'passed' if c.passed else 'failed' }}">{{ c.verified }}/{{ c.total }} claims</span></td>
-<td class="muted">{{ c.planner }}</td><td class="muted">{{ c.created_at }}</td></tr>
-{% else %}<tr><td colspan="7" class="muted">No cases with this status.</td></tr>{% endfor %}</table></div></div>{% endblock %}"""
+<div class="pagehead"><div><h1>Investigations</h1><p>Every case waits for a named analyst. The agent never approves, blocks or files.</p></div>
+<div class="tabs">{% for s in ["pending","approved","dismissed","all"] %}<a class="{{ 'on' if s==status }}" href="/?status={{ s }}">{{ s }} <b>{{ counts.get(s, 0) }}</b></a>{% endfor %}</div></div>
+<div class="caselist">{% for c in cases %}<a class="casecard k-{{ c.kind }}" href="/cases/{{ c.case_id }}">
+<div class="cc-top"><span class="kindtag">{{ c.kind_label }}</span><span class="meta">block {{ c.height }} · {{ c.signal_status }} · opened {{ c.opened }}</span><span class="badge {{ c.status }}">{{ 'awaiting analyst' if c.status == 'pending' else c.status }}</span></div>
+<h2>{{ c.headline }}</h2>
+<div class="cc-row"><div class="cc-claims"><span class="meta">claims verified</span><b class="{{ 'okc' if c.passed else 'badc' }}">{{ c.verified }}/{{ c.total }}</b><span class="track"><i class="{{ '' if c.passed else 'badbar' }}" style="width:{{ c.pct }}%"></i></span></div>
+{% if c.graph %}<div class="cc-stat"><b>{{ c.graph.sdn_matches }}</b><span class="meta">SDN-listed addresses</span></div><div class="cc-stat"><b>{{ c.graph.transactions }}</b><span class="meta">transactions</span></div>{% endif %}
+<div class="cc-stat"><b>{{ c.tools }}</b><span class="meta">tool calls</span></div>
+<div class="cc-planner"><span class="chip {{ 'llm' if c.llm else '' }}">{{ c.planner_label }}</span>{% if c.demo %}<span class="chip warnchip">demonstration</span>{% endif %}<span class="mono meta">{{ c.case_id }}</span></div></div></a>
+{% else %}<div class="card"><p class="muted">No cases with this status.</p></div>{% endfor %}</div>{% endblock %}"""
 
 DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %}{% block body %}
 {% if error %}<div class="err">Refused: {{ error }}</div>{% endif %}
@@ -124,6 +126,16 @@ ENV = Environment(loader=DictLoader({"base": BASE, "queue": QUEUE, "detail": DET
                   autoescape=select_autoescape(default=True, default_for_string=True))
 
 
+def planner_label(planner: str) -> str:
+    """Readable planner name: which model wrote the note, and whether the claims were compiled from evidence."""
+    if not planner.startswith("llm:"):
+        return "Deterministic template · fallback after LLM failure" if "fallback" in planner else "Deterministic template (no LLM)"
+    model = planner.split("[")[0].strip().split(":")[-1]
+    if "narrative from template" in planner:
+        return f"LLM {model} did not finish · template note"
+    return f"Live LLM · {model}" + (" · claims compiled from evidence" if "compiled" in planner else "")
+
+
 def _link(ref: dict) -> str | None:
     t, i = ref.get("type"), str(ref.get("id", ""))
     if t == "tx" and HEX64.match(i):
@@ -173,9 +185,12 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
 
     @app.get("/", response_class=HTMLResponse)
     def queue(status: str = "pending"):
-        rows, counts = [], {"all": 0}
+        rows, counts, seen = [], {"all": 0}, set()
         for _, st in stores():
             for r in st.list():
+                if r["case_id"] in seen:   # the same case copied into several run databases is listed once
+                    continue
+                seen.add(r["case_id"])
                 c = st.get(r["case_id"])
                 counts[c["status"]] = counts.get(c["status"], 0) + 1
                 counts["all"] += 1
@@ -184,7 +199,18 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
                 note, ver = c["note"], c["verification"]
                 sig_name = c["signal_id"].split(":", 1)[-1]
                 sig = st.db.signal(c["signal_id"]) or {}
-                rows.append({"case_id": c["case_id"], "status": c["status"], "headline": note.get("headline"),
+                planner = c["planner"] or ""
+                llm = planner.startswith("llm:")
+                kind = "demo" if note.get("demonstration") else ("sanctions" if sig.get("status") == "SCREENING_HIT" else "alert")
+                total = ver.get("claims_total") or 0
+                graph = build_graph(ver.get("results", []))
+                rows.append({"kind": kind, "kind_label": {"demo": "Demonstration", "sanctions": "Sanctions screening match",
+                                                          "alert": "Statistical alert"}[kind] + ("" if kind == "sanctions" else " · " + sig_name.replace("_", " ")),
+                             "pct": round(100 * (ver.get("claims_verified") or 0) / total, 1) if total else 0,
+                             "graph": graph["counts"] if graph else None, "tools": len((c["memory"] or {}).get("steps") or []),
+                             "llm": llm, "opened": str(c["created_at"])[:16].replace("T", " ") + " UTC",
+                             "planner_label": planner_label(planner),
+                             "case_id": c["case_id"], "status": c["status"], "headline": note.get("headline"),
                              "signal_name": sig_name, "signal_status": sig.get("status", ""),
                              "height": note.get("height"), "passed": ver.get("passed"),
                              "verified": ver.get("claims_verified"), "total": ver.get("claims_total"),
