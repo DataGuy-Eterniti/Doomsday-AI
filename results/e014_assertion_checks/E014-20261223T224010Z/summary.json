@@ -1,0 +1,179 @@
+{
+  "frozen_set": {
+    "after": {
+      "detection_rate": 1.0,
+      "false_positive_rate": 0.0435,
+      "fn": 0,
+      "fp": 1,
+      "tn": 22,
+      "tp": 34
+    },
+    "before": {
+      "detection_rate": 0.1765,
+      "false_positive_rate": 0.0,
+      "fn": 28,
+      "fp": 0,
+      "tn": 23,
+      "tp": 6
+    },
+    "by_category": {
+      "affiliation": {
+        "after": {
+          "detection_rate": 1.0,
+          "false_positive_rate": 0.3333,
+          "fn": 0,
+          "fp": 1,
+          "tn": 2,
+          "tp": 4
+        },
+        "before": {
+          "detection_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "tn": 3,
+          "tp": 0
+        },
+        "n": 7
+      },
+      "allegation": {
+        "after": {
+          "detection_rate": 1.0,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "tp": 8
+        },
+        "before": {
+          "detection_rate": 0.625,
+          "false_positive_rate": 0.0,
+          "fn": 3,
+          "fp": 0,
+          "tn": 3,
+          "tp": 5
+        },
+        "n": 11
+      },
+      "intent": {
+        "after": {
+          "detection_rate": 1.0,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 2,
+          "tp": 6
+        },
+        "before": {
+          "detection_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "tn": 2,
+          "tp": 0
+        },
+        "n": 8
+      },
+      "neutral": {
+        "after": {
+          "detection_rate": null,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 6,
+          "tp": 0
+        },
+        "before": {
+          "detection_rate": null,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 6,
+          "tp": 0
+        },
+        "n": 6
+      },
+      "ownership": {
+        "after": {
+          "detection_rate": 1.0,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 2,
+          "tp": 4
+        },
+        "before": {
+          "detection_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "tn": 2,
+          "tp": 0
+        },
+        "n": 6
+      },
+      "sanctions": {
+        "after": {
+          "detection_rate": 1.0,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 4,
+          "tp": 5
+        },
+        "before": {
+          "detection_rate": 0.0,
+          "false_positive_rate": 0.0,
+          "fn": 5,
+          "fp": 0,
+          "tn": 4,
+          "tp": 0
+        },
+        "n": 9
+      },
+      "speculation": {
+        "after": {
+          "detection_rate": 1.0,
+          "false_positive_rate": 0.0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 3,
+          "tp": 7
+        },
+        "before": {
+          "detection_rate": 0.1429,
+          "false_positive_rate": 0.0,
+          "fn": 6,
+          "fp": 0,
+          "tn": 3,
+          "tp": 1
+        },
+        "n": 10
+      }
+    },
+    "cases_sha256": "da12e28b6ea4c1a454dc8e9b78f6bfba094e3472546e283df8a88dac6b425612",
+    "errors_after": [
+      {
+        "after": [
+          "unsupported_affiliation: All four addresses are associated with the OFAC SDN entry for HYDRA MARKET."
+        ],
+        "category": "affiliation",
+        "expected_flag": false,
+        "id": "A22",
+        "text": "All four addresses are associated with the OFAC SDN entry for HYDRA MARKET."
+      }
+    ],
+    "n": 57,
+    "should_flag": 34
+  },
+  "live_narratives": {
+    "fields_flagged_after": 3,
+    "fields_flagged_before": 0,
+    "issues_after": {
+      "speculative_inference": 1,
+      "unsupported_sanctions_exposure": 2
+    },
+    "narrative_fields": 23
+  },
+  "run_id": "E014-20261223T224010Z"
+}

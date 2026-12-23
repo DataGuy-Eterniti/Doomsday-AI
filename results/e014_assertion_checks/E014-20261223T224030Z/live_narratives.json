@@ -1,0 +1,192 @@
+[
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-1aea6a",
+    "field": "headline",
+    "run": "E010-20261223T205312Z",
+    "text": "Sanctions screening hit confirmed in block 617123 - 5 addresses match HYDRA MARKET OFAC SDN"
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-1aea6a",
+    "field": "assessment",
+    "run": "E010-20261223T205312Z",
+    "text": "Confirmed sanctions screening hit with 5 addresses matching HYDRA MARKET on OFAC SDN list. Hit status is SCREENING_HIT with score 5.0 exceeding threshold 1.0. All matches confirmed against list published 12/18/2026. This requires analyst review per protocol."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-1aea6a",
+    "field": "uncertainty",
+    "run": "E010-20261223T205312Z",
+    "text": "Low - all 5 hits confirmed as exact matches to HYDRA MARKET sdn_uid 36216. Uncertainty is about the context/ownership of the transactions, not the match itself."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-d993ad",
+    "field": "headline",
+    "run": "E010-20261223T205626Z",
+    "text": "Sanctions screening hit on block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be (height 617123)"
+  },
+  {
+    "after": [
+      "unsupported_sanctions_exposure: This block triggered a sanctions screening hit: 5 output/input addresses were flagged, and 4 of them exact-match addresses published on the OFAC SDN list as HYDRA MARKET (SDN UID 36216, published 12/1"
+    ],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-d993ad",
+    "field": "assessment",
+    "run": "E010-20261223T205626Z",
+    "text": "This block triggered a sanctions screening hit: 5 output/input addresses were flagged, and 4 of them exact-match addresses published on the OFAC SDN list as HYDRA MARKET (SDN UID 36216, published 12/18/2026). One address (123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX) was listed in the evidence but not verified in this session. All matches are for analyst review only; no determination of wrongdoing is implied."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-d993ad",
+    "field": "uncertainty",
+    "run": "E010-20261223T205626Z",
+    "text": "One of the five evidence hits (123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX) was not screened in this session. The list publish date (12/18/2026) postdates the block height, so the listing may postdate the transaction."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-1499b3",
+    "field": "headline",
+    "run": "E010-20261223T205904Z",
+    "text": "Sanctions Screening Hit Detected in Bitcoin Block 617123"
+  },
+  {
+    "after": [
+      "unsupported_sanctions_exposure: Sanctions screening hit detected for block 617123 with 5 matches to HYDRA MARKET addresses on the OFAC SDN list published 12/18/2026."
+    ],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-1499b3",
+    "field": "assessment",
+    "run": "E010-20261223T205904Z",
+    "text": "Sanctions screening hit detected for block 617123 with 5 matches to HYDRA MARKET addresses on the OFAC SDN list published 12/18/2026. All 5 hits involve the same entity's addresses appearing as inputs and outputs across multiple transactions in the block. This is a screening hit for analyst review only, not a determination of violations or evasion."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-1499b3",
+    "field": "uncertainty",
+    "run": "E010-20261223T205904Z",
+    "text": "The signal evidence does not indicate whether the entity HYDRA MARKET is the same party to the transactions or whether the transactions are structured to route funds through sanctioned addresses. Additional analyst review needed to assess context and intent."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-11fa66",
+    "field": "headline",
+    "run": "E010-20261223T211437Z",
+    "text": "Sanctions screening hit on block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-11fa66",
+    "field": "assessment",
+    "run": "E010-20261223T211437Z",
+    "text": "The block contains 5 screening hits, all tagged to HYDRA MARKET. These are exact address matches to the OFAC SDN list and are referred for analyst review. No determination of wrongdoing is implied."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-11fa66",
+    "field": "uncertainty",
+    "run": "E010-20261223T211437Z",
+    "text": "The list_version.publish_date (12/18/2026) postdates the block's timestamp (1733068800 ≈ 2024-11-29). The SDN listing may have been added after this transaction occurred."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-f58b48",
+    "field": "headline",
+    "run": "E010-20261223T211707Z",
+    "text": "Insufficient evidence: agent did not produce a case note."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-f58b48",
+    "field": "uncertainty",
+    "run": "E010-20261223T211707Z",
+    "text": "The agent ran out of steps."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-31aba2",
+    "field": "headline",
+    "run": "E010-20261223T212007Z",
+    "text": "Sanctions screening hit on block 617123 - 5 OFAC SDN matches"
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-31aba2",
+    "field": "assessment",
+    "run": "E010-20261223T212007Z",
+    "text": "The block triggered a sanctions screening signal with 5 exact matches to the OFAC SDN list (HYDRA MARKET). All five addresses (3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E, 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX, 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW, 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM appearing as both input and output in transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e) are confirmed matches against the list published 12/18/2026. This is a hit for analyst review only, not a determination of wrongdoing."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-31aba2",
+    "field": "uncertainty",
+    "run": "E010-20261223T212007Z",
+    "text": "The SDN list was published 12/18/2026, which may postdate some of the transactions. Normal legitimate transaction patterns can involve addresses that later appear on sanctions lists. No conclusion about intent or violation should be drawn."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-45775e",
+    "field": "headline",
+    "run": "E010-20261223T212228Z",
+    "text": "OFAC SDN Sanctions Screening Hit on Block 617123 - 5 Exact Address Matches to HYDRA MARKET"
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-45775e",
+    "field": "assessment",
+    "run": "E010-20261223T212228Z",
+    "text": "This is a sanctions screening hit involving 5 addresses that exactly match OFAC SDN list entries for HYDRA MARKET (sdn_uid 36216). The block contained 2693 transactions with 5248 addresses screened. All 5 hits are exact address matches to the same sanctioned entity. This is for analyst review only - no determination of wrongdoing by any party to the transaction is implied. The SDN list was published 12/18/2026."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-45775e",
+    "field": "uncertainty",
+    "run": "E010-20261223T212228Z",
+    "text": "List version publish date is 12/18/2026 which is after the block timestamp of 1581545664 (March 10, 2020). This temporal discrepancy means the transaction occurred before the address was sanctioned, though the screen still flags the match per current list version."
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-ed3411",
+    "field": "headline",
+    "run": "E010-20261223T212806Z",
+    "text": "Sanctions Screening Hit on Block 617123 - 5 OFAC SDN Matches (HYDRA MARKET)"
+  },
+  {
+    "after": [],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-ed3411",
+    "field": "assessment",
+    "run": "E010-20261223T212806Z",
+    "text": "5 OFAC SDN screening hits detected on block 617123. All addresses linked to HYDRA MARKET (sdn_uid 36216). List published 12/18/2026. Hits are for compliance analyst review only."
+  },
+  {
+    "after": [
+      "speculative_inference: pattern matches known CYBER2 program usage on HYDRA MARKET addresses."
+    ],
+    "before": [],
+    "case": "CASE-617123-sanctions_screening-ed3411",
+    "field": "uncertainty",
+    "run": "E010-20261223T212806Z",
+    "text": "List version publish_date is 12/18/2026 (future relative to typical data). Transaction normality cannot be assessed without full input/output mapping, but pattern matches known CYBER2 program usage on HYDRA MARKET addresses."
+  }
+]

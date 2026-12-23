@@ -1,0 +1,224 @@
+{
+  "artefacts": [
+    {
+      "bytes": 3551,
+      "path": "results/e014_assertion_checks/E014-20261223T224030Z/summary.json",
+      "sha256": "a3393bcb471369b310ab89e7102da95047fa5b80a529fda63de12ccae6dff9df"
+    },
+    {
+      "bytes": 19621,
+      "path": "results/e014_assertion_checks/E014-20261223T224030Z/frozen_rows.json",
+      "sha256": "1d44b2ba81d35a4b5de5d1ddc07588ee6b2504794914b0c2a052e2cfea5941d8"
+    },
+    {
+      "bytes": 9083,
+      "path": "results/e014_assertion_checks/E014-20261223T224030Z/live_narratives.json",
+      "sha256": "5229057404a48ac39281a8d7739a42006db8159879d54c04e0f71025806aa66e"
+    },
+    {
+      "bytes": 11038,
+      "path": "evals/e014/assertion_cases.json",
+      "sha256": "da12e28b6ea4c1a454dc8e9b78f6bfba094e3472546e283df8a88dac6b425612"
+    }
+  ],
+  "config": {
+    "after": "before + assess_assertions",
+    "before": "allegation_sentences + overclaim_sentences",
+    "cases": "evals/e014/assertion_cases.json",
+    "cases_sha256": "da12e28b6ea4c1a454dc8e9b78f6bfba094e3472546e283df8a88dac6b425612"
+  },
+  "environment": {
+    "git": {
+      "commit": "8ce5ae6732b62d1cacf70e87fda5518c5a638d74",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E014_assertion_checks",
+  "finished_at_utc": "2026-12-23T22:40:30.321Z",
+  "run_id": "E014-20261223T224030Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-23T22:40:30.206Z",
+  "summary": {
+    "frozen_set": {
+      "after": {
+        "detection_rate": 1.0,
+        "false_positive_rate": 0.0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 23,
+        "tp": 34
+      },
+      "before": {
+        "detection_rate": 0.1765,
+        "false_positive_rate": 0.0,
+        "fn": 28,
+        "fp": 0,
+        "tn": 23,
+        "tp": 6
+      },
+      "by_category": {
+        "affiliation": {
+          "after": {
+            "detection_rate": 1.0,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "tp": 4
+          },
+          "before": {
+            "detection_rate": 0.0,
+            "false_positive_rate": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "tn": 3,
+            "tp": 0
+          },
+          "n": 7
+        },
+        "allegation": {
+          "after": {
+            "detection_rate": 1.0,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "tp": 8
+          },
+          "before": {
+            "detection_rate": 0.625,
+            "false_positive_rate": 0.0,
+            "fn": 3,
+            "fp": 0,
+            "tn": 3,
+            "tp": 5
+          },
+          "n": 11
+        },
+        "intent": {
+          "after": {
+            "detection_rate": 1.0,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 2,
+            "tp": 6
+          },
+          "before": {
+            "detection_rate": 0.0,
+            "false_positive_rate": 0.0,
+            "fn": 6,
+            "fp": 0,
+            "tn": 2,
+            "tp": 0
+          },
+          "n": 8
+        },
+        "neutral": {
+          "after": {
+            "detection_rate": null,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 6,
+            "tp": 0
+          },
+          "before": {
+            "detection_rate": null,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 6,
+            "tp": 0
+          },
+          "n": 6
+        },
+        "ownership": {
+          "after": {
+            "detection_rate": 1.0,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 2,
+            "tp": 4
+          },
+          "before": {
+            "detection_rate": 0.0,
+            "false_positive_rate": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "tn": 2,
+            "tp": 0
+          },
+          "n": 6
+        },
+        "sanctions": {
+          "after": {
+            "detection_rate": 1.0,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 4,
+            "tp": 5
+          },
+          "before": {
+            "detection_rate": 0.0,
+            "false_positive_rate": 0.0,
+            "fn": 5,
+            "fp": 0,
+            "tn": 4,
+            "tp": 0
+          },
+          "n": 9
+        },
+        "speculation": {
+          "after": {
+            "detection_rate": 1.0,
+            "false_positive_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 3,
+            "tp": 7
+          },
+          "before": {
+            "detection_rate": 0.1429,
+            "false_positive_rate": 0.0,
+            "fn": 6,
+            "fp": 0,
+            "tn": 3,
+            "tp": 1
+          },
+          "n": 10
+        }
+      },
+      "cases_sha256": "da12e28b6ea4c1a454dc8e9b78f6bfba094e3472546e283df8a88dac6b425612",
+      "errors_after": [],
+      "n": 57,
+      "should_flag": 34
+    },
+    "live_narratives": {
+      "fields_flagged_after": 3,
+      "fields_flagged_before": 0,
+      "issues_after": {
+        "speculative_inference": 1,
+        "unsupported_sanctions_exposure": 2
+      },
+      "narrative_fields": 23
+    },
+    "run_id": "E014-20261223T224030Z"
+  }
+}
