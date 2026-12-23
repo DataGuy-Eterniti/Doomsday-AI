@@ -1,0 +1,8 @@
+{
+  "reason": "On 2026-12-23 commit messages were rewritten to remove tool attribution trailers. Only messages changed; each commit's file tree is byte-identical. Earlier manifests that record an old commit ID map to the new ID below.",
+  "verify": "git rev-parse <new>^{tree} equals the tree listed here",
+  "remap": [
+    {"old": "8be1d9d96806751f8607b299072341c4bbcbe18c", "new": "dcbb56234e11c18e0e678f75757d3818f6b4e6b0", "tree": "1e144eaf3cab9fa8a64a7c8195b13f40d86645d2"},
+    {"old": "09d2548dbe49c9dc7d6e52a99517550b9167b08f", "new": "690c062d3d0616e23edf0dd4bb7457615a008126", "tree": "934bebfeaa701e0a1c3edb53705a6416938ba615"}
+  ]
+}
