@@ -378,8 +378,12 @@ class ClaimVerifier:
                        if r.outcome != VERIFIED] + res.reasons
         return res
 
-    def verify_note(self, note: dict) -> dict:
-        """Verify every claim and the narrative. Return the verification report and the cleaned note."""
+    def verify_note(self, note: dict, narrative_numbers: bool = False) -> dict:
+        """Verify every claim and the narrative. Return the verification report and the cleaned note.
+
+        ``narrative_numbers``: also require every number >= 10 in an LLM-written narrative to match a value
+        in a verified claim (added after a live note converted a block timestamp to the wrong date).
+        """
         self._fresh.clear()
         claims = note.get("claims") or []
         results = [self.verify_claim(c) for c in claims]
@@ -390,8 +394,22 @@ class ClaimVerifier:
         backed_ids = {ref.id for r in results if r.outcome == VERIFIED for ref in r.refs}
         backed_ids |= {str(ref.actual) for r in results if r.outcome == VERIFIED
                        for ref in r.refs if isinstance(ref.actual, str)}
+        backed_numbers: list[float] = []
+        for r in results:
+            if r.outcome == VERIFIED:
+                for ref in r.refs:
+                    for val in (ref.actual, ref.claimed):
+                        backed_numbers += _numeric_values(val)
+                    backed_numbers += [float(i) for i in re.findall(r"\[(\d+)\]", ref.field)]
+                    if ref.type == "block" and str(ref.id).isdigit():
+                        backed_numbers.append(float(ref.id))
         for key in ("headline", "assessment", "uncertainty"):
             text = str(note.get(key, ""))
+            if narrative_numbers:
+                for token, value in _number_tokens(text):
+                    if abs(value) >= 10 and not _number_supported(value, token, backed_numbers):
+                        narrative_flags.append({"field": key, "issue": "number_not_in_verified_claims",
+                                                "text": token})
             # Historical transaction/block evidence cannot establish a present-tense account state.
             # Require an explicitly timestamped claim rather than infer freshness from a fee or block.
             for sentence in re.split(r"(?<=[.!?])\s+", text):
