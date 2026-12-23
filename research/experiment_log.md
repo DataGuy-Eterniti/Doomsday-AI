@@ -323,3 +323,11 @@ on this benchmark. This supports keeping Benford outputs as caveated anomaly ind
 The single-fold Phase 5C run (2018 test) had only 1 labelled positive and is not interpretable.
 
 Evidence: `results/raw/E013_20261223_190527/` (manifest verified locally on 2026-12-23).
+
+## E010-20261223T195247Z: first live LLM attempt (NVIDIA free tier), failed
+
+The user confirmed a free-tier NVIDIA build account. The planner call returned HTTP 403 ("Authorization failed"),
+and the agent fell back to the deterministic planner: 1 attempted LLM call, 0 replies, 11/11 claims verified,
+case pending. Separate 20-token probes of four models also returned 403, so the key cannot run inference
+(it may be expired or out of credits). **No live LLM output has been produced yet.** Evidence:
+`results/raw/e010_live_planner/E010-20261223T195247Z/`, `data/manifests/E010-20261223T195247Z.json`.
