@@ -1,0 +1,28 @@
+{
+  "dataset": "OFAC SDN list (XBT addresses)",
+  "final_url": "https://wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com/Published/bf258769-884c-4571-8eb4-1b17b6b83f0f/2026-12-17/ae957352-ab32-4129-a597-8d1196153457/SDN.XML?[query redacted]",
+  "http_headers": {
+    "Content-Disposition": "attachment; filename=\"sdn.xml\"",
+    "Content-Type": "text/xml",
+    "Date": "Sat, 19 Dec 2026 14:31:52 GMT",
+    "ETag": "\"54dd66699e126c17e522b3a84e4de346\"",
+    "Last-Modified": "Fri, 18 Dec 2026 16:32:28 GMT"
+  },
+  "id_type": "Digital Currency Address - XBT",
+  "licence": "U.S. Government work; public domain in the U.S. (17 U.S.C. 105)",
+  "list": "Specially Designated Nationals and Blocked Persons List (SDN), classic XML",
+  "personal_data": "Names of designated persons and entities as published by OFAC; used only for exact-match screening",
+  "publish_info": {
+    "Publish_Date": "12/18/2026",
+    "Record_Count": "19635",
+    "namespace": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/XML",
+    "root": "sdnList",
+    "sdn_entries_parsed": 19635
+  },
+  "publisher": "U.S. Department of the Treasury, Office of Foreign Assets Control (OFAC)",
+  "raw_bytes": 29717514,
+  "raw_sha256": "85678d080394baa053f1cd85ad69e1a3586d781ea17e371e1cc9ef8de4623873",
+  "retrieved_at_utc": "2026-12-19T14:33:34.296Z",
+  "run_id": "E007-20261219T143145Z",
+  "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML"
+}
