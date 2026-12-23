@@ -138,3 +138,36 @@ def init_tracing(settings, project_name: str | None = None) -> Tracer:
         tracer._status = {"future_agi": "failed", "reason": f"{type(exc).__name__}: {str(exc)[:200]}",
                           "export_verified": False}
     return tracer
+
+
+def verify_tracing(settings, project_name: str | None = None, init=None) -> dict:
+    """One-shot tracing check for when FI keys arrive. Emits a tiny span tree and flushes it.
+
+    Returns a report. ``export_verified`` stays False: the only proof that export works is seeing the spans
+    (session id below) in the Future AGI UI, which a human must confirm.
+    """
+    init = init or init_tracing
+    report: dict = {"checked_at_utc": utc_now_iso(), "fi_credentials_present": settings.fi_credentials_present,
+                    "tracing_enabled": settings.fi_tracing_enabled, "export_verified": False}
+    if not settings.fi_tracing_enabled:
+        return report | {"result": "disabled", "detail": "FI_TRACING=false"}
+    if not settings.fi_credentials_present:
+        return report | {"result": "no_keys", "detail": "FI_API_KEY and FI_SECRET_KEY are not both set; "
+                                                         "tracing is a no-op (local spans only)"}
+    tracer = init(settings, project_name)
+    st = tracer.status()
+    report["status"] = st
+    if st.get("future_agi") != "configured":
+        return report | {"result": "register_failed", "detail": st.get("reason")}
+    with tracer.span("verify_tracing.agent", kind="AGENT", input={"check": "doomsdayai verify-tracing"}):
+        with tracer.span("verify_tracing.tool", kind="TOOL", attrs={"tool.name": "noop"}) as sp:
+            sp.set_output({"ok": True})
+        with tracer.span("verify_tracing.guardrail", kind="GUARDRAIL") as sp:
+            sp.set_output({"passed": True})
+    flushed = tracer.flush()
+    return report | {"result": "flushed" if flushed else "flush_failed", "flush_result": flushed,
+                     "session_id": tracer.session_id, "project": st.get("project"),
+                     "spans_sent": [s["name"] for s in tracer.export()],
+                     "next_step": (f"Open the Future AGI UI, project '{st.get('project')}', and look for session.id "
+                                   f"{tracer.session_id} with 3 spans. Only after seeing them, record "
+                                   "'tracing export verified' with the session id in research/experiment_log.md.")}
