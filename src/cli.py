@@ -20,16 +20,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from src.agents.evidence import EvidenceStore
-from src.agents.investigator import Investigator, render_text
-from src.agents.tools import ToolRegistry
+from src.agents.investigator import render_text
 from src.compliance.cases import CaseError, CaseStore
 from src.connectors.bitcoin import EsploraClient, EsploraConfig
+from src.detection.screening import SCREENING_HIT, sanctions_screening
 from src.detection.signals import ALERT, compute_signals
-from src.llm import get_provider, load_settings
 from src.monitoring.monitor import BlockMonitor, MonitorConfig
+from src.pipeline import CASE_STATUSES, investigate_and_open, load_sanctions, make_investigator
 from src.monitoring.sources import LiveEsploraSource
-from src.observability.tracing import init_tracing
+from src.observability.tracing import init_tracing, verify_tracing
 from src.provenance import REPO_ROOT, build_manifest, make_run_id, utc_now_iso, write_json
 from src.state import StateDB
 
@@ -48,19 +47,6 @@ def _monitor(db: StateDB, raw_dir: Path | None, backfill: int, budget: int, clie
     return BlockMonitor(db, source_factory, MonitorConfig(backfill_blocks=backfill, save_raw_dir=raw_dir))
 
 
-def _investigator(db: StateDB, evidence_budget: int, clients: list):
-    settings = load_settings()
-    provider = get_provider(settings)  # None = offline deterministic planner; raises if paid inference is requested
-
-    def client_factory():
-        c = EsploraClient(EsploraConfig(max_requests=evidence_budget, min_interval_s=0.5))
-        clients.append(c)
-        return c
-    store = EvidenceStore(db, client_factory=client_factory)
-    inv = Investigator(lambda mem, tr: ToolRegistry(db, store, mem, tr), provider=provider)
-    return settings, inv
-
-
 # ------------------------------------------------------------------ end-to-end
 def run_e2e(a: argparse.Namespace) -> int:
     run_id = make_run_id("E004")
@@ -71,7 +57,8 @@ def run_e2e(a: argparse.Namespace) -> int:
     db = StateDB(db_path)
     mon_clients: list = []
     ev_clients: list = []
-    settings, inv = _investigator(db, a.evidence_budget, ev_clients)
+    sanctions = load_sanctions()
+    settings, inv = make_investigator(db, a.evidence_budget, ev_clients, sanctions)
     tracer = init_tracing(settings)
     files: list[Path] = []
 
@@ -90,10 +77,14 @@ def run_e2e(a: argparse.Namespace) -> int:
             heights = poll.ingested or ([db.max_height()] if db.max_height() is not None else [])
             for h in heights:
                 signals += [s.to_dict() for s in compute_signals(db, h)]
-            sp.set_output({"n": len(signals), "alerts": sum(s["status"] == ALERT for s in signals)})
+                scr = sanctions_screening(db, h, sanctions).to_dict()
+                db.save_signal(scr, utc_now_iso())
+                signals.append(scr)
+            sp.set_output({"n": len(signals), "alerts": sum(s["status"] == ALERT for s in signals),
+                           "screening_hits": sum(s["status"] == SCREENING_HIT for s in signals)})
         for s in signals:
             print(f"[signal] {s['height']} {s['name']:<24} {s['status']:<22} score={s['score']}")
-        alerts = [s for s in signals if s["status"] == ALERT]
+        alerts = [s for s in signals if s["status"] in CASE_STATUSES]
         targets, demo = alerts, False
         if not alerts and a.demo_if_no_alert:
             scored = [s for s in signals if s["score"] is not None and s["name"] != "benford_theoretical"]
@@ -102,27 +93,10 @@ def run_e2e(a: argparse.Namespace) -> int:
         # 3-5. agent investigation -> verification -> pending case for analyst approval
         store, case_rows = CaseStore(db), []
         for s in targets[: a.max_cases]:
-            res = inv.investigate(s, tracer)
-            note = res.final_note
-            if demo:
-                note["demonstration"] = ("No ALERT was raised in this run. This case was opened on the highest "
-                                         "scoring non-alert signal only to demonstrate the workflow.")
-            case = store.create(res.case_id, s["signal_id"], s["block_hash"], note, res.verification,
-                                res.memory, res.planner)
-            text = render_text(note, res.verification)
-            if demo:
-                text = "DEMONSTRATION CASE (no ALERT in this run)\n" + text
-            files.append(write_json(out_dir / f"{res.case_id}.json", res.to_dict()))
-            p = out_dir / f"{res.case_id}.txt"
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(text + "\n", encoding="utf-8", newline="\n")
-            files.append(p)
-            case_rows.append({"case_id": case["case_id"], "status": case["status"], "planner": res.planner,
-                              "signal_id": s["signal_id"], "demonstration": demo, "llm_calls": res.llm_calls,
-                              "claims_total": res.verification["claims_total"],
-                              "claims_verified": res.verification["claims_verified"],
-                              "passed": res.verification["passed"]})
-            print(text)
+            row, fs = investigate_and_open(db, inv, s, tracer, out_dir, demo=demo)
+            files += fs
+            case_rows.append(row)
+            print(fs[-1].read_text(encoding="utf-8"))
 
     flushed = tracer.flush()
     summary = {
@@ -133,7 +107,8 @@ def run_e2e(a: argparse.Namespace) -> int:
         "signals": [{k: s[k] for k in ("signal_id", "height", "name", "status", "score", "threshold", "sample_size")}
                     for s in signals],
         "alerts": len(alerts), "cases": case_rows,
-        "outcome": ("cases opened on ALERT signals" if alerts else
+        "sanctions_list": None if sanctions is None else sanctions.source.get("run_id"),
+        "outcome": ("cases opened on ALERT / SCREENING_HIT signals" if alerts else
                     "no ALERT signals in this run; demonstration case opened" if demo else
                     "no ALERT signals in this run; no case opened"),
         "requests": {"monitor": sum(c.requests_made for c in mon_clients),
@@ -187,13 +162,11 @@ def cmd_investigate(a) -> int:
     if sig is None:
         print(f"signal {a.signal_id} not found; run `signals` first")
         return 1
-    settings, inv = _investigator(db, a.evidence_budget, [])
+    settings, inv = make_investigator(db, a.evidence_budget, [], load_sanctions())
     tracer = init_tracing(settings)
-    res = inv.investigate(sig, tracer)
-    CaseStore(db).create(res.case_id, sig["signal_id"], sig["block_hash"], res.final_note, res.verification,
-                         res.memory, res.planner)
+    row, files = investigate_and_open(db, inv, sig, tracer, REPO_ROOT / "results" / "raw" / "cli_investigations")
     tracer.flush()
-    print(render_text(res.final_note, res.verification))
+    print(files[-1].read_text(encoding="utf-8"))
     return 0
 
 
@@ -219,6 +192,29 @@ def cmd_cases(a) -> int:
     except CaseError as exc:
         print(f"refused: {exc}", file=sys.stderr)
         return 2
+    return 0
+
+
+def cmd_verify_tracing(a) -> int:
+    from src.llm import load_settings
+
+    report = verify_tracing(load_settings(), a.project)
+    out = REPO_ROOT / "results" / "raw" / "tracing_checks" / f"{report['checked_at_utc'].replace(':', '')}.json"
+    write_json(out, report)  # contains no secrets: key presence only
+    _print(report)
+    print(f"saved: {out.relative_to(REPO_ROOT).as_posix()}")
+    return {"flushed": 0, "no_keys": 2, "disabled": 2}.get(report["result"], 1)
+
+
+def cmd_ui(a) -> int:
+    import uvicorn
+
+    from src.ui.app import create_app
+
+    if a.host not in {"127.0.0.1", "localhost", "::1"}:
+        raise ValueError("UI binding is restricted to loopback; remote deployment requires a reviewed TLS setup")
+    print(f"DOOMSDAYAI analyst UI on http://{a.host}:{a.port} ({'local read-only demo' if a.demo else 'authenticated analyst access'})")
+    uvicorn.run(create_app(a.db, demo_mode=a.demo), host=a.host, port=a.port, log_level="warning", proxy_headers=False)
     return 0
 
 
@@ -262,6 +258,17 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--analyst")
     c.add_argument("--reason")
     c.set_defaults(fn=cmd_cases)
+
+    t = sub.add_parser("verify-tracing", help="one-shot Future AGI tracing check (needs FI keys)")
+    t.add_argument("--project", default=None)
+    t.set_defaults(fn=cmd_verify_tracing)
+
+    u = sub.add_parser("ui", help="analyst case queue and review UI (local)")
+    u.add_argument("--db", action="append", required=True, help="state DB; repeat to show several")
+    u.add_argument("--host", default="127.0.0.1")
+    u.add_argument("--port", type=int, default=8000)
+    u.add_argument("--demo", action="store_true", help="password-free loopback read-only demonstration")
+    u.set_defaults(fn=cmd_ui)
 
     a = ap.parse_args(argv)
     return a.fn(a)
