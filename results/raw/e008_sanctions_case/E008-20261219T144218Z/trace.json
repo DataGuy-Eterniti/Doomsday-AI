@@ -1,0 +1,109 @@
+[
+  {
+    "attrs": {
+      "tool.name": "get_signals"
+    },
+    "duration_ms": 2.12,
+    "input": "{\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"}",
+    "kind": "TOOL",
+    "name": "tool.get_signals",
+    "output": "{\"error\": null, \"evidence_id\": \"E1\", \"ok\": true}",
+    "parent_id": "5f29de4f15cc46e5",
+    "span_id": "350176d00bb74af8",
+    "start_utc": "2026-12-19T14:42:28.064Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "fetch_block"
+    },
+    "duration_ms": 2074.69,
+    "input": "{\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"}",
+    "kind": "TOOL",
+    "name": "tool.fetch_block",
+    "output": "{\"error\": null, \"evidence_id\": \"E2\", \"ok\": true}",
+    "parent_id": "5f29de4f15cc46e5",
+    "span_id": "e025b2ee659b4452",
+    "start_utc": "2026-12-19T14:42:28.066Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "fetch_tx"
+    },
+    "duration_ms": 663.49,
+    "input": "{\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"}",
+    "kind": "TOOL",
+    "name": "tool.fetch_tx",
+    "output": "{\"error\": null, \"evidence_id\": \"E3\", \"ok\": true}",
+    "parent_id": "5f29de4f15cc46e5",
+    "span_id": "5c29f6a38ef54d5a",
+    "start_utc": "2026-12-19T14:42:30.142Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "fetch_tx"
+    },
+    "duration_ms": 462.24,
+    "input": "{\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"}",
+    "kind": "TOOL",
+    "name": "tool.fetch_tx",
+    "output": "{\"error\": null, \"evidence_id\": \"E4\", \"ok\": true}",
+    "parent_id": "5f29de4f15cc46e5",
+    "span_id": "c0bc9167d94e477e",
+    "start_utc": "2026-12-19T14:42:30.804Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "tool.name": "fetch_address_history"
+    },
+    "duration_ms": 1014.24,
+    "input": "{\"address\": \"123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX\"}",
+    "kind": "TOOL",
+    "name": "tool.fetch_address_history",
+    "output": "{\"error\": null, \"evidence_id\": \"E5\", \"ok\": true}",
+    "parent_id": "5f29de4f15cc46e5",
+    "span_id": "1e76604dbf854eda",
+    "start_utc": "2026-12-19T14:42:31.268Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 0.17,
+    "input": null,
+    "kind": "CHAIN",
+    "name": "agent.write_note",
+    "parent_id": "5f29de4f15cc46e5",
+    "span_id": "001090dd288c4dea",
+    "start_utc": "2026-12-19T14:42:32.282Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {},
+    "duration_ms": 4529.36,
+    "input": "{\"claims\": 11}",
+    "kind": "GUARDRAIL",
+    "name": "verify.note",
+    "output": "{\"claims_total\": 11, \"claims_verified\": 11, \"passed\": true}",
+    "parent_id": "5f29de4f15cc46e5",
+    "span_id": "2d9a4c20be8c44dd",
+    "start_utc": "2026-12-19T14:42:32.282Z",
+    "status": "ok"
+  },
+  {
+    "attrs": {
+      "case.id": "CASE-617123-sanctions_screening-5ed4bd"
+    },
+    "duration_ms": 8749.36,
+    "input": "{\"case_id\": \"CASE-617123-sanctions_screening-5ed4bd\", \"signal_id\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening\"}",
+    "kind": "AGENT",
+    "name": "agent.investigate",
+    "output": "{\"claims_verified\": 11, \"passed\": true}",
+    "parent_id": null,
+    "span_id": "5f29de4f15cc46e5",
+    "start_utc": "2026-12-19T14:42:28.064Z",
+    "status": "ok"
+  }
+]

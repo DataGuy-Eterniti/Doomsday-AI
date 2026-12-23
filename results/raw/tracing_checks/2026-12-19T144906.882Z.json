@@ -1,0 +1,8 @@
+{
+  "checked_at_utc": "2026-12-19T14:49:06.882Z",
+  "detail": "FI_API_KEY and FI_SECRET_KEY are not both set; tracing is a no-op (local spans only)",
+  "export_verified": false,
+  "fi_credentials_present": false,
+  "result": "no_keys",
+  "tracing_enabled": true
+}

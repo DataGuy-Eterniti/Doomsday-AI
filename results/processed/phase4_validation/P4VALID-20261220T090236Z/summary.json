@@ -1,0 +1,53 @@
+{
+  "blockers": [
+    "Genuine live LLM investigation",
+    "Hosted Future AGI trace receipt",
+    "Independent human-reviewed evaluation"
+  ],
+  "e006": {
+    "after_correct": 10,
+    "after_verifier_ms": 6.849099999726604,
+    "before_correct": 9,
+    "before_verifier_ms": 5.273300000681047,
+    "final_correct": 10,
+    "final_verifier_ms": 9.212700000261975,
+    "independent": false,
+    "n": 10,
+    "replay_lookups_each": 6
+  },
+  "e012": {
+    "case_id": "CASE-617123-sanctions_screening-577a66",
+    "case_status": "pending",
+    "claims_total": 11,
+    "claims_verified": 11,
+    "execution_seconds": 9.933177499999601,
+    "futureagi_local_status": "completed",
+    "hosted_trace_receipt": false,
+    "human_decisions_made": 0,
+    "limitation": "Deterministic historical replay, not the required genuine live LLM execution.",
+    "llm_calls": 0,
+    "local_spans": 9,
+    "mode": "historical_replay",
+    "network_connection_attempts": 0,
+    "numerical_checks": 21,
+    "personal_cost_usd": 0,
+    "planner": "deterministic-template (no LLM)",
+    "reference_checks": 37,
+    "run_id": "E012-20261220T085715Z",
+    "source_database_unchanged": true,
+    "verification_passed": true
+  },
+  "personal_cost_usd": 0,
+  "phase4_accepted": false,
+  "run_id": "P4VALID-20261220T090236Z",
+  "tests": {
+    "errors": "0",
+    "failures": "0",
+    "hostname": "DESKTOP",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "361",
+    "time": "29.792",
+    "timestamp": "2026-12-20T10:00:33.585145+01:00"
+  }
+}

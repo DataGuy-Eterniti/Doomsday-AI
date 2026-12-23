@@ -1,0 +1,22 @@
+{
+  "E013_results.json": {
+    "sha256": "25acd818cc930449db1b9ab1fa4888c4ae1befdc099e24b61af5c86dc701f423",
+    "bytes": 19241
+  },
+  "E013_temporal_evaluation.pdf": {
+    "sha256": "af378de0198c551afb5b7d2990ee3f67da13af071f530976556005559d8e421c",
+    "bytes": 19908
+  },
+  "E013_temporal_evaluation.png": {
+    "sha256": "67dd673abf54013704c469878bc3d81ab42a80bf940a622c323a4be930114f2b",
+    "bytes": 224690
+  },
+  "E013_temporal_evaluation.svg": {
+    "sha256": "db5de0a2102453287ec42e2825e408364275a7b024ca10fbcb5b38c1d4149034",
+    "bytes": 70933
+  },
+  "temporal_summary.csv": {
+    "sha256": "9030f8307a40c320c391673c678019b9ef62ea4d9c5ea1cbc72825b4aec805c0",
+    "bytes": 870
+  }
+}

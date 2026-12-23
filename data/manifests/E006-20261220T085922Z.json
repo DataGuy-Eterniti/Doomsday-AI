@@ -1,0 +1,47 @@
+{
+  "artefacts": [
+    {
+      "bytes": 21960,
+      "path": "results/raw/e006_phase4/E006-20261220T085922Z/predictions.json",
+      "sha256": "4aea5b840cc28424d320f8e6e0e1001d2f4af411dce31b4e23e3a7a2f2395889"
+    },
+    {
+      "bytes": 2516,
+      "path": "results/raw/e006_phase4/E006-20261220T085922Z/summary.json",
+      "sha256": "d9ca4c9e2b31f14261fd4193cdfab584ece9c8ac4f47f03f7cbb75fbc173b346"
+    }
+  ],
+  "config": {
+    "freeze": {
+      "bytes": 1030,
+      "path": "evals/e006/freeze.json",
+      "sha256": "bf46c799c8be31fcad2e27b7a6dec522243c7ecd75d0db2f448f663507b23459"
+    },
+    "label": "phase4-final"
+  },
+  "environment": {
+    "git": {
+      "commit": "09d2548dbe49c9dc7d6e52a99517550b9167b08f",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E006_phase4_provisional",
+  "finished_at_utc": "2026-12-20T08:59:32.662Z",
+  "run_id": "E006-20261220T085922Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-20T08:59:22.452Z"
+}

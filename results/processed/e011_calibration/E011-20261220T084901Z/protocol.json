@@ -1,0 +1,55 @@
+{
+  "analyst_minutes_per_day_assumption": 360,
+  "blocks_per_day_assumption": 144,
+  "digit_ratio_strict": 2.0,
+  "minutes_per_case_assumption": 15,
+  "scope": "exploratory: E009 aggregate and alert descriptions previously seen; not untouched validation",
+  "split_height": 980790,
+  "variants": {
+    "default": {
+      "bootstrap_alpha": 0.001,
+      "bootstrap_reps": 400,
+      "dust_max_sats": 1000,
+      "max_evidence_items": 10,
+      "min_cohort_n": 300,
+      "min_reference_blocks": 5,
+      "outlier_alpha": 0.0001,
+      "outlier_min_count": 3,
+      "outlier_z": 4.0,
+      "repeat_min_count": 25,
+      "repeat_z": 3.5,
+      "seed": 20261219,
+      "window": 8
+    },
+    "longer_reference": {
+      "bootstrap_alpha": 0.001,
+      "bootstrap_reps": 400,
+      "dust_max_sats": 1000,
+      "max_evidence_items": 10,
+      "min_cohort_n": 300,
+      "min_reference_blocks": 8,
+      "outlier_alpha": 0.0001,
+      "outlier_min_count": 3,
+      "outlier_z": 4.0,
+      "repeat_min_count": 25,
+      "repeat_z": 3.5,
+      "seed": 20261219,
+      "window": 16
+    },
+    "stricter": {
+      "bootstrap_alpha": 0.001,
+      "bootstrap_reps": 400,
+      "dust_max_sats": 1000,
+      "max_evidence_items": 10,
+      "min_cohort_n": 300,
+      "min_reference_blocks": 5,
+      "outlier_alpha": 1e-06,
+      "outlier_min_count": 3,
+      "outlier_z": 4.0,
+      "repeat_min_count": 25,
+      "repeat_z": 5.0,
+      "seed": 20261219,
+      "window": 8
+    }
+  }
+}

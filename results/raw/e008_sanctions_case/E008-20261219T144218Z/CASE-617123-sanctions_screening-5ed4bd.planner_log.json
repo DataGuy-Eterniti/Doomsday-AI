@@ -1,0 +1,101 @@
+{
+  "case_id": "CASE-617123-sanctions_screening-5ed4bd",
+  "llm_calls": 0,
+  "plan": [
+    "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+    "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM)",
+  "planner_log": [
+    {
+      "at": "2026-12-19T14:42:28.064Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 1,
+      "steps": [
+        "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+        "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-19T14:42:32.282Z",
+      "claims": 11,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 2
+    },
+    {
+      "at": "2026-12-19T14:42:36.811Z",
+      "claims_total": 11,
+      "claims_verified": 11,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 3
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-19T14:42:28.064Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-19T14:42:28.066Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-19T14:42:30.142Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-19T14:42:30.804Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+      },
+      "at": "2026-12-19T14:42:31.268Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "deterministic follow-up: first output address of a fetched transaction",
+      "tool": "fetch_address_history"
+    }
+  ]
+}

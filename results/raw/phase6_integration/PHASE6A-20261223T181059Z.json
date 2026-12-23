@@ -1,0 +1,61 @@
+{
+  "mode": "historical_replay",
+  "hosted_inference_calls": 0,
+  "hosted_tracing": false,
+  "databases": [
+    {
+      "name": "triage",
+      "source": "data\\state\\triage-20261222T161124274Z.sqlite",
+      "working_copy": "data\\state\\phase6_20261223T181059Z\\triage.sqlite",
+      "recorded_blocks": 30,
+      "integrity": "ok",
+      "cases": [
+        {
+          "case_id": "CASE-980804-empirical_digit_profile-a633d9",
+          "status": "pending",
+          "planner": "deterministic-template (no LLM)",
+          "claims_total": 1,
+          "claims_verified": 1,
+          "verification_passed": true,
+          "future_agi_status": "completed"
+        },
+        {
+          "case_id": "CASE-980795-empirical_digit_profile-573077",
+          "status": "pending",
+          "planner": "deterministic-template (no LLM)",
+          "claims_total": 1,
+          "claims_verified": 1,
+          "verification_passed": true,
+          "future_agi_status": "completed"
+        },
+        {
+          "case_id": "CASE-980793-amount_outliers-54d7d6",
+          "status": "pending",
+          "planner": "deterministic-template (no LLM)",
+          "claims_total": 2,
+          "claims_verified": 2,
+          "verification_passed": true,
+          "future_agi_status": "completed"
+        }
+      ]
+    },
+    {
+      "name": "sanctions",
+      "source": "data\\state\\E008-20261219T144218Z.sqlite",
+      "working_copy": "data\\state\\phase6_20261223T181059Z\\sanctions.sqlite",
+      "recorded_blocks": 1,
+      "integrity": "ok",
+      "cases": [
+        {
+          "case_id": "CASE-617123-sanctions_screening-5ed4bd",
+          "status": "pending",
+          "planner": "deterministic-template (no LLM)",
+          "claims_total": 11,
+          "claims_verified": 11,
+          "verification_passed": true,
+          "future_agi_status": "not_recorded"
+        }
+      ]
+    }
+  ]
+}

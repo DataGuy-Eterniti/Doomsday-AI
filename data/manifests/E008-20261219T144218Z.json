@@ -1,0 +1,127 @@
+{
+  "artefacts": [
+    {
+      "bytes": 63038,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/CASE-617123-sanctions_screening-5ed4bd.json",
+      "sha256": "ebec7006eb5c1d10fff55ad7a2b74c6393e1835ffd3e82f47a7595ec13694de9"
+    },
+    {
+      "bytes": 3325,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/CASE-617123-sanctions_screening-5ed4bd.planner_log.json",
+      "sha256": "2ee70069233ee2cb9b547821cc3b8554cb06b03c71a0f77a8111edd6649e76d7"
+    },
+    {
+      "bytes": 4952,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/CASE-617123-sanctions_screening-5ed4bd.txt",
+      "sha256": "21b46b62420d416e1022a2bd987a796261e0389692ec62f0a0e899e7af8e997b"
+    },
+    {
+      "bytes": 2451,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/summary.json",
+      "sha256": "3272593befe7dd0f8ebf1d51fcb31036343f4caf3db132262d58e1bc97ca1dc2"
+    },
+    {
+      "bytes": 4694,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/signal.json",
+      "sha256": "3944b4967c2ec4b3a1848de96a3c99b051dc866d6216919fa3eade581ca6898c"
+    },
+    {
+      "bytes": 3391,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/trace.json",
+      "sha256": "1f856e01082a70775fef3b90dff55364ee2b6e5bf23af214e98be6196eede2bb"
+    },
+    {
+      "bytes": 396,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/audit_log.json",
+      "sha256": "7053026661f4700bdc00492f9622b7cdc0d7b7d130405c9b133ac308abf9f0b0"
+    },
+    {
+      "bytes": 5585,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/request_log.json",
+      "sha256": "39b43c4301066e5ce1035e343ffbe1a5167c1fb8fa4ba6602b70d70d4dbf79f4"
+    },
+    {
+      "bytes": 965862,
+      "path": "data/raw/e008/E008-20261219T144218Z/block_617123_00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be.raw.gz",
+      "sha256": "1d7dfff747ba2b60cb1f3fa87de1429842c19121203747f27e378d91e9a3a68b"
+    }
+  ],
+  "config": {
+    "address_override": null,
+    "evidence_budget": 20,
+    "max_candidates": 12,
+    "max_history": 500,
+    "sanctions_extract_sha256": "8a44cf957da26203db3cf031d900197baac8f4742672abd001ec447ac24bf452"
+  },
+  "environment": {
+    "git": {
+      "commit": "09d2548dbe49c9dc7d6e52a99517550b9167b08f",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E008_sanctions_case",
+  "finished_at_utc": "2026-12-19T14:42:36.891Z",
+  "run_id": "E008-20261219T144218Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-19T14:42:18.401Z",
+  "summary": {
+    "cases": [
+      {
+        "case_id": "CASE-617123-sanctions_screening-5ed4bd",
+        "claims_total": 11,
+        "claims_verified": 11,
+        "demonstration": false,
+        "llm_calls": 0,
+        "passed": true,
+        "planner": "deterministic-template (no LLM)",
+        "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+        "signal_status": "SCREENING_HIT",
+        "status": "pending",
+        "tool_calls": 5
+      }
+    ],
+    "requests": {
+      "agent_evidence": 10,
+      "selection_and_block": 5
+    },
+    "selection": {
+      "chosen": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX",
+      "looked_up": [
+        {
+          "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX",
+          "funded_txo_count": 1,
+          "tx_count": 2
+        }
+      ],
+      "override": null,
+      "rule": "first sorted listed address with 1..500 txs and >=1 funded output"
+    },
+    "signal": {
+      "explanation": "5 screening hit(s) (input, output) against OFAC SDN list published 12/18/2026; 5158 output addresses and inputs of 25/2693 transactions screened. Hit for analyst review only.",
+      "sample_size": 5248,
+      "score": 5.0,
+      "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+      "status": "SCREENING_HIT"
+    },
+    "transaction": {
+      "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be",
+      "block_height": 617123,
+      "tx_index_in_block": 1220,
+      "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+    }
+  }
+}

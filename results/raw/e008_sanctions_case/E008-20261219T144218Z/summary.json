@@ -1,0 +1,74 @@
+{
+  "block": {
+    "raw_bytes": 1168099,
+    "raw_sha256": "b01b5c94be56954fd5fa4c9668f3b7acae3ca2fef5ad4389cb4502263aab714c",
+    "verified": true
+  },
+  "cases": [
+    {
+      "case_id": "CASE-617123-sanctions_screening-5ed4bd",
+      "claims_total": 11,
+      "claims_verified": 11,
+      "demonstration": false,
+      "llm_calls": 0,
+      "passed": true,
+      "planner": "deterministic-template (no LLM)",
+      "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+      "signal_status": "SCREENING_HIT",
+      "status": "pending",
+      "tool_calls": 5
+    }
+  ],
+  "db_path": "data/state/E008-20261219T144218Z.sqlite",
+  "requests": {
+    "agent_evidence": 10,
+    "selection_and_block": 5
+  },
+  "run_id": "E008-20261219T144218Z",
+  "sanctions_extract": "results/processed/e007_ofac_sanctions/E007-20261219T143145Z/xbt_addresses.json",
+  "sanctions_list": {
+    "publish_date": "12/18/2026",
+    "raw_sha256": "85678d080394baa053f1cd85ad69e1a3586d781ea17e371e1cc9ef8de4623873",
+    "retrieved_at_utc": "2026-12-19T14:33:34.296Z",
+    "run_id": "E007-20261219T143145Z"
+  },
+  "selection": {
+    "chosen": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX",
+    "looked_up": [
+      {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX",
+        "funded_txo_count": 1,
+        "tx_count": 2
+      }
+    ],
+    "override": null,
+    "rule": "first sorted listed address with 1..500 txs and >=1 funded output"
+  },
+  "settings": {
+    "allow_paid_inference": false,
+    "fi_credentials_present": false,
+    "keys_present": [],
+    "llm_max_calls": 40,
+    "llm_model": null,
+    "llm_provider": "offline"
+  },
+  "signal": {
+    "explanation": "5 screening hit(s) (input, output) against OFAC SDN list published 12/18/2026; 5158 output addresses and inputs of 25/2693 transactions screened. Hit for analyst review only.",
+    "sample_size": 5248,
+    "score": 5.0,
+    "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+    "status": "SCREENING_HIT"
+  },
+  "tracing": {
+    "export_verified": false,
+    "flush_result": null,
+    "future_agi": "disabled",
+    "reason": "FI_API_KEY/FI_SECRET_KEY not set"
+  },
+  "transaction": {
+    "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be",
+    "block_height": 617123,
+    "tx_index_in_block": 1220,
+    "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+  }
+}

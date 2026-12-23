@@ -1,0 +1,661 @@
+﻿{
+  "mode": "historical_replay",
+  "max_cases": 3,
+  "cases_opened": 3,
+  "cases": [
+    {
+      "case_id": "CASE-980804-empirical_digit_profile-a633d9",
+      "signal_id": "000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79:empirical_digit_profile",
+      "status": "pending",
+      "signal_status": "ALERT",
+      "claims_verified": 1,
+      "claims_total": 1,
+      "verification_passed": true,
+      "evaluations": {
+        "engine": "Future AGI local",
+        "status": "completed",
+        "hosted_trace_receipt": false,
+        "reference_value_checks": [
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "status",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "height",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "sample_size",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "score",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "threshold",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          }
+        ],
+        "numerical_value_checks": [
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "height",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "sample_size",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "score",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "threshold",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          }
+        ],
+        "abstention_consistency": 1.0,
+        "unsupported_claims": 0,
+        "narrative_flags": [],
+        "limitations": "Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth."
+      },
+      "trace": [
+        {
+          "span_id": "52d615ca9de54c0b",
+          "parent_id": "4d645394bce24d5b",
+          "name": "tool.get_signals",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:11:29.420Z",
+          "input": "{\"block_hash\": \"000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79\"}",
+          "attrs": {
+            "tool.name": "get_signals"
+          },
+          "status": "ok",
+          "output": "{\"error\": null, \"evidence_id\": \"E1\", \"ok\": true}",
+          "duration_ms": 0.71
+        },
+        {
+          "span_id": "13aba440dcfc4f89",
+          "parent_id": "4d645394bce24d5b",
+          "name": "tool.fetch_block",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:11:29.424Z",
+          "input": "{\"block\": \"000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79\"}",
+          "attrs": {
+            "tool.name": "fetch_block"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.06
+        },
+        {
+          "span_id": "a85f9b6757374c6b",
+          "parent_id": "4d645394bce24d5b",
+          "name": "tool.fetch_tx",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:11:29.424Z",
+          "input": "{\"txid\": \"00e90b37c5cc76ab1d0a49a89ff250960dcacc6967084cda757543212278e6a5\"}",
+          "attrs": {
+            "tool.name": "fetch_tx"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.04
+        },
+        {
+          "span_id": "01210eb264024dfe",
+          "parent_id": "4d645394bce24d5b",
+          "name": "tool.fetch_tx",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:11:29.424Z",
+          "input": "{\"txid\": \"28f6697080166e886d3eb6d7c9d324a5dec53f89bca4c956e22ae130a4790ba7\"}",
+          "attrs": {
+            "tool.name": "fetch_tx"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.03
+        },
+        {
+          "span_id": "9d822d5a770d4cd1",
+          "parent_id": "4d645394bce24d5b",
+          "name": "agent.write_note",
+          "kind": "CHAIN",
+          "start_utc": "2026-12-22T16:11:29.424Z",
+          "input": null,
+          "attrs": {},
+          "status": "ok",
+          "duration_ms": 0.03
+        },
+        {
+          "span_id": "d8e26251eff74b82",
+          "parent_id": "4d645394bce24d5b",
+          "name": "verify.note",
+          "kind": "GUARDRAIL",
+          "start_utc": "2026-12-22T16:11:29.424Z",
+          "input": "{\"claims\": 1}",
+          "attrs": {},
+          "status": "ok",
+          "output": "{\"claims_total\": 1, \"claims_verified\": 1, \"passed\": true}",
+          "duration_ms": 2.9
+        },
+        {
+          "span_id": "a1b8bf31247f439e",
+          "parent_id": "4d645394bce24d5b",
+          "name": "evaluate.investigation",
+          "kind": "EVALUATOR",
+          "start_utc": "2026-12-22T16:11:29.437Z",
+          "input": null,
+          "attrs": {},
+          "status": "ok",
+          "output": "{\"abstention_consistency\": 1.0, \"engine\": \"Future AGI local\", \"hosted_trace_receipt\": false, \"limitations\": \"Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth.\", \"narrative_flags\": [], \"numerical_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}], \"reference_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"status\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}], \"status\": \"completed\", \"unsupported_claims\": 0}",
+          "duration_ms": 31508.16
+        },
+        {
+          "span_id": "4d645394bce24d5b",
+          "parent_id": null,
+          "name": "agent.investigate",
+          "kind": "AGENT",
+          "start_utc": "2026-12-22T16:11:29.420Z",
+          "input": "{\"case_id\": \"CASE-980804-empirical_digit_profile-a633d9\", \"signal_id\": \"000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79:empirical_digit_profile\"}",
+          "attrs": {
+            "case.id": "CASE-980804-empirical_digit_profile-a633d9"
+          },
+          "status": "ok",
+          "output": "{\"claims_verified\": 1, \"passed\": true}",
+          "duration_ms": 31523.1
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-980795-empirical_digit_profile-573077",
+      "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile",
+      "status": "pending",
+      "signal_status": "ALERT",
+      "claims_verified": 1,
+      "claims_total": 1,
+      "verification_passed": true,
+      "evaluations": {
+        "engine": "Future AGI local",
+        "status": "completed",
+        "hosted_trace_receipt": false,
+        "reference_value_checks": [
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "status",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "height",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "sample_size",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "score",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "threshold",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          }
+        ],
+        "numerical_value_checks": [
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "height",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "sample_size",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "score",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "threshold",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          }
+        ],
+        "abstention_consistency": 1.0,
+        "unsupported_claims": 0,
+        "narrative_flags": [],
+        "limitations": "Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth."
+      },
+      "trace": [
+        {
+          "span_id": "c2e5341ffec94498",
+          "parent_id": "fb486e8a89a34bf6",
+          "name": "tool.get_signals",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": "{\"block_hash\": \"00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40\"}",
+          "attrs": {
+            "tool.name": "get_signals"
+          },
+          "status": "ok",
+          "output": "{\"error\": null, \"evidence_id\": \"E1\", \"ok\": true}",
+          "duration_ms": 1.1
+        },
+        {
+          "span_id": "b30e21314a914c0d",
+          "parent_id": "fb486e8a89a34bf6",
+          "name": "tool.fetch_block",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": "{\"block\": \"00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40\"}",
+          "attrs": {
+            "tool.name": "fetch_block"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.06
+        },
+        {
+          "span_id": "a203871f72cb45f3",
+          "parent_id": "fb486e8a89a34bf6",
+          "name": "tool.fetch_tx",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": "{\"txid\": \"844923504729efb56af40479917a466be0451f1d6d6be22e1bc7568e9d598b6b\"}",
+          "attrs": {
+            "tool.name": "fetch_tx"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.04
+        },
+        {
+          "span_id": "c074cb09ba494386",
+          "parent_id": "fb486e8a89a34bf6",
+          "name": "tool.fetch_tx",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": "{\"txid\": \"13e927cad24a2434bbd02629322a9a32e661991a0fe2d893a0023b7a7ad26475\"}",
+          "attrs": {
+            "tool.name": "fetch_tx"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.06
+        },
+        {
+          "span_id": "65e591e64fee414d",
+          "parent_id": "fb486e8a89a34bf6",
+          "name": "agent.write_note",
+          "kind": "CHAIN",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": null,
+          "attrs": {},
+          "status": "ok",
+          "duration_ms": 0.04
+        },
+        {
+          "span_id": "f950e6a00baf4cfd",
+          "parent_id": "fb486e8a89a34bf6",
+          "name": "verify.note",
+          "kind": "GUARDRAIL",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": "{\"claims\": 1}",
+          "attrs": {},
+          "status": "ok",
+          "output": "{\"claims_total\": 1, \"claims_verified\": 1, \"passed\": true}",
+          "duration_ms": 1.94
+        },
+        {
+          "span_id": "90cbcdca570f45df",
+          "parent_id": "fb486e8a89a34bf6",
+          "name": "evaluate.investigation",
+          "kind": "EVALUATOR",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": null,
+          "attrs": {},
+          "status": "ok",
+          "output": "{\"abstention_consistency\": 1.0, \"engine\": \"Future AGI local\", \"hosted_trace_receipt\": false, \"limitations\": \"Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth.\", \"narrative_flags\": [], \"numerical_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}], \"reference_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"status\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}], \"status\": \"completed\", \"unsupported_claims\": 0}",
+          "duration_ms": 1.29
+        },
+        {
+          "span_id": "fb486e8a89a34bf6",
+          "parent_id": null,
+          "name": "agent.investigate",
+          "kind": "AGENT",
+          "start_utc": "2026-12-22T16:12:00.966Z",
+          "input": "{\"case_id\": \"CASE-980795-empirical_digit_profile-573077\", \"signal_id\": \"00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile\"}",
+          "attrs": {
+            "case.id": "CASE-980795-empirical_digit_profile-573077"
+          },
+          "status": "ok",
+          "output": "{\"claims_verified\": 1, \"passed\": true}",
+          "duration_ms": 5.22
+        }
+      ]
+    },
+    {
+      "case_id": "CASE-980793-amount_outliers-54d7d6",
+      "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers",
+      "status": "pending",
+      "signal_status": "ALERT",
+      "claims_verified": 2,
+      "claims_total": 2,
+      "verification_passed": true,
+      "evaluations": {
+        "engine": "Future AGI local",
+        "status": "completed",
+        "hosted_trace_receipt": false,
+        "reference_value_checks": [
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "status",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "height",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "sample_size",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "score",
+            "score": 0.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "threshold",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C2",
+            "type": "signal",
+            "field": "evidence.extreme_count",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C2",
+            "type": "signal",
+            "field": "evidence.threshold_sats",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C2",
+            "type": "signal",
+            "field": "evidence.expected_count",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          }
+        ],
+        "numerical_value_checks": [
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "height",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "sample_size",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "score",
+            "score": 0.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C1",
+            "type": "signal",
+            "field": "threshold",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C2",
+            "type": "signal",
+            "field": "evidence.extreme_count",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C2",
+            "type": "signal",
+            "field": "evidence.threshold_sats",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          },
+          {
+            "claim_id": "C2",
+            "type": "signal",
+            "field": "evidence.expected_count",
+            "score": 1.0,
+            "status": "completed",
+            "source_outcome": "VERIFIED"
+          }
+        ],
+        "abstention_consistency": 1.0,
+        "unsupported_claims": 0,
+        "narrative_flags": [],
+        "limitations": "Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth."
+      },
+      "trace": [
+        {
+          "span_id": "f17a83b910e643e5",
+          "parent_id": "a436d449d1f64617",
+          "name": "tool.get_signals",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.989Z",
+          "input": "{\"block_hash\": \"0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf\"}",
+          "attrs": {
+            "tool.name": "get_signals"
+          },
+          "status": "ok",
+          "output": "{\"error\": null, \"evidence_id\": \"E1\", \"ok\": true}",
+          "duration_ms": 0.82
+        },
+        {
+          "span_id": "757e50b0dcbd45ed",
+          "parent_id": "a436d449d1f64617",
+          "name": "tool.fetch_block",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.989Z",
+          "input": "{\"block\": \"0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf\"}",
+          "attrs": {
+            "tool.name": "fetch_block"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.05
+        },
+        {
+          "span_id": "071cdc5ce81443bd",
+          "parent_id": "a436d449d1f64617",
+          "name": "tool.fetch_tx",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.989Z",
+          "input": "{\"txid\": \"5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a\"}",
+          "attrs": {
+            "tool.name": "fetch_tx"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.03
+        },
+        {
+          "span_id": "f3e2d798a02b4035",
+          "parent_id": "a436d449d1f64617",
+          "name": "tool.fetch_tx",
+          "kind": "TOOL",
+          "start_utc": "2026-12-22T16:12:00.989Z",
+          "input": "{\"txid\": \"b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357\"}",
+          "attrs": {
+            "tool.name": "fetch_tx"
+          },
+          "status": "ok",
+          "output": "{\"error\": \"UpstreamError: Evidence not present in historical cache\", \"evidence_id\": null, \"ok\": false}",
+          "duration_ms": 0.03
+        },
+        {
+          "span_id": "65cd1af00f214a4e",
+          "parent_id": "a436d449d1f64617",
+          "name": "agent.write_note",
+          "kind": "CHAIN",
+          "start_utc": "2026-12-22T16:12:00.989Z",
+          "input": null,
+          "attrs": {},
+          "status": "ok",
+          "duration_ms": 0.03
+        },
+        {
+          "span_id": "f81c683eb3cf4097",
+          "parent_id": "a436d449d1f64617",
+          "name": "verify.note",
+          "kind": "GUARDRAIL",
+          "start_utc": "2026-12-22T16:12:00.989Z",
+          "input": "{\"claims\": 2}",
+          "attrs": {},
+          "status": "ok",
+          "output": "{\"claims_total\": 2, \"claims_verified\": 2, \"passed\": true}",
+          "duration_ms": 1.75
+        },
+        {
+          "span_id": "06ef1c916d414657",
+          "parent_id": "a436d449d1f64617",
+          "name": "evaluate.investigation",
+          "kind": "EVALUATOR",
+          "start_utc": "2026-12-22T16:12:00.992Z",
+          "input": null,
+          "attrs": {},
+          "status": "ok",
+          "output": "{\"abstention_consistency\": 1.0, \"engine\": \"Future AGI local\", \"hosted_trace_receipt\": false, \"limitations\": \"Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth.\", \"narrative_flags\": [], \"numerical_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 0.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"evidence.extreme_count\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"evidence.threshold_sats\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"evidence.expected_count\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}], \"reference_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"status\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 0.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"evidence.extreme_count\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"evidence.threshold_sats\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"evidence.expected_count\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}], \"status\": \"completed\", \"unsupported_claims\": 0}",
+          "duration_ms": 0.95
+        },
+        {
+          "span_id": "a436d449d1f64617",
+          "parent_id": null,
+          "name": "agent.investigate",
+          "kind": "AGENT",
+          "start_utc": "2026-12-22T16:12:00.989Z",
+          "input": "{\"case_id\": \"CASE-980793-amount_outliers-54d7d6\", \"signal_id\": \"0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers\"}",
+          "attrs": {
+            "case.id": "CASE-980793-amount_outliers-54d7d6"
+          },
+          "status": "ok",
+          "output": "{\"claims_verified\": 2, \"passed\": true}",
+          "duration_ms": 4.18
+        }
+      ]
+    }
+  ],
+  "hosted_inference_calls": 0,
+  "live_evidence_requests": 0,
+  "hosted_tracing": false
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "CASE-617123-sanctions_screening-577a66",
+  "case_status": "pending",
+  "claims_total": 11,
+  "claims_verified": 11,
+  "execution_seconds": 9.933177499999601,
+  "futureagi_local_status": "completed",
+  "hosted_trace_receipt": false,
+  "human_decisions_made": 0,
+  "limitation": "Deterministic historical replay, not the required genuine live LLM execution.",
+  "llm_calls": 0,
+  "local_spans": 9,
+  "mode": "historical_replay",
+  "network_connection_attempts": 0,
+  "numerical_checks": 21,
+  "personal_cost_usd": 0,
+  "planner": "deterministic-template (no LLM)",
+  "reference_checks": 37,
+  "run_id": "E012-20261220T085715Z",
+  "source_database_unchanged": true,
+  "verification_passed": true
+}

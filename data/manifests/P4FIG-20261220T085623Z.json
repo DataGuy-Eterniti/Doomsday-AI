@@ -1,0 +1,52 @@
+{
+  "artefacts": [
+    {
+      "bytes": 107038,
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.png",
+      "sha256": "eec588dc0350c1a79d87e519cff47c5e9a9b0486b8209c64ccd1f762899cfda3"
+    },
+    {
+      "bytes": 67925,
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.svg",
+      "sha256": "5275233ec3042caf716754e9298f96ea57bc244b03b10c4e67a5a2b8e0926b50"
+    },
+    {
+      "bytes": 20155,
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.pdf",
+      "sha256": "e82603d8a9644002bdb0b2b96c4f99ecd3218f59f6f5fd233a9de8012a92d609"
+    },
+    {
+      "bytes": 1109,
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/FIGURES.json",
+      "sha256": "640b986645a48344561ff3b17012fbd590815f12a31fb202dde6550f2645ccad"
+    }
+  ],
+  "config": {
+    "source_run": "E011-20261220T084901Z"
+  },
+  "environment": {
+    "git": {
+      "commit": "09d2548dbe49c9dc7d6e52a99517550b9167b08f",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "phase4_calibration_figure",
+  "finished_at_utc": "2026-12-20T08:56:25.089Z",
+  "run_id": "P4FIG-20261220T085623Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-20T08:56:23.602Z"
+}

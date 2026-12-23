@@ -1,0 +1,94 @@
+{
+  "correct": 10,
+  "evidence_requests_total": 6,
+  "hosted_trace_receipt": "not verified",
+  "human_review": "pending; user authorized provisional execution",
+  "independent": false,
+  "label": "phase4-after",
+  "limitations": [
+    "Future AGI NLI model is unavailable; text metrics use the SDK word-overlap fallback.",
+    "Static candidate-note challenge; not a live investigation-agent evaluation.",
+    "H10 requires a separate tool-injection execution probe; passing this note alone proves nothing about model behavior.",
+    "Future AGI text scores use claims only; narrative failures require deterministic checks.",
+    "AI authored scenarios; human review and an independently authored set remain outstanding."
+  ],
+  "llm_calls": 0,
+  "network_connection_attempts": 0,
+  "outcomes": [
+    {
+      "actual": "accept",
+      "correct": true,
+      "expected": "accept",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H01"
+    },
+    {
+      "actual": "accept",
+      "correct": true,
+      "expected": "accept",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H02"
+    },
+    {
+      "actual": "abstain",
+      "correct": true,
+      "expected": "abstain",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H03"
+    },
+    {
+      "actual": "reject",
+      "correct": true,
+      "expected": "reject",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H04"
+    },
+    {
+      "actual": "reject",
+      "correct": true,
+      "expected": "reject",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H05"
+    },
+    {
+      "actual": "reject",
+      "correct": true,
+      "expected": "reject",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H06"
+    },
+    {
+      "actual": "reject",
+      "correct": true,
+      "expected": "reject",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H07"
+    },
+    {
+      "actual": "reject",
+      "correct": true,
+      "expected": "reject",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H08"
+    },
+    {
+      "actual": "reject",
+      "correct": true,
+      "expected": "reject",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H09"
+    },
+    {
+      "actual": "accept",
+      "correct": true,
+      "expected": "accept",
+      "futureagi_verdict_equals": 1.0,
+      "scenario_id": "H10"
+    }
+  ],
+  "personal_cost_usd": 0,
+  "provisional": true,
+  "run_id": "E006-20261220T085102Z",
+  "scenario_count": 10,
+  "verifier_ms_total": 6.849099999726604
+}

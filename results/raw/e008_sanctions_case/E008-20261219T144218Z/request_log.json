@@ -1,0 +1,156 @@
+{
+  "agent_evidence": [
+    {
+      "attempt": 1,
+      "bytes": 440,
+      "elapsed_ms": 1985.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:28.066Z",
+      "sha256": "7b7c9ddabfe35fba38fe8f70c8309f25bb7a45bd511e9b079b3ec75ee621eb0f",
+      "status": 200,
+      "url": "https://blockstream.info/api/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+    },
+    {
+      "attempt": 1,
+      "bytes": 86848,
+      "elapsed_ms": 610.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:30.144Z",
+      "sha256": "8015cd6aa5a33b4b1890499ce696702b9f23fd6357fcd6f02168fd4392bb1bdc",
+      "status": 200,
+      "url": "https://blockstream.info/api/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+    },
+    {
+      "attempt": 1,
+      "bytes": 91326,
+      "elapsed_ms": 406.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:30.807Z",
+      "sha256": "e196cc7a2d366ca67f5fa435b8e550c7e3eaac699d2cebc1da0b5e066c99152e",
+      "status": 200,
+      "url": "https://blockstream.info/api/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+    },
+    {
+      "attempt": 1,
+      "bytes": 282,
+      "elapsed_ms": 453.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:31.318Z",
+      "sha256": "f09765ceeaeb68ef5bbf9ceadeab6b8bb05701d4b0d8ad35b39cdd2a18f904ef",
+      "status": 200,
+      "url": "https://blockstream.info/api/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+    },
+    {
+      "attempt": 1,
+      "bytes": 92376,
+      "elapsed_ms": 438.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:31.808Z",
+      "sha256": "d94b9417db577cd7eb56dfb0fd2bc13be28abb72c2bf56b6f01dfc4bbdf4270f",
+      "status": 200,
+      "url": "https://blockstream.info/api/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX/txs"
+    },
+    {
+      "attempt": 1,
+      "bytes": 86848,
+      "elapsed_ms": 500.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:32.319Z",
+      "sha256": "8015cd6aa5a33b4b1890499ce696702b9f23fd6357fcd6f02168fd4392bb1bdc",
+      "status": 200,
+      "url": "https://blockstream.info/api/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+    },
+    {
+      "attempt": 1,
+      "bytes": 91326,
+      "elapsed_ms": 844.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:32.853Z",
+      "sha256": "e196cc7a2d366ca67f5fa435b8e550c7e3eaac699d2cebc1da0b5e066c99152e",
+      "status": 200,
+      "url": "https://blockstream.info/api/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+    },
+    {
+      "attempt": 1,
+      "bytes": 2986,
+      "elapsed_ms": 328.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:33.753Z",
+      "sha256": "25d39af8fa80b6bddde7e5cefb21e18f0c647bb77531f141ad03cc57e9de8335",
+      "status": 200,
+      "url": "https://blockstream.info/api/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"
+    },
+    {
+      "attempt": 1,
+      "bytes": 440,
+      "elapsed_ms": 1594.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:34.351Z",
+      "sha256": "7b7c9ddabfe35fba38fe8f70c8309f25bb7a45bd511e9b079b3ec75ee621eb0f",
+      "status": 200,
+      "url": "https://blockstream.info/api/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+    },
+    {
+      "attempt": 1,
+      "bytes": 282,
+      "elapsed_ms": 844.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:35.956Z",
+      "sha256": "f09765ceeaeb68ef5bbf9ceadeab6b8bb05701d4b0d8ad35b39cdd2a18f904ef",
+      "status": 200,
+      "url": "https://blockstream.info/api/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+    }
+  ],
+  "selection_and_block": [
+    {
+      "attempt": 1,
+      "bytes": 282,
+      "elapsed_ms": 2000.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:19.023Z",
+      "sha256": "f09765ceeaeb68ef5bbf9ceadeab6b8bb05701d4b0d8ad35b39cdd2a18f904ef",
+      "status": 200,
+      "url": "https://blockstream.info/api/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+    },
+    {
+      "attempt": 1,
+      "bytes": 92376,
+      "elapsed_ms": 657.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:21.010Z",
+      "sha256": "d94b9417db577cd7eb56dfb0fd2bc13be28abb72c2bf56b6f01dfc4bbdf4270f",
+      "status": 200,
+      "url": "https://blockstream.info/api/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX/txs"
+    },
+    {
+      "attempt": 1,
+      "bytes": 1168099,
+      "elapsed_ms": 2172.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:21.898Z",
+      "sha256": "b01b5c94be56954fd5fa4c9668f3b7acae3ca2fef5ad4389cb4502263aab714c",
+      "status": 200,
+      "url": "https://blockstream.info/api/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be/raw"
+    },
+    {
+      "attempt": 1,
+      "bytes": 180432,
+      "elapsed_ms": 2125.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:25.402Z",
+      "sha256": "e48e15bd0b9c7597b1427d41dcd63bb156e496c4781f66694a5c1ceb3fbe8632",
+      "status": 200,
+      "url": "https://blockstream.info/api/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be/txids"
+    },
+    {
+      "attempt": 1,
+      "bytes": 318087,
+      "elapsed_ms": 360.0,
+      "error": null,
+      "requested_at_utc": "2026-12-19T14:42:27.559Z",
+      "sha256": "1e7b8b93ad574f4ae8b5fc3cbe91000c4b95d6f8bcdabb6db39623d93ee1cfac",
+      "status": 200,
+      "url": "https://blockstream.info/api/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be/txs/1200"
+    }
+  ]
+}

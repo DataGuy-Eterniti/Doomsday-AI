@@ -1,0 +1,35 @@
+{
+  "artefacts": [
+    {
+      "bytes": 18415,
+      "path": "results/processed/phase4_audit/P4AUDIT-20261220T084448Z.json",
+      "sha256": "f9d780d732af253f59e53134a1d8900fae0ce314111703b610deaed503d0080c"
+    }
+  ],
+  "config": {},
+  "environment": {
+    "git": {
+      "commit": "09d2548dbe49c9dc7d6e52a99517550b9167b08f",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "phase4_preservation_audit",
+  "finished_at_utc": "2026-12-20T08:44:51.522Z",
+  "run_id": "P4AUDIT-20261220T084448Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-20T08:44:48.894Z"
+}

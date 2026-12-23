@@ -1,0 +1,136 @@
+{
+  "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be",
+  "caveat": "A sanctions screening hit means an address exactly matches an address published on the OFAC SDN list. It is a hit for analyst review, not a determination of wrongdoing by any party to the transaction. Screening depends on the list version recorded here.",
+  "evidence": {
+    "caveat": "A sanctions screening hit means an address exactly matches an address published on the OFAC SDN list. It is a hit for analyst review, not a determination of wrongdoing by any party to the transaction. Screening depends on the list version recorded here.",
+    "coverage": {
+      "block_tx_count": 2693,
+      "input_txs_screened": 25,
+      "outputs_total": 5248,
+      "outputs_with_address": 5158
+    },
+    "hit_count": 5,
+    "hits": [
+      {
+        "address": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E",
+        "programs": [
+          "CYBER2"
+        ],
+        "sdn_name": "HYDRA MARKET",
+        "sdn_type": "Entity",
+        "sdn_uid": "36216",
+        "side": "input",
+        "tx_index": 1220,
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0",
+        "value_sats": 600390000,
+        "vin": 82
+      },
+      {
+        "address": "1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW",
+        "programs": [
+          "CYBER2"
+        ],
+        "script_type": "p2pkh",
+        "sdn_name": "HYDRA MARKET",
+        "sdn_type": "Entity",
+        "sdn_uid": "36216",
+        "side": "output",
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f",
+        "value_sats": 488942856,
+        "vout": 1
+      },
+      {
+        "address": "1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM",
+        "programs": [
+          "CYBER2"
+        ],
+        "script_type": "p2pkh",
+        "sdn_name": "HYDRA MARKET",
+        "sdn_type": "Entity",
+        "sdn_uid": "36216",
+        "side": "output",
+        "txid": "3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e",
+        "value_sats": 83595942,
+        "vout": 1
+      },
+      {
+        "address": "1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM",
+        "programs": [
+          "CYBER2"
+        ],
+        "script_type": "p2pkh",
+        "sdn_name": "HYDRA MARKET",
+        "sdn_type": "Entity",
+        "sdn_uid": "36216",
+        "side": "output",
+        "txid": "c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f",
+        "value_sats": 28653324,
+        "vout": 1
+      },
+      {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX",
+        "programs": [
+          "CYBER2"
+        ],
+        "script_type": "p2pkh",
+        "sdn_name": "HYDRA MARKET",
+        "sdn_type": "Entity",
+        "sdn_uid": "36216",
+        "side": "output",
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0",
+        "value_sats": 2700000000,
+        "vout": 0
+      }
+    ],
+    "list_version": {
+      "distinct_addresses": 531,
+      "extract_run_id": "E007-20261219T143145Z",
+      "list": "SDN",
+      "publish_date": "12/18/2026",
+      "publisher": "OFAC",
+      "raw_sha256": "85678d080394baa053f1cd85ad69e1a3586d781ea17e371e1cc9ef8de4623873"
+    },
+    "outputs": [
+      {
+        "script_type": null,
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0",
+        "value_sats": 600390000,
+        "vout": null
+      },
+      {
+        "script_type": "p2pkh",
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f",
+        "value_sats": 488942856,
+        "vout": 1
+      },
+      {
+        "script_type": "p2pkh",
+        "txid": "3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e",
+        "value_sats": 83595942,
+        "vout": 1
+      },
+      {
+        "script_type": "p2pkh",
+        "txid": "c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f",
+        "value_sats": 28653324,
+        "vout": 1
+      },
+      {
+        "script_type": "p2pkh",
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0",
+        "value_sats": 2700000000,
+        "vout": 0
+      }
+    ]
+  },
+  "explanation": "5 screening hit(s) (input, output) against OFAC SDN list published 12/18/2026; 5158 output addresses and inputs of 25/2693 transactions screened. Hit for analyst review only.",
+  "height": 617123,
+  "method": "Exact, case-sensitive address match against OFAC SDN 'Digital Currency Address - XBT' entries",
+  "name": "sanctions_screening",
+  "reference_heights": [],
+  "sample_size": 5248,
+  "score": 5.0,
+  "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+  "status": "SCREENING_HIT",
+  "threshold": 1.0
+}

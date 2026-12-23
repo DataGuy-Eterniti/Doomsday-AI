@@ -1,0 +1,176 @@
+{
+  "alerts": [
+    {
+      "explanation": "190 outputs above 83,226,726 sats (robust z > 4.0); 79.2 expected from the reference rate; Poisson p = 4.27e-26.",
+      "height": 980780,
+      "name": "amount_outliers",
+      "sample_size": 4819,
+      "score": 25.369434,
+      "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:amount_outliers",
+      "status": "ALERT",
+      "threshold": 4.0
+    },
+    {
+      "explanation": "Most repeated non-dust amount: 6250000 sats x 341 outputs (reference block maxima [19, 50, 60, 66, 145]; robust z = 18.95; same amount repeated >= 25 times in 3/5 reference blocks).",
+      "height": 980780,
+      "name": "repeated_amounts",
+      "sample_size": 4845,
+      "score": 18.95319,
+      "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+      "status": "ALERT",
+      "threshold": 3.5
+    },
+    {
+      "explanation": "69 outputs above 611,252,310 sats (robust z > 4.0); 29.9 expected from the reference rate; Poisson p = 6.63e-10.",
+      "height": 980781,
+      "name": "amount_outliers",
+      "sample_size": 6119,
+      "score": 9.17866,
+      "signal_id": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:amount_outliers",
+      "status": "ALERT",
+      "threshold": 4.0
+    },
+    {
+      "explanation": "p2tr outputs: first-digit JSD 0.159516 exceeds threshold 0.09799 (max leave-one-out 0.09799, bootstrap 99.9%). Digit 1 share 0.7827 vs reference 0.3423.",
+      "height": 980782,
+      "name": "empirical_digit_profile",
+      "sample_size": 2080,
+      "score": 1.6279,
+      "signal_id": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f:empirical_digit_profile",
+      "status": "ALERT",
+      "threshold": 1.0
+    },
+    {
+      "explanation": "p2tr outputs: first-digit JSD 0.319722 exceeds threshold 0.179737 (max leave-one-out 0.179737, bootstrap 99.9%). Digit 1 share 0.9516 vs reference 0.3708.",
+      "height": 980785,
+      "name": "empirical_digit_profile",
+      "sample_size": 3609,
+      "score": 1.7788,
+      "signal_id": "000000000000000000006d3055419d7ef7cef2c891da3ddbd559a377b22c7355:empirical_digit_profile",
+      "status": "ALERT",
+      "threshold": 1.0
+    },
+    {
+      "explanation": "107 outputs above 835,008,956 sats (robust z > 4.0); 49.2 expected from the reference rate; Poisson p = 7.09e-13.",
+      "height": 980793,
+      "name": "amount_outliers",
+      "sample_size": 9521,
+      "score": 12.149484,
+      "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers",
+      "status": "ALERT",
+      "threshold": 4.0
+    },
+    {
+      "explanation": "p2pkh outputs: first-digit JSD 0.038353 exceeds threshold 0.004381 (max leave-one-out 0.004381, bootstrap 99.9%). Digit 1 share 0.5079 vs reference 0.2978.",
+      "height": 980795,
+      "name": "empirical_digit_profile",
+      "sample_size": 8634,
+      "score": 8.7542,
+      "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile",
+      "status": "ALERT",
+      "threshold": 1.0
+    },
+    {
+      "explanation": "p2wpkh outputs: first-digit JSD 0.224314 exceeds threshold 0.080565 (max leave-one-out 0.080565, bootstrap 99.9%). Digit 8 share 0.3689 vs reference 0.0509.",
+      "height": 980804,
+      "name": "empirical_digit_profile",
+      "sample_size": 7961,
+      "score": 2.7843,
+      "signal_id": "000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79:empirical_digit_profile",
+      "status": "ALERT",
+      "threshold": 1.0
+    }
+  ],
+  "downloaded_bytes": 37462073,
+  "ingested": 30,
+  "note": "Rates are per evaluable block over a short window of consecutive blocks; not a population estimate. Thresholds were not tuned.",
+  "plan": {
+    "blocks": 30,
+    "caps": {
+      "max_mb": 50.0,
+      "max_requests": 120
+    },
+    "est_download_mb": 36.0,
+    "fetch_new": 18,
+    "final": 980804,
+    "range": [
+      980775,
+      980804
+    ],
+    "requests_planned": 37,
+    "reuse_local": 12,
+    "tip": 980809
+  },
+  "range_ingested": [
+    980775,
+    980804
+  ],
+  "rates": {
+    "amount_outliers": {
+      "by_status": {
+        "ALERT": 3,
+        "INSUFFICIENT_EVIDENCE": 5,
+        "NORMAL": 22
+      },
+      "evaluable_blocks": 25,
+      "fired": 3,
+      "rate": 0.12
+    },
+    "benford_theoretical": {
+      "by_status": {
+        "INFO": 30
+      },
+      "evaluable_blocks": 30,
+      "fired": 0,
+      "rate": 0.0
+    },
+    "empirical_digit_profile": {
+      "by_status": {
+        "ALERT": 4,
+        "INSUFFICIENT_EVIDENCE": 5,
+        "NORMAL": 21
+      },
+      "evaluable_blocks": 25,
+      "fired": 4,
+      "rate": 0.16
+    },
+    "repeated_amounts": {
+      "by_status": {
+        "ALERT": 1,
+        "INSUFFICIENT_EVIDENCE": 5,
+        "NORMAL": 24
+      },
+      "evaluable_blocks": 25,
+      "fired": 1,
+      "rate": 0.04
+    },
+    "sanctions_screening": {
+      "by_status": {
+        "NORMAL": 30
+      },
+      "evaluable_blocks": 30,
+      "fired": 0,
+      "rate": 0.0
+    }
+  },
+  "requests": 37,
+  "run_id": "E009-20261219T144510Z",
+  "sanctions_list": "E007-20261219T143145Z",
+  "stopped": null,
+  "thresholds": {
+    "bootstrap_alpha": 0.001,
+    "bootstrap_reps": 400,
+    "dust_max_sats": 1000,
+    "max_evidence_items": 10,
+    "min_cohort_n": 300,
+    "min_reference_blocks": 5,
+    "outlier_alpha": 0.0001,
+    "outlier_min_count": 3,
+    "outlier_z": 4.0,
+    "repeat_min_count": 25,
+    "repeat_z": 3.5,
+    "sanctions_screening": "exact match (>=1 hit)",
+    "seed": 20261219,
+    "window": 8
+  }
+}

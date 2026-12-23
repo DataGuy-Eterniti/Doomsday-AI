@@ -1,0 +1,13 @@
+[
+  {
+    "action": "case_opened",
+    "actor": "system:doomsdayai-agent",
+    "case_id": "CASE-617123-sanctions_screening-5ed4bd",
+    "from_status": null,
+    "id": 1,
+    "payload_sha256": "625f2728cd70a5606f6e073b14a43169493fd56742edd56c78e0b60848b9dd95",
+    "reason": "verification passed=True; 11/11 claims verified",
+    "to_status": "pending",
+    "ts": "2026-12-19T14:42:36.816Z"
+  }
+]

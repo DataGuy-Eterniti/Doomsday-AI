@@ -1,0 +1,52 @@
+{
+  "artefacts": [
+    {
+      "bytes": 1517,
+      "path": "results/processed/phase4_validation/P4VALID-20261220T090236Z/summary.json",
+      "sha256": "00b515fcb5e23eece286b449e1ff6b6999c6d1c169008fc3635ece810d42d61c"
+    },
+    {
+      "bytes": 11344,
+      "path": "results/processed/phase4_validation/P4VALID-20261220T090236Z/source_checksums.json",
+      "sha256": "2cdab328e9c87f084699570dcc2f7604c80a1fd0b339d8827c8a583789f408aa"
+    },
+    {
+      "bytes": 40109,
+      "path": "results/raw/phase4_tests/verified.xml",
+      "sha256": "1f7b5581070d41e93239f29f23f9c68594a8ae50587f8ec541c9ae94ebfa6e0f"
+    },
+    {
+      "bytes": 264,
+      "path": "results/raw/tracing_checks/2026-12-20T085626.155Z.json",
+      "sha256": "d75a454b65056bad6867956e168c0105e6862e39e3fb012bd6988b0248ede12b"
+    }
+  ],
+  "config": {
+    "offline": true
+  },
+  "environment": {
+    "git": {
+      "commit": "09d2548dbe49c9dc7d6e52a99517550b9167b08f",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "phase4_validation_checkpoint",
+  "finished_at_utc": "2026-12-20T09:02:36.394Z",
+  "run_id": "P4VALID-20261220T090236Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-20T09:02:36.227Z"
+}

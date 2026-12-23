@@ -1,0 +1,1058 @@
+{
+  "ignored": {
+    ".env": true,
+    "data/raw/probe": true,
+    "data/state/probe.sqlite": true,
+    "docs/checkpoints/phase3_checkpoint.md": false,
+    "models/probe": true
+  },
+  "inventory": [
+    {
+      "bulky": false,
+      "bytes": 1017,
+      "flags": [],
+      "path": ".env.example",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 319,
+      "flags": [],
+      "path": ".gitignore",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 10491,
+      "flags": [],
+      "path": "CLAUDE.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 11534,
+      "flags": [],
+      "path": "README.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5991,
+      "flags": [],
+      "path": "data/manifests/E005-20261219T145313Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 6399,
+      "flags": [],
+      "path": "data/manifests/E005-20261220T085530Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1341,
+      "flags": [],
+      "path": "data/manifests/E006-20261220T084955Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1340,
+      "flags": [],
+      "path": "data/manifests/E006-20261220T085102Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1340,
+      "flags": [],
+      "path": "data/manifests/E006-20261220T085922Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1951,
+      "flags": [],
+      "path": "data/manifests/E007-20261219T143145Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4547,
+      "flags": [],
+      "path": "data/manifests/E008-20261219T144218Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7651,
+      "flags": [],
+      "path": "data/manifests/E009-20261219T144510Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3488,
+      "flags": [],
+      "path": "data/manifests/E011-20261220T084901Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1553,
+      "flags": [],
+      "path": "data/manifests/E012-20261220T085715Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 952,
+      "flags": [],
+      "path": "data/manifests/P4AUDIT-20261220T084448Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1611,
+      "flags": [],
+      "path": "data/manifests/P4FIG-20261220T085623Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1569,
+      "flags": [],
+      "path": "data/manifests/P4VALID-20261220T090236Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1487,
+      "flags": [],
+      "path": "data/provenance/E007-20261219T143145Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 11435,
+      "flags": [],
+      "path": "docs/HANDOFF.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 12822,
+      "flags": [],
+      "path": "docs/architecture.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7431,
+      "flags": [],
+      "path": "docs/checkpoints/phase1_checkpoint.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 10482,
+      "flags": [],
+      "path": "docs/checkpoints/phase2_checkpoint.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 8116,
+      "flags": [],
+      "path": "docs/checkpoints/phase3_checkpoint.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 9031,
+      "flags": [],
+      "path": "docs/checkpoints/phase4_checkpoint.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5832,
+      "flags": [],
+      "path": "docs/phase4_operations.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4489,
+      "flags": [],
+      "path": "evals/e006/README.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1410,
+      "flags": [],
+      "path": "evals/e006/REVIEW.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7583,
+      "flags": [],
+      "path": "evals/e006/candidates.jsonl",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 663,
+      "flags": [],
+      "path": "evals/e006/candidates.template.jsonl",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3020,
+      "flags": [],
+      "path": "evals/e006/expected.jsonl",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 357,
+      "flags": [],
+      "path": "evals/e006/expected.template.jsonl",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1030,
+      "flags": [],
+      "path": "evals/e006/freeze.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 32475,
+      "flags": [],
+      "path": "experiments/e005_hallucination_evals.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3794,
+      "flags": [],
+      "path": "experiments/e007_ofac_sanctions.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7530,
+      "flags": [],
+      "path": "experiments/e008_sanctions_case.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7624,
+      "flags": [],
+      "path": "experiments/e009_backfill.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5016,
+      "flags": [],
+      "path": "experiments/e010_live_planner.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5899,
+      "flags": [],
+      "path": "experiments/e011_calibration.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3787,
+      "flags": [],
+      "path": "experiments/e012_offline_workflow.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4007,
+      "flags": [],
+      "path": "experiments/phase4_audit.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5954,
+      "flags": [],
+      "path": "experiments/phase4_e006.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 11945,
+      "flags": [],
+      "path": "experiments/phase4_finalize.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 6219,
+      "flags": [],
+      "path": "experiments/phase4_freeze.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 945,
+      "flags": [],
+      "path": "requirements.txt",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 10143,
+      "flags": [],
+      "path": "research/DATASET_REGISTER.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3839,
+      "flags": [],
+      "path": "research/ai_assistance.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 20804,
+      "flags": [],
+      "path": "research/experiment_log.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 11785,
+      "flags": [],
+      "path": "research/limitations.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 2838,
+      "flags": [],
+      "path": "research/plotting/phase4.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7147,
+      "flags": [],
+      "path": "research/protocol.md",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1109,
+      "flags": [],
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/FIGURES.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 20155,
+      "flags": [],
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.pdf",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 107038,
+      "flags": [],
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.png",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 67925,
+      "flags": [],
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.svg",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3881,
+      "flags": [],
+      "path": "results/processed/e005_hallucination_evals/E005-20261219T145313Z_summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4235,
+      "flags": [],
+      "path": "results/processed/e005_hallucination_evals/E005-20261220T085530Z_summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 130044,
+      "flags": [],
+      "path": "results/processed/e007_ofac_sanctions/E007-20261219T143145Z/xbt_addresses.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 953290,
+      "flags": [],
+      "path": "results/processed/e011_calibration/E011-20261220T084901Z/block_results.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1471,
+      "flags": [],
+      "path": "results/processed/e011_calibration/E011-20261220T084901Z/protocol.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 6659,
+      "flags": [],
+      "path": "results/processed/e011_calibration/E011-20261220T084901Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 18415,
+      "flags": [],
+      "path": "results/processed/phase4_audit/P4AUDIT-20261220T084448Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 11344,
+      "flags": [],
+      "path": "results/processed/phase4_validation/P4VALID-20261220T090236Z/source_checksums.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1517,
+      "flags": [],
+      "path": "results/processed/phase4_validation/P4VALID-20261220T090236Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 44761,
+      "flags": [],
+      "path": "results/raw/e005_hallucination_evals/E005-20261219T145313Z/scenario_results.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 44471,
+      "flags": [],
+      "path": "results/raw/e005_hallucination_evals/E005-20261220T085530Z/scenario_results.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 21762,
+      "flags": [],
+      "path": "results/raw/e006_phase4/E006-20261220T084955Z/predictions.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 2425,
+      "flags": [],
+      "path": "results/raw/e006_phase4/E006-20261220T084955Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 21962,
+      "flags": [],
+      "path": "results/raw/e006_phase4/E006-20261220T085102Z/predictions.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 2516,
+      "flags": [],
+      "path": "results/raw/e006_phase4/E006-20261220T085102Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 21960,
+      "flags": [],
+      "path": "results/raw/e006_phase4/E006-20261220T085922Z/predictions.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 2516,
+      "flags": [],
+      "path": "results/raw/e006_phase4/E006-20261220T085922Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 63038,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/CASE-617123-sanctions_screening-5ed4bd.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3325,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/CASE-617123-sanctions_screening-5ed4bd.planner_log.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4952,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/CASE-617123-sanctions_screening-5ed4bd.txt",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 396,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/audit_log.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5585,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/request_log.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4694,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/signal.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 2451,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3391,
+      "flags": [],
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/trace.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 12308,
+      "flags": [],
+      "path": "results/raw/e009_backfill/E009-20261219T144510Z/request_log.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 61631,
+      "flags": [],
+      "path": "results/raw/e009_backfill/E009-20261219T144510Z/signals.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5610,
+      "flags": [],
+      "path": "results/raw/e009_backfill/E009-20261219T144510Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 92054,
+      "flags": [],
+      "path": "results/raw/e012_offline_workflow/E012-20261220T085715Z/investigation.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 711,
+      "flags": [],
+      "path": "results/raw/e012_offline_workflow/E012-20261220T085715Z/summary.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 37524,
+      "flags": [],
+      "path": "results/raw/phase4_tests/auth-regression.xml",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 47427,
+      "flags": [],
+      "path": "results/raw/phase4_tests/baseline.xml",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 40736,
+      "flags": [],
+      "path": "results/raw/phase4_tests/final.xml",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 39634,
+      "flags": [],
+      "path": "results/raw/phase4_tests/full.xml",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 9342,
+      "flags": [],
+      "path": "results/raw/phase4_tests/targeted.xml",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 40109,
+      "flags": [],
+      "path": "results/raw/phase4_tests/verified.xml",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 264,
+      "flags": [],
+      "path": "results/raw/tracing_checks/2026-12-19T144906.882Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 264,
+      "flags": [],
+      "path": "results/raw/tracing_checks/2026-12-20T085626.155Z.json",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 28369,
+      "flags": [],
+      "path": "src/agents/investigator.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 9286,
+      "flags": [],
+      "path": "src/agents/tools.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 22290,
+      "flags": [],
+      "path": "src/agents/verification.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 13370,
+      "flags": [],
+      "path": "src/cli.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4314,
+      "flags": [],
+      "path": "src/compliance/cases.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 2737,
+      "flags": [],
+      "path": "src/connectors/addresses.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 8954,
+      "flags": [],
+      "path": "src/connectors/bitcoin_raw.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 9484,
+      "flags": [],
+      "path": "src/connectors/ofac.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4505,
+      "flags": [],
+      "path": "src/detection/screening.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 2320,
+      "flags": [],
+      "path": "src/evaluation/investigation.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7042,
+      "flags": [],
+      "path": "src/llm/providers.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 8249,
+      "flags": [],
+      "path": "src/monitoring/monitor.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 8136,
+      "flags": [],
+      "path": "src/observability/tracing.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4019,
+      "flags": [],
+      "path": "src/pipeline.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 6100,
+      "flags": [],
+      "path": "src/state.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 22,
+      "flags": [],
+      "path": "src/ui/__init__.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 16009,
+      "flags": [],
+      "path": "src/ui/app.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 11609,
+      "flags": [],
+      "path": "src/ui/dashboard.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 5399,
+      "flags": [],
+      "path": "src/ui/security.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3653,
+      "flags": [],
+      "path": "tests/fixtures/fetch_fixtures.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3106,
+      "flags": [],
+      "path": "tests/test_addresses.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 3229,
+      "flags": [],
+      "path": "tests/test_phase3_tools.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 10116,
+      "flags": [],
+      "path": "tests/test_phase4.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 1891,
+      "flags": [],
+      "path": "tests/test_provenance.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 12667,
+      "flags": [],
+      "path": "tests/test_screening.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 7464,
+      "flags": [],
+      "path": "tests/test_signals.py",
+      "restricted_path": false
+    },
+    {
+      "bulky": false,
+      "bytes": 4606,
+      "flags": [],
+      "path": "tests/test_ui.py",
+      "restricted_path": false
+    }
+  ],
+  "manifests": [
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E001-20261219T131620Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 31,
+      "path": "data/manifests/E002-20261219T131428Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 14,
+      "path": "data/manifests/E003-20261219T131816Z.json",
+      "problems": [
+        "checksum mismatch: results/figures/fig_e003_btc_first_digit.png (99faeabad52ae54fdda9b59acbd0b13d306a3c000e8c4de235ce64c4feab4f46 != 19ef6d587ee4143dfe08e4120f01161d6c06dbf00571ed7deb51c679d9004868)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_digit.svg (697510eef49f4ff2e81625b6b09f40886492a01e8eb386b097a0f9c7d0578326 != 3e703d2d494a321899d8e28f87601cb4b075823ad4a2fd8dc7fb6f3ac6acc2ce)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_digit.pdf (5985adf64196fd6068d6fda42e8fee2b98ce7311f341cab045a4706ea8e14690 != 33b2f015c24d6f4a51ca6a27262f1e5865d4f394d0feddf01324777ce6c44ea6)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_two_digits.png (e8b865e406d49ddad52001536d40345b39a736c6e822254b584ab13390deb2d9 != c53938d76c2a38b6d645aede317bc7b15f5ab9a0b60ffe31fc67f16ec64174f8)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_two_digits.svg (13002770add38eda8bb9da52423a2150ce191cd071f6ed6edfa8cfc6999cabe6 != 0c9d3a643a237e919cbddd988efabef7b4453ad13ee8f4001f08a86d6ffd8794)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_two_digits.pdf (e0c9fb063c690d2c27cc8290ba8e2070a70cb96104d877c59df1162d7b8ccf44 != 0917b31efff7bfe2ffa3a75378cdb1e5e471359185c3a3838b399329b5d14644)",
+        "checksum mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.png (deb63d3e0e2b06dddf3c52d5c99c26cfa2f423a3ea706ee3d6003eb4d8d75197 != 4c441fa5459074311a994c3bec83e2fb124b416893d02240b16391e187a1d0fe)",
+        "checksum mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.svg (e9375ca31534232ddc1004bcb8170de93c29edbb3d2079a2913a57484ea2a0d2 != b22ef1bda8c2bbede8bff708c5460f29adf92d1465f24bea44a2a03d866f73b8)",
+        "checksum mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.pdf (4b775ff1daf34820d656c1225b8bbbcfb211b035dc2fd589be7c82b2f5b318f0 != 7fed212fbde59a599c5aad4cdf02315da5131f8d89ca2796382a41045795665b)",
+        "checksum mismatch: results/figures/fig_e003_btc_mad_by_script_type.png (9d4978f6b3136eb863eb6e5489f91108af90827beb245a3e1ef007d09f81ef2e != 67cb8832e0114e2ba176260a053e0c4b3c470b899eb20d62cc7d93e3a75ac670)",
+        "checksum mismatch: results/figures/fig_e003_btc_mad_by_script_type.svg (7ee76dfdfe87fe70686eddecc1f1787515da4efa8eb8fa56652e08f46cbae065 != 7511946c7d3d569deaa43b5b4e224eb872ebc786896c66eb6f734aa8bcb647d3)",
+        "checksum mismatch: results/figures/fig_e003_btc_mad_by_script_type.pdf (e7c795f52caad6507e00954cc3a027d85dc81ff7c3899d3d6fe5b0a31509ce20 != c8dcaec3166a9b858d34946855ba9531182202004f98ea29528e0d63b4c4f251)",
+        "size mismatch: results/figures/fig_e003_btc_first_digit.png",
+        "size mismatch: results/figures/fig_e003_btc_first_digit.pdf",
+        "size mismatch: results/figures/fig_e003_btc_first_two_digits.png",
+        "size mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.png",
+        "size mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.svg",
+        "size mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.pdf",
+        "size mismatch: results/figures/fig_e003_btc_mad_by_script_type.png",
+        "size mismatch: results/figures/fig_e003_btc_mad_by_script_type.svg"
+      ],
+      "superseded_record": {
+        "reason": "Superseded by E003-20261219T132228Z. Numeric results are identical (seeded; verified by deep comparison). Only the 12 figure files (4 figures x PNG/SVG/PDF) differ because figure layout was corrected (label collisions) and a small-n MAD note was added to benford_test. All non-figure artefacts of these runs still verify.",
+        "run_id": "E003-20261219T131816Z",
+        "superseded_by": "E003-20261219T132228Z"
+      }
+    },
+    {
+      "artefacts": 14,
+      "path": "data/manifests/E003-20261219T132053Z.json",
+      "problems": [
+        "checksum mismatch: results/figures/fig_e003_btc_first_digit.png (99faeabad52ae54fdda9b59acbd0b13d306a3c000e8c4de235ce64c4feab4f46 != 13304832478fc34ef8972ce2494d06ebcd6ba31bd91ecef189fc3e98dbbfdf58)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_digit.svg (697510eef49f4ff2e81625b6b09f40886492a01e8eb386b097a0f9c7d0578326 != 989277aa7ae88833a190252b532729939d5f0e273dcecfc41a6f2c32405ae903)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_digit.pdf (5985adf64196fd6068d6fda42e8fee2b98ce7311f341cab045a4706ea8e14690 != b014a9609be1965f73ba53d5b190f595cb99aa7435779b1db84942338ed999fe)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_two_digits.png (e8b865e406d49ddad52001536d40345b39a736c6e822254b584ab13390deb2d9 != 2684c62ffc3e8ef2fe5f419ce00dc764c60424938035feccc2bda8209873e8fb)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_two_digits.svg (13002770add38eda8bb9da52423a2150ce191cd071f6ed6edfa8cfc6999cabe6 != a7a244247d4d3a2a240784fbcd9720db2556971d85ed38481b795d75f2f01373)",
+        "checksum mismatch: results/figures/fig_e003_btc_first_two_digits.pdf (e0c9fb063c690d2c27cc8290ba8e2070a70cb96104d877c59df1162d7b8ccf44 != 320c79adb46c6cd8ff15606c9f2b63eafcee5c9290b1aadf55ec4dc027996c63)",
+        "checksum mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.png (deb63d3e0e2b06dddf3c52d5c99c26cfa2f423a3ea706ee3d6003eb4d8d75197 != 76b45c5e10ea5f333192b412094860d4f858e06c96fc616a002541289ebc2ee9)",
+        "checksum mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.svg (e9375ca31534232ddc1004bcb8170de93c29edbb3d2079a2913a57484ea2a0d2 != 8fcfa0f16d9af85d54d7f8a9b58f93f83d04e81d76796b3387c0a9e29cb0e7f7)",
+        "checksum mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.pdf (4b775ff1daf34820d656c1225b8bbbcfb211b035dc2fd589be7c82b2f5b318f0 != 5b331484722dd256e614b4b888336bb55bf080ec1ab560eb5c7078b6caf07d73)",
+        "checksum mismatch: results/figures/fig_e003_btc_mad_by_script_type.png (9d4978f6b3136eb863eb6e5489f91108af90827beb245a3e1ef007d09f81ef2e != 54bf2eb1be42ce75938aaa5494a23b039ac88cba91006d49399dea76cfc74e58)",
+        "checksum mismatch: results/figures/fig_e003_btc_mad_by_script_type.svg (7ee76dfdfe87fe70686eddecc1f1787515da4efa8eb8fa56652e08f46cbae065 != e210d3396fa41432cf800bab4ce66b438897fafe550eddc8617d065cf5a2f5f9)",
+        "checksum mismatch: results/figures/fig_e003_btc_mad_by_script_type.pdf (e7c795f52caad6507e00954cc3a027d85dc81ff7c3899d3d6fe5b0a31509ce20 != 6ecb49e1f7a7bd28cf3f719cd1eb485bd5ee9fab59f6de1bab709e9d4e20b779)",
+        "size mismatch: results/figures/fig_e003_btc_first_digit.png",
+        "size mismatch: results/figures/fig_e003_btc_first_digit.pdf",
+        "size mismatch: results/figures/fig_e003_btc_first_two_digits.png",
+        "size mismatch: results/figures/fig_e003_btc_first_two_digits.pdf",
+        "size mismatch: results/figures/fig_e003_calibration_chi2_vs_mad.png",
+        "size mismatch: results/figures/fig_e003_btc_mad_by_script_type.png",
+        "size mismatch: results/figures/fig_e003_btc_mad_by_script_type.svg",
+        "size mismatch: results/figures/fig_e003_btc_mad_by_script_type.pdf"
+      ],
+      "superseded_record": {
+        "reason": "Superseded by E003-20261219T132228Z. Numeric results are identical (seeded; verified by deep comparison). Only the 12 figure files (4 figures x PNG/SVG/PDF) differ because figure layout was corrected (label collisions) and a small-n MAD note was added to benford_test. All non-figure artefacts of these runs still verify.",
+        "run_id": "E003-20261219T132053Z",
+        "superseded_by": "E003-20261219T132228Z"
+      }
+    },
+    {
+      "artefacts": 14,
+      "path": "data/manifests/E003-20261219T132228Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 13,
+      "path": "data/manifests/E004-20261219T141541Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 7,
+      "path": "data/manifests/E004-20261219T141723Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E005-20261219T140945Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E005-20261219T141221Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E005-20261219T141238Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E005-20261219T141325Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E005-20261219T141746Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E005-20261219T145313Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E005-20261220T085530Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E006-20261220T084955Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E006-20261220T085102Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E006-20261220T085922Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 3,
+      "path": "data/manifests/E007-20261219T143145Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 9,
+      "path": "data/manifests/E008-20261219T144218Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 21,
+      "path": "data/manifests/E009-20261219T144510Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 3,
+      "path": "data/manifests/E011-20261220T084901Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 2,
+      "path": "data/manifests/E012-20261220T085715Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 1,
+      "path": "data/manifests/P4AUDIT-20261220T084448Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 4,
+      "path": "data/manifests/P4FIG-20261220T085623Z.json",
+      "problems": [],
+      "superseded_record": null
+    },
+    {
+      "artefacts": 4,
+      "path": "data/manifests/P4VALID-20261220T090236Z.json",
+      "problems": [],
+      "superseded_record": null
+    }
+  ],
+  "network_requests": 0,
+  "personal_cost_usd": 0,
+  "run_id": "P4AUDIT-20261220T090300Z",
+  "scope": "Automated credential-pattern, size, exclusion and checksum audit; manual content review also required.",
+  "settings": {
+    "allow_paid_inference": false,
+    "fi_credentials_present": false,
+    "keys_present": [],
+    "llm_max_calls": 40,
+    "llm_model": null,
+    "llm_provider": "offline"
+  }
+}

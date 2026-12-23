@@ -1,0 +1,245 @@
+{
+  "data_mode": "historical_replay",
+  "execution_seconds": 78.22741610000026,
+  "limitations": [
+    "No ground-truth fraud labels: alert rate is not a false-positive rate.",
+    "Small, temporally correlated sample; later comparison has been seen in E009 and is exploratory.",
+    "Operational capacity is a stated scenario assumption, not measured analyst throughput.",
+    "Digit features are script-stratified; amount/repetition baselines remain pooled and can reflect cohort mix.",
+    "No alternative selected for production; suppression may lose important signals."
+  ],
+  "network_requests": 0,
+  "personal_cost_usd": 0,
+  "run_id": "E011-20261220T084901Z",
+  "summaries": [
+    {
+      "alert_blocks": 7,
+      "alert_heights": [
+        980780,
+        980781,
+        980782,
+        980785,
+        980793,
+        980795,
+        980804
+      ],
+      "alert_rate": 0.28,
+      "evaluable_blocks": 25,
+      "per_signal_alerts": {
+        "amount_outliers": 3,
+        "empirical_digit_profile": 4,
+        "repeated_amounts": 1
+      },
+      "projected_analysts_at_360_minutes": 1.6800000000000002,
+      "projected_cases_per_day": 40.32000000000001,
+      "projected_review_minutes_per_day": 604.8000000000001,
+      "split": "all",
+      "variant": "default"
+    },
+    {
+      "alert_blocks": 4,
+      "alert_heights": [
+        980780,
+        980781,
+        980782,
+        980785
+      ],
+      "alert_rate": 0.4,
+      "evaluable_blocks": 10,
+      "per_signal_alerts": {
+        "amount_outliers": 2,
+        "empirical_digit_profile": 2,
+        "repeated_amounts": 1
+      },
+      "projected_analysts_at_360_minutes": 2.4,
+      "projected_cases_per_day": 57.6,
+      "projected_review_minutes_per_day": 864.0,
+      "split": "development",
+      "variant": "default"
+    },
+    {
+      "alert_blocks": 3,
+      "alert_heights": [
+        980793,
+        980795,
+        980804
+      ],
+      "alert_rate": 0.2,
+      "evaluable_blocks": 15,
+      "per_signal_alerts": {
+        "amount_outliers": 1,
+        "empirical_digit_profile": 2
+      },
+      "projected_analysts_at_360_minutes": 1.2,
+      "projected_cases_per_day": 28.8,
+      "projected_review_minutes_per_day": 432.0,
+      "split": "later_comparison",
+      "variant": "default"
+    },
+    {
+      "alert_blocks": 5,
+      "alert_heights": [
+        980780,
+        980781,
+        980793,
+        980795,
+        980804
+      ],
+      "alert_rate": 0.2,
+      "evaluable_blocks": 25,
+      "per_signal_alerts": {
+        "amount_outliers": 3,
+        "empirical_digit_profile": 2,
+        "repeated_amounts": 1
+      },
+      "projected_analysts_at_360_minutes": 1.2,
+      "projected_cases_per_day": 28.8,
+      "projected_review_minutes_per_day": 432.0,
+      "split": "all",
+      "variant": "stricter"
+    },
+    {
+      "alert_blocks": 2,
+      "alert_heights": [
+        980780,
+        980781
+      ],
+      "alert_rate": 0.2,
+      "evaluable_blocks": 10,
+      "per_signal_alerts": {
+        "amount_outliers": 2,
+        "repeated_amounts": 1
+      },
+      "projected_analysts_at_360_minutes": 1.2,
+      "projected_cases_per_day": 28.8,
+      "projected_review_minutes_per_day": 432.0,
+      "split": "development",
+      "variant": "stricter"
+    },
+    {
+      "alert_blocks": 3,
+      "alert_heights": [
+        980793,
+        980795,
+        980804
+      ],
+      "alert_rate": 0.2,
+      "evaluable_blocks": 15,
+      "per_signal_alerts": {
+        "amount_outliers": 1,
+        "empirical_digit_profile": 2
+      },
+      "projected_analysts_at_360_minutes": 1.2,
+      "projected_cases_per_day": 28.8,
+      "projected_review_minutes_per_day": 432.0,
+      "split": "later_comparison",
+      "variant": "stricter"
+    },
+    {
+      "alert_blocks": 4,
+      "alert_heights": [
+        980785,
+        980795,
+        980801,
+        980804
+      ],
+      "alert_rate": 0.18181818181818182,
+      "evaluable_blocks": 22,
+      "per_signal_alerts": {
+        "amount_outliers": 1,
+        "empirical_digit_profile": 3
+      },
+      "projected_analysts_at_360_minutes": 1.090909090909091,
+      "projected_cases_per_day": 26.181818181818183,
+      "projected_review_minutes_per_day": 392.72727272727275,
+      "split": "all",
+      "variant": "longer_reference"
+    },
+    {
+      "alert_blocks": 1,
+      "alert_heights": [
+        980785
+      ],
+      "alert_rate": 0.14285714285714285,
+      "evaluable_blocks": 7,
+      "per_signal_alerts": {
+        "empirical_digit_profile": 1
+      },
+      "projected_analysts_at_360_minutes": 0.8571428571428571,
+      "projected_cases_per_day": 20.57142857142857,
+      "projected_review_minutes_per_day": 308.57142857142856,
+      "split": "development",
+      "variant": "longer_reference"
+    },
+    {
+      "alert_blocks": 3,
+      "alert_heights": [
+        980795,
+        980801,
+        980804
+      ],
+      "alert_rate": 0.2,
+      "evaluable_blocks": 15,
+      "per_signal_alerts": {
+        "amount_outliers": 1,
+        "empirical_digit_profile": 2
+      },
+      "projected_analysts_at_360_minutes": 1.2,
+      "projected_cases_per_day": 28.8,
+      "projected_review_minutes_per_day": 432.0,
+      "split": "later_comparison",
+      "variant": "longer_reference"
+    },
+    {
+      "alert_blocks": 1,
+      "alert_heights": [
+        980780
+      ],
+      "alert_rate": 0.04,
+      "evaluable_blocks": 25,
+      "per_signal_alerts": {
+        "amount_outliers": 3,
+        "empirical_digit_profile": 4,
+        "repeated_amounts": 1
+      },
+      "projected_analysts_at_360_minutes": 0.23999999999999996,
+      "projected_cases_per_day": 5.76,
+      "projected_review_minutes_per_day": 86.39999999999999,
+      "split": "all",
+      "variant": "two_signal_queue"
+    },
+    {
+      "alert_blocks": 1,
+      "alert_heights": [
+        980780
+      ],
+      "alert_rate": 0.1,
+      "evaluable_blocks": 10,
+      "per_signal_alerts": {
+        "amount_outliers": 2,
+        "empirical_digit_profile": 2,
+        "repeated_amounts": 1
+      },
+      "projected_analysts_at_360_minutes": 0.6,
+      "projected_cases_per_day": 14.4,
+      "projected_review_minutes_per_day": 216.0,
+      "split": "development",
+      "variant": "two_signal_queue"
+    },
+    {
+      "alert_blocks": 0,
+      "alert_heights": [],
+      "alert_rate": 0.0,
+      "evaluable_blocks": 15,
+      "per_signal_alerts": {
+        "amount_outliers": 1,
+        "empirical_digit_profile": 2
+      },
+      "projected_analysts_at_360_minutes": 0.0,
+      "projected_cases_per_day": 0.0,
+      "projected_review_minutes_per_day": 0.0,
+      "split": "later_comparison",
+      "variant": "two_signal_queue"
+    }
+  ]
+}
