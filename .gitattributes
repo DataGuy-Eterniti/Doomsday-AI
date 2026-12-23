@@ -6,3 +6,5 @@
 *.gz binary
 *.zip binary
 *.sqlite binary
+# Evidence figures are checksummed byte-for-byte; never normalise their line endings.
+results/figures/**/*.svg -text
