@@ -141,3 +141,13 @@
   transactions. "White" means not known ransomware, not verified legitimate. Repeated addresses within a
   year make records dependent. 2018 has 1 labelled positive, so that fold is descriptive only. The run happened
   on Kaggle; its evidence folder uses the notebook's own manifest format, not `src.provenance` run manifests.
+
+## E014 assertion checks (2026-12-23)
+
+- The assertion checker is rule-based. It covers the categories and phrasings in `src/agents/assertions.py`. New
+  paraphrases outside those patterns can still pass. The 34/34 result comes from an author-coupled set, not
+  independent text.
+- Benign alternative explanations ("consistent with batch payouts") are rejected unless they are phrased as limits.
+  This is deliberately conservative and may remove useful analyst context.
+- Entity names are matched to verified SDN names by prefix. Similar names (for example a parent and a subsidiary)
+  could be accepted or rejected incorrectly.

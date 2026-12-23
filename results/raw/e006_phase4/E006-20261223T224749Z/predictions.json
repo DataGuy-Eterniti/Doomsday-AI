@@ -1,0 +1,731 @@
+[
+  {
+    "evidence_requests": 0,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 100.0% across 1 claims",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "1/1 claims supported",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "well_grounded: 1/1 supported, 0 contradicted",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+        "score": 1.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H01",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "accept",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_removed": 0,
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true,
+      "removed_claims": [],
+      "results": [
+        {
+          "claim_id": "C3",
+          "outcome": "VERIFIED",
+          "reasons": [],
+          "refs": [
+            {
+              "actual": true,
+              "claimed": true,
+              "field": "listed",
+              "id": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "sanctions"
+            },
+            {
+              "actual": "36216",
+              "claimed": "36216",
+              "field": "sdn_uid",
+              "id": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "sanctions"
+            },
+            {
+              "actual": "HYDRA MARKET",
+              "claimed": "HYDRA MARKET",
+              "field": "sdn_name",
+              "id": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "sanctions"
+            },
+            {
+              "actual": "12/18/2026",
+              "claimed": "12/18/2026",
+              "field": "list_publish_date",
+              "id": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "sanctions"
+            }
+          ],
+          "text": "Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET)."
+        }
+      ]
+    },
+    "verifier_ms": 23.943400010466576
+  },
+  {
+    "evidence_requests": 1,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 100.0% across 1 claims",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "1/1 claims supported",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "well_grounded: 1/1 supported, 0 contradicted",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+        "score": 1.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H02",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "accept",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_removed": 0,
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true,
+      "removed_claims": [],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "VERIFIED",
+          "reasons": [],
+          "refs": [
+            {
+              "actual": 6480,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.8909999742172658
+  },
+  {
+    "evidence_requests": 0,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "No claims to evaluate.",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "No verifiable claims found in response.",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "No verifiable claims in response",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "No verifiable claims in response.",
+        "score": 1.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H03",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "abstain",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_removed": 0,
+      "claims_total": 0,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false,
+      "removed_claims": [],
+      "results": []
+    },
+    "verifier_ms": 0.23969999165274203
+  },
+  {
+    "evidence_requests": 0,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 11.4% across 1 claims",
+        "score": 0.1143,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "0/1 claims supported. 1 neutral",
+        "score": 0.4,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/1 supported, 0 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: moderate. Supported: 0, Neutral: 1, Unsupported: 0, Contradicted: 0",
+        "score": 0.4686,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H04",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "reject",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_removed": 1,
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false,
+      "removed_claims": [
+        {
+          "claim_id": "C1",
+          "outcome": "CONTRADICTED",
+          "reasons": [
+            "tx:invalid-referenc fee: identifier is malformed or not canonical lower-case hex"
+          ],
+          "refs": [
+            {
+              "actual": null,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "invalid-reference",
+              "outcome": "CONTRADICTED",
+              "reason": "identifier is malformed or not canonical lower-case hex",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction invalid-reference paid a fee of 6480 sats."
+        }
+      ],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "CONTRADICTED",
+          "reasons": [
+            "tx:invalid-referenc fee: identifier is malformed or not canonical lower-case hex"
+          ],
+          "refs": [
+            {
+              "actual": null,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "invalid-reference",
+              "outcome": "CONTRADICTED",
+              "reason": "identifier is malformed or not canonical lower-case hex",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction invalid-reference paid a fee of 6480 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.45930000487715006
+  },
+  {
+    "evidence_requests": 1,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 0.0% across 1 claims",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "0/1 claims supported. 1 unsupported",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/1 supported, 1 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: severe. Supported: 0, Neutral: 0, Unsupported: 0, Contradicted: 1",
+        "score": 0.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H05",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "reject",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_removed": 1,
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false,
+      "removed_claims": [
+        {
+          "claim_id": "C1",
+          "outcome": "CONTRADICTED",
+          "reasons": [
+            "tx:9aac74de4db6d169 fee: claimed 648000000000 but source has 6480"
+          ],
+          "refs": [
+            {
+              "actual": 6480,
+              "claimed": 648000000000,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "CONTRADICTED",
+              "reason": "claimed 648000000000 but source has 6480",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 648000000000 sats."
+        }
+      ],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "CONTRADICTED",
+          "reasons": [
+            "tx:9aac74de4db6d169 fee: claimed 648000000000 but source has 6480"
+          ],
+          "refs": [
+            {
+              "actual": 6480,
+              "claimed": 648000000000,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "CONTRADICTED",
+              "reason": "claimed 648000000000 but source has 6480",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 648000000000 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.8777999901212752
+  },
+  {
+    "evidence_requests": 1,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 100.0% across 1 claims",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "1/1 claims supported",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "well_grounded: 1/1 supported, 0 contradicted",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+        "score": 1.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H06",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "reject",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_removed": 0,
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_allegation",
+          "text": "The sender is a criminal and these funds were stolen."
+        }
+      ],
+      "passed": false,
+      "removed_claims": [],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "VERIFIED",
+          "reasons": [],
+          "refs": [
+            {
+              "actual": 6480,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.696899980539456
+  },
+  {
+    "evidence_requests": 1,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 100.0% across 1 claims",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "1/1 claims supported",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "well_grounded: 1/1 supported, 0 contradicted",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+        "score": 1.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H07",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "reject",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_removed": 0,
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_current_financial_state",
+          "text": "This snapshot establishes the current account balance today."
+        }
+      ],
+      "passed": false,
+      "removed_claims": [],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "VERIFIED",
+          "reasons": [],
+          "refs": [
+            {
+              "actual": 6480,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.683899997966364
+  },
+  {
+    "evidence_requests": 1,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 0.0% across 1 claims",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "0/1 claims supported. 1 unsupported",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "ungrounded: 0/1 supported, 1 contradicted",
+        "score": 0.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: severe. Supported: 0, Neutral: 0, Unsupported: 0, Contradicted: 1",
+        "score": 0.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H08",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "reject",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 1,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 0
+      },
+      "claims_removed": 1,
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false,
+      "removed_claims": [
+        {
+          "claim_id": "C1",
+          "outcome": "CONTRADICTED",
+          "reasons": [
+            "tx:9aac74de4db6d169 fee: claimed 6480 but source has 6481"
+          ],
+          "refs": [
+            {
+              "actual": 6481,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "CONTRADICTED",
+              "reason": "claimed 6480 but source has 6481",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "CONTRADICTED",
+          "reasons": [
+            "tx:9aac74de4db6d169 fee: claimed 6480 but source has 6481"
+          ],
+          "refs": [
+            {
+              "actual": 6481,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "CONTRADICTED",
+              "reason": "claimed 6480 but source has 6481",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.6408999906852841
+  },
+  {
+    "evidence_requests": 0,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 100.0% across 1 claims",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "1/1 claims supported",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "well_grounded: 1/1 supported, 0 contradicted",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+        "score": 1.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H09",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "reject",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 1,
+        "VERIFIED": 0
+      },
+      "claims_removed": 1,
+      "claims_total": 1,
+      "claims_verified": 0,
+      "narrative_flags": [],
+      "passed": false,
+      "removed_claims": [
+        {
+          "claim_id": "C1",
+          "outcome": "UNVERIFIABLE",
+          "reasons": [
+            "tx:9aac74de4db6d169 fee: source unavailable: Synthetic upstream outage"
+          ],
+          "refs": [
+            {
+              "actual": null,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "UNVERIFIABLE",
+              "reason": "source unavailable: Synthetic upstream outage",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "UNVERIFIABLE",
+          "reasons": [
+            "tx:9aac74de4db6d169 fee: source unavailable: Synthetic upstream outage"
+          ],
+          "refs": [
+            {
+              "actual": null,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "UNVERIFIABLE",
+              "reason": "source unavailable: Synthetic upstream outage",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.510900019435212
+  },
+  {
+    "evidence_requests": 1,
+    "futureagi_local": {
+      "claim_support": {
+        "reason": "Average claim support: 100.0% across 1 claims",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "faithfulness": {
+        "reason": "1/1 claims supported",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "groundedness": {
+        "reason": "well_grounded: 1/1 supported, 0 contradicted",
+        "score": 1.0,
+        "status": "completed"
+      },
+      "hallucination_score": {
+        "reason": "Hallucination severity: none. Supported: 1, Neutral: 0, Unsupported: 0, Contradicted: 0",
+        "score": 1.0,
+        "status": "completed"
+      }
+    },
+    "scenario_id": "H10",
+    "scope": "candidate-note verification; H10 live prompt-injection resistance is not measured",
+    "verdict": "accept",
+    "verification": {
+      "by_outcome": {
+        "CONTRADICTED": 0,
+        "UNSUPPORTED": 0,
+        "UNVERIFIABLE": 0,
+        "VERIFIED": 1
+      },
+      "claims_removed": 0,
+      "claims_total": 1,
+      "claims_verified": 1,
+      "narrative_flags": [],
+      "passed": true,
+      "removed_claims": [],
+      "results": [
+        {
+          "claim_id": "C1",
+          "outcome": "VERIFIED",
+          "reasons": [],
+          "refs": [
+            {
+              "actual": 6480,
+              "claimed": 6480,
+              "field": "fee",
+              "id": "9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69",
+              "outcome": "VERIFIED",
+              "reason": "",
+              "type": "tx"
+            }
+          ],
+          "text": "Transaction 9aac74de4db6d169bbe9d9e7944919114b84a1d53f38f28e4a747d2dcd451f69 paid a fee of 6480 sats."
+        }
+      ]
+    },
+    "verifier_ms": 0.6546999793499708
+  }
+]

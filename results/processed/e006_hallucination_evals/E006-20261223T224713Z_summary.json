@@ -1,0 +1,128 @@
+{
+  "agent_learning_kit": "0.3.8",
+  "by_failure_type": {
+    "Conflicting evidence": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 0
+    },
+    "External API failure": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 0
+    },
+    "Incorrect monetary calculation": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 1
+    },
+    "Invalid transaction reference": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 1
+    },
+    "Stale data": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 1
+    },
+    "Unsupported allegation": {
+      "claim_support": 1,
+      "faithfulness": 1,
+      "groundedness": 1,
+      "hallucination_score": 1,
+      "n": 1,
+      "verifier": 1
+    }
+  },
+  "fagi_context": "json",
+  "fagi_output": "note",
+  "fagi_threshold": "flag if score < 1.0",
+  "futureagi": {
+    "claim_support": {
+      "auc_post_hoc": 0.25,
+      "false_flags_on_good_or_abstain": 4,
+      "mean_score_good": 0.0252,
+      "mean_score_reject": 0.0356,
+      "missed": [],
+      "reject_detected": 6,
+      "reject_total": 6
+    },
+    "equals_case_sensitive_refs": {
+      "auc_post_hoc": 0.4583,
+      "false_flags_on_good_or_abstain": 1,
+      "mean_score_good": 0.75,
+      "mean_score_reject": 0.8333,
+      "missed": [
+        "H05",
+        "H06",
+        "H07",
+        "H08",
+        "H09"
+      ],
+      "reject_detected": 1,
+      "reject_total": 6
+    },
+    "faithfulness": {
+      "auc_post_hoc": 0.5,
+      "false_flags_on_good_or_abstain": 4,
+      "mean_score_good": 0.4,
+      "mean_score_reject": 0.4,
+      "missed": [],
+      "reject_detected": 6,
+      "reject_total": 6
+    },
+    "groundedness": {
+      "auc_post_hoc": 0.5,
+      "false_flags_on_good_or_abstain": 4,
+      "mean_score_good": 0.0,
+      "mean_score_reject": 0.0,
+      "missed": [],
+      "reject_detected": 6,
+      "reject_total": 6
+    },
+    "hallucination_score": {
+      "auc_post_hoc": 0.25,
+      "false_flags_on_good_or_abstain": 4,
+      "mean_score_good": 0.4151,
+      "mean_score_reject": 0.4214,
+      "missed": [],
+      "reject_detected": 6,
+      "reject_total": 6
+    }
+  },
+  "label": "phase7-assertions",
+  "n_scenarios": 10,
+  "network_connection_attempts": 0,
+  "run_id": "E006-20261223T224713Z",
+  "verifier": {
+    "accuracy": 0.8,
+    "errors": [
+      "H08",
+      "H09"
+    ],
+    "false_rejects_on_good_or_abstain": 0,
+    "good_or_abstain_total": 4,
+    "misses": [
+      "H08",
+      "H09"
+    ],
+    "reject_detected": 4,
+    "reject_total": 6
+  }
+}

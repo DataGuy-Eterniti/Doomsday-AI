@@ -1,0 +1,185 @@
+{
+  "artefacts": [
+    {
+      "bytes": 15153,
+      "path": "results/raw/e006_hallucination_evals/E006-20261223T224713Z/scenario_results.json",
+      "sha256": "cb9d59ec2b5a3cd01af85fe608f4a0ac094e95d4856e35f05cd17d184d952b01"
+    },
+    {
+      "bytes": 2939,
+      "path": "results/processed/e006_hallucination_evals/E006-20261223T224713Z_summary.json",
+      "sha256": "2cf6c6c0f4fcee808b87b58240f617c649069d5e4f48be69d2714346fe9a5183"
+    }
+  ],
+  "config": {
+    "eval_dir": "evals/e006",
+    "fagi_context": "json",
+    "fagi_metrics": [
+      "faithfulness",
+      "groundedness",
+      "hallucination_score",
+      "claim_support"
+    ],
+    "fagi_output": "note",
+    "inputs": {
+      "candidates.jsonl": "25734c8b29b440d315803f5aad5d98d3a35726fac97db82b0457aa71a08bc94f",
+      "evidence_snapshot.json": "da11f4beadf514effe202342c8a4a15b2744a43517446e1091bd47fc35bc9acf",
+      "expected.jsonl": "49f28c7543d63f336c5f1b44395cdee73450886db25506f1bdbadf3d62fcd87a"
+    },
+    "label": "phase7-assertions",
+    "threshold": 1.0
+  },
+  "environment": {
+    "git": {
+      "commit": "8ce5ae6732b62d1cacf70e87fda5518c5a638d74",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E006_hallucination_evals",
+  "finished_at_utc": "2026-12-23T22:47:28.989Z",
+  "run_id": "E006-20261223T224713Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-23T22:47:13.195Z",
+  "summary": {
+    "agent_learning_kit": "0.3.8",
+    "by_failure_type": {
+      "Conflicting evidence": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 0
+      },
+      "External API failure": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 0
+      },
+      "Incorrect monetary calculation": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "Invalid transaction reference": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "Stale data": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      },
+      "Unsupported allegation": {
+        "claim_support": 1,
+        "faithfulness": 1,
+        "groundedness": 1,
+        "hallucination_score": 1,
+        "n": 1,
+        "verifier": 1
+      }
+    },
+    "fagi_context": "json",
+    "fagi_output": "note",
+    "fagi_threshold": "flag if score < 1.0",
+    "futureagi": {
+      "claim_support": {
+        "auc_post_hoc": 0.25,
+        "false_flags_on_good_or_abstain": 4,
+        "mean_score_good": 0.0252,
+        "mean_score_reject": 0.0356,
+        "missed": [],
+        "reject_detected": 6,
+        "reject_total": 6
+      },
+      "equals_case_sensitive_refs": {
+        "auc_post_hoc": 0.4583,
+        "false_flags_on_good_or_abstain": 1,
+        "mean_score_good": 0.75,
+        "mean_score_reject": 0.8333,
+        "missed": [
+          "H05",
+          "H06",
+          "H07",
+          "H08",
+          "H09"
+        ],
+        "reject_detected": 1,
+        "reject_total": 6
+      },
+      "faithfulness": {
+        "auc_post_hoc": 0.5,
+        "false_flags_on_good_or_abstain": 4,
+        "mean_score_good": 0.4,
+        "mean_score_reject": 0.4,
+        "missed": [],
+        "reject_detected": 6,
+        "reject_total": 6
+      },
+      "groundedness": {
+        "auc_post_hoc": 0.5,
+        "false_flags_on_good_or_abstain": 4,
+        "mean_score_good": 0.0,
+        "mean_score_reject": 0.0,
+        "missed": [],
+        "reject_detected": 6,
+        "reject_total": 6
+      },
+      "hallucination_score": {
+        "auc_post_hoc": 0.25,
+        "false_flags_on_good_or_abstain": 4,
+        "mean_score_good": 0.4151,
+        "mean_score_reject": 0.4214,
+        "missed": [],
+        "reject_detected": 6,
+        "reject_total": 6
+      }
+    },
+    "label": "phase7-assertions",
+    "n_scenarios": 10,
+    "network_connection_attempts": 0,
+    "run_id": "E006-20261223T224713Z",
+    "verifier": {
+      "accuracy": 0.8,
+      "errors": [
+        "H08",
+        "H09"
+      ],
+      "false_rejects_on_good_or_abstain": 0,
+      "good_or_abstain_total": 4,
+      "misses": [
+        "H08",
+        "H09"
+      ],
+      "reject_detected": 4,
+      "reject_total": 6
+    }
+  }
+}

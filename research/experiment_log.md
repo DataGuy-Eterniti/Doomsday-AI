@@ -389,3 +389,48 @@ data" and says the "pattern matches known CYBER2 program usage". CYBER2 is the p
 evidence establishes a usage pattern. Phrases like
 this are outside what the deterministic checks cover and need the analyst's review. The case stays pending for a
 human decision. One passing run out of six is not a reliability estimate.
+
+## E014 evidence-aware assertion checks, 2026-12-23
+
+**Why:** in E010-20261223T212806Z, the first live run with an LLM-written narrative to pass verification, the
+uncertainty text said the "pattern matches known CYBER2 program usage". No evidence established that, and the word
+checks let it through. Phase 7 adds `src/agents/assertions.py`. It sorts each clause into a kind of assertion:
+criminal allegation, ownership or control, affiliation, intent or typology, speculative inference, or sanctions
+exposure. It then checks the clause against what this case's *verified* references establish. For example, "linked
+to HYDRA MARKET" passes only when a verified SDN listing carries that name, and "sanctioned" passes only for addresses
+with a verified listing. A clause that states a limit ("cannot show who controls ...") passes. Each flag carries a
+reason. The verifier applies the checker to claim text and to the narrative, and the planner prompt now states the
+same limits.
+
+**Frozen set:** `evals/e014/assertion_cases.json` holds 57 sentences (34 should be flagged, 23 should pass), with
+paraphrases. SHA-256 `da12e28b…5612`. It was frozen before the first comparison.
+
+| Run | Checks | Detected (should flag) | False positives (should pass) |
+|---|---|---:|---:|
+| E014-20261223T224010Z | before (word checks only) | 6/34 | 0/23 |
+| E014-20261223T224010Z | after | 34/34 | 1/23 (A22) |
+| E014-20261223T224030Z | after, A22 fixed, same set | 34/34 | 0/23 |
+
+Before, by category: allegation 5/8, speculation 1/7, and 0 for ownership, affiliation, intent and sanctions
+exposure. **Caveat:** the same AI tool wrote the checker and the set, the checker existed before the set, and one
+error from the set was fixed. This is a regression set, not an independent accuracy estimate.
+
+**Real live narratives:** all 23 LLM-written narrative fields in the tracked E010 cases were rechecked.
+
+| Narrative fields | Flagged before | Flagged after | Issues after |
+|---:|---:|---:|---|
+| 23 | 0 | 3 | speculative_inference 1 (the CYBER2 sentence, 212806Z); unsupported_sanctions_exposure 2 (205626Z, 205904Z) |
+
+In 205626Z and 205904Z, none of the LLM's own claims verified, so the narrative's sanctions statements were not
+backed by any verified claim in those notes. This is correct under the policy. The same statements in a note whose
+listing claims verified would pass.
+
+One existing test fixture changed: its "good" note said "Pattern is consistent with batch payouts", which is an
+unsupported behavioural inference under the new policy. It now states the limit instead. Tests: 418 passed,
+2 deselected (27 new in `tests/test_assertions.py`).
+
+**Regression checks after E014 (same frozen inputs, offline, no network):**
+E005-20261223T224651Z: verifier 17/17 planted hallucinations caught, 0/13 false rejects (unchanged).
+E006-20261223T224749Z (`experiments.phase4_e006`): 10/10 (unchanged; still AI-authored and provisional).
+E006-20261223T224713Z was a configuration error: E006 run through the E005 runner, which reported 8/10. It is
+listed in `SUPERSEDED.json` with the reason and kept.

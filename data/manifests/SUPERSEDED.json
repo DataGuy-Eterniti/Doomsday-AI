@@ -9,7 +9,17 @@
       "reason": "Superseded by E003-20261219T132228Z. Numeric results are identical (seeded; verified by deep comparison). Only the 12 figure files (4 figures x PNG/SVG/PDF) differ because figure layout was corrected (label collisions) and a small-n MAD note was added to benford_test. All non-figure artefacts of these runs still verify.",
       "run_id": "E003-20261219T132053Z",
       "superseded_by": "E003-20261219T132228Z"
+    },
+    {
+      "run_id": "E014-20261223T224010Z",
+      "superseded_by": "E014-20261223T224030Z",
+      "reason": "First E014 run on the frozen set: 34/34 detected, 1 false positive (A22, 'associated with the OFAC SDN entry for HYDRA MARKET' read as an unknown entity). The checker was fixed and rerun on the unchanged set (same SHA-256). Both runs verify; the first is kept as the pre-fix result."
+    },
+    {
+      "run_id": "E006-20261223T224713Z",
+      "superseded_by": "E006-20261223T224749Z",
+      "reason": "Configuration error: E006 was run through the E005 runner (experiments.e005_hallucination_evals --eval-dir evals/e006), which lacks the Phase 4 E006 harness (frozen-input check, E006-specific candidate handling) and reported 8/10 (H08, H09 missed). The correct runner, experiments.phase4_e006, was run on the same frozen input as E006-20261223T224749Z. Kept for transparency."
     }
   ],
-  "updated_at_utc": "2026-12-19T13:24:38.803Z"
+  "updated_at_utc": "2026-12-23T22:48:15.005Z"
 }
