@@ -1,0 +1,204 @@
+"""Minimal analyst UI: case queue, case detail (claims with cited evidence and verification status), and
+approve / dismiss decisions that write the append-only audit log.
+
+Run locally:  .venv\\Scripts\\python.exe -m src.cli ui --db data/state/<run>.sqlite [--db ...]
+
+Lightweight by design (FastAPI + Jinja2 templates, no JavaScript, no build step) so it can later run on a free
+tier. Access requires configured analyst credentials. Keep it on localhost; remote TLS deployment is not authorized.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+from jinja2 import DictLoader, Environment, select_autoescape
+
+from src.compliance.cases import CaseError, CaseStore
+from src.state import StateDB
+from src.ui.security import AccessConfig, install_security, require_csrf
+
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+EXPLORER = "https://blockstream.info"
+
+from src.ui.console import BASE
+
+QUEUE = """{% extends "base" %}{% block body %}
+<div class="pagehead"><div><h1>Investigations</h1><p>Review recorded evidence and case outcomes.</p></div></div><div class="card">
+<div class="tabs">{% for s in ["pending","approved","dismissed","all"] %}<a class="{{ 'on' if s==status }}" href="/?status={{ s }}">{{ s }} ({{ counts.get(s, 0) }})</a>{% endfor %}</div></div>
+<div class="card"><div class="tablewrap"><table><tr><th>Case</th><th>Status</th><th>Signal</th><th>Headline</th><th>Verification</th><th>Planner</th><th>Opened (UTC)</th></tr>
+{% for c in cases %}<tr><td class="queueid mono"><a href="/cases/{{ c.case_id }}">{{ c.case_id }}</a>{% if c.demo %}<br><span class="badge pending">demonstration</span>{% endif %}</td>
+<td><span class="badge {{ c.status }}">{{ c.status }}</span></td><td>{{ c.signal_name }}<br><span class="muted">{{ c.signal_status }} · block {{ c.height }}</span></td>
+<td>{{ c.headline }}</td><td><span class="badge {{ 'passed' if c.passed else 'failed' }}">{{ c.verified }}/{{ c.total }} claims</span></td>
+<td class="muted">{{ c.planner }}</td><td class="muted">{{ c.created_at }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No cases with this status.</td></tr>{% endfor %}</table></div></div>{% endblock %}"""
+
+DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %}{% block body %}
+{% if error %}<div class="err">Refused: {{ error }}</div>{% endif %}
+<div class="card"><h1>{{ note.headline }}</h1>
+{% if note.demonstration %}<div class="banner">{{ note.demonstration }}</div>{% endif %}
+<p class="mono">{{ case.case_id }} · <span class="badge {{ case.status }}">{{ case.status }}</span> · opened {{ case.created_at }} · updated {{ case.updated_at }}</p>
+<p>Block <a class="mono" href="{{ explorer }}/block/{{ note.block_hash }}" rel="noopener" target="_blank">{{ note.height }} · {{ note.block_hash }}</a><br>
+Signal <span class="mono">{{ case.signal_id }}</span><br>Planner: {{ case.planner }}</p></div>
+
+<div class="card"><h2>Claims and their cited evidence <span class="badge {{ 'passed' if ver.passed else 'failed' }}">{{ ver.claims_verified }}/{{ ver.claims_total }} verified</span></h2>
+<p class="muted">Each cited item was checked against the available source evidence. Claims that failed were removed from the note and are shown here struck through.</p>
+<div class="tablewrap"><table><tr><th>Claim</th><th>Outcome</th><th>Cited evidence (type · id · field: claimed → source)</th></tr>
+{% for r in ver.results %}<tr><td>{% if r.outcome != "VERIFIED" %}<s>{{ r.text }}</s>{% else %}{{ r.text }}{% endif %}<br><span class="muted">{{ r.claim_id }}</span>
+{% if r.reasons %}<br><span class="muted">{{ r.reasons|join("; ") }}</span>{% endif %}</td>
+<td><span class="badge {{ r.outcome }}">{{ r.outcome }}</span></td><td>{% for ref in r.refs %}<div>
+<span class="badge {{ ref.outcome }}">{{ ref.outcome[:4] }}</span> {{ ref.type }} ·
+{% if ref.link %}<a class="mono" href="{{ ref.link }}" rel="noopener" target="_blank">{{ ref.id }}</a>{% else %}<span class="mono">{{ ref.id }}</span>{% endif %}
+· <code>{{ ref.field }}</code>: <code>{{ ref.claimed }}</code> → <code>{{ ref.actual }}</code>{% if ref.reason %} <span class="muted">({{ ref.reason }})</span>{% endif %}</div>{% endfor %}</td></tr>{% endfor %}</table></div>
+{% if ver.narrative_flags %}<h2 style="margin-top:14px">Narrative flags</h2><ul>{% for f in ver.narrative_flags %}<li><b>{{ f.issue }}</b> in {{ f.field }}: {{ f.text }}</li>{% endfor %}</ul>{% endif %}</div>
+
+<div class="card"><h2>Assessment</h2><p>{{ note.assessment }}</p><h2>Uncertainty</h2><p>{{ note.uncertainty }}</p>
+<p><b>Recommended action:</b> {{ note.recommended_action }} <span class="muted">(no automated blocking, freezing or filing)</span></p>
+<p class="muted">{{ note.disclaimer }}</p></div>
+
+<div class="card"><h2>Analyst decision</h2>
+<p><a href="/cases/{{ case.case_id }}/export.json">Export case and audit evidence</a></p>
+{% if case.status == "pending" and demo_mode %}<p class="banner">Read-only local demo. Analyst decisions require authenticated mode.</p>{% elif case.status == "pending" %}<form class="decide" method="post" action="/cases/{{ case.case_id }}/decision">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Reason (required)<input name="reason" required minlength="5" maxlength="500"></label>
+<button class="approve" name="decision" value="approve">Approve escalation</button><button class="dismiss" name="decision" value="dismiss">Dismiss</button></form>
+{% else %}<p>Decision recorded: <span class="badge {{ case.status }}">{{ case.status }}</span>. Decisions are final.</p>{% endif %}</div>
+
+{% if note.evaluations %}<div class="card"><h2>Future AGI local evaluations</h2>
+<p>Status: {{ note.evaluations.status }}. Hosted receipt: not verified.</p>
+<p>Abstention consistency: {{ note.evaluations.abstention_consistency }}. Unsupported claims: {{ note.evaluations.unsupported_claims }}.</p>
+<div class="tablewrap"><table><tr><th>Claim</th><th>Field</th><th>Local equality score</th><th>Source verification</th></tr>
+{% for check in note.evaluations.reference_value_checks or [] %}<tr><td>{{ check.claim_id }}</td><td>{{ check.field }}</td><td>{{ check.score }}</td><td>{{ check.source_outcome }}</td></tr>{% endfor %}</table></div>
+<p class="muted">{{ note.evaluations.limitations }}</p></div>{% endif %}
+
+<div class="card"><h2>Agent memory and planning</h2>
+<p><b>Plan:</b></p><ol>{% for p in memory.plan or [] %}<li class="mono">{{ p }}</li>{% endfor %}</ol>
+<details open><summary>Planner log ({{ (memory.planner_log or [])|length }} entries)</summary><div class="tablewrap"><table><tr><th>#</th><th>Kind</th><th>Detail</th></tr>
+{% for e in memory.planner_log or [] %}<tr><td>{{ e.seq }}</td><td>{{ e.kind }}</td><td>{% if e.thought %}<i>{{ e.thought }}</i><br>{% endif %}{% if e.tool %}tool: <code>{{ e.tool }}</code> {{ e.args }}{% endif %}{% if e.reason %}{{ e.reason }}{% endif %}{% if e.rationale %}{{ e.rationale }}{% endif %}{% if e.kind == "verification" %}passed={{ e.passed }} · {{ e.claims_verified }}/{{ e.claims_total }}{% endif %}</td></tr>{% endfor %}</table></div></details>
+<details><summary>Tool calls ({{ (memory.steps or [])|length }})</summary><div class="tablewrap"><table><tr><th>Step</th><th>Tool</th><th>Args</th><th>Result</th><th>Reason</th></tr>
+{% for s in memory.steps or [] %}<tr><td>{{ s.step }}</td><td><code>{{ s.tool }}</code></td><td class="mono">{{ s.args }}</td><td>{% if s.ok %}{{ s.evidence_id or "ok" }}{% else %}<span class="badge failed">error</span> {{ s.error }}{% endif %}</td><td class="muted">{{ s.thought }}</td></tr>{% endfor %}</table></div></details>
+<details><summary>Evidence index</summary><div class="tablewrap"><table><tr><th>Id</th><th>Tool</th><th>Fetched</th><th>Source</th><th>SHA-256</th></tr>
+{% for k, e in (note.evidence_index or {}).items() %}<tr><td>{{ k }}</td><td>{{ e.tool }}</td><td>{{ e.fetched_at }}</td><td>{{ e.source }}</td><td class="mono">{{ e.sha256 }}</td></tr>{% endfor %}</table></div></details></div>
+
+<div class="card"><h2>Audit log</h2><div class="tablewrap"><table><tr><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>From → to</th><th>Reason</th></tr>
+{% for a in audit %}<tr><td>{{ a.ts }}</td><td>{{ a.actor }}</td><td>{{ a.action }}</td><td>{{ a.from_status }} → {{ a.to_status }}</td><td>{{ a.reason }}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}"""
+
+ENV = Environment(loader=DictLoader({"base": BASE, "queue": QUEUE, "detail": DETAIL}),
+                  autoescape=select_autoescape(default=True, default_for_string=True))
+
+
+def _link(ref: dict) -> str | None:
+    t, i = ref.get("type"), str(ref.get("id", ""))
+    if t == "tx" and HEX64.match(i):
+        return f"{EXPLORER}/tx/{i}"
+    if t == "block" and HEX64.match(i):
+        return f"{EXPLORER}/block/{i}"
+    if t in ("address", "sanctions"):
+        try:
+            from src.connectors.bitcoin import validate_address
+            return f"{EXPLORER}/address/{validate_address(i)}"
+        except ValueError:
+            return None
+    return None
+
+
+def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None, demo_mode: bool = False) -> FastAPI:
+    paths = [str(Path(p)) for p in ([db_paths] if isinstance(db_paths, str) else db_paths)]
+    app = FastAPI(title="DOOMSDAYAI analyst UI", docs_url=None, redoc_url=None, openapi_url=None)
+    install_security(app, AccessConfig() if demo_mode else (access or AccessConfig.from_env()), demo_mode=demo_mode)
+    from src.ui.dashboard import register_dashboard
+    register_dashboard(app, paths, ENV)
+
+    def stores():
+        for p in paths:  # a fresh connection per request: sqlite connections are not shared across threads
+            db = StateDB(p)
+            try:
+                yield p, CaseStore(db)
+            finally:
+                db.close()
+
+    def find(case_id: str):
+        for p in paths:
+            st = CaseStore(StateDB(p))
+            c = st.get(case_id)
+            if c:
+                return p, st, c
+            st.db.close()
+        raise HTTPException(404, "case not found")
+
+    @app.get("/healthz")
+    def healthz():
+        return {"ok": True, "databases": len(paths)}
+
+    @app.get("/", response_class=HTMLResponse)
+    def queue(status: str = "pending"):
+        rows, counts = [], {"all": 0}
+        for _, st in stores():
+            for r in st.list():
+                c = st.get(r["case_id"])
+                counts[c["status"]] = counts.get(c["status"], 0) + 1
+                counts["all"] += 1
+                if status != "all" and c["status"] != status:
+                    continue
+                note, ver = c["note"], c["verification"]
+                sig_name = c["signal_id"].split(":", 1)[-1]
+                sig = st.db.signal(c["signal_id"]) or {}
+                rows.append({"case_id": c["case_id"], "status": c["status"], "headline": note.get("headline"),
+                             "signal_name": sig_name, "signal_status": sig.get("status", ""),
+                             "height": note.get("height"), "passed": ver.get("passed"),
+                             "verified": ver.get("claims_verified"), "total": ver.get("claims_total"),
+                             "planner": c["planner"], "created_at": c["created_at"],
+                             "demo": bool(note.get("demonstration"))})
+        rows.sort(key=lambda r: r["created_at"], reverse=True)
+        return ENV.get_template("queue").render(cases=rows, counts=counts, status=status, active="/", demo_mode=demo_mode, title="Investigations")
+
+    def render_detail(case_id: str, error: str | None = None, code: int = 200):
+        _, st, c = find(case_id)
+        ver = dict(c["verification"])
+        results = []
+        for r in ver.get("results", []):
+            r = dict(r)
+            r["refs"] = [dict(ref, link=_link(ref)) for ref in r.get("refs", [])]
+            results.append(r)
+        ver["results"] = results
+        html = ENV.get_template("detail").render(case=c, note=c["note"], ver=ver, memory=c["memory"] or {},
+                                                 audit=st.audit(case_id), explorer=EXPLORER, error=error,
+                                                 csrf_token=app.state.csrf_token, demo_mode=demo_mode, active="/", title="Case details")
+        st.db.close()
+        return HTMLResponse(html, status_code=code)
+
+    @app.get("/cases/{case_id}", response_class=HTMLResponse)
+    def detail(case_id: str):
+        if case_id.endswith(".json"):
+            return detail_json(case_id[:-5])
+        return render_detail(case_id)
+
+    @app.post("/cases/{case_id}/decision")
+    def decide(request: Request, case_id: str, decision: str = Form(...), reason: str = Form("", max_length=500),
+               csrf_token: str = Form("")):
+        require_csrf(request, csrf_token)
+        _, st, _ = find(case_id)
+        mapping = {"approve": "approved", "dismiss": "dismissed"}
+        if decision not in mapping:
+            st.db.close()
+            return render_detail(case_id, f"unknown decision {decision!r}", 400)
+        try:
+            st.decide(case_id, mapping[decision], request.state.actor, reason)
+        except CaseError as exc:
+            st.db.close()
+            return render_detail(case_id, str(exc), 400)
+        st.db.close()
+        return RedirectResponse(f"/cases/{case_id}", status_code=303)
+
+    @app.get("/cases/{case_id}/export.json")
+    def detail_json(case_id: str):
+        _, st, c = find(case_id)
+        from fastapi.responses import JSONResponse
+        result = json.loads(json.dumps({"case": c, "audit": st.audit(case_id)}, default=str))
+        st.db.close()
+        return JSONResponse(result, headers={"Content-Disposition": 'attachment; filename="case-evidence.json"'})
+
+    return app
