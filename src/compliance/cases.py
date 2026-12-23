@@ -69,15 +69,18 @@ class CaseStore:
         case = self.get(case_id)
         if case is None:
             raise CaseError(f"case {case_id} not found")
-        if not analyst or not analyst.strip() or analyst.startswith("system:"):
+        if not analyst or not analyst.strip() or analyst.strip().startswith("system:") or len(analyst) > 80:
             raise CaseError("a named human analyst is required")
-        if not reason or len(reason.strip()) < 5:
-            raise CaseError("a reason (at least 5 characters) is required")
+        if not reason or not 5 <= len(reason.strip()) <= 500:
+            raise CaseError("a reason (5 to 500 characters) is required")
         if decision not in TRANSITIONS[case["status"]]:
             raise CaseError(f"cannot move case from {case['status']!r} to {decision!r}")
         now = utc_now_iso()
-        self.db.execute("UPDATE cases SET status = ?, updated_at = ? WHERE case_id = ? AND status = ?",
-                        (decision, now, case_id, case["status"]))
+        changed = self.db.execute("UPDATE cases SET status = ?, updated_at = ? WHERE case_id = ? AND status = ?",
+                                  (decision, now, case_id, case["status"]))
+        if changed.rowcount != 1:
+            self.db.conn.rollback()
+            raise CaseError("case changed concurrently; refresh before deciding")
         self._audit(case_id, analyst.strip(), f"case_{decision}", case["status"], decision, reason.strip(),
                     case["note"])
         self.db.commit()
