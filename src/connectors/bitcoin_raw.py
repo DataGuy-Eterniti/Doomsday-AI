@@ -22,6 +22,8 @@ import struct
 from dataclasses import dataclass, field
 from typing import Any
 
+from src.connectors.addresses import script_to_address
+
 SATS_PER_BTC = 100_000_000
 
 
@@ -109,6 +111,7 @@ class TxOutput:
     value_sats: int
     script_type: str
     script_len: int
+    address: str | None = None  # derived from standard scripts (src.connectors.addresses); None otherwise
 
 
 @dataclass
@@ -201,7 +204,7 @@ def _parse_tx(r: _Reader) -> tuple[ParsedTx, bytes]:
     for _ in range(n_out):
         value = r.u64()
         script = r.read(r.varint())
-        outputs.append(TxOutput(value, classify_script(script), len(script)))
+        outputs.append(TxOutput(value, classify_script(script), len(script), script_to_address(script)))
     io_end = r.pos
 
     if is_segwit:
