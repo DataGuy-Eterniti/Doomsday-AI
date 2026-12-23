@@ -137,3 +137,7 @@
   provide a hard cancellation guarantee for every pathological transport behavior.
 - Original before-run verifier source was not separately snapshotted; frozen inputs, preserved outputs and
   the documented fix support the comparison, but are not a fully frozen executable environment.
+- E013 (BitcoinHeist) is a retrospective benchmark on address-day records from 2011–2018, not live
+  transactions. "White" means not known ransomware, not verified legitimate. Repeated addresses within a
+  year make records dependent. 2018 has 1 labelled positive, so that fold is descriptive only. The run happened
+  on Kaggle; its evidence folder uses the notebook's own manifest format, not `src.provenance` run manifests.

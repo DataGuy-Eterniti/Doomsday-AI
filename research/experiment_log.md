@@ -297,3 +297,29 @@ under `results/raw/tracing_checks/`; no hosted receipt is claimed.
 The E006 first SDK import attempted a metadata fetch outside the loop-level network blocker; the environment
 blocked it. Subsequent runs disable remote cost-map loading. SDK NLI uses a word-overlap fallback. See
 `research/limitations.md` and `docs/checkpoints/phase4_checkpoint.md` for full scope and negative findings.
+
+# Phase 5C/5D: BitcoinHeist labelled benchmark (E013), 2026-12-23
+
+Code: `experiments/kaggle/e013_bitcoinheist_temporal.ipynb`. It ran on Kaggle (CPU, internet off, no API keys)
+against the public mirror `sapere0/bitcoinheist-ransomware-dataset` of UCI BitcoinHeist (DOI 10.24432/C5BG8V,
+CC BY 4.0). Input SHA-256 `8ecc3744e444f35534a1bcabedc7a3b405fb5bbf41a752e51ee9a57987b8c438`, 2,916,697 rows.
+The dataset was not downloaded to this machine. Only aggregate results were exported (no address-level scores).
+
+Design: the same gradient-boosted model is trained twice, once on baseline features and once with leading-digit
+(Benford-style) features added. Splits are chronological, and addresses seen earlier are removed from later
+splits. The alert threshold comes from the validation year (top 1%), never from the test year.
+
+| Test year | Test positives | Baseline AP | Digit-augmented AP | AP change | Status |
+|---|---:|---:|---:|---:|---|
+| 2014 | 9,297 | 0.0654 | 0.0659 | +0.77% | eligible |
+| 2015 | 3,471 | 0.0354 | 0.0343 | −3.10% | eligible |
+| 2016 | 15,478 | 0.0907 | 0.0907 | −0.02% | eligible |
+| 2017 | 3,423 | 0.0166 | 0.0161 | −3.12% | eligible |
+| 2018 | 1 | 0.00001 | 0.00002 | n/a | underpowered, descriptive only |
+
+**Result (negative finding):** digit features improved average precision in 1 of 4 eligible folds. The mean
+paired AP difference was −0.00028. There is **no evidence that Benford-style digit features add detection value**
+on this benchmark. This supports keeping Benford outputs as caveated anomaly indicators, not detection evidence.
+The single-fold Phase 5C run (2018 test) had only 1 labelled positive and is not interpretable.
+
+Evidence: `results/raw/E013_20261223_190527/` (manifest verified locally on 2026-12-23).
