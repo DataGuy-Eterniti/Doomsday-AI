@@ -45,12 +45,29 @@ class LLMResponse:
     completion_tokens: int | None = None
 
     def json(self) -> Any:
-        """Parse the response as JSON, tolerating a fenced ```json block."""
+        """Parse the response as JSON, tolerating a fenced ```json block, leading prose and trailing junk.
+
+        Small models often append characters after a complete object (seen live: an extra ``}``).
+        The first complete JSON object is used; everything after it is ignored.
+        """
         t = self.text.strip()
         if t.startswith("```"):
             t = t.split("\n", 1)[1] if "\n" in t else t
             t = t.rsplit("```", 1)[0]
-        return json.loads(t)
+        try:
+            return json.loads(t)
+        except json.JSONDecodeError:
+            start = t.find("{")
+            if start < 0:
+                raise
+            body = t[start:]
+            for missing in range(4):  # seen live: replies missing their final closing brace(s)
+                try:
+                    obj, _ = json.JSONDecoder().raw_decode(body + "}" * missing)
+                    return obj
+                except json.JSONDecodeError:
+                    continue
+            raise
 
 
 @dataclass

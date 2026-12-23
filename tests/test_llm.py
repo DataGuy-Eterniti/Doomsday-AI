@@ -136,3 +136,18 @@ def test_scripted_provider_and_fenced_json():
 def test_http_base_url_rejected():
     with pytest.raises(ValueError):
         OpenAICompatibleProvider(api_key="k", base_url="http://api.groq.com/openai/v1")
+
+
+def test_reply_json_tolerates_trailing_and_leading_text():
+    from src.llm.providers import LLMResponse
+    base = '{"action": {"tool": "get_signals", "args": {"block_hash": "00ab"}}}'
+    for text in (base + "},", "Let me try:" + base, "```json\n" + base + "\n```"):
+        assert LLMResponse(text=text, model="m", provider="p", latency_ms=0).json()["action"]["tool"] == "get_signals"
+    with pytest.raises(ValueError):
+        LLMResponse(text="no json here", model="m", provider="p", latency_ms=0).json()
+
+
+def test_reply_json_repairs_missing_closing_braces():
+    from src.llm.providers import LLMResponse
+    text = '{"thought": "t", "action": {"tool": "fetch_block", "args": {"block": "00ab"}}'
+    assert LLMResponse(text=text, model="m", provider="p", latency_ms=0).json()["action"]["args"]["block"] == "00ab"
