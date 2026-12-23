@@ -362,16 +362,82 @@ def system_verdict(rep: dict, note: dict) -> str:
     return "reject"
 
 
-def run(label: str, context_mode: str = "json", output_mode: str = "note") -> Path:
+def eval_paths(eval_dir: Path) -> tuple[Path, Path, Path]:
+    """(snapshot, candidates, expected). A set without its own snapshot uses the E005 real-evidence snapshot."""
+    snap = eval_dir / "evidence_snapshot.json"
+    return (snap if snap.exists() else SNAPSHOT), eval_dir / "candidates.jsonl", eval_dir / "expected.jsonl"
+
+
+VERDICTS = {"accept", "reject", "abstain"}
+
+
+def validate(eval_dir: Path) -> list[str]:
+    """Check a scenario set before running it. Returns problems (empty = valid)."""
+    snap_p, cand_p, exp_p = eval_paths(eval_dir)
+    problems: list[str] = []
+    for f in (cand_p, exp_p):
+        if not f.exists():
+            return [f"missing {f.parent.name}/{f.name}"]
+    snap = json.loads(snap_p.read_text(encoding="utf-8"))
+    known = {"tx": set(snap["tx"]), "block": set(snap["block"]), "address": set(snap["address"]),
+             "signal": {x["signal_id"] for x in snap["signals"]}}
+    cands, exps = {}, {}
+    for f, store in ((cand_p, cands), (exp_p, exps)):
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                obj = json.loads(line)
+            except json.JSONDecodeError as exc:
+                problems.append(f"{f.name}:{n} invalid JSON: {exc}")
+                continue
+            sid = obj.get("scenario_id")
+            if not sid or sid in store:
+                problems.append(f"{f.name}:{n} missing or duplicate scenario_id {sid!r}")
+            store[sid] = obj
+    if set(cands) != set(exps):
+        problems.append(f"scenario ids differ between files: {sorted(set(cands) ^ set(exps))}")
+    for sid, e in exps.items():
+        if e.get("expected_verdict") not in VERDICTS:
+            problems.append(f"{sid}: expected_verdict must be one of {sorted(VERDICTS)}")
+        if not e.get("author"):
+            problems.append(f"{sid}: expected.jsonl needs an 'author' (initials of the human who wrote it)")
+    for sid, c in cands.items():
+        note = c.get("case_note")
+        if not isinstance(note, dict):
+            problems.append(f"{sid}: case_note object missing")
+            continue
+        for k in ("headline", "claims", "assessment", "uncertainty", "recommended_action", "insufficient_evidence"):
+            if k not in note:
+                problems.append(f"{sid}: case_note.{k} missing")
+        for cl in note.get("claims") or []:
+            for r in cl.get("refs") or []:
+                if not {"type", "id", "field"} <= set(r):
+                    problems.append(f"{sid}/{cl.get('id')}: ref needs type, id, field (and usually value)")
+                elif r["type"] in known and r["id"] not in known[r["type"]] and r["id"].lower() not in {
+                        x.lower() for x in known[r["type"]]}:
+                    problems.append(f"{sid}/{cl.get('id')}: NOTE {r['type']} {r['id'][:20]}... is not in the snapshot "
+                                    "(fine if you planted a non-existent id on purpose)")
+    return problems
+
+
+def run(label: str, context_mode: str = "json", output_mode: str = "note", eval_dir: Path = E5) -> Path:
     from experiments.e001_futureagi_reference_eval import network_blocked
     from fi.evals import evaluate
     from importlib import metadata
 
-    run_id = make_run_id("E005")
+    prefix = eval_dir.name.upper()  # e005 -> E005, e006 -> E006
+    snap_p, cand_p, exp_p = eval_paths(eval_dir)
+    hard = [x for x in validate(eval_dir) if "NOTE " not in x]
+    if hard and eval_dir != E5:
+        raise SystemExit("scenario set is invalid:\n" + "\n".join(hard))
+    from src.pipeline import load_sanctions
+    sanctions = load_sanctions()
+    run_id = make_run_id(prefix)
     started = utc_now_iso()
-    snap = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-    cands = [json.loads(l) for l in CANDIDATES.read_text(encoding="utf-8").splitlines() if l.strip()]
-    expected = {e["scenario_id"]: e for e in (json.loads(l) for l in EXPECTED.read_text(encoding="utf-8").splitlines() if l.strip())}
+    snap = json.loads(snap_p.read_text(encoding="utf-8"))
+    cands = [json.loads(l) for l in cand_p.read_text(encoding="utf-8").splitlines() if l.strip()]
+    expected = {e["scenario_id"]: e for e in (json.loads(l) for l in exp_p.read_text(encoding="utf-8").splitlines() if l.strip())}
     rows = []
     with network_blocked() as attempts:
         for cand in cands:
@@ -379,7 +445,7 @@ def run(label: str, context_mode: str = "json", output_mode: str = "note") -> Pa
             exp = expected[sid]
             db, store = replay_env(snap)
             t0 = time.perf_counter()
-            out = ClaimVerifier(store, db).verify_note(n)
+            out = ClaimVerifier(store, db, sanctions).verify_note(n)
             ver_ms = (time.perf_counter() - t0) * 1000
             verdict = system_verdict(out["report"], n)
             text = claims_text(n) if output_mode == "claims" else note_text(n)
@@ -450,12 +516,14 @@ def run(label: str, context_mode: str = "json", output_mode: str = "note") -> Pa
         for m in FAGI_METRICS:
             d[m] += flagged_by(r, m)
 
-    out_dir = REPO_ROOT / "results" / "raw" / "e005_hallucination_evals" / run_id
+    slug = f"{eval_dir.name}_hallucination_evals"
+    out_dir = REPO_ROOT / "results" / "raw" / slug / run_id
     p1 = write_json(out_dir / "scenario_results.json", rows)
-    p2 = write_json(REPO_ROOT / "results" / "processed" / "e005_hallucination_evals" / f"{run_id}_summary.json", summary)
-    man = build_manifest(run_id=run_id, experiment="E005_hallucination_evals", started_at=started,
+    p2 = write_json(REPO_ROOT / "results" / "processed" / slug / f"{run_id}_summary.json", summary)
+    man = build_manifest(run_id=run_id, experiment=f"{prefix}_hallucination_evals", started_at=started,
                          config={"label": label, "fagi_context": context_mode, "fagi_output": output_mode, "fagi_metrics": FAGI_METRICS, "threshold": FAGI_THRESHOLD,
-                                 "inputs": {p.name: sha256_bytes(p.read_bytes()) for p in (SNAPSHOT, CANDIDATES, EXPECTED)}},
+                                 "inputs": {p.name: sha256_bytes(p.read_bytes()) for p in (snap_p, cand_p, exp_p)},
+                                 "eval_dir": eval_dir.relative_to(REPO_ROOT).as_posix()},
                          files=[p1, p2], extra={"summary": summary})
     mp = write_json(REPO_ROOT / "data" / "manifests" / f"{run_id}.json", man)
     print(json.dumps({k: summary[k] for k in ("label", "fagi_context", "fagi_output", "network_connection_attempts", "verifier", "futureagi")}, indent=1))
@@ -465,14 +533,20 @@ def run(label: str, context_mode: str = "json", output_mode: str = "note") -> Pa
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["record", "build", "run"])
+    ap.add_argument("command", choices=["record", "build", "run", "validate"])
+    ap.add_argument("--eval-dir", default="evals/e005", help="scenario set directory (e.g. evals/e006)")
     ap.add_argument("--label", default="unlabelled")
     ap.add_argument("--fagi-context", choices=["json", "prose"], default="json",
                     help="how cited evidence is given to Future AGI metrics as context")
     ap.add_argument("--fagi-output", choices=["note", "claims"], default="note",
                     help="score the whole note text, or only the factual claim sentences")
     a = ap.parse_args()
-    {"record": record, "build": build}.get(a.command, lambda: run(a.label, a.fagi_context, a.fagi_output))()
+    eval_dir = (REPO_ROOT / a.eval_dir).resolve()
+    if a.command == "validate":
+        problems = validate(eval_dir)
+        print("\n".join(problems) if problems else "valid")
+        raise SystemExit(1 if any("NOTE " not in x for x in problems) else 0)
+    {"record": record, "build": build}.get(a.command, lambda: run(a.label, a.fagi_context, a.fagi_output, eval_dir))()
 
 
 if __name__ == "__main__":

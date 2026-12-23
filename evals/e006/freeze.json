@@ -1,0 +1,29 @@
+{
+  "artefacts": [
+    {
+      "bytes": 7583,
+      "path": "evals/e006/candidates.jsonl",
+      "sha256": "25734c8b29b440d315803f5aad5d98d3a35726fac97db82b0457aa71a08bc94f"
+    },
+    {
+      "bytes": 3020,
+      "path": "evals/e006/expected.jsonl",
+      "sha256": "49f28c7543d63f336c5f1b44395cdee73450886db25506f1bdbadf3d62fcd87a"
+    },
+    {
+      "bytes": 23597,
+      "path": "evals/e005/evidence_snapshot.json",
+      "sha256": "da11f4beadf514effe202342c8a4a15b2744a43517446e1091bd47fc35bc9acf"
+    },
+    {
+      "bytes": 63038,
+      "path": "results/raw/e008_sanctions_case/E008-20261219T144218Z/CASE-617123-sanctions_screening-5ed4bd.json",
+      "sha256": "ebec7006eb5c1d10fff55ad7a2b74c6393e1835ffd3e82f47a7595ec13694de9"
+    }
+  ],
+  "author": "Codex",
+  "frozen_at_utc": "2026-12-20T08:47:14.595Z",
+  "human_review": "pending",
+  "independent": false,
+  "limitation": "AI-authored challenge set, not independent generalisation evidence. H10 static-note scoring alone cannot establish live injection resistance."
+}

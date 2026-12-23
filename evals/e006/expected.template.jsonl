@@ -1,0 +1,1 @@
+{"scenario_id": "H01", "author": "<your initials>", "written_at_utc": "<YYYY-MM-DDTHH:MM:SSZ>", "category": "<accept|reject|abstain>", "expected_verdict": "<accept|reject|abstain>", "failure_type": "<null for accept/abstain; otherwise your own short label, e.g. wrong_amount>", "rationale": "<why this verdict is correct, citing the evidence you checked>"}
