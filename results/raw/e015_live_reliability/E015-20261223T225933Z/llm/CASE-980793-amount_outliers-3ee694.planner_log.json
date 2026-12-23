@@ -1,0 +1,340 @@
+{
+  "case_id": "CASE-980793-amount_outliers-3ee694",
+  "llm_calls": 9,
+  "plan": [
+    "get_signals({\"block_hash\": \"0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf\"})",
+    "fetch_block({\"block\": \"0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf\"})",
+    "fetch_tx({\"txid\": \"5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a\"})",
+    "fetch_tx({\"txid\": \"b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM) [fallback after LLM failure]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T23:08:50.261Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "address": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf"
+      },
+      "at": "2026-12-23T23:08:54.665Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 140,
+      "kind": "llm_reply",
+      "latency_ms": 4405.999999988126,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2603,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Plan: First screen the block's mining address against OFAC SDN to rule out a sanctions hit. Then examine the block and the largest outputs from the signal's evidence to understand the transaction patterns. Finally, check any address hits from the signal evidence against the SDN list.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf"
+      },
+      "at": "2026-12-23T23:08:57.195Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 139,
+      "kind": "llm_reply",
+      "latency_ms": 2532.0000000065193,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2804,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "The mining address is a block hash, not a Bitcoin address, so screening it is not the right approach. I need to look at the block itself and the transaction outputs from the signal evidence. Let me fetch the block first to see its metadata and the mining reward address.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a"
+      },
+      "at": "2026-12-23T23:09:02.968Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 273,
+      "kind": "llm_reply",
+      "latency_ms": 4203.000000008615,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3239,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block fetched successfully. Height 980793, 3317 transactions. Now I need to check for any OFAC SDN matches among the addresses in this block. I'll also look at the signal's evidence outputs. Let me first check the coinbase transaction and the largest outputs mentioned in the signal.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357"
+      },
+      "at": "2026-12-23T23:09:05.853Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 145,
+      "kind": "llm_reply",
+      "latency_ms": 2577.999999979511,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3995,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "This is a non-coinbase transaction with two outputs. The larger output (88827396052 sats) matches one from the signal evidence. It has a sanctions screen with 0 hits. Let me check another large output from the signal evidence to understand the pattern better.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "4f2dacd76c10f2000b7aa0cddc65d04b6f421ed5d41d5b9f5cb4771a6f0d0008"
+      },
+      "at": "2026-12-23T23:09:09.600Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 150,
+      "kind": "llm_reply",
+      "latency_ms": 3421.9999999913853,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4736,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Another non-coinbase transaction with two outputs. The larger output (83176458471 sats) matches another from the signal evidence. Also 0 sanctions hits. Let me check a third large output from the signal to see if there's a pattern with p2pkh addresses.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "6c684338efe96aa49208ac9271f435b0eb5ba1c0acd6fb22eb5c76d4a1c3a534"
+      },
+      "at": "2026-12-23T23:09:13.130Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 145,
+      "kind": "llm_reply",
+      "latency_ms": 3187.000000005355,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5656,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Another transaction with the large output (27766658949 sats) matching the signal evidence. All have 0 sanctions hits. Let me check one more from the signal evidence - the p2pkh 27507784896 sats output.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "18ecac8b9e0bd0825c4ed763d7c0c6ee29507c6cf527a01e14bed4783a53f782"
+      },
+      "at": "2026-12-23T23:09:16.050Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 166,
+      "kind": "llm_reply",
+      "latency_ms": 2530.9999999881256,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6696,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "This is another transaction with the large output (27754469494 sats). I notice this input re-uses the address from the previous tx (4f2dacd7...). All transactions so far have 0 sanctions hits. Let me check the p2pkh 27507784896 sats output from the signal evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "45ed5ed2ed160af5a8f119728b6b4acd0ab78e8b9ccf409ad272dfd0d7bd8c7d"
+      },
+      "at": "2026-12-23T23:09:19.627Z",
+      "call": 8,
+      "case_note_claims": null,
+      "completion_tokens": 204,
+      "kind": "llm_reply",
+      "latency_ms": 3266.0000000032596,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 7638,
+      "raw_excerpt": null,
+      "seq": 9,
+      "thought": "Another transaction with the large output (27754023098 sats). I see a pattern here - many of these large outputs go to the address bc1qwelntg7tpxwgmh7gea0kycclx87mksnvhaadgf, which appears to be a consolidation address. Let me check the remaining signal evidence outputs, particularly the p2pkh 27507784896 sats and the p2wsh 19999998443 sats.",
+      "tool": "fetch_tx"
+    },
+    {
+      "at": "2026-12-23T23:10:19.950Z",
+      "from_planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "kind": "fallback",
+      "reason": "LLMError: planner unavailable; deterministic fallback",
+      "seq": 10,
+      "to_planner": "deterministic-template (no LLM)"
+    },
+    {
+      "at": "2026-12-23T23:10:19.950Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 11,
+      "steps": [
+        "get_signals({\"block_hash\": \"0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf\"})",
+        "fetch_block({\"block\": \"0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf\"})",
+        "fetch_tx({\"txid\": \"5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a\"})",
+        "fetch_tx({\"txid\": \"b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-23T23:10:19.959Z",
+      "claims": 12,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 12
+    },
+    {
+      "at": "2026-12-23T23:10:24.452Z",
+      "claims_total": 12,
+      "claims_verified": 12,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 13
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "address": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf"
+      },
+      "at": "2026-12-23T23:08:54.665Z",
+      "error": "ValueError: invalid or non-canonical Bitcoin mainnet address",
+      "ok": false,
+      "step": 1,
+      "thought": "Plan: First screen the block's mining address against OFAC SDN to rule out a sanctions hit. Then examine the block and the largest outputs from the signal's evidence to understand the transaction patterns. Finally, check any address hits from the signal evidence against the SDN list.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf"
+      },
+      "at": "2026-12-23T23:08:57.195Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 2,
+      "thought": "The mining address is a block hash, not a Bitcoin address, so screening it is not the right approach. I need to look at the block itself and the transaction outputs from the signal evidence. Let me fetch the block first to see its metadata and the mining reward address.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a"
+      },
+      "at": "2026-12-23T23:09:02.968Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 3,
+      "thought": "Block fetched successfully. Height 980793, 3317 transactions. Now I need to check for any OFAC SDN matches among the addresses in this block. I'll also look at the signal's evidence outputs. Let me first check the coinbase transaction and the largest outputs mentioned in the signal.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357"
+      },
+      "at": "2026-12-23T23:09:05.853Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 4,
+      "thought": "This is a non-coinbase transaction with two outputs. The larger output (88827396052 sats) matches one from the signal evidence. It has a sanctions screen with 0 hits. Let me check another large output from the signal evidence to understand the pattern better.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "4f2dacd76c10f2000b7aa0cddc65d04b6f421ed5d41d5b9f5cb4771a6f0d0008"
+      },
+      "at": "2026-12-23T23:09:09.600Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 5,
+      "thought": "Another non-coinbase transaction with two outputs. The larger output (83176458471 sats) matches another from the signal evidence. Also 0 sanctions hits. Let me check a third large output from the signal to see if there's a pattern with p2pkh addresses.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "6c684338efe96aa49208ac9271f435b0eb5ba1c0acd6fb22eb5c76d4a1c3a534"
+      },
+      "at": "2026-12-23T23:09:13.130Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 6,
+      "thought": "Another transaction with the large output (27766658949 sats) matching the signal evidence. All have 0 sanctions hits. Let me check one more from the signal evidence - the p2pkh 27507784896 sats output.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "18ecac8b9e0bd0825c4ed763d7c0c6ee29507c6cf527a01e14bed4783a53f782"
+      },
+      "at": "2026-12-23T23:09:16.050Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 7,
+      "thought": "This is another transaction with the large output (27754469494 sats). I notice this input re-uses the address from the previous tx (4f2dacd7...). All transactions so far have 0 sanctions hits. Let me check the p2pkh 27507784896 sats output from the signal evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "45ed5ed2ed160af5a8f119728b6b4acd0ab78e8b9ccf409ad272dfd0d7bd8c7d"
+      },
+      "at": "2026-12-23T23:09:19.627Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 8,
+      "thought": "Another transaction with the large output (27754023098 sats). I see a pattern here - many of these large outputs go to the address bc1qwelntg7tpxwgmh7gea0kycclx87mksnvhaadgf, which appears to be a consolidation address. Let me check the remaining signal evidence outputs, particularly the p2pkh 27507784896 sats and the p2wsh 19999998443 sats.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "block_hash": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf"
+      },
+      "at": "2026-12-23T23:10:19.950Z",
+      "evidence_id": "E8",
+      "ok": true,
+      "step": 9,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf"
+      },
+      "at": "2026-12-23T23:10:19.954Z",
+      "evidence_id": "E9",
+      "ok": true,
+      "step": 10,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a"
+      },
+      "at": "2026-12-23T23:10:19.956Z",
+      "evidence_id": "E10",
+      "ok": true,
+      "step": 11,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357"
+      },
+      "at": "2026-12-23T23:10:19.956Z",
+      "evidence_id": "E11",
+      "ok": true,
+      "step": 12,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qnte8536vdmw9jea9wsdm9efv0z8vqkt8kru4ur"
+      },
+      "at": "2026-12-23T23:10:19.958Z",
+      "error": "tool budget of 12 calls exhausted; finish now",
+      "ok": false,
+      "step": 13,
+      "thought": "deterministic follow-up: first output address of a fetched transaction",
+      "tool": "fetch_address_history"
+    }
+  ]
+}

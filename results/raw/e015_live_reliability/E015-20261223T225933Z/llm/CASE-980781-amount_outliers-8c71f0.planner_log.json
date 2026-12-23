@@ -1,0 +1,291 @@
+{
+  "case_id": "CASE-980781-amount_outliers-8c71f0",
+  "llm_calls": 9,
+  "plan": [
+    "Plan: First, verify the block exists and retrieve its basic metadata. Then, screen the block's addresses against the OFAC SDN list to check for a sanctions hit. If no hit, examine the statistical anomaly signal details."
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims and narrative from template: LLM did not finish its note]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T23:07:07.175Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45"
+      },
+      "at": "2026-12-23T23:07:21.378Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 131,
+      "kind": "llm_reply",
+      "latency_ms": 14203.000000008615,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2588,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Plan: First, verify the block exists and retrieve its basic metadata. Then, screen the block's addresses against the OFAC SDN list to check for a sanctions hit. If no hit, examine the statistical anomaly signal details.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "address": "bc1q..."
+      },
+      "at": "2026-12-23T23:07:26.496Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 101,
+      "kind": "llm_reply",
+      "latency_ms": 3453.0000000086147,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3005,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Block fetched: height 980781, timestamp 1797675200, 2366 transactions. Now I need to screen addresses in this block for OFAC SDN matches, and also examine the anomaly signal's evidence. I'll start by screening a few notable addresses from the signal's extreme outputs.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "40b6f7ee9008e07a89f22a82b096412c29cca19a2e93c11e81193cf05f645562"
+      },
+      "at": "2026-12-23T23:07:31.620Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 130,
+      "kind": "llm_reply",
+      "latency_ms": 5125.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3167,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "The address I tried was truncated/invalid. I need to extract a full, valid address from the signal's evidence outputs. Let me fetch the block and look at its transactions to get real addresses, then screen those.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1pnmgnzsszaqef96j98s67meu5785kfhqeect7alg86g6r0tnr8f8qv8n72s"
+      },
+      "at": "2026-12-23T23:07:39.184Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 199,
+      "kind": "llm_reply",
+      "latency_ms": 7233.99999999674,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4939,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "Fetched the transaction. It has two outputs: a p2tr address bc1pnmgnzsszaqef96j98s67meu5785kfhqeect7alg86g6r0tnr8f8qv8n72s with 113374124184 sats, and an op_return output. The transaction is in the block. Now I need to screen the p2tr address against OFAC SDN, and also check other extreme outputs from the signal. Let me screen this address.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "150abac7681fb61dfee1598ca962ac218225a3979f3f688d18f57958a76f44f9"
+      },
+      "at": "2026-12-23T23:07:42.985Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 144,
+      "kind": "llm_reply",
+      "latency_ms": 3796.9999999913853,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5261,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "The p2tr address is not on the OFAC SDN list. Now I need to check other extreme outputs from the signal's evidence for sanctions hits, and also look at the block's other addresses. Let me fetch more transactions from the block to find the high-value outputs mentioned in the signal.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qezysxnfd9k00p9v3pfnc7wnxxmg74jfa55guvv"
+      },
+      "at": "2026-12-23T23:07:47.018Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 127,
+      "kind": "llm_reply",
+      "latency_ms": 3657.0000000065193,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6164,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Fetched another transaction. The output of 27779486883 sats goes to bc1qezysxnfd9k00p9v3pfnc7wnxxmg74jfa55guvv. Let me screen this address and also check the other extreme output addresses from the signal evidence.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "5e5b307b4afd9bd0e01b39a72f1606b1ac0007531eea044b01149f1fb044d8a9"
+      },
+      "at": "2026-12-23T23:07:50.392Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 126,
+      "kind": "llm_reply",
+      "latency_ms": 3358.9999999967404,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6395,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "This address is also not on the OFAC SDN list. I need to check the remaining extreme output addresses from the signal evidence. Let me fetch the next txids from the signal's evidence outputs.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1q4vxcxw7mpg9dcryqu0kav8awrn7qk5e6wgs3hg"
+      },
+      "at": "2026-12-23T23:07:54.587Z",
+      "call": 8,
+      "case_note_claims": null,
+      "completion_tokens": 121,
+      "kind": "llm_reply",
+      "latency_ms": 3890.00000001397,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 7117,
+      "raw_excerpt": null,
+      "seq": 9,
+      "thought": "Fetched the third transaction. The 15813956468 sats output goes to bc1q4vxcxw7mpg9dcryqu0kav8awrn7qk5e6wgs3hg. Let me screen this address too.",
+      "tool": "screen_address"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T23:08:42.792Z",
+      "call": 9,
+      "case_note_claims": null,
+      "completion_tokens": 2121,
+      "kind": "llm_reply",
+      "latency_ms": 48202.99999997951,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 7359,
+      "raw_excerpt": null,
+      "seq": 10,
+      "thought": "Malformed structured reply",
+      "tool": "__invalid__"
+    },
+    {
+      "at": "2026-12-23T23:08:42.796Z",
+      "claims_total": 0,
+      "claims_verified": 0,
+      "kind": "llm_claims_checked",
+      "note": "LLM-authored claims are measured, not used in the case note",
+      "passed": false,
+      "seq": 11
+    },
+    {
+      "at": "2026-12-23T23:08:42.796Z",
+      "claims": 6,
+      "evidence_items": 7,
+      "kind": "claims_compiled",
+      "seq": 12,
+      "source": "observations from the LLM's own tool calls"
+    },
+    {
+      "at": "2026-12-23T23:08:42.796Z",
+      "kind": "narrative_source",
+      "reason": "LLM did not produce a case note",
+      "seq": 13,
+      "source": "template"
+    },
+    {
+      "at": "2026-12-23T23:08:44.656Z",
+      "claims_total": 6,
+      "claims_verified": 6,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 14
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45"
+      },
+      "at": "2026-12-23T23:07:21.378Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Plan: First, verify the block exists and retrieve its basic metadata. Then, screen the block's addresses against the OFAC SDN list to check for a sanctions hit. If no hit, examine the statistical anomaly signal details.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "address": "bc1q..."
+      },
+      "at": "2026-12-23T23:07:26.496Z",
+      "error": "ValueError: invalid or non-canonical Bitcoin mainnet address",
+      "ok": false,
+      "step": 2,
+      "thought": "Block fetched: height 980781, timestamp 1797675200, 2366 transactions. Now I need to screen addresses in this block for OFAC SDN matches, and also examine the anomaly signal's evidence. I'll start by screening a few notable addresses from the signal's extreme outputs.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "40b6f7ee9008e07a89f22a82b096412c29cca19a2e93c11e81193cf05f645562"
+      },
+      "at": "2026-12-23T23:07:31.620Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 3,
+      "thought": "The address I tried was truncated/invalid. I need to extract a full, valid address from the signal's evidence outputs. Let me fetch the block and look at its transactions to get real addresses, then screen those.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1pnmgnzsszaqef96j98s67meu5785kfhqeect7alg86g6r0tnr8f8qv8n72s"
+      },
+      "at": "2026-12-23T23:07:39.184Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 4,
+      "thought": "Fetched the transaction. It has two outputs: a p2tr address bc1pnmgnzsszaqef96j98s67meu5785kfhqeect7alg86g6r0tnr8f8qv8n72s with 113374124184 sats, and an op_return output. The transaction is in the block. Now I need to screen the p2tr address against OFAC SDN, and also check other extreme outputs from the signal. Let me screen this address.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "150abac7681fb61dfee1598ca962ac218225a3979f3f688d18f57958a76f44f9"
+      },
+      "at": "2026-12-23T23:07:42.985Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 5,
+      "thought": "The p2tr address is not on the OFAC SDN list. Now I need to check other extreme outputs from the signal's evidence for sanctions hits, and also look at the block's other addresses. Let me fetch more transactions from the block to find the high-value outputs mentioned in the signal.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qezysxnfd9k00p9v3pfnc7wnxxmg74jfa55guvv"
+      },
+      "at": "2026-12-23T23:07:47.018Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 6,
+      "thought": "Fetched another transaction. The output of 27779486883 sats goes to bc1qezysxnfd9k00p9v3pfnc7wnxxmg74jfa55guvv. Let me screen this address and also check the other extreme output addresses from the signal evidence.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "5e5b307b4afd9bd0e01b39a72f1606b1ac0007531eea044b01149f1fb044d8a9"
+      },
+      "at": "2026-12-23T23:07:50.392Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 7,
+      "thought": "This address is also not on the OFAC SDN list. I need to check the remaining extreme output addresses from the signal evidence. Let me fetch the next txids from the signal's evidence outputs.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1q4vxcxw7mpg9dcryqu0kav8awrn7qk5e6wgs3hg"
+      },
+      "at": "2026-12-23T23:07:54.589Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 8,
+      "thought": "Fetched the third transaction. The 15813956468 sats output goes to bc1q4vxcxw7mpg9dcryqu0kav8awrn7qk5e6wgs3hg. Let me screen this address too.",
+      "tool": "screen_address"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+CASE CASE-617123-sanctions_screening-46d11b  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Sanctions Screening Hit on Block 617123 - 5 OFAC SDN Address Matches
+
+Block 617123  00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be
+Signal  00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+        cites: tx:e84eed72ad475ade...inputs[82].address, tx:e84eed72ad475ade...inputs[82].value_sats
+  [C3] Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+        cites: sanctions:3ES6pqCueDPCnC4h...listed, sanctions:3ES6pqCueDPCnC4h...sdn_uid, sanctions:3ES6pqCueDPCnC4h...sdn_name, sanctions:3ES6pqCueDPCnC4h...list_publish_date
+  [C4] Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+        cites: tx:07b664e40fae7154...outputs[1].address, tx:07b664e40fae7154...outputs[1].value_sats
+  [C5] Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+        cites: sanctions:1Hhe61Bwxs8Hd2Wx...listed, sanctions:1Hhe61Bwxs8Hd2Wx...sdn_uid, sanctions:1Hhe61Bwxs8Hd2Wx...sdn_name, sanctions:1Hhe61Bwxs8Hd2Wx...list_publish_date
+  [C6] Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+        cites: tx:3083900fa639853e...outputs[1].address, tx:3083900fa639853e...outputs[1].value_sats
+  [C7] Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+        cites: sanctions:1H8sDTTgJPBKw83E...listed, sanctions:1H8sDTTgJPBKw83E...sdn_uid, sanctions:1H8sDTTgJPBKw83E...sdn_name, sanctions:1H8sDTTgJPBKw83E...list_publish_date
+  [C8] Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+        cites: tx:c422986aebc91c1a...outputs[1].address, tx:c422986aebc91c1a...outputs[1].value_sats
+  [C9] Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.
+        cites: tx:e84eed72ad475ade...outputs[0].address, tx:e84eed72ad475ade...outputs[0].value_sats
+  [C10] Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+        cites: sanctions:123WBUDmSJv4Gctd...listed, sanctions:123WBUDmSJv4Gctd...sdn_uid, sanctions:123WBUDmSJv4Gctd...sdn_name, sanctions:123WBUDmSJv4Gctd...list_publish_date
+  [C11] Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions and has timestamp 1581545664.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C12] Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.
+        cites: tx:e84eed72ad475ade...block_height, tx:e84eed72ad475ade...n_inputs, tx:e84eed72ad475ade...n_outputs, tx:e84eed72ad475ade...total_output_sats, tx:e84eed72ad475ade...fee
+  [C13] Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.
+        cites: tx:07b664e40fae7154...block_height, tx:07b664e40fae7154...n_inputs, tx:07b664e40fae7154...n_outputs, tx:07b664e40fae7154...total_output_sats, tx:07b664e40fae7154...fee
+
+ASSESSMENT:
+  5 OFAC SDN exact address matches detected in block 617123. All hits reference HYDRA MARKET (sdn_uid 36216). This is a sanctions screening hit for analyst review only, not a determination of wrongdoing. The list was published 12/18/2026.
+
+UNCERTAINTY:
+  List version publish date 12/18/2026 may postdate some transactions. No statistical anomaly detected - this is a pure sanctions screening match with 5 hits from 5248 screened addresses.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 13/13 claims verified; passed=True
+
+Automated sanctions-screening note for analyst review. A screening hit is an exact match between a blockchain address and an address published on the OFAC SDN list. It is not a determination that any party acted unlawfully, and the listing may postdate the transaction.

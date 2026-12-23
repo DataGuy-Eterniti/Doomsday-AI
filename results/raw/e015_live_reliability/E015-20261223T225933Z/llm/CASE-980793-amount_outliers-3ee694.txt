@@ -1,0 +1,45 @@
+CASE CASE-980793-amount_outliers-3ee694  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Anomaly signal amount_outliers requires analyst review.
+
+Block 980793  0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf
+Signal  0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers
+Planner deterministic-template (no LLM) [fallback after LLM failure]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal amount_outliers on block height 980793 has status ALERT over 9521 outputs, score 12.1495 against threshold 4.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] 107 outputs exceed 835008956 sats, against 49.209 expected from the reference window.
+        cites: signal:0000000000000000...evidence.extreme_count, signal:0000000000000000...evidence.threshold_sats, signal:0000000000000000...evidence.expected_count
+  [C3] Block 0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf at height 980793 contains 3317 transactions and has timestamp 1797684045.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C4] Transaction 5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a is confirmed at height 980793 with 1 inputs and 2 outputs totalling 89887346852 sats; fee 508 sats.
+        cites: tx:5a4d9491462b8da3...block_height, tx:5a4d9491462b8da3...n_inputs, tx:5a4d9491462b8da3...n_outputs, tx:5a4d9491462b8da3...total_output_sats, tx:5a4d9491462b8da3...fee
+  [C5] Transaction b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357 is confirmed at height 980793 with 1 inputs and 2 outputs totalling 83489298460 sats; fee 720 sats.
+        cites: tx:b6d8facb98a7aee5...block_height, tx:b6d8facb98a7aee5...n_inputs, tx:b6d8facb98a7aee5...n_outputs, tx:b6d8facb98a7aee5...total_output_sats, tx:b6d8facb98a7aee5...fee
+  [C6] Transaction 4f2dacd76c10f2000b7aa0cddc65d04b6f421ed5d41d5b9f5cb4771a6f0d0008 is confirmed at height 980793 with 1 inputs and 5 outputs totalling 27770397573 sats; fee 281 sats.
+        cites: tx:4f2dacd76c10f200...block_height, tx:4f2dacd76c10f200...n_inputs, tx:4f2dacd76c10f200...n_outputs, tx:4f2dacd76c10f200...total_output_sats, tx:4f2dacd76c10f200...fee
+  [C7] Transaction 6c684338efe96aa49208ac9271f435b0eb5ba1c0acd6fb22eb5c76d4a1c3a534 is confirmed at height 980793 with 1 inputs and 7 outputs totalling 27766657829 sats; fee 1120 sats.
+        cites: tx:6c684338efe96aa4...block_height, tx:6c684338efe96aa4...n_inputs, tx:6c684338efe96aa4...n_outputs, tx:6c684338efe96aa4...total_output_sats, tx:6c684338efe96aa4...fee
+  [C8] Transaction 18ecac8b9e0bd0825c4ed763d7c0c6ee29507c6cf527a01e14bed4783a53f782 is confirmed at height 980793 with 1 inputs and 5 outputs totalling 27754468608 sats; fee 886 sats.
+        cites: tx:18ecac8b9e0bd082...block_height, tx:18ecac8b9e0bd082...n_inputs, tx:18ecac8b9e0bd082...n_outputs, tx:18ecac8b9e0bd082...total_output_sats, tx:18ecac8b9e0bd082...fee
+  [C9] Transaction 45ed5ed2ed160af5a8f119728b6b4acd0ab78e8b9ccf409ad272dfd0d7bd8c7d is confirmed at height 980793 with 1 inputs and 3 outputs totalling 27754022272 sats; fee 826 sats.
+        cites: tx:45ed5ed2ed160af5...block_height, tx:45ed5ed2ed160af5...n_inputs, tx:45ed5ed2ed160af5...n_outputs, tx:45ed5ed2ed160af5...total_output_sats, tx:45ed5ed2ed160af5...fee
+  [C10] Block 0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf at height 980793 contains 3317 transactions and has timestamp 1797684045.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C11] Transaction 5a4d9491462b8da392f74f9309891081d2a2e74d0176a8cc985de031e129473a is confirmed at height 980793 with 1 inputs and 2 outputs totalling 89887346852 sats; fee 508 sats.
+        cites: tx:5a4d9491462b8da3...block_height, tx:5a4d9491462b8da3...n_inputs, tx:5a4d9491462b8da3...n_outputs, tx:5a4d9491462b8da3...total_output_sats, tx:5a4d9491462b8da3...fee
+  [C12] Transaction b6d8facb98a7aee5b362d88a72dc643c935251ebee6360fea4357e79edc7c357 is confirmed at height 980793 with 1 inputs and 2 outputs totalling 83489298460 sats; fee 720 sats.
+        cites: tx:b6d8facb98a7aee5...block_height, tx:b6d8facb98a7aee5...n_inputs, tx:b6d8facb98a7aee5...n_outputs, tx:b6d8facb98a7aee5...total_output_sats, tx:b6d8facb98a7aee5...fee
+
+ASSESSMENT:
+  107 outputs above 835,008,956 sats (robust z > 4.0); 49.2 expected from the reference rate; Poisson p = 7.09e-13. The cited transactions are listed for review. Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts.
+
+UNCERTAINTY:
+  This is a statistical indicator against a short rolling baseline of recent blocks. No ownership attribution or off-chain information was used.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 12/12 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

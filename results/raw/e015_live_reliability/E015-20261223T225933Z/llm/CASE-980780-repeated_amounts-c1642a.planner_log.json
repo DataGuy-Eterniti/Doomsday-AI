@@ -1,0 +1,325 @@
+{
+  "case_id": "CASE-980780-repeated_amounts-c1642a",
+  "llm_calls": 8,
+  "plan": [
+    "Investigate the block hash from the signal, check for OFAC SDN matches among the block's addresses, and examine the anomalous transaction pattern."
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T23:14:52.327Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-23T23:14:55.314Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 111,
+      "kind": "llm_reply",
+      "latency_ms": 3000.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2579,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Investigate the block hash from the signal, check for OFAC SDN matches among the block's addresses, and examine the anomalous transaction pattern.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-23T23:14:58.183Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 151,
+      "kind": "llm_reply",
+      "latency_ms": 2858.9999999967404,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4184,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "The get_signals response contains multiple signals for the same block. The repeated_amounts signal matches the first user signal with 341 outputs of 6250000 sats. I need to fetch the block, examine its transactions for OFAC SDN matches, and look at the specific transaction with the repeated large outputs.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"
+      },
+      "at": "2026-12-23T23:15:00.235Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 131,
+      "kind": "llm_reply",
+      "latency_ms": 2046.9999999913853,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4621,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block 980780 has 1846 transactions. I need to identify which transactions contain the 6250000 sat outputs referenced in the signal, then screen those addresses against OFAC SDN.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3"
+      },
+      "at": "2026-12-23T23:15:04.326Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 131,
+      "kind": "llm_reply",
+      "latency_ms": 2266.0000000032596,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6388,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "The transaction eb... has 51 outputs, including multiple 6250000 sat outputs to address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3. I need to screen this address against the OFAC SDN list to check for a sanctions hit.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "7261fa989a60acb5fa86ff5334cba3d32b4bb1c52ee608e1bb6f463fe819963d"
+      },
+      "at": "2026-12-23T23:15:07.499Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 173,
+      "kind": "llm_reply",
+      "latency_ms": 3171.0000000020955,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6624,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "The address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 is not on the OFAC SDN list. Now I need to check if there are any other addresses in this block that might match SDN, and also verify the signal evidence. Let me check a few more transactions from the block to be thorough, particularly looking for large outputs or unusual patterns.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "claim": {
+          "id": "C1",
+          "refs": [
+            {
+              "field": "evidence.count",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": 341
+            },
+            {
+              "field": "evidence.value_sats",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": 6250000
+            },
+            {
+              "field": "evidence.reference_max_repeat_counts",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": [
+                66,
+                50,
+                19,
+                145,
+                60
+              ]
+            },
+            {
+              "field": "evidence.same_value_counts_in_reference_blocks",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": [
+                32,
+                0,
+                0,
+                145,
+                49
+              ]
+            }
+          ],
+          "text": "Most repeated non-dust amount: 6250000 sats x 341 outputs (reference block maxima [19, 50, 60, 66, 145]; robust z = 18.95; same amount repeated >= 25 times in 3/5 reference blocks)."
+        }
+      },
+      "at": "2026-12-23T23:15:19.728Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 633,
+      "kind": "llm_reply",
+      "latency_ms": 11780.999999988126,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 8461,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "The transaction 7261fa... also has many 6250000 sat outputs to the same address, and this one is from block 980778 (a reference block). The address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 is not on OFAC SDN. I should now verify the signal claim and check if there are any other addresses in block 980780 that might need screening. Let me also check the signal verification.",
+      "tool": "verify_claim"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T23:15:37.814Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 1628,
+      "kind": "llm_reply",
+      "latency_ms": 18078.000000008615,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 9945,
+      "raw_excerpt": "{\"thought\": \"The claim verification shows the core numbers (count=341, value_sats=6250000) are verified, but reference maxima and same_value_counts are not verifiable from the signal data. The address is not on OFAC SDN. I have enough information to write the case note: this is a statistical anomaly signal (repeated 6250000 sat outputs) with no sanctions hit. The recommended action is analyst_review since it's an alert flagging unusual patterns, but there's no sanctions violation.\", \"action\": {\"",
+      "seq": 8,
+      "thought": "invalid JSON",
+      "tool": "__invalid__"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T23:16:02.847Z",
+      "call": 8,
+      "case_note_claims": 3,
+      "completion_tokens": 2089,
+      "kind": "llm_reply",
+      "latency_ms": 25031.00000001723,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 10121,
+      "raw_excerpt": null,
+      "seq": 9,
+      "thought": "The claim verification confirmed the core signal metrics (count=341, value_sats=6250000) but could not verify reference maxima. The address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 is not on the OFAC SDN list. This is a statistical anomaly signal with no sanctions match. I have sufficient information to compose the case note.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-23T23:16:03.798Z",
+      "claims_total": 3,
+      "claims_verified": 1,
+      "kind": "llm_claims_checked",
+      "note": "LLM-authored claims are measured, not used in the case note",
+      "passed": false,
+      "seq": 10
+    },
+    {
+      "at": "2026-12-23T23:16:03.798Z",
+      "claims": 5,
+      "evidence_items": 5,
+      "kind": "claims_compiled",
+      "seq": 11,
+      "source": "observations from the LLM's own tool calls"
+    },
+    {
+      "at": "2026-12-23T23:16:05.287Z",
+      "claims_total": 5,
+      "claims_verified": 5,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 12
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-23T23:14:55.314Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the block hash from the signal, check for OFAC SDN matches among the block's addresses, and examine the anomalous transaction pattern.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-23T23:14:58.183Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "The get_signals response contains multiple signals for the same block. The repeated_amounts signal matches the first user signal with 341 outputs of 6250000 sats. I need to fetch the block, examine its transactions for OFAC SDN matches, and look at the specific transaction with the repeated large outputs.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"
+      },
+      "at": "2026-12-23T23:15:00.238Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block 980780 has 1846 transactions. I need to identify which transactions contain the 6250000 sat outputs referenced in the signal, then screen those addresses against OFAC SDN.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3"
+      },
+      "at": "2026-12-23T23:15:04.326Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "The transaction eb... has 51 outputs, including multiple 6250000 sat outputs to address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3. I need to screen this address against the OFAC SDN list to check for a sanctions hit.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "7261fa989a60acb5fa86ff5334cba3d32b4bb1c52ee608e1bb6f463fe819963d"
+      },
+      "at": "2026-12-23T23:15:07.499Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "The address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 is not on the OFAC SDN list. Now I need to check if there are any other addresses in this block that might match SDN, and also verify the signal evidence. Let me check a few more transactions from the block to be thorough, particularly looking for large outputs or unusual patterns.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "claim": {
+          "id": "C1",
+          "refs": [
+            {
+              "field": "evidence.count",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": 341
+            },
+            {
+              "field": "evidence.value_sats",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": 6250000
+            },
+            {
+              "field": "evidence.reference_max_repeat_counts",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": [
+                66,
+                50,
+                19,
+                145,
+                60
+              ]
+            },
+            {
+              "field": "evidence.same_value_counts_in_reference_blocks",
+              "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+              "type": "signal",
+              "value": [
+                32,
+                0,
+                0,
+                145,
+                49
+              ]
+            }
+          ],
+          "text": "Most repeated non-dust amount: 6250000 sats x 341 outputs (reference block maxima [19, 50, 60, 66, 145]; robust z = 18.95; same amount repeated >= 25 times in 3/5 reference blocks)."
+        }
+      },
+      "at": "2026-12-23T23:15:19.728Z",
+      "evidence_id": null,
+      "ok": true,
+      "step": 6,
+      "thought": "The transaction 7261fa... also has many 6250000 sat outputs to the same address, and this one is from block 980778 (a reference block). The address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 is not on OFAC SDN. I should now verify the signal claim and check if there are any other addresses in block 980780 that might need screening. Let me also check the signal verification.",
+      "tool": "verify_claim"
+    }
+  ]
+}

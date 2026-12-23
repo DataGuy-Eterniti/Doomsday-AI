@@ -1,0 +1,256 @@
+{
+  "case_id": "CASE-617123-sanctions_screening-941cc4",
+  "llm_calls": 6,
+  "plan": [
+    "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+    "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM) [fallback after LLM failure]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T22:59:56.831Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:00:12.083Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 168,
+      "kind": "llm_reply",
+      "latency_ms": 15250.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2825,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Investigate the block hash 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be to understand the signal context and identify the 5 SDN screening hits.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:00:18.135Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 137,
+      "kind": "llm_reply",
+      "latency_ms": 6046.999999991385,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3731,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Signal retrieved. The block has a SCREENING_HIT status with 5 hits against OFAC SDN list. I need to examine each hit address and transaction to prepare a case note. I'll fetch the block metadata and then investigate the key transactions.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T23:00:24.931Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 376,
+      "kind": "llm_reply",
+      "latency_ms": 6796.999999991385,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4163,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block fetched: height 617123, timestamp 1581545664, 2693 transactions. Now I need to examine the transactions involved in the 5 screening hits. The hits reference txids: e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0, 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f, 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e, c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f. I'll fetch the first transaction to see its inputs/outputs.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T23:00:33.272Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 240,
+      "kind": "llm_reply",
+      "latency_ms": 8344.000000011874,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6193,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "Transaction e84eed72... fetched. It has 2 outputs: 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX (2.7B sats) and 3P7XRLawnGWrw3Cuyr5rr4RYu4Z41Puh1t (104,953 sats). The sanctions_screening shows 2 hits: 123WBUD... (output, HYDRA MARKET) and 3ES6pq... (input, HYDRA MARKET). I need to fetch the other 4 hit transactions to document all 5 hits.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"
+      },
+      "at": "2026-12-23T23:00:48.597Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 210,
+      "kind": "llm_reply",
+      "latency_ms": 15312.000000005355,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 8080,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Transaction 07b664e4... fetched. It has 6 outputs, including 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW (488,942,856 sats) which is one of the SDN hits. I need to continue fetching the remaining hit transactions: 3083900fa639853ebc..., c422986aebc91c1a5b4a..., and verify the others.",
+      "tool": "fetch_tx"
+    },
+    {
+      "at": "2026-12-23T23:01:48.614Z",
+      "from_planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "kind": "fallback",
+      "reason": "LLMError: planner unavailable; deterministic fallback",
+      "seq": 7,
+      "to_planner": "deterministic-template (no LLM)"
+    },
+    {
+      "at": "2026-12-23T23:01:48.614Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 8,
+      "steps": [
+        "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+        "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-23T23:01:51.054Z",
+      "claims": 15,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 9
+    },
+    {
+      "at": "2026-12-23T23:01:53.955Z",
+      "claims_total": 15,
+      "claims_verified": 15,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 10
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:00:12.083Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the block hash 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be to understand the signal context and identify the 5 SDN screening hits.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:00:18.135Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Signal retrieved. The block has a SCREENING_HIT status with 5 hits against OFAC SDN list. I need to examine each hit address and transaction to prepare a case note. I'll fetch the block metadata and then investigate the key transactions.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T23:00:24.931Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block fetched: height 617123, timestamp 1581545664, 2693 transactions. Now I need to examine the transactions involved in the 5 screening hits. The hits reference txids: e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0, 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f, 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e, c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f. I'll fetch the first transaction to see its inputs/outputs.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T23:00:33.272Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "Transaction e84eed72... fetched. It has 2 outputs: 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX (2.7B sats) and 3P7XRLawnGWrw3Cuyr5rr4RYu4Z41Puh1t (104,953 sats). The sanctions_screening shows 2 hits: 123WBUD... (output, HYDRA MARKET) and 3ES6pq... (input, HYDRA MARKET). I need to fetch the other 4 hit transactions to document all 5 hits.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"
+      },
+      "at": "2026-12-23T23:00:48.597Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "Transaction 07b664e4... fetched. It has 6 outputs, including 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW (488,942,856 sats) which is one of the SDN hits. I need to continue fetching the remaining hit transactions: 3083900fa639853ebc..., c422986aebc91c1a5b4a..., and verify the others.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:01:48.614Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:01:48.622Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T23:01:48.622Z",
+      "evidence_id": "E8",
+      "ok": true,
+      "step": 8,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T23:01:48.630Z",
+      "evidence_id": "E9",
+      "ok": true,
+      "step": 9,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+      },
+      "at": "2026-12-23T23:01:48.630Z",
+      "evidence_id": "E10",
+      "ok": true,
+      "step": 10,
+      "thought": "deterministic follow-up: first output address of a fetched transaction",
+      "tool": "fetch_address_history"
+    }
+  ]
+}

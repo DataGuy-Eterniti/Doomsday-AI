@@ -1,0 +1,33 @@
+CASE CASE-980795-empirical_digit_profile-846433  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Statistical anomaly signal on block 980795 - no sanctions hits found
+
+Block 980795  00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40
+Signal  00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980795 has status ALERT over 8634 outputs, score 8.7542 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40 at height 980795 contains 2835 transactions and has timestamp 1797685393.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C3] Transaction 13e927cad24a2434bbd02629322a9a32e661991a0fe2d893a0023b7a7ad26475 is confirmed at height 980795 with 1 inputs and 2 outputs totalling 6699999481 sats; fee 346 sats.
+        cites: tx:13e927cad24a2434...block_height, tx:13e927cad24a2434...n_inputs, tx:13e927cad24a2434...n_outputs, tx:13e927cad24a2434...total_output_sats, tx:13e927cad24a2434...fee
+  [C4] Transaction 844923504729efb56af40479917a466be0451f1d6d6be22e1bc7568e9d598b6b is confirmed at height 980795 with 1 inputs and 1 outputs totalling 1141431820 sats; fee 133 sats.
+        cites: tx:844923504729efb5...block_height, tx:844923504729efb5...n_inputs, tx:844923504729efb5...n_outputs, tx:844923504729efb5...total_output_sats, tx:844923504729efb5...fee
+  [C5] Transaction ae5cf7c0e38a41f64e8b7e76e8336b574bd11d64c40f07e2df56c26c207e87a8 is confirmed at height 980795 with 1 inputs and 2 outputs totalling 195588045 sats; fee 226 sats.
+        cites: tx:ae5cf7c0e38a41f6...block_height, tx:ae5cf7c0e38a41f6...n_inputs, tx:ae5cf7c0e38a41f6...n_outputs, tx:ae5cf7c0e38a41f6...total_output_sats, tx:ae5cf7c0e38a41f6...fee
+  [C6] Transaction d3b561e978511fa1461b85179a6eb130c37f59c846670730634b39e19adc4273 is confirmed at height 980795 with 1 inputs and 2 outputs totalling 145060953 sats; fee 227 sats.
+        cites: tx:d3b561e978511fa1...block_height, tx:d3b561e978511fa1...n_inputs, tx:d3b561e978511fa1...n_outputs, tx:d3b561e978511fa1...total_output_sats, tx:d3b561e978511fa1...fee
+
+ASSESSMENT:
+  Statistical anomaly detected on block 980795 with p2pkh first-digit JSD exceedance. No OFAC SDN list matches found among the examined addresses. The signal is flagged for analyst triage only; caveat states unusual amount patterns have many legitimate causes.
+
+UNCERTAINTY:
+  Low. All screened addresses are ordinary Bitcoin addresses with no sanctions listing matches. The statistical anomaly has legitimate explanatory patterns per the signal caveat.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 6/6 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

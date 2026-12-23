@@ -1,0 +1,284 @@
+{
+  "case_id": "CASE-617123-sanctions_screening-8f9441",
+  "llm_calls": 7,
+  "plan": [
+    "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+    "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM) [fallback after LLM failure]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T23:03:31.428Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:03:37.961Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 177,
+      "kind": "llm_reply",
+      "latency_ms": 6531.0000000172295,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2825,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Investigate the signal for block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be. First, fetch block metadata and then screen the addresses from the signal's evidence against the OFAC SDN list.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:03:42.748Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 147,
+      "kind": "llm_reply",
+      "latency_ms": 4780.999999988126,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3741,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Signal received: sanctions_screening with status SCREENING_HIT, score 5.0, 5 hits. The evidence lists 5 addresses tied to HYDRA MARKET sdn_name. I need to screen these addresses against the OFAC SDN list and fetch block metadata for context.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "address": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"
+      },
+      "at": "2026-12-23T23:03:45.149Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 109,
+      "kind": "llm_reply",
+      "latency_ms": 2391.0000000032596,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4183,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block fetched: height 617123, timestamp 1581545664, 2693 transactions. Now I need to screen the 5 addresses from the signal's evidence against the OFAC SDN list to confirm exact matches.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"
+      },
+      "at": "2026-12-23T23:03:47.681Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 123,
+      "kind": "llm_reply",
+      "latency_ms": 2530.9999999881256,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4426,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "First address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E is listed as HYDRA MARKET on the OFAC SDN list (list_publish_date 12/18/2026). Now screen the remaining 4 addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"
+      },
+      "at": "2026-12-23T23:03:49.718Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 96,
+      "kind": "llm_reply",
+      "latency_ms": 2031.0000000172295,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4685,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Second address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW also matches HYDRA MARKET. Continue screening remaining addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+      },
+      "at": "2026-12-23T23:03:57.052Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 104,
+      "kind": "llm_reply",
+      "latency_ms": 7343.9999999827705,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4915,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Third address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM matches HYDRA MARKET. Need to screen the 4th and 5th addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "at": "2026-12-23T23:04:57.069Z",
+      "from_planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "kind": "fallback",
+      "reason": "LLMError: planner unavailable; deterministic fallback",
+      "seq": 8,
+      "to_planner": "deterministic-template (no LLM)"
+    },
+    {
+      "at": "2026-12-23T23:04:57.069Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 9,
+      "steps": [
+        "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+        "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-23T23:04:57.133Z",
+      "claims": 12,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 10
+    },
+    {
+      "at": "2026-12-23T23:05:01.120Z",
+      "claims_total": 12,
+      "claims_verified": 12,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 11
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:03:37.961Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the signal for block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be. First, fetch block metadata and then screen the addresses from the signal's evidence against the OFAC SDN list.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:03:42.748Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Signal received: sanctions_screening with status SCREENING_HIT, score 5.0, 5 hits. The evidence lists 5 addresses tied to HYDRA MARKET sdn_name. I need to screen these addresses against the OFAC SDN list and fetch block metadata for context.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "address": "3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"
+      },
+      "at": "2026-12-23T23:03:45.149Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block fetched: height 617123, timestamp 1581545664, 2693 transactions. Now I need to screen the 5 addresses from the signal's evidence against the OFAC SDN list to confirm exact matches.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"
+      },
+      "at": "2026-12-23T23:03:47.681Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "First address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E is listed as HYDRA MARKET on the OFAC SDN list (list_publish_date 12/18/2026). Now screen the remaining 4 addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"
+      },
+      "at": "2026-12-23T23:03:49.718Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "Second address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW also matches HYDRA MARKET. Continue screening remaining addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+      },
+      "at": "2026-12-23T23:03:57.052Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "Third address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM matches HYDRA MARKET. Need to screen the 4th and 5th addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:04:57.069Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T23:04:57.072Z",
+      "evidence_id": "E8",
+      "ok": true,
+      "step": 8,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T23:04:57.072Z",
+      "evidence_id": "E9",
+      "ok": true,
+      "step": 9,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T23:04:57.117Z",
+      "evidence_id": "E10",
+      "ok": true,
+      "step": 10,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+      },
+      "at": "2026-12-23T23:04:57.133Z",
+      "evidence_id": "E11",
+      "ok": true,
+      "step": 11,
+      "thought": "deterministic follow-up: first output address of a fetched transaction",
+      "tool": "fetch_address_history"
+    }
+  ]
+}

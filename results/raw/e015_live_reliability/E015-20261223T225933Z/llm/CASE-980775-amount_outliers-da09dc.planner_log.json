@@ -1,0 +1,135 @@
+{
+  "case_id": "CASE-980775-amount_outliers-da09dc",
+  "llm_calls": 3,
+  "plan": [
+    "get_signals({\"block_hash\": \"00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7\"})",
+    "fetch_block({\"block\": \"00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM) [fallback after LLM failure]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T23:16:07.705Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7"
+      },
+      "at": "2026-12-23T23:16:11.399Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 112,
+      "kind": "llm_reply",
+      "latency_ms": 3703.0000000086147,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 1515,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Investigate the block hash from the signal, then check for OFAC SDN matches on its addresses and review the anomaly signal details.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7"
+      },
+      "at": "2026-12-23T23:16:14.075Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 157,
+      "kind": "llm_reply",
+      "latency_ms": 2671.9999999913853,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2739,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "The signal data shows 5 anomalies (amount_outliers, benford_theoretical, empirical_digit_profile, repeated_amounts) all with insufficient evidence or info status, and sanctions_screening status NORMAL with a hit count of 0. Now I need to fetch the block to see its transactions and addresses, then screen any addresses against OFAC SDN.",
+      "tool": "fetch_block"
+    },
+    {
+      "at": "2026-12-23T23:17:16.101Z",
+      "from_planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "kind": "fallback",
+      "reason": "LLMError: planner unavailable; deterministic fallback",
+      "seq": 4,
+      "to_planner": "deterministic-template (no LLM)"
+    },
+    {
+      "at": "2026-12-23T23:17:16.101Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 5,
+      "steps": [
+        "get_signals({\"block_hash\": \"00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7\"})",
+        "fetch_block({\"block\": \"00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-23T23:17:16.101Z",
+      "claims": 3,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 6
+    },
+    {
+      "at": "2026-12-23T23:17:18.310Z",
+      "claims_total": 3,
+      "claims_verified": 3,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 7
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7"
+      },
+      "at": "2026-12-23T23:16:11.399Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the block hash from the signal, then check for OFAC SDN matches on its addresses and review the anomaly signal details.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7"
+      },
+      "at": "2026-12-23T23:16:14.075Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "The signal data shows 5 anomalies (amount_outliers, benford_theoretical, empirical_digit_profile, repeated_amounts) all with insufficient evidence or info status, and sanctions_screening status NORMAL with a hit count of 0. Now I need to fetch the block to see its transactions and addresses, then screen any addresses against OFAC SDN.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7"
+      },
+      "at": "2026-12-23T23:17:16.101Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7"
+      },
+      "at": "2026-12-23T23:17:16.101Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "case_id": "CASE-980782-empirical_digit_profile-144c7f",
+  "llm_calls": 9,
+  "plan": [
+    "Investigate the block hash for statistical anomaly signals and check addresses against OFAC SDN list."
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T23:10:30.011Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f"
+      },
+      "at": "2026-12-23T23:10:35.744Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 106,
+      "kind": "llm_reply",
+      "latency_ms": 5733.99999999674,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2803,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Investigate the block hash for statistical anomaly signals and check addresses against OFAC SDN list.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f"
+      },
+      "at": "2026-12-23T23:10:39.118Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 146,
+      "kind": "llm_reply",
+      "latency_ms": 3375.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4477,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Signals show an amount outlier alert (NORMAL status) and a p2tr first-digit JSD ALERT. Need to check block details and screen any addresses found. The signal evidence lists p2tr output addresses; I'll fetch the block and check those addresses against OFAC SDN.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "2565af4a68959b2f6b5fbb83d8a85e555c1f8078f2ea3c908b6a12dffb84370b"
+      },
+      "at": "2026-12-23T23:10:43.239Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 158,
+      "kind": "llm_reply",
+      "latency_ms": 2655.9999999881256,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4914,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block fetched: height 980782, 1297 transactions. Now I need to examine the transaction outputs with large amounts and screen addresses against OFAC SDN. The signal evidence lists several p2tr output txids with notable values. I'll fetch one of the larger output txids to get addresses, then screen them.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1pwnrntrhaezpds9lx54hlpncg9jzjfj5wv6nj25zyxy5vnfvmlwtql5hlwu"
+      },
+      "at": "2026-12-23T23:10:46.474Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 170,
+      "kind": "llm_reply",
+      "latency_ms": 2859.99999998603,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5837,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "Fetched tx 2565af4a...: 3 outputs. One p2tr address bc1pwnrntr... with 13689600 sats. The tx has a sanctions_screening field showing 3 addresses screened, 0 hits. Need to screen the other output addresses against OFAC SDN to be thorough, and also check other signal-relevant p2tr outputs. Let me screen the p2tr output address and the wpkh addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "bc1qmn6sgw06kpdrsu3lzt728fxcwkt7aekrgednjn"
+      },
+      "at": "2026-12-23T23:10:48.424Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 105,
+      "kind": "llm_reply",
+      "latency_ms": 1953.0000000086147,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6124,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "The p2tr output address is not on the OFAC SDN list (listed: false, entries empty). Now I need to screen the other output addresses from this tx and other signal-relevant p2tr outputs to complete the sanctions check.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "bc1qs88hmsarjgpayrewrt23u3h4u99wktjt88umst"
+      },
+      "at": "2026-12-23T23:10:50.009Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 71,
+      "kind": "llm_reply",
+      "latency_ms": 1578.0000000086147,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6332,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Second address also not on SDN. Screening the third output address from this tx.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "661ba640bf8ed392b7fb9b7ceff336947732825841d6cb42649e9ed09bd85033"
+      },
+      "at": "2026-12-23T23:10:54.876Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 221,
+      "kind": "llm_reply",
+      "latency_ms": 4858.99999999674,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6505,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "All three addresses from the first tx screened clean. Now I need to check other p2tr outputs mentioned in the signal evidence. The signal listed several p2tr txids with large values: 661ba640..., 17a50526..., 88f0996f..., 3700e1d5..., 8fcd505c..., 29d34f72..., 6e13db9f..., 6538bcf9..., 5881545d... I'll fetch one of these txids to get addresses and screen them.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1p90jzndpegrxkzkgmujtu7qmh6kyzu4z49jv4pqvw95z845vyjcvs"
+      },
+      "at": "2026-12-23T23:10:59.319Z",
+      "call": 8,
+      "case_note_claims": null,
+      "completion_tokens": 252,
+      "kind": "llm_reply",
+      "latency_ms": 4125.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 8196,
+      "raw_excerpt": null,
+      "seq": 9,
+      "thought": "Fetched tx 661ba640...: 19 outputs. Key p2tr outputs: n=1 with 10612375 sats to bc1p90jzndpegrxkzkgmujtu7qmh6kyzu4z49jv4pqvw95z845vyjcvs, and n=10 with 884000 sats to bc1pasy9mnk9crc8nlqltgd7nlw5hrgtfaqlvd5a22v5z272cs90zmkq6wth2e. Need to screen these p2tr addresses plus any others. The tx has a sanctions_screening field (truncated). Let me screen the two p2tr addresses found.",
+      "tool": "screen_address"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T23:11:28.414Z",
+      "call": 9,
+      "case_note_claims": 5,
+      "completion_tokens": 1841,
+      "kind": "llm_reply",
+      "latency_ms": 29092.99999999348,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 8581,
+      "raw_excerpt": null,
+      "seq": 10,
+      "thought": "Investigation complete for the block with statistical anomaly signal. Screened multiple addresses against OFAC SDN list - all returned listed: false with empty entries. The signal is a first-digit JSD alert for p2tr outputs (score 1.6279, threshold 1.0) and an amount outlier signal (NORMAL status). No sanctions hits found among the addresses examined. Block height 980782, 1297 txs.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-23T23:11:28.730Z",
+      "claims_total": 5,
+      "claims_verified": 1,
+      "kind": "llm_claims_checked",
+      "note": "LLM-authored claims are measured, not used in the case note",
+      "passed": false,
+      "seq": 11
+    },
+    {
+      "at": "2026-12-23T23:11:28.730Z",
+      "claims": 4,
+      "evidence_items": 8,
+      "kind": "claims_compiled",
+      "seq": 12,
+      "source": "observations from the LLM's own tool calls"
+    },
+    {
+      "at": "2026-12-23T23:11:30.247Z",
+      "claims_total": 4,
+      "claims_verified": 4,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 13
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f"
+      },
+      "at": "2026-12-23T23:10:35.744Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the block hash for statistical anomaly signals and check addresses against OFAC SDN list.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f"
+      },
+      "at": "2026-12-23T23:10:39.118Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Signals show an amount outlier alert (NORMAL status) and a p2tr first-digit JSD ALERT. Need to check block details and screen any addresses found. The signal evidence lists p2tr output addresses; I'll fetch the block and check those addresses against OFAC SDN.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "2565af4a68959b2f6b5fbb83d8a85e555c1f8078f2ea3c908b6a12dffb84370b"
+      },
+      "at": "2026-12-23T23:10:43.239Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block fetched: height 980782, 1297 transactions. Now I need to examine the transaction outputs with large amounts and screen addresses against OFAC SDN. The signal evidence lists several p2tr output txids with notable values. I'll fetch one of the larger output txids to get addresses, then screen them.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1pwnrntrhaezpds9lx54hlpncg9jzjfj5wv6nj25zyxy5vnfvmlwtql5hlwu"
+      },
+      "at": "2026-12-23T23:10:46.474Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "Fetched tx 2565af4a...: 3 outputs. One p2tr address bc1pwnrntr... with 13689600 sats. The tx has a sanctions_screening field showing 3 addresses screened, 0 hits. Need to screen the other output addresses against OFAC SDN to be thorough, and also check other signal-relevant p2tr outputs. Let me screen the p2tr output address and the wpkh addresses.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "bc1qmn6sgw06kpdrsu3lzt728fxcwkt7aekrgednjn"
+      },
+      "at": "2026-12-23T23:10:48.424Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "The p2tr output address is not on the OFAC SDN list (listed: false, entries empty). Now I need to screen the other output addresses from this tx and other signal-relevant p2tr outputs to complete the sanctions check.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "bc1qs88hmsarjgpayrewrt23u3h4u99wktjt88umst"
+      },
+      "at": "2026-12-23T23:10:50.009Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "Second address also not on SDN. Screening the third output address from this tx.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "661ba640bf8ed392b7fb9b7ceff336947732825841d6cb42649e9ed09bd85033"
+      },
+      "at": "2026-12-23T23:10:54.876Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "All three addresses from the first tx screened clean. Now I need to check other p2tr outputs mentioned in the signal evidence. The signal listed several p2tr txids with large values: 661ba640..., 17a50526..., 88f0996f..., 3700e1d5..., 8fcd505c..., 29d34f72..., 6e13db9f..., 6538bcf9..., 5881545d... I'll fetch one of these txids to get addresses and screen them.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1p90jzndpegrxkzkgmujtu7qmh6kyzu4z49jv4pqvw95z845vyjcvs"
+      },
+      "at": "2026-12-23T23:10:59.319Z",
+      "evidence_id": "E8",
+      "ok": true,
+      "step": 8,
+      "thought": "Fetched tx 661ba640...: 19 outputs. Key p2tr outputs: n=1 with 10612375 sats to bc1p90jzndpegrxkzkgmujtu7qmh6kyzu4z49jv4pqvw95z845vyjcvs, and n=10 with 884000 sats to bc1pasy9mnk9crc8nlqltgd7nlw5hrgtfaqlvd5a22v5z272cs90zmkq6wth2e. Need to screen these p2tr addresses plus any others. The tx has a sanctions_screening field (truncated). Let me screen the two p2tr addresses found.",
+      "tool": "screen_address"
+    }
+  ]
+}

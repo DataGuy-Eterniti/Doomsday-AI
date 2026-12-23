@@ -1,0 +1,29 @@
+CASE CASE-980782-empirical_digit_profile-144c7f  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Signal on block 980782: statistical anomaly - p2tr first-digit JSD alert, no sanctions hits
+
+Block 980782  00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f
+Signal  00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f:empirical_digit_profile
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980782 has status ALERT over 2080 outputs, score 1.6279 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f at height 980782 contains 1297 transactions and has timestamp 1797675360.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C3] Transaction 2565af4a68959b2f6b5fbb83d8a85e555c1f8078f2ea3c908b6a12dffb84370b is confirmed at height 980782 with 2 inputs and 3 outputs totalling 13832326 sats; fee 408 sats.
+        cites: tx:2565af4a68959b2f...block_height, tx:2565af4a68959b2f...n_inputs, tx:2565af4a68959b2f...n_outputs, tx:2565af4a68959b2f...total_output_sats, tx:2565af4a68959b2f...fee
+  [C4] Transaction 661ba640bf8ed392b7fb9b7ceff336947732825841d6cb42649e9ed09bd85033 is confirmed at height 980782 with 1 inputs and 19 outputs totalling 161817605 sats; fee 3475 sats.
+        cites: tx:661ba640bf8ed392...block_height, tx:661ba640bf8ed392...n_inputs, tx:661ba640bf8ed392...n_outputs, tx:661ba640bf8ed392...total_output_sats, tx:661ba640bf8ed392...fee
+
+ASSESSMENT:
+  The block exhibits an unusual p2tr first-digit distribution (JSD 0.159516 above threshold) consistent with the empirical_digit_profile signal. This is a statistical anomaly pattern that may reflect exchange batching, mining payouts, or protocol-level effects. No addresses matched the OFAC SDN list. The amount outlier signal is NORMAL. Analyst should review the p2tr output distribution pattern.
+
+UNCERTAINTY:
+  Limited to addresses examined from a subset of transactions; other tx outputs in the 1297-tx block were not individually screened. The statistical anomaly has many legitimate legitimate causes per the caveat.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 4/4 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

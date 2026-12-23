@@ -1,0 +1,326 @@
+{
+  "case_id": "CASE-980780-amount_outliers-86e5a5",
+  "llm_calls": 10,
+  "plan": [
+    "Investigate the signal on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de. First, fetch block metadata and screen any addresses found against OFAC SDN. Also check the signal evidence addresses for sanctions matches."
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T23:05:09.476Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-23T23:05:15.049Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 171,
+      "kind": "llm_reply",
+      "latency_ms": 5578.000000008615,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2599,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Investigate the signal on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de. First, fetch block metadata and screen any addresses found against OFAC SDN. Also check the signal evidence addresses for sanctions matches.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c"
+      },
+      "at": "2026-12-23T23:05:19.347Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 139,
+      "kind": "llm_reply",
+      "latency_ms": 2812.999999994645,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3056,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Block fetched: height 980780, 1846 transactions. Now need to examine the signal's evidence outputs and addresses, and screen them against OFAC SDN. Let me fetch a few transactions from the block to see the addresses involved.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp"
+      },
+      "at": "2026-12-23T23:05:24.471Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 167,
+      "kind": "llm_reply",
+      "latency_ms": 4812.999999994645,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3961,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Transaction 1 fetched. It has outputs to three addresses, none flagged by sanctions screening. The signal evidence includes many outputs from different txids. I need to screen the key addresses from the signal evidence against OFAC SDN. Let me check the address that received 92455964658 sats (bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp) and also look at other addresses from the signal evidence list.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "3J7cUjBZxvGRCwFBz3q23zAsnhFfZrDSSU"
+      },
+      "at": "2026-12-23T23:05:31.193Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 330,
+      "kind": "llm_reply",
+      "latency_ms": 6719.000000011874,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4231,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "Address bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp is not on the OFAC SDN list. Now I need to screen other addresses from the signal evidence. The signal shows 190 extreme outputs; I should check the other notable addresses from the evidence list. Let me screen the p2wpkh address that had 79849721726 sats from tx 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915, and also the p2pkh address with 35647724283 sats.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915"
+      },
+      "at": "2026-12-23T23:05:35.806Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 270,
+      "kind": "llm_reply",
+      "latency_ms": 4608.99999999674,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4576,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Address 3J7cUjBZxvGRCwFBz3q23zAsnhFfZrDSSU is not on the OFAC SDN list. I need to continue screening other addresses from the signal evidence. Let me check the p2wpkh address with 79849721726 sats from the signal evidence - I need its address. Looking back at the signal, the extreme outputs include txids and values but I need to identify the addresses. Let me fetch the transaction 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915 to get its outputs' addresses.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng"
+      },
+      "at": "2026-12-23T23:05:39.491Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 149,
+      "kind": "llm_reply",
+      "latency_ms": 3390.00000001397,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5490,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Transaction 2 fetched. The output with 79849721726 sats goes to bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng. Let me screen this address against OFAC SDN.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW"
+      },
+      "at": "2026-12-23T23:05:43.184Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 245,
+      "kind": "llm_reply",
+      "latency_ms": 3687.999999994645,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5756,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "Address bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng is not on the OFAC SDN list. I need to continue checking other addresses from the signal evidence. Let me check the p2pkh address with 35647724283 sats from the signal evidence - that was from tx 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c output vout 0 which went to 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "6f47e9587ae03ea1d9cc61c576e117d0916d9c8dc761c044c86979e5f5913288"
+      },
+      "at": "2026-12-23T23:05:54.359Z",
+      "call": 8,
+      "case_note_claims": null,
+      "completion_tokens": 262,
+      "kind": "llm_reply",
+      "latency_ms": 11171.999999991385,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6099,
+      "raw_excerpt": null,
+      "seq": 9,
+      "thought": "Address 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW is not on the OFAC SDN list. I need to continue checking other addresses from the signal evidence. Let me check the remaining addresses from the signal's evidence outputs list. The signal shows 10 extreme outputs with their txids and values. I've checked several already. Let me check the p2tr address with 8813343659 sats from txid 6f47e9587ae03ea1d9cc61c576e117d0916d9c8dc761c044c86979e5f5913288 vout 10.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T23:06:28.336Z",
+      "call": 9,
+      "case_note_claims": 4,
+      "completion_tokens": 1744,
+      "kind": "llm_reply",
+      "latency_ms": 33641.00000000326,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 7535,
+      "raw_excerpt": null,
+      "seq": 10,
+      "thought": "I have investigated the signal on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de. The block contains 1846 transactions with height 980780. I screened multiple addresses from the signal evidence outputs against the OFAC SDN list - all checks returned no hits (listed: false for each screened address). The signal indicates 190 outputs above 83,226,726 sats with z > 4.0, Poisson p = 4.27e-26, which is a statistical anomaly. However, no sanctions screening hits were found. The unusual amount patterns are consistent with legitimate causes like exchange batching, mining payouts, protocol dust limits, or consolidation as noted in the signal caveat.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-23T23:06:28.662Z",
+      "claims_total": 4,
+      "claims_verified": 1,
+      "kind": "llm_claims_checked",
+      "note": "LLM-authored claims are measured, not used in the case note",
+      "passed": false,
+      "seq": 11
+    },
+    {
+      "at": "2026-12-23T23:06:28.662Z",
+      "claims": 6,
+      "evidence_items": 8,
+      "kind": "claims_compiled",
+      "seq": 12,
+      "source": "observations from the LLM's own tool calls"
+    },
+    {
+      "at": "2026-12-23T23:06:30.647Z",
+      "claims_total": 6,
+      "claims_verified": 6,
+      "flags": [
+        "number_not_in_verified_claims",
+        "number_not_in_verified_claims"
+      ],
+      "kind": "verification",
+      "passed": false,
+      "seq": 13
+    },
+    {
+      "at": "2026-12-23T23:06:30.647Z",
+      "kind": "verifier_feedback",
+      "problems": [
+        {
+          "field": "assessment",
+          "issue": "number_not_in_verified_claims",
+          "text": "26"
+        },
+        {
+          "field": "uncertainty",
+          "issue": "number_not_in_verified_claims",
+          "text": "26"
+        }
+      ],
+      "seq": 14
+    },
+    {
+      "args": null,
+      "at": "2026-12-23T23:06:58.706Z",
+      "call": 10,
+      "case_note_claims": 5,
+      "completion_tokens": 1876,
+      "kind": "llm_reply",
+      "latency_ms": 28062.000000005355,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 7643,
+      "raw_excerpt": null,
+      "seq": 15,
+      "thought": "I need to produce a corrected case_note. The verification failed on claims referencing number '26' in assessment and uncertainty fields. I must ensure all claims use only values from my observations and drop any unverified numbers. Let me review what I observed and produce a clean case_note.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-23T23:07:00.607Z",
+      "claims_verified": 6,
+      "kind": "revision_verified",
+      "passed": true,
+      "seq": 16
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-23T23:05:15.049Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the signal on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de. First, fetch block metadata and screen any addresses found against OFAC SDN. Also check the signal evidence addresses for sanctions matches.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c"
+      },
+      "at": "2026-12-23T23:05:19.347Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Block fetched: height 980780, 1846 transactions. Now need to examine the signal's evidence outputs and addresses, and screen them against OFAC SDN. Let me fetch a few transactions from the block to see the addresses involved.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp"
+      },
+      "at": "2026-12-23T23:05:24.471Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Transaction 1 fetched. It has outputs to three addresses, none flagged by sanctions screening. The signal evidence includes many outputs from different txids. I need to screen the key addresses from the signal evidence against OFAC SDN. Let me check the address that received 92455964658 sats (bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp) and also look at other addresses from the signal evidence list.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "3J7cUjBZxvGRCwFBz3q23zAsnhFfZrDSSU"
+      },
+      "at": "2026-12-23T23:05:31.193Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "Address bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp is not on the OFAC SDN list. Now I need to screen other addresses from the signal evidence. The signal shows 190 extreme outputs; I should check the other notable addresses from the evidence list. Let me screen the p2wpkh address that had 79849721726 sats from tx 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915, and also the p2pkh address with 35647724283 sats.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915"
+      },
+      "at": "2026-12-23T23:05:35.806Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "Address 3J7cUjBZxvGRCwFBz3q23zAsnhFfZrDSSU is not on the OFAC SDN list. I need to continue screening other addresses from the signal evidence. Let me check the p2wpkh address with 79849721726 sats from the signal evidence - I need its address. Looking back at the signal, the extreme outputs include txids and values but I need to identify the addresses. Let me fetch the transaction 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915 to get its outputs' addresses.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng"
+      },
+      "at": "2026-12-23T23:05:39.491Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "Transaction 2 fetched. The output with 79849721726 sats goes to bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng. Let me screen this address against OFAC SDN.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "address": "1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW"
+      },
+      "at": "2026-12-23T23:05:43.186Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "Address bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng is not on the OFAC SDN list. I need to continue checking other addresses from the signal evidence. Let me check the p2pkh address with 35647724283 sats from the signal evidence - that was from tx 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c output vout 0 which went to 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW.",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "txid": "6f47e9587ae03ea1d9cc61c576e117d0916d9c8dc761c044c86979e5f5913288"
+      },
+      "at": "2026-12-23T23:05:54.359Z",
+      "evidence_id": "E8",
+      "ok": true,
+      "step": 8,
+      "thought": "Address 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW is not on the OFAC SDN list. I need to continue checking other addresses from the signal evidence. Let me check the remaining addresses from the signal's evidence outputs list. The signal shows 10 extreme outputs with their txids and values. I've checked several already. Let me check the p2tr address with 8813343659 sats from txid 6f47e9587ae03ea1d9cc61c576e117d0916d9c8dc761c044c86979e5f5913288 vout 10.",
+      "tool": "fetch_tx"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+ "schema": "doomsdayai.e015-protocol/1",
+ "title": "E015 live-agent reliability: frozen protocol",
+ "frozen_at_utc": "2026-12-23T22:58:19.717Z",
+ "question": "How reliably does the live free-tier LLM agent produce a verified case, by investigation category, compared with the deterministic workflow on the same signals?",
+ "source_databases": {
+  "E008-20261219T144218Z.sqlite": "12930e3f2ea80788803b2e5f6c929e60182ee5533392149a17863a2ad785122a",
+  "E009-20261219T144510Z.sqlite": "8a41211f2f9768a09afe5aef96c73a2fc571547eca7859e9816f37ac93b12d29"
+ },
+ "target_selection_rule": "Per category, real recorded signals ordered by (height, name); first k taken. Fixed before any E015 inference; outcomes unknown at selection. Demonstration signals are excluded.",
+ "targets": [
+  {
+   "category": "sanctions_hit",
+   "source_db": "E008-20261219T144218Z.sqlite",
+   "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+   "height": 617123,
+   "name": "sanctions_screening",
+   "status": "SCREENING_HIT"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:amount_outliers",
+   "height": 980780,
+   "name": "amount_outliers",
+   "status": "ALERT"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:amount_outliers",
+   "height": 980781,
+   "name": "amount_outliers",
+   "status": "ALERT"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers",
+   "height": 980793,
+   "name": "amount_outliers",
+   "status": "ALERT"
+  },
+  {
+   "category": "digit_profile_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f:empirical_digit_profile",
+   "height": 980782,
+   "name": "empirical_digit_profile",
+   "status": "ALERT"
+  },
+  {
+   "category": "digit_profile_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000006d3055419d7ef7cef2c891da3ddbd559a377b22c7355:empirical_digit_profile",
+   "height": 980785,
+   "name": "empirical_digit_profile",
+   "status": "ALERT"
+  },
+  {
+   "category": "digit_profile_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile",
+   "height": 980795,
+   "name": "empirical_digit_profile",
+   "status": "ALERT"
+  },
+  {
+   "category": "repeated_amounts_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+   "height": 980780,
+   "name": "repeated_amounts",
+   "status": "ALERT"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:amount_outliers",
+   "height": 980775,
+   "name": "amount_outliers",
+   "status": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:repeated_amounts",
+   "height": 980775,
+   "name": "repeated_amounts",
+   "status": "INSUFFICIENT_EVIDENCE"
+  }
+ ],
+ "arms": {
+  "deterministic": {
+   "planner": "DeterministicPlanner (no LLM)",
+   "repeats_per_target": 1
+  },
+  "llm": {
+   "provider": "nvidia (build free tier, NVIDIA_FREE_ENDPOINT_CONFIRMED=true)",
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "mode": "compiled claims (LLM plans, calls tools, writes narrative; claims compiled from tool evidence)",
+   "repeats_per_target": 1,
+   "extra_repeats": {
+    "sanctions_hit": 2
+   },
+   "revision": "one revision pass if the first verification fails"
+  }
+ },
+ "order": "For each target in the listed order: deterministic arm, then LLM arm (then any extra LLM repeats). One state-DB copy per arm per source DB, so evidence caching is shared within an arm in the same order for both arms.",
+ "budget": {
+  "llm_calls_per_investigation": 12,
+  "llm_calls_total": 150,
+  "evidence_requests_per_investigation": 25,
+  "evidence_requests_total": 600,
+  "paid_inference": "refused (ALLOW_PAID_INFERENCE=false)",
+  "stop_rule": "Stop starting new investigations when the remaining LLM budget is below 12 calls or the evidence budget is below 25; record the stop and the untested targets."
+ },
+ "metrics": {
+  "first_attempt_success": "LLM arm: no fallback, LLM finished its own note, and the FIRST verification passed.",
+  "revision_success": "LLM arm: first verification failed, the revision's verification passed.",
+  "template_narrative": "LLM arm: the LLM ran tools but did not finish a note; claims and narrative came from the template.",
+  "fallback": "LLM arm: the provider failed and the deterministic planner produced the case.",
+  "final_pass": "The final case passed verification by any path.",
+  "llm_claims_written / llm_claims_verified": "Claims the LLM wrote itself (measured, not used in compiled mode).",
+  "narrative_flags_first": "Narrative flags at the first verification, by issue.",
+  "unsupported_claims_in_final_note": "Claims in the final note whose verification outcome is not VERIFIED (expected 0).",
+  "latency": "Wall-clock seconds per investigation; LLM latency sum; LLM calls; prompt and completion tokens; evidence requests.",
+  "control_abstention": "Control targets: final note marked insufficient_evidence, or recommended_action == 'insufficient_evidence'. Reported, not tuned."
+ },
+ "reporting": "Every investigation is reported, including provider errors, budget stops and failures. No run is discarded or repeated to improve a result. Results are not a general accuracy estimate: n is small and targets are from two historical windows.",
+ "independence": "Targets are chosen by a fixed rule from recorded signals, not written by the author. Scenario-level independent evaluation (human-written E006 set) is still outstanding; see evals/e006/README.md."
+}

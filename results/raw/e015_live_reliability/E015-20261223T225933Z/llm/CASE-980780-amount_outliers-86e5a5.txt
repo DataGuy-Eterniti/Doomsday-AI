@@ -1,0 +1,33 @@
+CASE CASE-980780-amount_outliers-86e5a5  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Statistical anomaly signal on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de - no OFAC SDN matches found
+
+Block 980780  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de
+Signal  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:amount_outliers
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal amount_outliers on block height 980780 has status ALERT over 4819 outputs, score 25.3694 against threshold 4.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] 190 outputs exceed 83226726 sats, against 79.238 expected from the reference window.
+        cites: signal:0000000000000000...evidence.extreme_count, signal:0000000000000000...evidence.threshold_sats, signal:0000000000000000...evidence.expected_count
+  [C3] Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C4] Transaction 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c is confirmed at height 980780 with 2 inputs and 3 outputs totalling 128103700767 sats; fee 1314 sats.
+        cites: tx:77795bcdfd9c1f85...block_height, tx:77795bcdfd9c1f85...n_inputs, tx:77795bcdfd9c1f85...n_outputs, tx:77795bcdfd9c1f85...total_output_sats, tx:77795bcdfd9c1f85...fee
+  [C5] Transaction 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915 is confirmed at height 980780 with 1 inputs and 2 outputs totalling 84849721726 sats; fee 244 sats.
+        cites: tx:020d844614d3e154...block_height, tx:020d844614d3e154...n_inputs, tx:020d844614d3e154...n_outputs, tx:020d844614d3e154...total_output_sats, tx:020d844614d3e154...fee
+  [C6] Transaction 6f47e9587ae03ea1d9cc61c576e117d0916d9c8dc761c044c86979e5f5913288 is confirmed at height 980780 with 1 inputs and 11 outputs totalling 9046233349 sats; fee 2380 sats.
+        cites: tx:6f47e9587ae03ea1...block_height, tx:6f47e9587ae03ea1...n_inputs, tx:6f47e9587ae03ea1...n_outputs, tx:6f47e9587ae03ea1...total_output_sats, tx:6f47e9587ae03ea1...fee
+
+ASSESSMENT:
+  Statistical anomaly signal with extreme output count; all screened addresses are not on OFAC SDN list. Anomaly has legitimate explanations (exchange batching, mining payouts, consolidation).
+
+UNCERTAINTY:
+  Limited to sampled address screening; full block address coverage not completed within tool budget.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 6/6 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

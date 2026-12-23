@@ -1,0 +1,25 @@
+CASE CASE-980775-repeated_amounts-3b3a00  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Signal repeated_amounts is INSUFFICIENT_EVIDENCE (not an alert); opened for analyst review.
+
+Block 980775  00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7
+Signal  00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:repeated_amounts
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims and narrative from template: LLM did not finish its note]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal repeated_amounts on block height 980775 has status INSUFFICIENT_EVIDENCE over 5535 outputs.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size
+  [C2] Block 00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7 at height 980775 contains 2126 transactions and has timestamp 1797672380.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+
+ASSESSMENT:
+  Not enough reference blocks. The cited transactions are listed for review. Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts.
+
+UNCERTAINTY:
+  This is a statistical indicator against a short rolling baseline of recent blocks. No ownership attribution or off-chain information was used.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 2/2 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.
