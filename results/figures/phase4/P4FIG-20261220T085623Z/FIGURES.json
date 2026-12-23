@@ -1,0 +1,33 @@
+{
+  "capacity": "assumed scenario",
+  "data_mode": "historical_replay",
+  "figures": [
+    {
+      "bytes": 107038,
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.png",
+      "sha256": "eec588dc0350c1a79d87e519cff47c5e9a9b0486b8209c64ccd1f762899cfda3"
+    },
+    {
+      "bytes": 67925,
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.svg",
+      "sha256": "5275233ec3042caf716754e9298f96ea57bc244b03b10c4e67a5a2b8e0926b50"
+    },
+    {
+      "bytes": 20155,
+      "path": "results/figures/phase4/P4FIG-20261220T085623Z/calibration_capacity.pdf",
+      "sha256": "e82603d8a9644002bdb0b2b96c4f99ecd3218f59f6f5fd233a9de8012a92d609"
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 3488,
+      "path": "data/manifests/E011-20261220T084901Z.json",
+      "sha256": "673d8319030e68240b3b1cdbc668ed0e41b79727f1b8861868f57628ae310a0f"
+    },
+    {
+      "bytes": 6659,
+      "path": "results/processed/e011_calibration/E011-20261220T084901Z/summary.json",
+      "sha256": "aef616cfa41ebeafeee1760792a5e0b0a5fccc1cafa56c216ddf5eb3bbe1dd3d"
+    }
+  ]
+}
