@@ -37,6 +37,7 @@ CREATE TABLE IF NOT EXISTS outputs (
     value_sats INTEGER NOT NULL,
     script_type TEXT NOT NULL,
     is_coinbase INTEGER NOT NULL,
+    address TEXT,
     PRIMARY KEY (txid, vout)
 );
 CREATE INDEX IF NOT EXISTS idx_outputs_height ON outputs(height);
@@ -112,6 +113,11 @@ class StateDB:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.conn.executescript(SCHEMA)
+        # migration: state DBs created before Phase 3 have no outputs.address column
+        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(outputs)")}
+        if "address" not in cols:
+            self.conn.execute("ALTER TABLE outputs ADD COLUMN address TEXT")
+        self.conn.execute("CREATE INDEX IF NOT EXISTS idx_outputs_address ON outputs(address)")
         self.conn.commit()
 
     def close(self) -> None:

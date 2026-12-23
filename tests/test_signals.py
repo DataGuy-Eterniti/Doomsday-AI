@@ -28,7 +28,8 @@ def _insert_block(db, height, outputs):
     db.execute("INSERT INTO blocks VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                (height, bh, f"{height - 1:064x}", 1_700_000_000 + 600 * height, len(outputs),
                 len(outputs), "0" * 64, 1, 1, "synthetic", "2026-12-19T00:00:00Z"))
-    db.conn.executemany("INSERT INTO outputs VALUES (?,?,?,?,?,?,?)",
+    db.conn.executemany("INSERT INTO outputs (height, tx_index, txid, vout, value_sats, script_type, is_coinbase) "
+                        "VALUES (?,?,?,?,?,?,?)",
                         [(height, i, f"{height:032x}{i:032x}", 0, int(v), t, 0)
                          for i, (v, t) in enumerate(outputs)])
     db.commit()

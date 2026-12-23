@@ -35,7 +35,7 @@ def main() -> None:
     for name, height in BLOCKS.items():
         bh = client.block_hash_at(height)
         raw = client.block_raw(bh)
-        (HERE / f"{name}.hex").write_text(raw.hex() + "\n", encoding="ascii")
+        (HERE / f"{name}.hex").write_text(raw.hex() + "\n", encoding="ascii", newline="\n")
         records.append({"file": f"{name}.hex", "height": height, "block_hash": bh,
                         "sha256_raw_bytes": sha256_bytes(raw)})
 
@@ -44,9 +44,9 @@ def main() -> None:
     tx_json = client.tx(txid)
     parsed = parse_tx(bytes.fromhex(tx_hex))
     assert parsed.is_segwit and parsed.txid == txid, "fixture tx must be SegWit with matching txid"
-    (HERE / "segwit_tx.hex").write_text(tx_hex + "\n", encoding="ascii")
+    (HERE / "segwit_tx.hex").write_text(tx_hex + "\n", encoding="ascii", newline="\n")
     (HERE / "segwit_tx.json").write_text(json.dumps(tx_json, indent=2, sort_keys=True) + "\n",
-                                         encoding="utf-8")
+                                         encoding="utf-8", newline="\n")
     records.append({"file": "segwit_tx.hex", "txid": txid,
                     "sha256_raw_bytes": sha256_bytes(bytes.fromhex(tx_hex))})
 
@@ -73,7 +73,7 @@ def fetch_chain() -> None:
         bh = client.block_hash_at(h)
         raw = client.block_raw(bh)
         name = f"{h:06d}_{bh}.hex"
-        (CHAIN_DIR / name).write_text(raw.hex() + "\n", encoding="ascii")
+        (CHAIN_DIR / name).write_text(raw.hex() + "\n", encoding="ascii", newline="\n")
         records.append({"file": name, "height": h, "block_hash": bh,
                         "sha256_raw_bytes": sha256_bytes(raw)})
     write_json(CHAIN_DIR / "PROVENANCE.json", {

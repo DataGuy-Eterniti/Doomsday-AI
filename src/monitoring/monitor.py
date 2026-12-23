@@ -106,6 +106,12 @@ class BlockMonitor:
         return results
 
     # ---------------------------------------------------------- ingestion
+    def ingest_block(self, height: int, bh: str, raw: bytes, source_name: str) -> None:
+        """Verify and store one specific block (e.g. a historical block named by an investigation)."""
+        if self.db.block_by_hash(bh):
+            return
+        self._ingest(height, bh, raw, source_name)
+
     def _ingest(self, height: int, bh: str, raw: bytes, source_name: str) -> None:
         block, verification = parse_and_verify_block(raw, bh)
         if not verification.ok:
@@ -127,8 +133,9 @@ class BlockMonitor:
              len(raw), 1, source_name, utc_now_iso()),
         )
         self.db.conn.executemany(
-            "INSERT INTO outputs VALUES (?,?,?,?,?,?,?)",
-            [(height, i, t.txid, v, o.value_sats, o.script_type, int(t.is_coinbase))
+            "INSERT INTO outputs (height, tx_index, txid, vout, value_sats, script_type, is_coinbase, address) "
+            "VALUES (?,?,?,?,?,?,?,?)",
+            [(height, i, t.txid, v, o.value_sats, o.script_type, int(t.is_coinbase), o.address)
              for i, t in enumerate(block.txs) for v, o in enumerate(t.outputs)],
         )
         self.db.commit()
