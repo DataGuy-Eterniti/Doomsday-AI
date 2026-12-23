@@ -1,162 +1,190 @@
 # DOOMSDAYAI
 
-> **Current status: Phase 4 offline validation increment (2026-12-20), incomplete acceptance.**
-> Authenticated local analyst workflow, provisional E006 evaluation, alert calibration, and local Future AGI
-> investigation checks are implemented. Live LLM validation and hosted tracing remain blocked by credentials;
-> independent evaluation remains pending. See [Phase 4 checkpoint](docs/checkpoints/phase4_checkpoint.md),
-> [local operations](docs/phase4_operations.md), and [proposed commit inventory](docs/phase4_commit_inventory.md).
-> Earlier phase descriptions and metrics below are retained as historical context.
+**DOOMSDAYAI investigates suspicious blockchain activity and verifies its own findings before a compliance
+analyst sees them.**
 
-**Agentic financial crime detection and prevention support for fintechs, payment processors and
-cryptocurrency platforms.**
+It is an agentic financial crime investigation platform for fintechs, payment processors and crypto businesses.
+It watches confirmed Bitcoin blocks, screens them against the official OFAC sanctions list, raises statistical
+anomaly signals and sends an AI agent to investigate each one. Every statement in a case is re-checked against the
+blockchain or the sanctions list before it reaches the analyst. Statements that cannot be backed are removed and
+shown as removed. A named human makes every decision: the system never blocks, freezes, accuses or files.
 
 Eterniti Squad · Future AGI Hacks · Track: Real Business Problems
 
-> Status: **Phase 3 checkpoint** (2026-12-19). A real sanctions screening case ran end to end on historical mainnet
-> data: OFAC SDN list → screening hit → agent case note → 11/11 claims verified → pending analyst review in the UI.
-> See [docs/checkpoints/phase3_checkpoint.md](docs/checkpoints/phase3_checkpoint.md) and the handoff notes in
-> [docs/HANDOFF.md](docs/HANDOFF.md). Earlier: [phase2](docs/checkpoints/phase2_checkpoint.md),
-> [phase1](docs/checkpoints/phase1_checkpoint.md).
+![Case page: evidence graph from a real OFAC sanctions screening case](docs/screenshots/case_evidence_graph.png)
+*A real case (block 617123). Five outputs and inputs match addresses published on the OFAC SDN list under one entry,
+HYDRA MARKET. The graph is drawn only from references the verifier re-fetched. A screening match is for analyst
+review; it is not a finding of wrongdoing.*
 
-## The business problem
+---
 
-A compliance analyst at a crypto exchange or fintech has to work through anomaly alerts. Each alert needs evidence
-gathered from the chain, and an AI that invents a txid or an amount is worse than no AI at all. DOOMSDAYAI watches
-confirmed blocks and raises statistical anomaly signals. An agent investigates each signal with bounded tools and
-writes a case note in which **every claim cites a txid, address or block hash**. A verifier re-fetches every cited
-item and removes anything that does not match. The case then waits for a named analyst to approve or dismiss
-escalation. Nothing is blocked, frozen, accused or filed automatically.
+## The problem
 
-## What it does (target system)
+Compliance teams at crypto and payment businesses have to clear every alert. That means gathering evidence from the
+chain, writing a case note and deciding whether to escalate. AI assistants promise to speed this up, but in
+compliance an assistant that invents a transaction id, an amount or a criminal link is worse than none: it creates
+regulatory and legal risk. Generic LLM tools give the analyst no way to tell which sentences are true.
 
-DOOMSDAYAI monitors financial activity through existing infrastructure, with no CSV uploads. It flags
-statistical and behavioural anomalies and runs autonomous, **evidence-backed** investigations. Every
-claim cites verifiable artefacts. Future AGI evaluations check the reliability of the agent's output.
+DOOMSDAYAI treats the model's output as a draft to be checked, never as a finding.
 
-| Capability | Status |
+## How an alert becomes a case
+
+```mermaid
+flowchart LR
+    A[Confirmed Bitcoin blocks<br/>read-only, proof-of-work verified] --> B[Signals<br/>OFAC SDN screening<br/>amount outliers, repeated amounts<br/>digit profile]
+    B -->|alert or screening hit| C[Investigation agent<br/>plans and calls bounded tools]
+    C --> D[Claims compiled from<br/>tool evidence]
+    C --> E[LLM-written narrative]
+    D --> F{Deterministic verifier<br/>re-fetches every cited value<br/>checks every number, identifier<br/>and assertion}
+    E --> F
+    F -->|unbacked text removed and flagged| G[Case: pending]
+    G --> H[Named analyst<br/>approve or dismiss<br/>append-only audit log]
+```
+
+1. **Monitor.** A bounded, read-only client fetches final blocks (6 confirmations) over HTTPS GET. It checks each
+   block's hash, Merkle root and proof of work. Nothing is ever broadcast.
+2. **Detect.** Each block gets OFAC SDN screening (an exact address match against the official list) and empirical
+   anomaly signals with rolling baselines. Each signal carries its evidence, or `INSUFFICIENT_EVIDENCE`.
+3. **Investigate.** For each alert, the agent plans and calls tools (`get_signals`, `fetch_block`, `fetch_tx`,
+   `screen_address`, ...). It keeps a case memory and a planner log. The LLM writes the headline, assessment and
+   uncertainty. The claims themselves are compiled from the evidence its tool calls returned.
+4. **Verify.** The verifier re-fetches every cited value. It removes claims whose identifiers or numbers are not
+   backed, and it flags narrative text that goes beyond the evidence (see below).
+5. **Decide.** The case waits for a named analyst. Approve or dismiss requires a reason, and both are written to an
+   append-only audit log.
+
+## Why an analyst can trust a case
+
+| Layer | What it catches |
 |---|---|
-| Live Bitcoin blockchain integration (bounded, read-only, cryptographically verified) | Implemented |
-| Benford's Law statistical forensics with sample-size and applicability validation | Implemented |
-| Future AGI evaluation and reliability checks | Implemented: reference matching (E001) and case-note hallucination evals (E005) |
-| Reproducible evidence: timestamps, SHA-256 manifests, verification | Implemented |
-| Machine learning anomaly detection on labelled data | Planned (BitcoinHeist verified, download deferred) |
-| Historical illicit transaction intelligence | Planned |
-| Graph-based investigation | Planned (Phase 3) |
-| Block monitor (6+ confirmations, SQLite checkpoint, request budget, health) | Implemented (Phase 2) |
-| Empirical anomaly signals (rolling per-cohort baselines, outliers, repeated amounts) | Implemented (Phase 2) |
-| Investigation agent (tools, case memory, planning; LLM or deterministic planner) | Implemented (Phase 2); LLM planner tested offline only, no key configured yet |
-| Hallucination control (re-fetch and verify every cited claim) | Implemented (Phase 2); evaluated in E005 |
-| Human approval (pending → approved/dismissed, append-only audit log) | Implemented (CLI, plus the analyst web UI in Phase 3) |
-| OFAC SDN sanctions screening (official list, exact address match, coverage recorded) | Implemented (Phase 3); real case E008 |
-| Backfill with stated request/byte budget | Implemented (Phase 3); 30-block pilot run, 500-block run awaiting approval |
-| Future AGI tracing | Wired, with a one-command check (`verify-tracing`); inactive without FI keys and **not yet verified** |
-| Fintech integration API (FastAPI) | Planned (Phase 3) |
-| Investigation command center (`web/`) | Planned (Phase 4) |
+| Reference re-fetch | Every `(type, id, field, value)` a claim cites is fetched again from the source and compared. |
+| Identifier and number binding | A claim may not mention a txid, address or number its references do not back. A number next to "fee" must come from a fee field ("right number, wrong field"). |
+| Narrative number check | Every number of 10 or more in the LLM's prose must match a verified value. This was added after a live note turned a block timestamp into the wrong date. |
+| **Evidence-aware assertion check** (new) | Flags criminal allegations, ownership or control, intent and typology ("structuring", "to evade"), speculation ("pattern matches known usage") and sanctions exposure the evidence does not support. Affiliation and sanctions statements pass only for entities and addresses with a *verified* listing. |
+| Certainty and action limits | No "proves" or "definitively"; the only allowed actions are analyst review or insufficient evidence. |
+| Human approval | Nothing leaves the system without a named analyst's recorded decision. |
 
-Architecture: [docs/architecture.md](docs/architecture.md).
+## Results (each from a run whose SHA-256 manifest verifies)
 
-## Phase 3 headline results (all from verified runs)
+| What | Result | Evidence |
+|---|---|---|
+| Real sanctions screening case | The official OFAC SDN list (12/18/2026) yields 531 distinct Bitcoin addresses. Screening block 617123 found 5 hits under one SDN entry (HYDRA MARKET, uid 36216). 11/11 claims verified; the case is pending analyst review. | E007, E008 |
+| Live LLM agent (NVIDIA build free tier, Nemotron 30B) | 12 recorded live runs on that case. When the LLM wrote claims itself, **0 of its 23 claims verified, and none reached a case**. With claims compiled from tool evidence, one run (E010-20261223T212806Z) passed 15/15 with an LLM-written narrative. Under the stricter Phase 7 assertion check, one sentence of that narrative would now be flagged (see below). | E010, `research/experiment_log.md` |
+| Planted hallucinations | The verifier caught 17/17 planted errors with 0/13 false rejects. Re-confirmed after the Phase 7 changes. | E005-20261223T224651Z |
+| Challenge set (AI-authored, provisional) | 10/10. Human review is pending; not independent evidence. | E006-20261223T224749Z |
+| Assertion check, before and after | On a frozen set of 57 sentences with paraphrases, detection rose from 6/34 to 34/34, with 0/23 false positives. On the 23 real LLM-written narrative fields: 0 flagged before, 3 after, including "pattern matches known CYBER2 program usage". The set is author-coupled (same tool wrote checker and set); one error found on it was fixed. | E014-20261223T224030Z |
+| Alert rate (negative) | At untuned thresholds, 28% of evaluable blocks raised at least one statistical alert. That is too many for production triage; baselines need a longer window. | E009 |
+| Benford digit features (negative) | On the BitcoinHeist benchmark with temporal folds, adding digit features improved average precision in 1 of 4 eligible years (mean change −0.00028). | E013 |
+| Tests | 418 offline tests pass; 2 live network tests are opt-in. | `pytest` |
 
-- **A real sanctions screening case (E008).**
-  - The official OFAC SDN list (published 12/18/2026) gave 531 distinct Bitcoin addresses.
-  - A listed address was chosen by a fixed rule, and its historical transaction was traced to block 617123.
-  - Screening that block found 5 hits on addresses listed under one SDN entry.
-  - The agent's note had 11 claims, each re-fetched and verified. The case is pending human review.
-  - Hits are worded as "screening hits for analyst review", never as findings of wrongdoing.
-- **Alert-rate pilot (E009, 30 consecutive blocks).** At untuned default thresholds, 28% of evaluable blocks raised at
-  least one statistical ALERT. That is too many for production triage, and it is reported as a negative finding.
-  The baselines need a longer window (the 500-block backfill awaits approval).
-- **The LLM planner is ready but not yet run live** (no free-tier key yet). The fallback and the per-case planner log
-  are implemented and tested.
+Failures are kept. Every live run, including the 403s, fallbacks and failed notes, is logged with its manifest.
+Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
 
-## Phase 2 headline results (all from verified runs)
+## What runs live and what is replayed
 
-- **Live end-to-end (E004).** 8 final mainnet blocks (980792–980799) were ingested and verified with 17 requests.
-  No signal reached ALERT, so **no case was opened**, and that is reported as the outcome. A labelled
-  demonstration case on the strongest non-alert signal (6,250,000 sats × 194 outputs in block 980799) then ran
-  agent → verification: 5/5 claims re-fetched and verified; the case is pending analyst review.
-- **Hallucination control (E005, 30 scenarios on real data).** The deterministic verifier caught 17/17 planted
-  hallucinations with 0/13 false rejects. Verifier v1 caught 15/17; the eval exposed the "right number, wrong field"
-  and "proves" gaps, which were then fixed.
-- **Future AGI local metrics (E005).** On whole notes, `faithfulness`, `groundedness`, `hallucination_score` and
-  `claim_support` could not separate good from bad notes (all 13 good or abstaining notes were flagged; AUC
-  0.48–0.66). With prose evidence and claims-only scoring, faithfulness caught every wrong number but missed the field
-  swap and the overclaim. They are complementary signals, not the gate.
+| Mode | Status |
+|---|---|
+| Live blockchain monitoring | Working: bounded Esplora client (blockstream.info), verified blocks, health and checkpointing (E002, E004). |
+| Historical replay | Working: investigations re-run offline from recorded, checksummed evidence (E012, the UI's "investigate" action). |
+| Live LLM inference | Working on the NVIDIA build free tier. Free-tier reliability is low (see results), so the agent falls back to a deterministic planner and the case is labelled accordingly. Paid inference is refused by configuration. |
+| Future AGI evaluation (local) | Working: the SDK's local evaluators run on case notes (E001, E005, E006, E012). Their text metrics could not gate notes on their own, so the deterministic verifier is the gate. |
+| Future AGI tracing (hosted) | Wired, with an OpenTelemetry export and a `verify-tracing` command. **Not yet demonstrated**: it needs `FI_API_KEY` and `FI_SECRET_KEY`. No hosted result is claimed. |
 
-## Phase 1 headline results (all from verified runs)
+## The analyst workspace
 
-- **6 real mainnet blocks** (heights 980,788–980,793) were retrieved with 43 bounded requests. Every block
-  passed header-hash, Merkle-root and proof-of-work verification, and matched the API's txid list and metadata.
-  The snapshot holds 27,669 transactions and 64,832 outputs.
-- **Future AGI `equals` (agent-learning-kit 0.3.8)** scored a correct real txid 1.0 and an incorrect one 0.0,
-  with zero network connections. Two behaviours are documented: it is case-insensitive by default
-  (a false match for case-sensitive Base58 references) and it does not trim whitespace.
-- **Benford calibration (simulated controls).** χ² holds its nominal 5% false-positive rate, but it rejects a
-  practically conforming distribution 99% of the time at n = 30,000. Nigrini's MAD bands mislabel exact Benford
-  data as nonconforming 91% of the time at n = 100. This is why the library gates on sample size.
-- **Bitcoin output values do not follow Benford's Law** (first-digit MAD 0.0196, n = 51,561). This reflects protocol
-  and usage structure (zero-value OP_RETURN outputs, repeated fixed amounts, anchor outputs, round numbers).
-  It is not evidence of crime. See [research/limitations.md](research/limitations.md).
+| Investigation queue | Overview |
+|---|---|
+| ![Queue](docs/screenshots/investigation_queue.png) | ![Overview](docs/screenshots/overview.png) |
 
-![First-digit test on Bitcoin output values](results/figures/fig_e003_btc_first_digit.png)
+- **Case page:** a summary, the investigation trace (signal → each tool call → verifier → analyst), an interactive
+  evidence graph (select a node to highlight the claims that cite it) and every claim with its cited evidence.
+  Rejected claims are struck through and red.
+- **Queue:** one card per case, with the verified-claim ratio and which planner wrote it (live LLM, compiled claims
+  or template fallback).
+- **Overview:** the detection pipeline funnel and a hallucination-control panel computed from the case records.
+
+![A live LLM note in which no claim could be verified](docs/screenshots/case_rejected_claims.png)
+*A live run in which every claim the LLM wrote failed verification. The case shows "insufficient evidence" instead of
+the model's text, and the failed references are drawn red and dashed.*
+
+## Benford's Law: a supplementary signal
+
+Benford deviations are **anomaly indicators, not proof of fraud**, and every Benford output carries that caveat and
+its applicability status. The forensics library gates on sample size, because chi-square rejects near-conforming
+data at large n and MAD labels are unreliable below about 1,000. Bitcoin output values do not follow Benford's Law
+in the first place (MAD 0.0196, n = 51,561), because of protocol and usage structure. In a controlled ablation (E013),
+digit features did **not** consistently improve detection. They remain a supplementary screening signal and are not
+used as a detector.
 
 ## Quick start (Windows PowerShell)
 
+Requires Python 3.12. Commands run from the repository root.
+
 ```powershell
-# existing environment; do not recreate
-.venv\Scripts\python.exe -m pytest                         # 330 offline tests
-.venv\Scripts\python.exe -m pytest -m network              # 2 live API tests
-.venv\Scripts\python.exe -m experiments.e002_bitcoin_snapshot
-.venv\Scripts\python.exe -m experiments.e001_futureagi_reference_eval
-.venv\Scripts\python.exe -m experiments.e003_benford
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m pytest                       # 418 offline tests (network tests deselected)
 
-# Phase 2: analyst workflow
-.venv\Scripts\python.exe -m src.cli run-e2e                                  # live poll -> signals -> agent -> verify -> pending case (E004)
-.venv\Scripts\python.exe -m src.cli run-e2e --demo-if-no-alert               # labelled demo case if nothing alerts
+# Open the analyst workspace on recorded cases, read-only, loopback only
+.venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite --demo   # http://127.0.0.1:8000
+```
+
+`data/state/` is git-ignored. To produce a case database on a fresh clone, run the sanctions pipeline:
+
+```powershell
+.venv\Scripts\python.exe -m experiments.e007_ofac_sanctions     # official OFAC SDN list -> Bitcoin address extract (about 30 MB)
+.venv\Scripts\python.exe -m experiments.e008_sanctions_case     # screening hit -> agent -> verifier -> pending case
+.venv\Scripts\python.exe -m src.cli run-e2e --demo-if-no-alert  # live: poll final blocks -> signals -> agent -> case
 .venv\Scripts\python.exe -m src.cli cases list --db data/state/<run>.sqlite
-.venv\Scripts\python.exe -m src.cli cases show <CASE_ID> --db data/state/<run>.sqlite
-.venv\Scripts\python.exe -m src.cli cases approve <CASE_ID> --analyst <name> --reason "<why>" --db data/state/<run>.sqlite
-.venv\Scripts\python.exe -m experiments.e005_hallucination_evals run --label <label> [--fagi-context prose] [--fagi-output claims]
-
-# Phase 3
-.venv\Scripts\python.exe -m experiments.e007_ofac_sanctions                 # official OFAC SDN list -> XBT extract (~30 MB, 50 MB cap)
-.venv\Scripts\python.exe -m experiments.e008_sanctions_case                 # real screening case end to end -> pending case
-.venv\Scripts\python.exe -m experiments.e009_backfill --blocks 30 --dry-run # states the request/byte budget first
-.venv\Scripts\python.exe -m experiments.e010_live_planner                   # needs GROQ_API_KEY or GEMINI_API_KEY
-.venv\Scripts\python.exe -m src.cli verify-tracing                          # needs FI_API_KEY and FI_SECRET_KEY
-.venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite   # http://127.0.0.1:8000
+.venv\Scripts\python.exe -m experiments.e014_assertion_checks   # assertion checks, before and after
 ```
 
-No API keys are required. Without a key the agent uses the deterministic planner, and tracing stays local.
-To use an LLM planner or Future AGI tracing, copy `.env.example` to `.env` and add a free-tier `GROQ_API_KEY` or
-`GEMINI_API_KEY`, and/or `FI_API_KEY` plus `FI_SECRET_KEY`. `ALLOW_PAID_INFERENCE` stays `false`.
+**Optional keys** go in `.env` (copy `.env.example`; `.env` is git-ignored and never committed):
+- **Live LLM:** `LLM_PROVIDER=nvidia`, `NVIDIA_API_KEY`, and `NVIDIA_FREE_ENDPOINT_CONFIRMED=true` only after you
+  have confirmed the free tier. Run `python -m experiments.e010_live_planner`.
+- **Future AGI tracing:** `FI_API_KEY` and `FI_SECRET_KEY`. Run `python -m src.cli verify-tracing`.
+- **Authenticated analyst UI** (approve and dismiss): `UI_ANALYST_USERNAME` and `UI_ANALYST_PASSWORD`. See
+  [docs/phase4_operations.md](docs/phase4_operations.md).
 
-## Repository layout
+Without keys, everything runs offline with the deterministic planner. `ALLOW_PAID_INFERENCE` stays `false`.
+
+## Repository map
 
 ```
-src/            connectors/ forensics/ evaluation/ provenance.py state.py cli.py
-                llm/ monitoring/ detection/ agents/ compliance/ observability/ ui/ pipeline.py
-experiments/    e001_* … e010_*  (one module per experiment; E004 = src.cli run-e2e; E006 = held-out evals)
-evals/          e005/ hallucination eval set · e006/ held-out set template (for a human to write)
-configs/        experiment YAML configs
-tests/          offline unit tests + fixtures/ (real, checksummed) + opt-in network tests
-data/           raw/ processed/ state/ (git-ignored) · manifests/ provenance/ (tracked)
-results/        raw/ processed/ figures/
-research/       protocol, datasets, experiment log, limitations, AI assistance, plotting/
-docs/           architecture, checkpoints
-web/            command center (planned)
+src/connectors/   bounded Bitcoin client, consensus parser with PoW/Merkle checks, OFAC SDN parser
+src/detection/    anomaly signals and sanctions screening
+src/forensics/    Benford tests with sample-size and applicability gates
+src/agents/       investigator (LLM or deterministic planner), tools, memory, verifier, assertion checks
+src/compliance/   case lifecycle and append-only audit log
+src/ui/           analyst workspace (FastAPI + Jinja; evidence graph)
+experiments/      E001-E014, one module per experiment, each writing a SHA-256 manifest
+evals/            E005 planted hallucinations, E006 challenge set, E014 assertion set
+research/         protocol, experiment log, limitations, AI assistance record
+docs/             architecture, checkpoints, operations, screenshots
 ```
 
-## Research integrity
+Architecture: [docs/architecture.md](docs/architecture.md). Current state for contributors: [docs/HANDOFF.md](docs/HANDOFF.md).
 
-- All results come from runs whose SHA-256 manifests verify. Superseded runs are listed in
-  `data/manifests/SUPERSEDED.json` and kept, not deleted.
-- Negative findings are reported in [research/limitations.md](research/limitations.md).
-- Benford deviations are **anomaly indicators, not proof of fraud**. Their incremental value will be tested by
-  controlled ablation ([research/protocol.md](research/protocol.md)).
-- AI assistance is disclosed in [research/ai_assistance.md](research/ai_assistance.md).
+## Limitations
+
+- Bitcoin only; covers OFAC SDN addresses only, with exact matching (no clustering or address attribution).
+- The classic SDN file carries no designation dates, so a listing may postdate the transaction it matches.
+- Free-tier LLM reliability is low: only one live run has passed with an LLM-written narrative, and under the current
+  assertion check a sentence of it would now be flagged. A frozen multi-case live evaluation is the next step.
+- The assertion check is rule-based. New phrasings can slip through, and harmless alternative explanations are
+  rejected unless they are phrased as limits.
+- E006 and E014 were written with AI assistance and are not independent evaluations.
+- The analyst UI runs locally only; no public deployment exists.
+
+Full list: [research/limitations.md](research/limitations.md).
+
+## Research integrity and AI assistance
+
+Every reported number comes from a run whose manifest verifies; downstream experiments verify their inputs first.
+Past evidence is never edited or deleted. AI tools were used under the team's direction for parts of the code, tests
+and documentation, as recorded in [research/ai_assistance.md](research/ai_assistance.md).
 
 ## Licence and data
 
-Bitcoin data is public ledger data retrieved from the open-source Esplora API
-(see [research/DATASET_REGISTER.md](research/DATASET_REGISTER.md)). A project licence has not been chosen yet (open decision).
+Bitcoin data is public ledger data from the open-source Esplora API. Sanctions data is the official OFAC SDN list. See
+[research/DATASET_REGISTER.md](research/DATASET_REGISTER.md). A project licence has not been chosen yet.

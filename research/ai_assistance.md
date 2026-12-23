@@ -39,3 +39,8 @@ An AI coding tool (Claude Code) was used under the user's direction for:
 The user chose the design direction (option 1), supplied the API key through `.env`, wrote and ran the Kaggle E013
 notebook, and owns all commits. Live E010 results come from executed, checksummed runs, including the failures.
 The evidence graph only displays verifier-checked references. It adds no new findings.
+
+Phase 7 (2026-12-23), under the user's direction: the same AI coding tool wrote the evidence-aware assertion
+checker (`src/agents/assertions.py`) and its tests, the E014 regression set and experiment, and the README rewrite,
+and took the README screenshots of real recorded cases. The E014 set was written by the tool that wrote the checker,
+so it is author-coupled and not an independent evaluation.
