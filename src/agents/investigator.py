@@ -54,6 +54,8 @@ RULES
    {"type": "signal", "id": "<SIGNAL_ID>", "field": "evidence.hit_count", "value": <N>}].
   Keep claim text short. If you cannot cite a number or identifier, leave it out of the text.
 - Do not allege crime (no laundering, ransomware, fraud, theft, etc.). Unusual patterns have legitimate explanations; say so.
+- Do not state who owns or controls an address, why anyone acted (intent), or what a pattern "matches" or is
+  "consistent with" unless a tool returned it. State limits instead: "the values cannot show who controls this address".
 - A sanctions screening hit is "an exact match with an address published on the OFAC SDN list", for analyst review.
   Never state or imply that anyone violated or evaded sanctions. Note that the listing may postdate the transaction.
 - If the evidence cannot support a conclusion, set "insufficient_evidence": true and say so rather than guess.
