@@ -3,7 +3,8 @@ approve / dismiss decisions that write the append-only audit log.
 
 Run locally:  .venv\\Scripts\\python.exe -m src.cli ui --db data/state/<run>.sqlite [--db ...]
 
-Lightweight by design (FastAPI + Jinja2 templates, no JavaScript, no build step) so it can later run on a free
+Lightweight by design (FastAPI + Jinja2 templates, no build step; one small same-origin script
+enhances the evidence graph, and the page works without it) so it can later run on a free
 tier. Access requires configured analyst credentials. Keep it on localhost; remote TLS deployment is not authorized.
 """
 
@@ -14,13 +15,15 @@ import re
 from pathlib import Path
 
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from jinja2 import DictLoader, Environment, select_autoescape
 
 from src.compliance.cases import CaseError, CaseStore
 from src.state import StateDB
+from src.ui.graph import build_graph, trace_steps
 from src.ui.security import AccessConfig, install_security, require_csrf
 
+GRAPH_JS = (Path(__file__).parent / "static" / "graph.js").read_bytes()
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 EXPLORER = "https://blockstream.info"
 
@@ -38,20 +41,51 @@ QUEUE = """{% extends "base" %}{% block body %}
 
 DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %}{% block body %}
 {% if error %}<div class="err">Refused: {{ error }}</div>{% endif %}
-<div class="card"><h1>{{ note.headline }}</h1>
+<section class="card hero"><div class="herohead"><div>
+<p class="eyebrow">{{ signal_label }} · block {{ note.height }}</p><h1>{{ note.headline }}</h1>
+<p class="mono meta">{{ case.case_id }} · opened {{ case.created_at }} · updated {{ case.updated_at }}</p></div>
+<span class="badge big {{ case.status }}">{{ 'awaiting analyst' if case.status == 'pending' else case.status }}</span></div>
 {% if note.demonstration %}<div class="banner">{{ note.demonstration }}</div>{% endif %}
-<p class="mono">{{ case.case_id }} · <span class="badge {{ case.status }}">{{ case.status }}</span> · opened {{ case.created_at }} · updated {{ case.updated_at }}</p>
-<p>Block <a class="mono" href="{{ explorer }}/block/{{ note.block_hash }}" rel="noopener" target="_blank">{{ note.height }} · {{ note.block_hash }}</a><br>
-Signal <span class="mono">{{ case.signal_id }}</span><br>Planner: {{ case.planner }}</p></div>
+<div class="kpis">
+<div class="kpi {{ 'good' if ver.passed else 'bad' }}"><b>{{ ver.claims_verified }}/{{ ver.claims_total }}</b><span>claims verified against source</span></div>
+{% if graph %}<div class="kpi {{ 'alert' if graph.counts.sdn_matches else '' }}"><b>{{ graph.counts.sdn_matches }}</b><span>unique SDN-listed addresses</span></div>
+<div class="kpi"><b>{{ graph.counts.transactions }}</b><span>transactions examined</span></div>{% endif %}
+<div class="kpi"><b>{{ (memory.steps or [])|length }}</b><span>agent tool calls</span></div>
+<div class="kpi {{ 'bad' if ver.narrative_flags else 'good' }}"><b>{{ (ver.narrative_flags or [])|length }}</b><span>narrative flags</span></div></div>
+<p class="meta">Planner: {{ case.planner }} · Block <a class="mono" href="{{ explorer }}/block/{{ note.block_hash }}" rel="noopener" target="_blank">{{ note.block_hash }}</a></p></section>
+
+<section class="card"><div class="sectionhead"><h2>Investigation trace</h2><span class="meta">signal → agent tool calls → deterministic verifier → human decision</span></div>
+<ol class="trace">{% for t in trace %}<li class="tstep {{ t.kind }} {{ 'pending' if t.pending else ('ok' if t.ok else 'fail') }}"{% if t.thought %} title="{{ t.thought }}"{% endif %}>
+<span class="tdot" aria-hidden="true">{{ loop.index }}</span><b>{{ t.title }}</b><span class="mono">{{ t.detail }}</span>{% if t.evidence %}<span class="tev">{{ t.evidence }}</span>{% endif %}</li>{% endfor %}</ol></section>
+
+{% if graph %}<section class="card"><div class="sectionhead"><h2>Evidence graph</h2>
+<div class="filters" role="group" aria-label="Show edges"><label><input type="checkbox" data-filter="input" checked> inputs</label><label><input type="checkbox" data-filter="output" checked> outputs</label><label><input type="checkbox" data-filter="listed" checked> sanctions</label></div></div>
+<p class="meta">Drawn only from claim references the verifier re-fetched: nothing is inferred. Red dashed items failed that check. Select a node to trace its claims. An SDN match is for analyst review and is not a finding of wrongdoing.</p>
+<div class="graphwrap"><svg id="evidence-graph" viewBox="0 0 {{ graph.width }} {{ graph.height }}" role="img" aria-label="Evidence graph of the case: block, transactions, addresses and sanctioned entity">
+<defs>{% for k in ["contains","input","output","listed","bad"] %}<marker id="arr-{{ k }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="m-{{ k }}"/></marker>{% endfor %}</defs>
+{% for c in graph.columns %}<text class="gcol" x="{{ c.x }}" y="18" text-anchor="middle">{{ c.title }}</text>{% endfor %}
+{% for e in graph.edges %}<g class="gedge {{ e.kind }} s-{{ e.status }}" data-src="{{ e.src }}" data-dst="{{ e.dst }}" data-claims="{{ e.claims }}"><title>{{ e.kind }} {{ e.label }} · {{ e.status }} · claims {{ e.claims }}</title>
+<path d="{{ e.path }}" marker-end="url(#arr-{{ e.kind if e.status == 'VERIFIED' else 'bad' }})"/>{% if e.kind in ("input","output") %}<text x="{{ e.lx }}" y="{{ e.ly }}" text-anchor="middle">{{ e.label }}</text>{% endif %}</g>{% endfor %}
+{% for n in graph.nodes %}<a class="gnode {{ n.kind }} s-{{ n.status }}" href="#claim-{{ n.first_claim }}" tabindex="0" data-idx="{{ loop.index }}" data-key="{{ n.key }}" data-kind="{{ n.kind }}" data-status="{{ n.status }}" data-full="{{ n.full }}" data-claims="{{ n.claims }}" data-link="{{ n.link or '' }}">
+<title>{{ n.full }} · {{ n.status }}</title><rect x="{{ n.x }}" y="{{ n.y }}" width="{{ graph.node_w }}" height="{{ graph.node_h }}" rx="9"/>
+<text class="glabel" x="{{ n.x + 12 }}" y="{{ n.y + 19 }}">{{ n.label }}</text><text class="gsub" x="{{ n.x + 12 }}" y="{{ n.y + 36 }}">{{ n.sub }}</text>
+{% if n.status != "VERIFIED" %}<text class="gwarn" x="{{ n.x + graph.node_w - 12 }}" y="{{ n.y + 19 }}" text-anchor="end">!</text>{% endif %}</a>{% endfor %}
+</svg>
+<aside id="graph-panel" class="gpanel" hidden aria-live="polite"><div class="sectionhead"><b data-f="kind"></b><button type="button" id="graph-close" class="ghost" aria-label="Close details">×</button></div>
+<span data-f="status" class="badge"></span><p class="mono" data-f="full"></p><dl data-f="facts"></dl><p class="meta">Cited by</p><div data-f="claims" class="chips"></div>
+<a data-f="link" class="action" rel="noopener" target="_blank" hidden>Open in block explorer ↗</a></aside></div>
+{% for n in graph.nodes %}<template id="facts-{{ loop.index }}">{% for k, v in n.facts %}<dt>{{ k }}</dt><dd class="mono">{{ v }}</dd>{% endfor %}</template>{% endfor %}
+<div class="legend"><span><i class="lg VERIFIED"></i>verified against source</span><span><i class="lg UNVERIFIABLE"></i>unverifiable</span><span><i class="lg CONTRADICTED"></i>contradicted / unsupported</span><span><i class="ln output"></i>pays to</span><span><i class="ln input"></i>funds from</span><span><i class="ln listed"></i>listed on OFAC SDN</span></div>
+<script src="/static/graph.js" defer></script></section>{% endif %}
 
 <div class="card"><h2>Claims and their cited evidence <span class="badge {{ 'passed' if ver.passed else 'failed' }}">{{ ver.claims_verified }}/{{ ver.claims_total }} verified</span></h2>
 <p class="muted">Each cited item was checked against the available source evidence. Claims that failed were removed from the note and are shown here struck through.</p>
 <div class="tablewrap"><table><tr><th>Claim</th><th>Outcome</th><th>Cited evidence (type · id · field: claimed → source)</th></tr>
-{% for r in ver.results %}<tr><td>{% if r.outcome != "VERIFIED" %}<s>{{ r.text }}</s>{% else %}{{ r.text }}{% endif %}<br><span class="muted">{{ r.claim_id }}</span>
+{% for r in ver.results %}<tr id="claim-{{ r.claim_id }}" data-claim="{{ r.claim_id }}"><td>{% if r.outcome != "VERIFIED" %}<s>{{ r.text }}</s>{% else %}{{ r.text }}{% endif %}<br><span class="muted">{{ r.claim_id }}</span>
 {% if r.reasons %}<br><span class="muted">{{ r.reasons|join("; ") }}</span>{% endif %}</td>
-<td><span class="badge {{ r.outcome }}">{{ r.outcome }}</span></td><td>{% for ref in r.refs %}<div>
-<span class="badge {{ ref.outcome }}">{{ ref.outcome[:4] }}</span> {{ ref.type }} ·
-{% if ref.link %}<a class="mono" href="{{ ref.link }}" rel="noopener" target="_blank">{{ ref.id }}</a>{% else %}<span class="mono">{{ ref.id }}</span>{% endif %}
+<td class="nowrap"><span class="badge {{ r.outcome }}">{{ r.outcome }}</span></td><td>{% for ref in r.refs %}<div>
+<span class="badge {{ ref.outcome }}" title="{{ ref.outcome }}">{{ "✓" if ref.outcome == "VERIFIED" else ref.outcome[:4] }}</span> {{ ref.type }} ·
+{% set rid = ref.id|string %}{% set shown = rid[:10] ~ '…' ~ rid[-22:] if rid|length > 70 else rid %}{% if ref.link %}<a class="mono" href="{{ ref.link }}" rel="noopener" target="_blank" title="{{ rid }}">{{ shown }}</a>{% else %}<span class="mono" title="{{ rid }}">{{ shown }}</span>{% endif %}
 · <code>{{ ref.field }}</code>: <code>{{ ref.claimed }}</code> → <code>{{ ref.actual }}</code>{% if ref.reason %} <span class="muted">({{ ref.reason }})</span>{% endif %}</div>{% endfor %}</td></tr>{% endfor %}</table></div>
 {% if ver.narrative_flags %}<h2 style="margin-top:14px">Narrative flags</h2><ul>{% for f in ver.narrative_flags %}<li><b>{{ f.issue }}</b> in {{ f.field }}: {{ f.text }}</li>{% endfor %}</ul>{% endif %}</div>
 
@@ -129,6 +163,10 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
             st.db.close()
         raise HTTPException(404, "case not found")
 
+    @app.get("/static/graph.js")
+    def graph_js():
+        return Response(GRAPH_JS, media_type="application/javascript")
+
     @app.get("/healthz")
     def healthz():
         return {"ok": True, "databases": len(paths)}
@@ -164,7 +202,14 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
             r["refs"] = [dict(ref, link=_link(ref)) for ref in r.get("refs", [])]
             results.append(r)
         ver["results"] = results
-        html = ENV.get_template("detail").render(case=c, note=c["note"], ver=ver, memory=c["memory"] or {},
+        graph = build_graph(results)
+        kinds = {"tx": "tx", "block": "block", "address": "address"}
+        for n in (graph or {}).get("nodes", []):
+            n["link"] = _link({"type": kinds.get(n["kind"]), "id": n["full"]}) if n["kind"] in kinds else None
+        memory = c["memory"] or {}
+        html = ENV.get_template("detail").render(case=c, note=c["note"], ver=ver, memory=memory, graph=graph,
+                                                 trace=trace_steps(memory, ver, c["status"]),
+                                                 signal_label=c["signal_id"].split(":", 1)[-1].replace("_", " "),
                                                  audit=st.audit(case_id), explorer=EXPLORER, error=error,
                                                  csrf_token=app.state.csrf_token, demo_mode=demo_mode, active="/", title="Case details")
         st.db.close()
