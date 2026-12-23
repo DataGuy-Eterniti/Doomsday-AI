@@ -1,6 +1,6 @@
 # DOOMSDAYAI technical architecture
 
-Status as of the Phase 2 checkpoint (2026-12-19). Each component is labelled
+Status as of the Phase 3 checkpoint (2026-12-19). Each component is labelled
 **[implemented]**, **[partial]** or **[planned]**. Only implemented components have tests and evidence.
 
 ## 1. Design goals
@@ -125,7 +125,20 @@ groundedness against cited evidence, hallucinated-txid detection and task comple
 | Tracing | `src/observability/tracing.py` | Local spans are always recorded (AGENT, TOOL, LLM, GUARDRAIL, CHAIN). Future AGI OTel export happens only when both FI keys are present, and is reported as unverified until spans are seen in the UI. |
 | CLI | `src/cli.py` | `run-e2e`, `monitor`, `signals`, `investigate`, `cases list/show/audit/approve/dismiss`. |
 
-### 3.7 Planned components
+### 3.7 Phase 3 components [implemented]
+
+| Component | File | Behaviour |
+|---|---|---|
+| OFAC SDN connector | `src/connectors/ofac.py` | Bounded GET of the official SDN.XML. Every redirect hop is checked against a host allow-list (including OFAC's GovCloud S3 bucket). Pre-signed URLs are redacted. Hard 50 MB cap. Parses XBT ids, keeping published case and reporting invalid ids. `SanctionsList` does exact, case-sensitive lookup and checks the extract checksum on load. |
+| Address derivation | `src/connectors/addresses.py` | Base58Check and bech32/bech32m from standard scripts. Stored in `outputs.address` (migrated in place for older DBs). |
+| Screening signal | `src/detection/screening.py` | `sanctions_screening` → `SCREENING_HIT` / NORMAL / INSUFFICIENT_EVIDENCE. Screens all block outputs, plus bounded input pages (Esplora prevouts, 25 transactions per request). Records coverage and list version. |
+| Agent additions | `src/agents/tools.py`, `investigator.py`, `verification.py` | `screen_address` tool. `fetch_tx` and address history screen what they return. `sanctions` reference type in the verifier. Screening note template and disclaimer. LLM failure falls back to the deterministic planner (recorded). The per-case `planner_log` holds every LLM thought and action, the plan, verifier feedback and revisions. |
+| Pipeline helpers | `src/pipeline.py` | Shared investigator construction, the verified sanctions-list loader, and investigate → verify → pending case → evidence files (including `<case>.planner_log.json`). Cases open on ALERT or SCREENING_HIT. |
+| Analyst UI | `src/ui/app.py` (`python -m src.cli ui`) | Case queue (pending / approved / dismissed), case detail (every claim with its cited evidence, claimed vs source values and verification outcome; plan, planner log and tool calls; audit log), and approve/dismiss forms that write the audit log through `CaseStore.decide`. FastAPI and Jinja2 with autoescaping, no JavaScript. **No authentication yet.** |
+| Backfill | `experiments/e009_backfill.py` | A contiguous range of final blocks, oldest first. Reuses verified local raw blocks. `--dry-run` states the budget. Hard request and MB caps. Per-signal alert rates. |
+| Tracing check | `verify_tracing` in `src/observability/tracing.py` (`python -m src.cli verify-tracing`) | Emits and flushes a 3-span test trace when FI keys exist, and reports the session id to look up in the UI. Never marks export as verified by itself. |
+
+### 3.8 Planned components
 | Component | Plan | Phase |
 |---|---|---|
 | ML anomaly detection | CPU models (Isolation Forest, robust z-scores, gradient boosting where labels exist) on per-tx and per-address features. Benford features added as an ablation arm | 2 |
