@@ -1,0 +1,312 @@
+{
+  "case_id": "CASE-617123-sanctions_screening-d52942",
+  "llm_calls": 8,
+  "plan": [
+    "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+    "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+    "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM) [fallback after LLM failure]",
+  "planner_log": [
+    {
+      "at": "2026-12-23T21:25:11.696Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T21:25:15.033Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 111,
+      "kind": "llm_reply",
+      "latency_ms": 3342.9999999934807,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2772,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Investigate the block hash from the signal, check for OFAC SDN address matches, and identify the specific transactions involved.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T21:25:16.730Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 128,
+      "kind": "llm_reply",
+      "latency_ms": 1687.999999994645,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3622,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Signal received: sanctions screening hit on block 617123 with 5 hits. Need to identify the matched addresses and transactions, and check if any address is on the OFAC SDN list.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T21:25:19.001Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 221,
+      "kind": "llm_reply",
+      "latency_ms": 2265.00000001397,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4045,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block 617123 confirmed with 2693 transactions. Now need to examine the specific transactions that have the OFAC SDN matches. The signal shows 5 hits involving addresses starting with 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E, 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW, and 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM. Need to fetch the relevant transactions.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T21:25:22.002Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 292,
+      "kind": "llm_reply",
+      "latency_ms": 3000.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5913,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "Transaction e84eed72... confirmed in block 617123. It has 2 outputs: 2,700,000,000 sats to 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX (which is a CYBER2 match to HYDRA MARKET SDN), and 1049537 sats to 3P7XRLawnGWrw3Cuyr5rr4RYu4Z41Puh1t. The input address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E is also a CYBER2 match. Need to check the other hits: outputs 07b664e4..., 3083900f..., c422986a...",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"
+      },
+      "at": "2026-12-23T21:25:24.949Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 287,
+      "kind": "llm_reply",
+      "latency_ms": 2937.999999994645,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 7852,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Transaction 07b664e4... has output to 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW (488,942,856 sats), which is a CYBER2 match to HYDRA MARKET SDN. Need to check the other two output transactions: 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e and c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"
+      },
+      "at": "2026-12-23T21:25:28.165Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 303,
+      "kind": "llm_reply",
+      "latency_ms": 3217.9999999934807,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 9285,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Transaction 3083900f... has 2 outputs: 83,595,942 sats to 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM (CYBER2/HYDRA MARKET SDN match), and 7,000,000 sats to 38X6138ivZ9cDzWyTh56LX2vUtSrdWiBNE. This transaction has 3 sanctions hits: the output, plus two inputs (one from a980916096..., one from c422986a...). Need to check the last transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"
+      },
+      "at": "2026-12-23T21:25:33.269Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 300,
+      "kind": "llm_reply",
+      "latency_ms": 3437.999999994645,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 11241,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "Transaction c422986a... has 5 outputs, including 28,653,324 sats to 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM (CYBER2/HYDRA MARKET SDN match). The sanctions screening for this tx shows 1 hit. Now I have identified all 5 hits from the signal across 3 transactions: e84eed72 (2 hits: output 123WBUDm... and input 3ES6pqCue...), 07b664e4 (1 hit: output 1Hhe61Bw...), 3083900f (3 hits: output 1H8sDTT..., and two inputs from same tx), c422986a (1 hit: output 1H8sDTT...). All matches are to HYDRA MARKET (SDN UID 36216) via CYBER2 program. Need to verify the address matches exactly against the SDN list and compile the case note.",
+      "tool": "screen_address"
+    },
+    {
+      "at": "2026-12-23T21:26:07.686Z",
+      "from_planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "kind": "fallback",
+      "reason": "LLMError: planner unavailable; deterministic fallback",
+      "seq": 9,
+      "to_planner": "deterministic-template (no LLM)"
+    },
+    {
+      "at": "2026-12-23T21:26:07.693Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 10,
+      "steps": [
+        "get_signals({\"block_hash\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_block({\"block\": \"00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be\"})",
+        "fetch_tx({\"txid\": \"e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0\"})",
+        "fetch_tx({\"txid\": \"07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-23T21:26:08.750Z",
+      "claims": 16,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 11
+    },
+    {
+      "at": "2026-12-23T21:26:12.106Z",
+      "claims_total": 16,
+      "claims_verified": 16,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 12
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T21:25:15.034Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Investigate the block hash from the signal, check for OFAC SDN address matches, and identify the specific transactions involved.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T21:25:16.730Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Signal received: sanctions screening hit on block 617123 with 5 hits. Need to identify the matched addresses and transactions, and check if any address is on the OFAC SDN list.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T21:25:19.001Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block 617123 confirmed with 2693 transactions. Now need to examine the specific transactions that have the OFAC SDN matches. The signal shows 5 hits involving addresses starting with 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E, 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW, and 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM. Need to fetch the relevant transactions.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T21:25:22.002Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "Transaction e84eed72... confirmed in block 617123. It has 2 outputs: 2,700,000,000 sats to 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX (which is a CYBER2 match to HYDRA MARKET SDN), and 1049537 sats to 3P7XRLawnGWrw3Cuyr5rr4RYu4Z41Puh1t. The input address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E is also a CYBER2 match. Need to check the other hits: outputs 07b664e4..., 3083900f..., c422986a...",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"
+      },
+      "at": "2026-12-23T21:25:24.949Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "Transaction 07b664e4... has output to 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW (488,942,856 sats), which is a CYBER2 match to HYDRA MARKET SDN. Need to check the other two output transactions: 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e and c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"
+      },
+      "at": "2026-12-23T21:25:28.165Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "Transaction 3083900f... has 2 outputs: 83,595,942 sats to 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM (CYBER2/HYDRA MARKET SDN match), and 7,000,000 sats to 38X6138ivZ9cDzWyTh56LX2vUtSrdWiBNE. This transaction has 3 sanctions hits: the output, plus two inputs (one from a980916096..., one from c422986a...). Need to check the last transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"
+      },
+      "at": "2026-12-23T21:25:33.269Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "Transaction c422986a... has 5 outputs, including 28,653,324 sats to 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM (CYBER2/HYDRA MARKET SDN match). The sanctions screening for this tx shows 1 hit. Now I have identified all 5 hits from the signal across 3 transactions: e84eed72 (2 hits: output 123WBUDm... and input 3ES6pqCue...), 07b664e4 (1 hit: output 1Hhe61Bw...), 3083900f (3 hits: output 1H8sDTT..., and two inputs from same tx), c422986a (1 hit: output 1H8sDTT...). All matches are to HYDRA MARKET (SDN UI",
+      "tool": "screen_address"
+    },
+    {
+      "args": {
+        "block_hash": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T21:26:07.693Z",
+      "evidence_id": "E8",
+      "ok": true,
+      "step": 8,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"
+      },
+      "at": "2026-12-23T21:26:07.695Z",
+      "evidence_id": "E9",
+      "ok": true,
+      "step": 9,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"
+      },
+      "at": "2026-12-23T21:26:07.697Z",
+      "evidence_id": "E10",
+      "ok": true,
+      "step": 10,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"
+      },
+      "at": "2026-12-23T21:26:07.701Z",
+      "evidence_id": "E11",
+      "ok": true,
+      "step": 11,
+      "thought": "deterministic plan step",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+      },
+      "at": "2026-12-23T21:26:07.716Z",
+      "evidence_id": "E12",
+      "ok": true,
+      "step": 12,
+      "thought": "deterministic follow-up: first output address of a fetched transaction",
+      "tool": "fetch_address_history"
+    }
+  ]
+}

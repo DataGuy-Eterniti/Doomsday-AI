@@ -355,3 +355,37 @@ model on the free tier is not reliable enough to write fully cited notes yet. No
 Code changes in this session: NVIDIA allow-list (`NVIDIA_ALLOWED_MODELS`), thinking disabled for Nemotron, clearer
 citation rules in the planner prompt, and a test-isolation fix (`load_settings(env_file=None)` used to read the
 real `.env`, so tests broke once `.env` existed).
+
+## E010 split design: LLM plans and writes the narrative, claims compiled from tool evidence, 2026-12-23
+
+After five live runs in which every LLM-written claim failed citation, the design changed (`compile_claims=True` in
+`src/pipeline.py`). The LLM still plans, calls tools and writes the headline, assessment and uncertainty. The case's
+claims are now compiled deterministically from the evidence the LLM's own tool calls fetched. The LLM's own claims are
+still verified and logged (`llm_claims_checked` in the planner log) as a measure of the model, but they are not used.
+The narrative is still checked by the verifier. If the LLM does not finish its note, the case is labelled
+"claims and narrative from template". Parser change: replies with text around the JSON, or with missing closing
+braces (both seen live), are now repaired before they count as invalid.
+
+| Run | LLM replies | Tool calls | Outcome | Claims verified | Passed |
+|---|---:|---:|---|---:|---|
+| E010-20261223T211437Z | 10 | 0 | every reply invalid JSON; headline cited an unverified identifier | 7/7 | no |
+| E010-20261223T211707Z | 9 | 5 | LLM hit the step limit; placeholder narrative | 8/8 | yes, but **not a real LLM narrative** (led to the template label) |
+| E010-20261223T212007Z | 10 | 8 | LLM finished; narrative named a 5th hit address outside the 3 compiled hits | 11/11 | no (led to compiling up to 20 hits) |
+| E010-20261223T212228Z | 8 | 7 | LLM finished; LLM-written narrative | 11/11 | yes, **with a wrong date** (see below) |
+| E010-20261223T212511Z | 8 | 7 | final reply unusable → deterministic fallback | 16/16 | yes (fallback) |
+| E010-20261223T212806Z | 9 | 7 | LLM finished; LLM-written narrative | 15/15 | **yes, live, no fallback** |
+
+**Eval-driven fix.** In 212228Z the narrative said block timestamp 1581545664 was "March 10, 2020". It is
+2020-02-12 22:14:24 UTC. The verifier passed it because it checked identifiers in the narrative but not numbers. The
+verifier now flags any narrative number of 10 or more that is not a value in a verified claim
+(`number_not_in_verified_claims`), so this date would now fail (tests in `tests/test_compiled_claims.py`).
+The block timestamp was also added to the compiled block claim.
+
+**First passing live run (212806Z).** The LLM-written headline: "Sanctions Screening Hit on Block 617123 - 5 OFAC SDN
+Matches (HYDRA MARKET)". Every number in the narrative (5, 617123, sdn_uid 36216, list date 12/18/2026) is backed by a
+verified claim. Usage: 70,327 prompt and 7,322 completion tokens, 75 s of LLM latency, free tier. Weaknesses remain
+and the number check does not catch them: the uncertainty text calls the list date "future relative to typical
+data" and says the "pattern matches known CYBER2 program usage". CYBER2 is the program in the fetched SDN entries, but no
+evidence establishes a usage pattern. Phrases like
+this are outside what the deterministic checks cover and need the analyst's review. The case stays pending for a
+human decision. One passing run out of six is not a reliability estimate.

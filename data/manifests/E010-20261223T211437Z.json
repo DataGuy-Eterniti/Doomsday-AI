@@ -1,0 +1,97 @@
+{
+  "artefacts": [
+    {
+      "bytes": 80251,
+      "path": "results/raw/e010_live_planner/E010-20261223T211437Z/CASE-617123-sanctions_screening-11fa66.json",
+      "sha256": "9cc666fd63adcb850c38a06c0d718a9eb74f7b1e2c3f3543239b6476a0835a27"
+    },
+    {
+      "bytes": 8799,
+      "path": "results/raw/e010_live_planner/E010-20261223T211437Z/CASE-617123-sanctions_screening-11fa66.planner_log.json",
+      "sha256": "5a81ec7817b1ddd8a68bd224f30412d01a627b9055c56b1e7539f619e75c473b"
+    },
+    {
+      "bytes": 3663,
+      "path": "results/raw/e010_live_planner/E010-20261223T211437Z/CASE-617123-sanctions_screening-11fa66.txt",
+      "sha256": "5e9acda73a4d707d1904b80dbd5a0cd1bf1af031a40a21171be98786a4fc992a"
+    },
+    {
+      "bytes": 1334,
+      "path": "results/raw/e010_live_planner/E010-20261223T211437Z/summary.json",
+      "sha256": "5a5a29eb177e48805cdd2745c7446261687075724c2ea7369c44db1181c2c596"
+    }
+  ],
+  "config": {
+    "max_cases": 1,
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "provider": "nvidia"
+  },
+  "environment": {
+    "git": {
+      "commit": "f15baeeecb755112a9e36f9590c3f28d65fba76c",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E010_live_planner",
+  "finished_at_utc": "2026-12-23T21:15:47.244Z",
+  "run_id": "E010-20261223T211437Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-23T21:14:37.578Z",
+  "summary": {
+    "cases": [
+      {
+        "case_id": "CASE-617123-sanctions_screening-11fa66",
+        "claims_total": 7,
+        "claims_verified": 7,
+        "completion_tokens": 2954,
+        "db": "E010-20261223T211437Z-E008.sqlite",
+        "demonstration": false,
+        "evidence_requests": 4,
+        "fallback": false,
+        "llm_calls": 10,
+        "llm_latency_ms": 48750.0,
+        "llm_replies": 10,
+        "passed": false,
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+        "prompt_tokens": 37458,
+        "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+        "signal_status": "SCREENING_HIT",
+        "source_db": "E008-20261219T144218Z.sqlite",
+        "status": "pending",
+        "target": "E008 sanctions screening hit",
+        "tool_calls": 0,
+        "tracing": {
+          "export_verified": false,
+          "future_agi": "disabled",
+          "reason": "FI_API_KEY/FI_SECRET_KEY not set"
+        }
+      }
+    ],
+    "run_id": "E010-20261223T211437Z",
+    "settings": {
+      "allow_paid_inference": false,
+      "fi_credentials_present": false,
+      "keys_present": [
+        "NVIDIA_API_KEY"
+      ],
+      "llm_max_calls": 12,
+      "llm_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "llm_provider": "nvidia",
+      "nvidia_free_endpoint_confirmed": true
+    }
+  }
+}
