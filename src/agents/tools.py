@@ -1,6 +1,8 @@
 """Agent tools and per-case memory.
 
-Tools: get_signals, fetch_block, fetch_tx, fetch_address_history, verify_claim.
+Tools: get_signals, fetch_block, fetch_tx, fetch_address_history, screen_address, verify_claim.
+When a sanctions list is loaded, fetch_tx and fetch_address_history also screen every input, output and
+counterparty address they return (bounded by what the tool already fetched; no extra requests).
 Every successful tool call is stored as an evidence item (E1, E2, ...) in the case memory,
 with its arguments, timestamp, source and the SHA-256 of the canonical observation.
 """
@@ -26,6 +28,9 @@ TOOL_SPECS = {
                  "args": {"txid": "64-char lower-case hex txid"}},
     "fetch_address_history": {"description": "Address totals and its most recent confirmed transactions (bounded).",
                               "args": {"address": "Bitcoin address, exact case"}},
+    "screen_address": {"description": "Exact-match an address against the loaded OFAC SDN XBT list. A hit is for "
+                                      "analyst review only, never a finding of wrongdoing.",
+                       "args": {"address": "Bitcoin address, exact case"}},
     "verify_claim": {"description": "Re-fetch the cited evidence and check one claim before you rely on it.",
                      "args": {"claim": "{id, text, refs:[{type, id, field, value}]}"}},
 }
@@ -43,6 +48,10 @@ class CaseMemory:
     steps: list[dict] = field(default_factory=list)
     evidence: dict[str, dict] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    planner_log: list[dict] = field(default_factory=list)  # every planner decision, in order
+
+    def log(self, kind: str, **data: Any) -> None:
+        self.planner_log.append({"seq": len(self.planner_log) + 1, "at": utc_now_iso(), "kind": kind, **data})
 
     def add_evidence(self, tool: str, args: dict, observation: Any, source: str) -> str:
         eid = f"E{len(self.evidence) + 1}"
@@ -53,7 +62,8 @@ class CaseMemory:
 
     def to_dict(self) -> dict:
         return {"case_id": self.case_id, "signal_id": self.signal.get("signal_id"), "plan": self.plan,
-                "steps": self.steps, "evidence": self.evidence, "notes": self.notes}
+                "steps": self.steps, "evidence": self.evidence, "notes": self.notes,
+                "planner_log": self.planner_log}
 
 
 @dataclass
@@ -64,12 +74,14 @@ class ToolRegistry:
     tracer: Tracer
     max_calls: int = 12
     calls: int = 0
+    sanctions: Any = None  # src.connectors.ofac.SanctionsList (optional)
 
     def __post_init__(self) -> None:
-        self.verifier = ClaimVerifier(self.evidence, self.db)
+        self.verifier = ClaimVerifier(self.evidence, self.db, self.sanctions)
         self._fns: dict[str, Callable[..., Any]] = {
             "get_signals": self._get_signals, "fetch_block": self._fetch_block, "fetch_tx": self._fetch_tx,
             "fetch_address_history": self._fetch_address, "verify_claim": self._verify_claim,
+            "screen_address": self._screen_address,
         }
 
     def call(self, tool: str, args: dict | None, thought: str = "") -> dict:
@@ -119,12 +131,51 @@ class ToolRegistry:
     def _fetch_block(self, block: str | int) -> dict:
         return summarize_block(self.evidence.block(block))
 
+    def _screen(self, pairs: list[tuple[str | None, dict]]) -> dict | None:
+        if self.sanctions is None:
+            return None
+        hits = self.sanctions.screen(pairs)
+        return {"list_publish_date": self.sanctions.source.get("publish_info", {}).get("Publish_Date"),
+                "addresses_screened": len({a for a, _ in pairs if a}), "hits": hits[:10], "hit_count": len(hits)}
+
     def _fetch_tx(self, txid: str) -> dict:
-        return summarize_tx(self.evidence.tx(txid))
+        raw = self.evidence.tx(txid)
+        out = summarize_tx(raw)
+        pairs = [(o.get("scriptpubkey_address"), {"side": "output", "txid": txid, "vout": i, "value_sats": o.get("value")})
+                 for i, o in enumerate(raw.get("vout", []))]
+        pairs += [((v.get("prevout") or {}).get("scriptpubkey_address"),
+                   {"side": "input", "txid": txid, "vin": i, "value_sats": (v.get("prevout") or {}).get("value")})
+                  for i, v in enumerate(raw.get("vin", []))]
+        screening = self._screen(pairs)
+        if screening is not None:
+            out["sanctions_screening"] = screening
+        return out
 
     def _fetch_address(self, address: str) -> dict:
         a = self.evidence.address(address)
-        return summarize_address(address, a["stats"], a["txs"])
+        out = summarize_address(address, a["stats"], a["txs"])
+        pairs = [(address, {"side": "queried_address"})]
+        for t in (a["txs"] or [])[:25]:
+            for o in t.get("vout", []):
+                pairs.append((o.get("scriptpubkey_address"), {"side": "counterparty_output", "txid": t["txid"]}))
+            for v in t.get("vin", []):
+                pairs.append(((v.get("prevout") or {}).get("scriptpubkey_address"),
+                              {"side": "counterparty_input", "txid": t["txid"]}))
+        screening = self._screen(pairs)
+        if screening is not None:
+            out["sanctions_screening"] = screening
+        return out
+
+    def _screen_address(self, address: str) -> dict:
+        from src.connectors.bitcoin import validate_address
+
+        validate_address(address)
+        if self.sanctions is None:
+            raise ToolError("no verified sanctions list loaded")
+        hits = self.sanctions.lookup(address)
+        return {"address": address, "listed": bool(hits),
+                "entries": [{"sdn_uid": h.sdn_uid, "sdn_name": h.sdn_name, "programs": list(h.programs)} for h in hits],
+                "list_publish_date": self.sanctions.source.get("publish_info", {}).get("Publish_Date")}
 
     def _verify_claim(self, claim: dict) -> dict:
         return self.verifier.verify_claim(claim).to_dict()

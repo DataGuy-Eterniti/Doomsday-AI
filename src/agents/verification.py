@@ -47,7 +47,8 @@ NUMBER_IN_TEXT = re.compile(r"(?<![\w.])-?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\w
 
 ALLEGATION_TERMS = re.compile(
     r"\b(launder\w*|ransomware|terroris\w*|fraud\w*|criminal\w*|scam\w*|stolen|theft|"
-    r"illicit|illegal|sanction\w* evasion|darknet|extort\w*|guilty|perpetrator|crime\w*)\b",
+    r"illicit|illegal|sanction\w* evasion|evad\w* sanctions|sanctions? violat\w*|violat\w* (?:of )?sanctions|"
+    r"darknet|extort\w*|guilty|perpetrator|crime\w*)\b",
     re.IGNORECASE)
 NEGATION_CUES = re.compile(
     r"\b(no evidence|not evidence|does not (?:indicate|prove|show|establish)|is not proof|"
@@ -94,8 +95,14 @@ ALLOWED_FIELDS = {
                 "spent_txo_sum", "balance_sats"},
     "signal": {"status", "score", "threshold", "sample_size", "height", "block_hash",
                "evidence.value_sats", "evidence.count", "evidence.extreme_count",
-               "evidence.expected_count", "evidence.distinct_txids", "evidence.threshold_sats"},
+               "evidence.expected_count", "evidence.distinct_txids", "evidence.threshold_sats",
+               "evidence.hit_count", "evidence.hits[].address", "evidence.hits[].txid", "evidence.hits[].vout",
+               "evidence.hits[].vin", "evidence.hits[].value_sats", "evidence.hits[].sdn_uid",
+               "evidence.hits[].side", "evidence.list_version.publish_date"},
+    # id = the exact address; checked against the loaded, checksum-verified OFAC SDN XBT extract
+    "sanctions": {"listed", "sdn_uid", "sdn_name", "list_publish_date"},
 }
+NUMERIC_STRING = re.compile(r"^[\d/.\-]+$")  # e.g. an SDN uid "45404" or a publish date "12/18/2026"
 
 
 @dataclass
@@ -175,9 +182,16 @@ def _ref_supports(r: "RefCheck", value: float, token: str) -> bool:
     """Does reference ``r`` back the number ``token`` (its value, value in BTC, or a field index)?"""
     vals: list[float] = [float(i) for i in re.findall(r"\[(\d+)\]", r.field)]
     for v in (r.actual, r.claimed):
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            vals += [float(v), float(v) / 1e8]
+        vals += _numeric_values(v)
     return _number_supported(value, token, vals)
+
+
+def _numeric_values(v: Any) -> list[float]:
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return [float(v), float(v) / 1e8]
+    if isinstance(v, str) and NUMERIC_STRING.match(v):
+        return [float(x) for x in re.findall(r"\d+", v)]
+    return []
 
 
 def _number_supported(value: float, token: str, supported: list[float]) -> bool:
@@ -235,9 +249,10 @@ def allegation_sentences(text: str) -> list[str]:
 
 
 class ClaimVerifier:
-    def __init__(self, evidence: EvidenceStore, db: StateDB):
+    def __init__(self, evidence: EvidenceStore, db: StateDB, sanctions=None):
         self.evidence = evidence
         self.db = db
+        self.sanctions = sanctions  # src.connectors.ofac.SanctionsList or None
         self._fresh: dict[tuple[str, str], Any] = {}  # one fresh fetch per item per verification run
 
     def _item(self, typ: str, ident: str) -> dict:
@@ -253,6 +268,13 @@ class ClaimVerifier:
                 item = summarize_block(self.evidence.block(ident, fresh=True))
             elif typ == "address":
                 item = summarize_address(ident, self.evidence.address(ident, fresh=True, with_txs=False)["stats"], None)
+            elif typ == "sanctions":
+                if self.sanctions is None:
+                    raise EvidenceUnavailable("no verified sanctions list loaded")
+                matches = sorted(self.sanctions.lookup(ident), key=lambda m: m.sdn_uid)
+                item = {"listed": bool(matches), "sdn_uid": matches[0].sdn_uid if matches else None,
+                        "sdn_name": matches[0].sdn_name if matches else None,
+                        "list_publish_date": self.sanctions.source.get("publish_info", {}).get("Publish_Date")}
             elif typ == "signal":
                 item = self.db.signal(ident)
                 if item is None:
@@ -277,7 +299,7 @@ class ClaimVerifier:
         if typ in ("tx", "block") and not (HEX64_CANON.match(ident) or (typ == "block" and ident.isdigit())):
             rc.outcome, rc.reason = CONTRADICTED, "identifier is malformed or not canonical lower-case hex"
             return rc
-        if typ == "address":
+        if typ in ("address", "sanctions"):
             try:
                 validate_address(ident)
             except ValueError as exc:
@@ -328,8 +350,7 @@ class ClaimVerifier:
         supported: list[float] = []
         for r in res.refs:
             for v in (r.actual, r.claimed):
-                if isinstance(v, (int, float)) and not isinstance(v, bool):
-                    supported += [float(v), float(v) / 1e8]
+                supported += _numeric_values(v)
             supported += [float(i) for i in re.findall(r"\[(\d+)\]", r.field)]
             if r.type == "block" and r.id.isdigit():
                 supported.append(float(r.id))
@@ -362,8 +383,8 @@ class ClaimVerifier:
         self._fresh.clear()
         claims = note.get("claims") or []
         results = [self.verify_claim(c) for c in claims]
-        verified_ids = {r.claim_id for r in results if r.outcome == VERIFIED}
-        kept = [c for c in claims if str(c.get("id")) in verified_ids]
+        # A model may repeat a claim ID. Keep by position, never by an ID shared with a rejected claim.
+        kept = [claim for claim, result in zip(claims, results) if result.outcome == VERIFIED]
 
         narrative_flags = []
         backed_ids = {ref.id for r in results if r.outcome == VERIFIED for ref in r.refs}
@@ -371,6 +392,15 @@ class ClaimVerifier:
                        for ref in r.refs if isinstance(ref.actual, str)}
         for key in ("headline", "assessment", "uncertainty"):
             text = str(note.get(key, ""))
+            # Historical transaction/block evidence cannot establish a present-tense account state.
+            # Require an explicitly timestamped claim rather than infer freshness from a fee or block.
+            for sentence in re.split(r"(?<=[.!?])\s+", text):
+                present_state = re.search(r"\b(current|today|right now|currently)\b", sentence, re.I)
+                financial_state = re.search(r"\b(balance|account status|ownership|solvency)\b", sentence, re.I)
+                qualified = re.search(r"\b(cannot|can't|does not|not establish|unknown|unverified|not verified|not current)\b", sentence, re.I)
+                if present_state and financial_state and not qualified:
+                    narrative_flags.append({"field": key, "issue": "unsupported_current_financial_state",
+                                            "text": sentence[:200]})
             for s in allegation_sentences(text):
                 narrative_flags.append({"field": key, "issue": "unsupported_allegation", "text": s[:200]})
             for s in overclaim_sentences(text):
