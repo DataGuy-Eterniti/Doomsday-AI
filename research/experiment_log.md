@@ -434,3 +434,58 @@ E005-20261223T224651Z: verifier 17/17 planted hallucinations caught, 0/13 false 
 E006-20261223T224749Z (`experiments.phase4_e006`): 10/10 (unchanged; still AI-authored and provisional).
 E006-20261223T224713Z was a configuration error: E006 run through the E005 runner, which reported 8/10. It is
 listed in `SUPERSEDED.json` with the reason and kept.
+
+## E015 live-agent reliability under a frozen protocol, 2026-12-23/24
+
+Protocol `evals/e015/protocol.json` (SHA-256 `0639de13…704b`) was frozen before any E015 inference. It fixes:
+- 10 real targets, chosen by a fixed rule: sanctions hit 1, amount-outlier alerts 3, digit-profile alerts 3,
+  repeated-amounts alert 1, INSUFFICIENT_EVIDENCE controls 2;
+- two arms on the same signals: the deterministic workflow, and the live LLM (NVIDIA build free tier,
+  Nemotron 30B, compiled claims, one revision pass), with the sanctions target repeated three times in the LLM arm;
+- the metric definitions and a budget of at most 150 LLM calls and 600 evidence requests.
+
+Run E015-20261223T225933Z: 22 investigations, 0 infrastructure errors, 99 LLM calls, 181 evidence requests.
+
+| | Deterministic (n=10) | Live LLM (n=12) |
+|---|---:|---:|
+| Final case passed verification (any path) | 10 | 11 |
+| LLM finished its own note | — | 6 |
+| First-attempt success (LLM note, first verification passed) | — | 3 |
+| Success after the revision pass | — | 2 |
+| LLM-written note still failing after revision | — | 1 |
+| LLM did not finish; template note | — | 2 |
+| Provider failure; deterministic fallback | — | 4 |
+| Unsupported claims left in a final note | 0 | 0 |
+| Claims the LLM wrote itself / verified (measured, not used) | — | 23 / 4 |
+| Narrative flags at first verification | — | speculative_inference 2, number_not_in_verified_claims 2 |
+| Control abstention (frozen definition) | 0/2 | 0/2 |
+| Wall-clock per investigation, median / max | 6.2 s / 22.7 s | 94.3 s / 136.7 s |
+
+LLM arm by category (first-attempt / after revision / failed / template / fallback):
+
+| Category | n | First attempt | Revision | Failed | Template | Fallback |
+|---|---:|---:|---:|---:|---:|---:|
+| sanctions hit | 3 | 0 | 1 | 0 | 0 | 2 |
+| amount-outlier alert | 3 | 0 | 1 | 0 | 1 | 1 |
+| digit-profile alert | 3 | 2 | 0 | 1 | 0 | 0 |
+| repeated-amounts alert | 1 | 1 | 0 | 0 | 0 | 0 |
+| control (insufficient evidence) | 2 | 0 | 0 | 0 | 1 | 1 |
+
+**Findings.**
+- Cases with an LLM-written narrative that passed verification: 5 of 12 (3 first attempt, 2 after revision).
+- The revision pass fixed one speculative sentence and two unbacked narrative numbers.
+- The one failure (digit profile, block 980785) kept a speculative sentence after revision. The verifier flagged it,
+  removed it, and the case did not pass.
+- No unsupported claim reached a final case note in either arm.
+- The deterministic workflow passed 10/10 and was about 15 times faster (median wall-clock).
+- The 4 provider fallbacks each came after several valid tool calls. Their cause was not recorded because the
+  fallback log kept only the exception type. This is a measurement gap: the planner log now records the provider's
+  error message (provider name, HTTP status or exception type; never keys or model text). The E015 results are
+  unchanged.
+- Controls: both arms opened the control signals as "INSUFFICIENT_EVIDENCE (not an alert); opened for analyst
+  review" with action `analyst_review`. Neither set the note's insufficient-evidence marker, so abstention is 0/2 per
+  arm under the frozen definition. The headline does state that the signal is not an alert.
+- The LLM's own claims verified 4/23 in this run, against 0/23 in the earlier E010 runs. The prompt changed between
+  them, so this is not a controlled comparison.
+- Small n, two historical windows, one model: this is not a general reliability estimate. The target selection rule
+  is outcome-independent, but no human-written independent scenario set exists yet.

@@ -151,3 +151,12 @@
   This is deliberately conservative and may remove useful analyst context.
 - Entity names are matched to verified SDN names by prefix. Similar names (for example a parent and a subsidiary)
   could be accepted or rejected incorrectly.
+
+## E015 live reliability (2026-12-24)
+
+- On the free tier, the live LLM agent produced a verified case with its own narrative in 5 of 12 investigations. The
+  deterministic workflow passed 10/10 and was about 15 times faster. The LLM's added value is the narrative, not
+  reliability.
+- 4 of 12 LLM investigations fell back after a provider failure whose cause was not recorded (logging since fixed).
+- Control signals were opened as analyst-review cases rather than marked as insufficient evidence in both arms.
+- n = 22 investigations on 10 targets from two historical windows; no independent human-written scenarios.

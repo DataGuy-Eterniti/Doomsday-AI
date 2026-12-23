@@ -69,13 +69,14 @@ flowchart LR
 | What | Result | Evidence |
 |---|---|---|
 | Real sanctions screening case | The official OFAC SDN list (12/18/2026) yields 531 distinct Bitcoin addresses. Screening block 617123 found 5 hits under one SDN entry (HYDRA MARKET, uid 36216). 11/11 claims verified; the case is pending analyst review. | E007, E008 |
-| Live LLM agent (NVIDIA build free tier, Nemotron 30B) | 12 recorded live runs on that case. When the LLM wrote claims itself, **0 of its 23 claims verified, and none reached a case**. With claims compiled from tool evidence, one run (E010-20261223T212806Z) passed 15/15 with an LLM-written narrative. Under the stricter Phase 7 assertion check, one sentence of that narrative would now be flagged (see below). | E010, `research/experiment_log.md` |
+| Early live LLM runs (development, NVIDIA build free tier, Nemotron 30B) | 12 recorded runs on that case while the design was changing. When the LLM wrote claims itself, **0 of its 23 claims verified, and none reached a case**. With claims compiled from tool evidence, one run (E010-20261223T212806Z) passed 15/15 with an LLM-written narrative. Under the stricter Phase 7 assertion check, one sentence of that narrative would now be flagged (see below). | E010, `research/experiment_log.md` |
+| **Live reliability, frozen protocol** | 10 real signals across 5 categories, same signals in both arms. Deterministic workflow: 10/10 cases verified, median 6.2 s. Live LLM (12 investigations): 11/12 cases verified. 5/12 had an LLM-written narrative that passed (3 first attempt, 2 after revision). 1 was caught and failed, 2 got a template note, and 4 fell back after provider errors. **0 unsupported claims in any final note.** Median 94 s. | E015-20261223T225933Z |
 | Planted hallucinations | The verifier caught 17/17 planted errors with 0/13 false rejects. Re-confirmed after the Phase 7 changes. | E005-20261223T224651Z |
 | Challenge set (AI-authored, provisional) | 10/10. Human review is pending; not independent evidence. | E006-20261223T224749Z |
 | Assertion check, before and after | On a frozen set of 57 sentences with paraphrases, detection rose from 6/34 to 34/34, with 0/23 false positives. On the 23 real LLM-written narrative fields: 0 flagged before, 3 after, including "pattern matches known CYBER2 program usage". The set is author-coupled (same tool wrote checker and set); one error found on it was fixed. | E014-20261223T224030Z |
 | Alert rate (negative) | At untuned thresholds, 28% of evaluable blocks raised at least one statistical alert. That is too many for production triage; baselines need a longer window. | E009 |
 | Benford digit features (negative) | On the BitcoinHeist benchmark with temporal folds, adding digit features improved average precision in 1 of 4 eligible years (mean change −0.00028). | E013 |
-| Tests | 418 offline tests pass; 2 live network tests are opt-in. | `pytest` |
+| Tests | 426 offline tests pass; 2 live network tests are opt-in. | `pytest` |
 
 Failures are kept. Every live run, including the 403s, fallbacks and failed notes, is logged with its manifest.
 Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
@@ -86,9 +87,9 @@ Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
 |---|---|
 | Live blockchain monitoring | Working: bounded Esplora client (blockstream.info), verified blocks, health and checkpointing (E002, E004). |
 | Historical replay | Working: investigations re-run offline from recorded, checksummed evidence (E012, the UI's "investigate" action). |
-| Live LLM inference | Working on the NVIDIA build free tier. Free-tier reliability is low (see results), so the agent falls back to a deterministic planner and the case is labelled accordingly. Paid inference is refused by configuration. |
+| Live LLM inference | Working on the NVIDIA build free tier. Under the frozen E015 protocol it produced a verified LLM-written case in 5 of 12 investigations. Every other case still reached the analyst verified, through the template or the deterministic fallback, and is labelled as such. Paid inference is refused by configuration. |
 | Future AGI evaluation (local) | Working: the SDK's local evaluators run on case notes (E001, E005, E006, E012). Their text metrics could not gate notes on their own, so the deterministic verifier is the gate. |
-| Future AGI tracing (hosted) | Wired, with an OpenTelemetry export and a `verify-tracing` command. **Not yet demonstrated**: it needs `FI_API_KEY` and `FI_SECRET_KEY`. No hosted result is claimed. |
+| Future AGI tracing and hosted evaluation | Wired: OpenTelemetry export, a `verify-tracing` command and a hosted-evaluation runner (E016) on the 23 real live narratives. **Not yet demonstrated**: it needs `FI_API_KEY` and `FI_SECRET_KEY`. No hosted result is claimed; see [docs/futureagi_runbook.md](docs/futureagi_runbook.md). |
 
 ## The analyst workspace
 
@@ -123,7 +124,7 @@ Requires Python 3.12. Commands run from the repository root.
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest                       # 418 offline tests (network tests deselected)
+.venv\Scripts\python.exe -m pytest                       # 426 offline tests (network tests deselected)
 
 # Open the analyst workspace on recorded cases, read-only, loopback only
 .venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite --demo   # http://127.0.0.1:8000
@@ -157,8 +158,9 @@ src/forensics/    Benford tests with sample-size and applicability gates
 src/agents/       investigator (LLM or deterministic planner), tools, memory, verifier, assertion checks
 src/compliance/   case lifecycle and append-only audit log
 src/ui/           analyst workspace (FastAPI + Jinja; evidence graph)
-experiments/      E001-E014, one module per experiment, each writing a SHA-256 manifest
-evals/            E005 planted hallucinations, E006 challenge set, E014 assertion set
+experiments/      E001-E016, one module per experiment, each writing a SHA-256 manifest
+evals/            E005 planted hallucinations, E006 challenge set, E014 assertion set, E015 frozen protocol,
+                  E016 hosted-evaluation dataset
 research/         protocol, experiment log, limitations, AI assistance record
 docs/             architecture, checkpoints, operations, screenshots
 ```
@@ -169,8 +171,9 @@ Architecture: [docs/architecture.md](docs/architecture.md). Current state for co
 
 - Bitcoin only; covers OFAC SDN addresses only, with exact matching (no clustering or address attribution).
 - The classic SDN file carries no designation dates, so a listing may postdate the transaction it matches.
-- Free-tier LLM reliability is low: only one live run has passed with an LLM-written narrative, and under the current
-  assertion check a sentence of it would now be flagged. A frozen multi-case live evaluation is the next step.
+- Free-tier LLM reliability is moderate at best: 5 of 12 live investigations (E015) produced a verified case with an
+  LLM-written narrative. The deterministic workflow passed 10/10 and is about 15 times faster. 4 fallbacks have no
+  recorded cause (logging since fixed).
 - The assertion check is rule-based. New phrasings can slip through, and harmless alternative explanations are
   rejected unless they are phrased as limits.
 - E006 and E014 were written with AI assistance and are not independent evaluations.
