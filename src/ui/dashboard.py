@@ -43,6 +43,20 @@ PAGE = """{% extends 'base' %}{% block body %}
 {% endblock %}"""
 
 
+def _llm_claim_stats(case: dict) -> dict:
+    """How many claims an LLM wrote for this case, and how many the verifier let through. Read from the case record."""
+    ver, memory, planner = case["verification"] or {}, case["memory"] or {}, case["planner"] or ""
+    checked = verified = None
+    logged = [e for e in memory.get("planner_log") or [] if e.get("kind") == "llm_claims_checked" and "claims_total" in e]
+    if logged:   # compiled mode: the LLM's own claims are measured separately and never used
+        checked, verified = logged[-1]["claims_total"], logged[-1]["claims_verified"]
+    elif planner.startswith("llm:"):   # the LLM wrote the case claims directly
+        checked, verified = ver.get("claims_total", 0), ver.get("claims_verified", 0)
+    bad = {r.get("claim_id") for r in ver.get("results", []) if r.get("outcome") != "VERIFIED"}
+    in_note = sum(1 for c in (case["note"] or {}).get("claims", []) if c.get("id") in bad)
+    return {"llm_checked": checked, "llm_verified": verified, "unverified_in_note": in_note}
+
+
 def register_dashboard(app, paths, env):
     env.loader.mapping["dashboard"] = PAGE
     env.globals["navigation"] = NAV
@@ -54,7 +68,7 @@ def register_dashboard(app, paths, env):
         if section not in titles:
             raise HTTPException(404)
         cards, alerts = [], []
-        blocks, signal_index, case_index = {}, {}, {}
+        blocks, signal_index, case_index, all_signals, source_rows = {}, {}, {}, set(), []
         def card(title, columns, rows, note=""):
             cards.append(dict(title=title, columns=columns, rows=rows, note=note))
         for index, path in enumerate(paths):
@@ -63,8 +77,10 @@ def register_dashboard(app, paths, env):
                 if section == "overview":
                     for block in db.query("SELECT hash,height,tx_count FROM blocks WHERE verified=1"):
                         blocks[block["hash"]] = block
-                    for signal in db.query("SELECT signal_id,name,status FROM signals WHERE status IN ('ALERT','SCREENING_HIT')"):
-                        signal_index[signal["signal_id"]] = signal
+                    for signal in db.query("SELECT signal_id,name,status FROM signals"):
+                        all_signals.add(signal["signal_id"])
+                        if signal["status"] in ("ALERT", "SCREENING_HIT"):
+                            signal_index[signal["signal_id"]] = signal
                     store = CaseStore(db)
                     for row in store.list():
                         c = store.get(row["case_id"])
@@ -73,12 +89,10 @@ def register_dashboard(app, paths, env):
                         case_index[c["case_id"]] = dict(id=c["case_id"], signal=str(sig.get("name", "Signal")).replace("_"," "),
                             height=note.get("height"), status=c["status"], verified=ver.get("claims_verified",0),
                             total=ver.get("claims_total",0), evaluated=(note.get("evaluations") or {}).get("status")=="completed",
-                            created=c["created_at"])
-                    card(name, ["Recorded blocks", "Pending cases", "Alert signals", "Screening hits"], [[
-                        len(db.heights()), len(CaseStore(db).list("pending")),
+                            created=c["created_at"], **_llm_claim_stats(c))
+                    source_rows.append([name, len(db.heights()), len(CaseStore(db).list("pending")),
                         db.one("SELECT COUNT(*) AS n FROM signals WHERE status='ALERT'")["n"],
-                        db.one("SELECT COUNT(*) AS n FROM signals WHERE status='SCREENING_HIT'")["n"]]],
-                        "Counts are per source; overlapping sources are not summed.")
+                        db.one("SELECT COUNT(*) AS n FROM signals WHERE status='SCREENING_HIT'")["n"]])
                 elif section == "monitor":
                     card(name, ["Height", "Source at ingestion", "Ingested UTC", "Transactions", "Verified"],
                          [[r[k] for k in ("height", "source", "ingested_at", "tx_count", "verified")]
@@ -128,6 +142,9 @@ def register_dashboard(app, paths, env):
                 ["Public access", "Restricted landing page and health only"],
                 ["Download authorization", "No new backfill authorized"],
                 ["Deployment", "Local only; no deployment authorized"]])
+        if source_rows:
+            card("Data sources", ["Source", "Recorded blocks", "Pending cases", "Alert signals", "Screening hits"], source_rows,
+                 "Counts are per source; overlapping sources are not summed.")
         series = sorted(blocks.values(), key=lambda b: b["height"])[-24:]
         max_tx = max((b["tx_count"] for b in series), default=0)
         for b in series:
@@ -142,7 +159,15 @@ def register_dashboard(app, paths, env):
             blocks=series, max_tx=max_tx,
             signals=[dict(name=n,count=v,pct=round(v/max(counts.values())*100,2)) for n,v in counts.most_common()],
             cases=cases[:6], evaluated=sum(c["evaluated"] for c in cases),
-            verified=sum(c["verified"] for c in cases), claims=sum(c["total"] for c in cases))
+            verified=sum(c["verified"] for c in cases), claims=sum(c["total"] for c in cases),
+            funnel=[("Verified blocks", len(blocks), ""), ("Signals computed", len(all_signals), ""),
+                    ("Alerts and screening hits", len(signal_index), "hot"), ("Cases opened", len(cases), ""),
+                    ("Awaiting analyst", sum(c["status"] == "pending" for c in cases), "hot"),
+                    ("Human decisions", sum(c["status"] in ("approved", "dismissed") for c in cases), "human")],
+            llm_cases=sum(c["llm_checked"] is not None for c in cases),
+            llm_checked=sum(c["llm_checked"] or 0 for c in cases),
+            llm_blocked=sum((c["llm_checked"] or 0) - (c["llm_verified"] or 0) for c in cases),
+            unverified_in_notes=sum(c["unverified_in_note"] for c in cases))
         return env.get_template("dashboard").render(title=titles[section],
             description="Recorded activity: blockchain intelligence and evidence-backed investigations.",
             active=section, demo_mode=app.state.demo_mode, overview=overview,
