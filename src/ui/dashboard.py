@@ -1,0 +1,180 @@
+"""Operational views over recorded execution data and a bounded, offline investigation action."""
+from __future__ import annotations
+
+import json
+import threading
+from contextlib import closing
+
+from fastapi import Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
+
+from src.agents.recorded import RecordedClient, RecordedEvidenceStore
+from src.agents.investigator import Investigator
+from src.agents.tools import ToolRegistry
+from src.compliance.cases import CaseStore
+from src.forensics.benford import CAVEAT
+from src.observability.tracing import Tracer
+from src.pipeline import load_sanctions
+from src.provenance import REPO_ROOT, verify_manifest
+from src.state import StateDB
+from src.ui.security import require_csrf
+from src.ui.console import OVERVIEW, RESEARCH, verified_research
+from collections import Counter
+
+NAV = [("overview", "Intelligence Overview"), ("monitor", "Blockchain Monitor"),
+       ("alerts", "Risk Alerts"), ("/", "Investigations"), ("sanctions", "Sanctions Screening"),
+       ("statistics", "Statistical Intelligence"), ("evaluations", "Future AGI Evaluations"),
+       ("audit", "Audit and Evidence"), ("settings", "Settings")]
+
+PAGE = """{% extends 'base' %}{% block body %}
+<div class="pagehead"><div><h1>{{ title }}</h1><p>{{ description }}</p></div>{% if active=="overview" %}<a class="action" href="/">Open investigations →</a>{% endif %}</div>
+{% if active=="overview" %}""" + OVERVIEW + """{% endif %}
+{% if active=="statistics" %}""" + RESEARCH + """{% endif %}
+{% for card in cards %}<section class="card"><h2>{{ card.title }}</h2><p>{{ card.note }}</p>
+<div class="tablewrap"><table><tr>{% for col in card.columns %}<th>{{ col }}</th>{% endfor %}</tr>
+{% for row in card.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+{% else %}<tr><td>No recorded results available.</td></tr>{% endfor %}</table></div></section>{% endfor %}
+{% if alerts and demo_mode %}<div class="banner">Recorded alerts are viewable in demo mode. New investigations require authenticated analyst mode.</div>{% elif alerts %}<div class="card"><h2>Open an investigation from recorded evidence</h2>
+<p>Uses the deterministic planner and locally recorded evidence. Missing evidence causes abstention. No model or network expenditure.</p>
+{% for a in alerts %}<form method="post" action="/alerts/investigate">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="database" value="{{ a.database }}">
+<input type="hidden" name="signal_id" value="{{ a.signal_id }}"><button>{{ a.height }} · {{ a.name }} · Investigate historical record</button></form>{% endfor %}</div>{% endif %}
+{% if caveat %}<div class="banner">{{ caveat }}</div>{% endif %}
+{% endblock %}"""
+
+
+def register_dashboard(app, paths, env):
+    env.loader.mapping["dashboard"] = PAGE
+    env.globals["navigation"] = NAV
+    investigation_lock = threading.Lock()
+
+    @app.get("/workspace/{section}", response_class=HTMLResponse)
+    def workspace(section: str):
+        titles = dict(NAV)
+        if section not in titles:
+            raise HTTPException(404)
+        cards, alerts = [], []
+        blocks, signal_index, case_index = {}, {}, {}
+        def card(title, columns, rows, note=""):
+            cards.append(dict(title=title, columns=columns, rows=rows, note=note))
+        for index, path in enumerate(paths):
+            with closing(StateDB(path)) as db:
+                name = f"Source {index + 1}"
+                if section == "overview":
+                    for block in db.query("SELECT hash,height,tx_count FROM blocks WHERE verified=1"):
+                        blocks[block["hash"]] = block
+                    for signal in db.query("SELECT signal_id,name,status FROM signals WHERE status IN ('ALERT','SCREENING_HIT')"):
+                        signal_index[signal["signal_id"]] = signal
+                    store = CaseStore(db)
+                    for row in store.list():
+                        c = store.get(row["case_id"])
+                        note, ver = c["note"], c["verification"]
+                        sig = db.signal(c["signal_id"]) or {}
+                        case_index[c["case_id"]] = dict(id=c["case_id"], signal=str(sig.get("name", "Signal")).replace("_"," "),
+                            height=note.get("height"), status=c["status"], verified=ver.get("claims_verified",0),
+                            total=ver.get("claims_total",0), evaluated=(note.get("evaluations") or {}).get("status")=="completed",
+                            created=c["created_at"])
+                    card(name, ["Recorded blocks", "Pending cases", "Alert signals", "Screening hits"], [[
+                        len(db.heights()), len(CaseStore(db).list("pending")),
+                        db.one("SELECT COUNT(*) AS n FROM signals WHERE status='ALERT'")["n"],
+                        db.one("SELECT COUNT(*) AS n FROM signals WHERE status='SCREENING_HIT'")["n"]]],
+                        "Counts are per source; overlapping sources are not summed.")
+                elif section == "monitor":
+                    card(name, ["Height", "Source at ingestion", "Ingested UTC", "Transactions", "Verified"],
+                         [[r[k] for k in ("height", "source", "ingested_at", "tx_count", "verified")]
+                          for r in db.query("SELECT * FROM blocks ORDER BY height DESC LIMIT 50")],
+                         "Live polling runs through the bounded local CLI. These are stored results, not a current live feed.")
+                elif section in ("alerts", "sanctions", "statistics"):
+                    signals = [json.loads(r["payload"]) for r in db.query("SELECT payload FROM signals ORDER BY height DESC LIMIT 500")]
+                    if section == "sanctions":
+                        signals = [s for s in signals if s["name"] == "sanctions_screening"]
+                    elif section == "statistics":
+                        signals = [s for s in signals if s["name"] != "sanctions_screening"]
+                    else:
+                        signals = [s for s in signals if s["status"] in ("ALERT", "SCREENING_HIT")]
+                        alerts.extend(dict(s, database=index) for s in signals[:50])
+                    card(name, ["Height", "Signal", "Status", "Score", "Sample size", "Evidence / applicability"],
+                         [[s["height"], s["name"], s["status"], s.get("score"), s.get("sample_size"),
+                           s.get("explanation", "") + " Applicability: " + str(s.get("evidence", {}).get("applicability", "see cohort evidence"))]
+                          for s in signals], "An alert or screening hit is for analyst review; it does not establish wrongdoing.")
+                elif section == "audit":
+                    card(name, ["UTC", "Case", "Actor", "Action", "Reason"],
+                         [[r[k] for k in ("ts", "case_id", "actor", "action", "reason")]
+                          for r in db.query("SELECT * FROM audit_log ORDER BY id DESC LIMIT 100")])
+        if section == "evaluations":
+            for pattern in ("E006-*.json", "E005-*.json", "E011-*.json"):
+                rows = []
+                for p in sorted((REPO_ROOT / "data/manifests").glob(pattern), reverse=True)[:6]:
+                    m = json.loads(p.read_text())
+                    issues = verify_manifest(m)
+                    if issues:
+                        rows.append([m["run_id"], "Integrity failure", "Unavailable", "Unavailable"])
+                        continue
+                    summary = m.get("summary", {})
+                    for a in m["artefacts"]:
+                        if a["path"].endswith("/summary.json"):
+                            summary = json.loads((REPO_ROOT / a["path"]).read_text())
+                    value = (f"{summary['correct']}/{summary['scenario_count']}" if "correct" in summary
+                             else str(summary.get("verifier", {}).get("accuracy", "See recorded calibration results")))
+                    rows.append([m["run_id"], summary.get("label", m["experiment"]), value,
+                                 "Synthetic candidate / historical replay; local SDK only"])
+                card("Verified recorded evaluations", ["Run", "Label", "Outcome", "Mode"], rows,
+                     "Hosted trace receipt is not verified. AI-authored E006 results are provisional. Local NLI metrics may use a word-overlap fallback.")
+        if section == "settings":
+            card("Access and budgets", ["Setting", "Value"], [
+                ["Authentication", "Password-free local read-only demo" if app.state.demo_mode else "Required for all evidence and analyst actions"],
+                ["Decision identity", "Disabled in demo" if app.state.demo_mode else "Authenticated analyst; cannot be supplied by form"],
+                ["UI inference", "Disabled; deterministic historical investigations only"],
+                ["Public access", "Restricted landing page and health only"],
+                ["Download authorization", "No new backfill authorized"],
+                ["Deployment", "Local only; no deployment authorized"]])
+        series = sorted(blocks.values(), key=lambda b: b["height"])[-24:]
+        max_tx = max((b["tx_count"] for b in series), default=0)
+        for b in series:
+            b["pct"] = round(b["tx_count"] / max(max_tx, 1) * 100, 2)
+        counts = Counter(s["name"].replace("_", " ") for s in signal_index.values())
+        cases = sorted(case_index.values(), key=lambda c: c["created"], reverse=True)
+        overview = dict(metrics=[
+            ("Verified blocks", len(blocks), "Distinct recorded block hashes"),
+            ("Alert signals", len(signal_index), "Distinct alerts + screening matches"),
+            ("Pending cases", sum(c["status"]=="pending" for c in cases), "Awaiting human review"),
+            ("Verified claims", sum(c["verified"] for c in cases), "Across distinct recorded cases")],
+            blocks=series, max_tx=max_tx,
+            signals=[dict(name=n,count=v,pct=round(v/max(counts.values())*100,2)) for n,v in counts.most_common()],
+            cases=cases[:6], evaluated=sum(c["evaluated"] for c in cases),
+            verified=sum(c["verified"] for c in cases), claims=sum(c["total"] for c in cases))
+        return env.get_template("dashboard").render(title=titles[section],
+            description="Recorded activity: blockchain intelligence and evidence-backed investigations.",
+            active=section, demo_mode=app.state.demo_mode, overview=overview,
+            research=verified_research() if section=="statistics" else [],
+            cards=cards, alerts=alerts, csrf_token=app.state.csrf_token, caveat=CAVEAT if section == "statistics" else "")
+
+    @app.post("/alerts/investigate")
+    def investigate(request: Request, database: int = Form(...), signal_id: str = Form(..., max_length=160), csrf_token: str = Form("")):
+        require_csrf(request, csrf_token)
+        if database < 0 or database >= len(paths):
+            raise HTTPException(400, "Unknown data source")
+        if not investigation_lock.acquire(blocking=False):
+            raise HTTPException(429, "An investigation is already running")
+        try:
+            with closing(StateDB(paths[database])) as db:
+                signal = db.signal(signal_id)
+                if not signal or signal["status"] not in ("ALERT", "SCREENING_HIT"):
+                    raise HTTPException(400, "A recorded alert or screening hit is required")
+                existing = db.one("SELECT case_id FROM cases WHERE signal_id=? ORDER BY created_at LIMIT 1", (signal_id,))
+                if existing:
+                    return RedirectResponse(f"/cases/{existing['case_id']}", 303)
+                client = RecordedClient(db)
+                store = RecordedEvidenceStore(db, client_factory=lambda: client)
+                # Historical replay must not pretend to refresh mutable address information from the network.
+                inv = Investigator(lambda mem, tr: ToolRegistry(db, store, mem, tr, sanctions=load_sanctions()), provider=None)
+                result = inv.investigate(signal, Tracer())
+                result.final_note["data_mode"] = "historical_replay"
+                result.final_note["demonstration"] = "Historical replay using locally recorded evidence; no live refresh or LLM execution."
+                cases = CaseStore(db)
+                cases.create(result.case_id, signal_id, signal["block_hash"], result.final_note, result.verification, result.memory, result.planner)
+                cases._audit(result.case_id, request.state.actor, "historical_investigation_requested", None, "pending", "Authenticated local analyst request", result.final_note)
+                db.commit()
+                return RedirectResponse(f"/cases/{result.case_id}", 303)
+        finally:
+            investigation_lock.release()
