@@ -83,3 +83,19 @@ def test_llm_narrative_numbers_backed_by_claims_pass():
     ok = {**GOOD_NOTE, "assessment": f"The block at height {HEIGHT} was reviewed; 1 transaction is cited."}
     res = run(steps(_finish(ok)))
     assert res.verification["passed"], res.verification["narrative_flags"]
+
+
+def test_fallback_records_the_provider_error_detail():
+    from src.llm.providers import LLMError
+
+    class Failing:
+        name, model, calls, timeout_s = "nvidia", "m", 0, 30.0
+
+        def complete(self, *a, **k):
+            raise LLMError("nvidia returned HTTP 429")
+
+    db, _, store = make_env()
+    inv = Investigator(lambda m, t: ToolRegistry(db, store, m, t), provider=Failing(), compile_claims=True)
+    res = inv.investigate(make_signal(db), Tracer())
+    fb = [e for e in res.memory["planner_log"] if e["kind"] == "fallback"][0]
+    assert fb["detail"] == "nvidia returned HTTP 429" and res.verification["passed"]

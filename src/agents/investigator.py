@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from src.agents.tools import TOOL_SPECS, CaseMemory, ToolRegistry
+from src.llm.providers import LLMError
 from src.observability.tracing import Tracer
 
 NOTE_DISCLAIMER = ("Automated triage note for analyst review. Statistical signals are anomaly indicators; "
@@ -403,8 +404,12 @@ class Investigator:
                                          " [claims and narrative from template: LLM did not finish its note]")
                 except Exception as exc:  # noqa: BLE001 - provider failure must not lose the case
                     llm_calls = planner.calls
+                    # LLMError/TimeoutError messages carry only provider name, HTTP status or exception type (never
+                    # keys or model text), so they are recorded; added after E015 could not attribute 4 fallbacks.
+                    detail = str(exc)[:160] if isinstance(exc, (LLMError, TimeoutError)) else ""
                     memory.log("fallback", from_planner=planner.name, to_planner=DeterministicPlanner.name,
-                               reason=f"{type(exc).__name__}: planner unavailable; deterministic fallback")
+                               reason=f"{type(exc).__name__}: planner unavailable; deterministic fallback",
+                               detail=detail)
                     draft = messages = None
             if draft is None:
                 det = DeterministicPlanner()
