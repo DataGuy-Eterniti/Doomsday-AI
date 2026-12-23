@@ -26,3 +26,16 @@ them provisionally with human review pending. The same assistant then fixed an o
 these are author-coupled challenge/regression results, not independent evidence of generalisation.
 Codex also compared fixed anomaly alternatives on previously collected data and did not select production
 thresholds. No live LLM inference, hosted trace receipt, original analyst decision, commit or deployment occurred.
+
+# Phase 5 disclosure: 2026-12-23
+
+An AI coding tool (Claude Code) was used under the user's direction for:
+- the free-tier NVIDIA provider integration;
+- the split investigator design, where the LLM plans and writes the narrative and claims are compiled from tool evidence;
+- the narrative-number verifier check;
+- the tolerant reply parser;
+- the case-page evidence graph and investigation trace.
+
+The user chose the design direction (option 1), supplied the API key through `.env`, wrote and ran the Kaggle E013
+notebook, and owns all commits. Live E010 results come from executed, checksummed runs, including the failures.
+The evidence graph only displays verifier-checked references. It adds no new findings.
