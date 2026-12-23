@@ -118,7 +118,7 @@ class DeterministicPlanner:
                         return [("fetch_address_history", {"address": o["address"]})]
         return []
 
-    def write_note(self, signal: dict, memory: CaseMemory) -> dict:
+    def write_note(self, signal: dict, memory: CaseMemory, max_hits: int = 3) -> dict:
         claims: list[dict] = []
         sid = signal["signal_id"]
 
@@ -152,7 +152,7 @@ class DeterministicPlanner:
                  {"type": "signal", "id": sid, "field": "evidence.expected_count", "value": ev["expected_count"]}])
         if signal["name"] == "sanctions_screening" and ev.get("hits"):
             seen_addr: list[str] = []
-            for h in ev["hits"][:3]:
+            for h in ev["hits"][:max_hits]:
                 if h["side"] == "output":
                     add(f"Output {h['vout']} of transaction {h['txid']} pays {h['value_sats']} sats to address "
                         f"{h['address']}.",
@@ -177,9 +177,13 @@ class DeterministicPlanner:
         for e in memory.evidence.values():
             obs = e["observation"]
             if e["tool"] == "fetch_block":
-                add(f"Block {obs['block_hash']} at height {obs['height']} contains {obs['tx_count']} transactions.",
-                    [{"type": "block", "id": obs["block_hash"], "field": "height", "value": obs["height"]},
-                     {"type": "block", "id": obs["block_hash"], "field": "tx_count", "value": obs["tx_count"]}])
+                refs = [{"type": "block", "id": obs["block_hash"], "field": "height", "value": obs["height"]},
+                        {"type": "block", "id": obs["block_hash"], "field": "tx_count", "value": obs["tx_count"]}]
+                text = f"Block {obs['block_hash']} at height {obs['height']} contains {obs['tx_count']} transactions"
+                if obs.get("timestamp") is not None:
+                    refs.append({"type": "block", "id": obs["block_hash"], "field": "timestamp", "value": obs["timestamp"]})
+                    text += f" and has timestamp {obs['timestamp']}"
+                add(text + ".", refs)
             elif e["tool"] == "fetch_tx":
                 t = obs
                 refs = [{"type": "tx", "id": t["txid"], "field": "block_height", "value": t["block_height"]},
@@ -308,7 +312,8 @@ class LLMPlanner:
         if not isinstance(note, dict):
             note = {"headline": "Insufficient evidence: agent did not produce a case note.", "claims": [],
                     "assessment": "", "uncertainty": "The agent ran out of steps.",
-                    "recommended_action": "insufficient_evidence", "insufficient_evidence": True}
+                    "recommended_action": "insufficient_evidence", "insufficient_evidence": True,
+                    "placeholder": True}
         return note, messages
 
     def revise(self, messages: list[dict], verification: dict, tracer: Tracer) -> dict | None:
@@ -328,6 +333,20 @@ class LLMPlanner:
 
 
 # ------------------------------------------------------------------ agent
+NARRATIVE_KEYS = ("headline", "assessment", "uncertainty", "recommended_action", "insufficient_evidence")
+
+
+def merge_compiled_claims(llm_note: dict, compiled: dict) -> dict:
+    """Keep the LLM's narrative and decision fields; take claims only from compiled tool evidence.
+
+    Claims are built by code from observations the LLM's own tool calls gathered, so every
+    identifier and number carries an exact reference. The narrative is still checked by the verifier.
+    """
+    note = {k: llm_note.get(k, compiled.get(k)) for k in NARRATIVE_KEYS}
+    note["claims"] = compiled["claims"]
+    return note
+
+
 @dataclass
 class Investigator:
     tools_factory: Any  # Callable[[CaseMemory, Tracer], ToolRegistry]
@@ -335,6 +354,28 @@ class Investigator:
     max_steps: int = 8
     revise: bool = True
     revisions: list[dict] = field(default_factory=list)
+    # LLM plans, calls tools and writes the narrative; claims are compiled from the gathered evidence.
+    compile_claims: bool = False
+
+    def _compile(self, signal: dict, memory: CaseMemory, tools: ToolRegistry, tracer: Tracer, llm_note: dict) -> dict:
+        """Record how accurate the LLM's own claims were, then replace them with evidence-compiled claims."""
+        try:
+            with tracer.span("verify.llm_claims", kind="GUARDRAIL") as vs:
+                own = tools.verifier.verify_note(llm_note)["report"]
+                vs.set_output({k: own[k] for k in ("claims_total", "claims_verified", "passed")})
+            memory.log("llm_claims_checked", claims_total=own["claims_total"], claims_verified=own["claims_verified"],
+                       passed=own["passed"], note="LLM-authored claims are measured, not used in the case note")
+        except Exception as exc:  # noqa: BLE001 - measurement must not lose the case
+            memory.log("llm_claims_checked", error=type(exc).__name__)
+        with tracer.span("agent.compile_claims", kind="CHAIN"):
+            # Cover every hit: the LLM narrative may refer to any of them.
+            compiled = DeterministicPlanner().write_note(signal, memory, max_hits=20)
+        memory.log("claims_compiled", claims=len(compiled["claims"]), evidence_items=len(memory.evidence),
+                   source="observations from the LLM's own tool calls")
+        if llm_note.get("placeholder"):
+            memory.log("narrative_source", source="template", reason="LLM did not produce a case note")
+            return {k: v for k, v in compiled.items()}
+        return merge_compiled_claims(llm_note, compiled)
 
     def investigate(self, signal: dict, tracer: Tracer, case_id: str | None = None) -> InvestigationResult:
         case_id = case_id or f"CASE-{signal['height']}-{signal['name']}-{uuid.uuid4().hex[:6]}"
@@ -345,12 +386,19 @@ class Investigator:
                          attrs={"case.id": case_id}) as root:
             draft = messages = None
             llm_calls = 0
+            llm_narrative = False  # True only when the LLM wrote the narrative of a compiled-claims note
             if self.provider is not None:
                 planner = LLMPlanner(self.provider, self.max_steps)
                 memory.log("planner_selected", planner=planner.name, reason="LLM provider configured")
                 try:
                     draft, messages = planner.run(signal, tools, tracer)
                     planner_name = planner.name
+                    if self.compile_claims:
+                        llm_finished = not draft.get("placeholder")
+                        llm_narrative = llm_finished
+                        draft = self._compile(signal, memory, tools, tracer, draft)
+                        planner_name += (" [claims compiled from tool evidence]" if llm_finished else
+                                         " [claims and narrative from template: LLM did not finish its note]")
                 except Exception as exc:  # noqa: BLE001 - provider failure must not lose the case
                     llm_calls = planner.calls
                     memory.log("fallback", from_planner=planner.name, to_planner=DeterministicPlanner.name,
@@ -375,7 +423,7 @@ class Investigator:
                 planner = det
 
             with tracer.span("verify.note", kind="GUARDRAIL", input={"claims": len(draft.get("claims") or [])}) as vs:
-                out = tools.verifier.verify_note(draft)
+                out = tools.verifier.verify_note(draft, narrative_numbers=llm_narrative)
                 vs.set_output({k: out["report"][k] for k in ("claims_total", "claims_verified", "passed")})
             memory.log("verification", passed=out["report"]["passed"], claims_total=out["report"]["claims_total"],
                        claims_verified=out["report"]["claims_verified"],
@@ -387,10 +435,12 @@ class Investigator:
                 except Exception as exc:
                     memory.log("revision_failed", reason=type(exc).__name__)
                     revised = None  # retain the already verified/sanitised original result
+                if revised is not None and self.compile_claims:
+                    revised = merge_compiled_claims(revised, draft)
                 revisions.append({"before": out["report"], "revised_note": revised})
                 if revised is not None:
                     with tracer.span("verify.revision", kind="GUARDRAIL") as vs:
-                        out2 = tools.verifier.verify_note(revised)
+                        out2 = tools.verifier.verify_note(revised, narrative_numbers=llm_narrative)
                         vs.set_output({k: out2["report"][k] for k in ("claims_total", "claims_verified", "passed")})
                     revisions[-1]["after"] = out2["report"]
                     memory.log("revision_verified", passed=out2["report"]["passed"],

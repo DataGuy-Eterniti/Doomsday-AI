@@ -47,7 +47,8 @@ def make_investigator(db: StateDB, evidence_budget: int, clients: list, sanction
         clients.append(c)
         return c
     store = EvidenceStore(db, client_factory=client_factory)
-    inv = Investigator(lambda mem, tr: ToolRegistry(db, store, mem, tr, sanctions=sanctions), provider=provider)
+    inv = Investigator(lambda mem, tr: ToolRegistry(db, store, mem, tr, sanctions=sanctions), provider=provider,
+                       compile_claims=True)
     return settings, inv
 
 
