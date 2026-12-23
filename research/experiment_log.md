@@ -182,3 +182,118 @@ still verify. Both runs are recorded in `data/manifests/SUPERSEDED.json`.
   - Result: 5/5 claims re-fetched and verified, passed = true. The case is **pending** analyst review and is
     labelled a demonstration case in its note and text.
   - Future AGI tracing: disabled (no FI keys). Local trace: 10 spans (AGENT, TOOL, GUARDRAIL, CHAIN).
+
+## 2026-12-19: Phase 2 committed (`09d2548`, local only, not pushed)
+
+The commit stored the 12 chain fixture `.hex` files as LF, but the Windows working copy had CRLF because
+`fetch_fixtures.py` wrote files in text mode. Evidence was not affected: `tests/fixtures/chain/PROVENANCE.json`
+hashes the decoded block bytes, not the file bytes. Fix: `fetch_fixtures.py` now always writes `newline="\n"`, and the
+working copies were refreshed from the commit.
+
+## E007-20261219T143145Z: official OFAC SDN list, XBT address extract
+
+- **Source:** `https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML`. The legacy URL
+  `www.treasury.gov/ofac/downloads/sdn.xml` 302-redirects to it, and it in turn redirects to a short-lived pre-signed
+  URL on OFAC's own AWS GovCloud bucket (`wc2h-sls-prod-public-published.s3.us-gov-west-1.amazonaws.com`).
+- **Recording rules:** every hop is host-allow-listed; signed URLs are recorded **without** their query string; the
+  first attempt was refused by the allow-list (S3 host not yet listed), and nothing was saved. Its error message printed the full
+  pre-signed URL, with OFAC's temporary (1-hour) signature, to the terminal once. That signature is not a project
+  credential and was never written to a file. Error messages now redact URLs.
+- **Response:** `text/xml`, 29,717,514 bytes (under the 50 MB hard cap), SHA-256 `85678d08…4623873`,
+  Last-Modified 2026-12-18. Publish_Date 12/18/2026; Record_Count 19,635 = SDN entries parsed.
+- **Extract:**
+  - 534 "Digital Currency Address - XBT" ids in total.
+  - 533 are valid mainnet addresses: 531 distinct, across 65 SDN entries (209 P2PKH, 178 P2SH, 146 bech32).
+  - **1 rejected:** `TUCsTq7TofTCJRRoHk6RvhMoS2mJLm5Yzq` (SDN uid 45404). It is a TRON-format address labelled XBT on
+    the official list; it is reported in the extract, not dropped silently.
+  - 2 addresses appear under 2 entries each.
+- **Manifest SHA-256:** `c9db1caa41a1bd5aed0b9312ae7405ac10b84916a65b137eb16d686eaf9d18cd` (3 artefacts; the raw XML is
+  git-ignored).
+
+## E008-20261219T144218Z: REAL sanctions screening case, end to end
+
+- **Selection (deterministic, no cherry-picking):** the first address in sorted order with 1–500 transactions and at
+  least 1 funded output. That was `123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX` (1 lookup; 2 transactions).
+- **Transaction:** its newest receiving transaction is `e84eed72…c1c0`, in block 617123
+  (`00000000000000000000479c…59be`, tx index 1220).
+  - The raw block was fetched (1,168,099 bytes), verified (hash, Merkle root, PoW) and ingested.
+- **Screening:**
+  - all 5,158 output addresses in the block;
+  - inputs of the 25-transaction page containing the transaction (25 of 2,693 transactions).
+  - **5 screening hits** (input and output sides), all on addresses listed under SDN uid 36216 (listed name:
+    HYDRA MARKET).
+- **Agent (deterministic planner; no LLM key):** 5 tool calls and 11 claims. The verifier re-fetched all 11 and
+  verified all 11 (`passed=true`). Case `CASE-617123-sanctions_screening-5ed4bd` is **pending** (a real case, not a
+  demonstration).
+- **Requests:** 5 for selection and the block, plus 10 agent evidence requests.
+- **Manifest SHA-256:** `549fb2392a45021569cf60f2a6bb4238711dfae1a15df2653390acd241dc69c2` (9 artefacts).
+- **Wording:** the note calls the matches "screening hits for analyst review". It states that the listing may postdate
+  the transaction, and that designation dates are not in the classic SDN file and were not checked.
+
+## E009-20261219T144510Z: backfill pilot (30 blocks) and alert rate
+
+- **Budget stated before running** (`--dry-run`): 30 blocks (980775–980804); 12 reused from local verified raw files;
+  18 to fetch; 37 requests; about 36 MB estimated at the measured 2.0 MB per block; caps of 120 requests and 50 MB.
+- **First attempt crashed** after 3 requests (about 2 MB), on a frozen-dataclass bug. Nothing was saved; its empty
+  state DB was deleted. Fixed and re-run.
+- **Run:** 30 blocks ingested and verified; 37 requests; 37,462,073 bytes downloaded.
+- **Thresholds:** `SignalConfig` defaults, not tuned (window 8, ≥5 reference blocks, bootstrap α 0.001, outlier z 4 with
+  Poisson α 1e-4, repeat z 3.5 plus "above every reference max", sanctions exact match).
+- **Rates per evaluable block:**
+
+  | Signal | Fired / evaluable blocks |
+  |---|---|
+  | empirical_digit_profile | 4/25 (16%) |
+  | amount_outliers | 3/25 (12%) |
+  | repeated_amounts | 1/25 (4%) |
+  | sanctions_screening | 0/30 |
+  | benford_theoretical | INFO only |
+
+  **7 of 25 evaluable blocks (28%) raised at least one ALERT:** 980780, 980781, 980782, 980785, 980793, 980795 and
+  980804.
+- **Interpretation:** far above the nominal per-test error rates. The 5–8 block baseline does not capture normal
+  block-to-block variation (for example p2tr digit shares, and bursts of large outputs). Block 980793 was NORMAL
+  for amount_outliers in E002/E004 but ALERT here, which shows sensitivity to the reference window.
+  Reported as a negative finding; thresholds were not lowered or raised.
+- **Manifest SHA-256:** `a42fa9239587a276f9f77e5220778eb7dbae1bc95f61f260639e0a951e7a3d4f` (21 artefacts, including
+  18 raw blocks).
+- **Not run:** the full ~500-block backfill (about 1.0 GB and 1,000 requests). It needs explicit approval
+  (above 50 MB and above the 500 MB rule).
+
+## E005-20261219T145313Z: regression on the Phase 3 verifier
+
+The Phase 3 verifier adds sanctions references, numeric-string support and extra allegation terms. On the E005 set:
+17/17 rejects caught, 0/13 false rejects, 0 network attempts. Manifest `8ac5a7c0…e342b5`.
+
+## E006: reserved, held-out human-written scenarios
+
+`evals/e006/` contains only instructions and templates. No scenarios have been written or run yet.
+
+## E010: live LLM planner, ready but not run
+
+`experiments/e010_live_planner.py` refuses to run without a free-tier Groq or Gemini key. No key was present on
+2026-12-19, so **no live LLM call has been made**.
+# Phase 4 offline increment — 2026-12-20
+
+The user authorized AI-authored provisional E006 evaluation and asked to continue offline while keys are
+unavailable. No human case decisions, paid services, sponsored allocations, commits or deployments occurred.
+
+| Run | Protocol / result | Evidence |
+|---|---|---|
+| P4AUDIT-20261220T084448Z | 16 existing manifests checked; two known superseded E003 figure exceptions; checkpoint exclusion found and fixed | `results/processed/phase4_audit/` |
+| E006-20261220T084955Z | Frozen provisional AI-authored set, before change: 9/10; stale current-balance assertion missed | `results/raw/e006_phase4/E006-20261220T084955Z/` |
+| E006-20261220T085102Z | Same frozen set after conservative current-state narrative guard: 10/10 | `results/raw/e006_phase4/E006-20261220T085102Z/` |
+| E006-20261220T085922Z | Final source regression on same set: 10/10; not a new independent test | `results/raw/e006_phase4/E006-20261220T085922Z/` |
+| E011-20261220T084901Z | Offline calibration on existing 30 blocks; default 7/25, stricter 5/25, longer reference 4/22, two-signal queue 1/25. Defaults unchanged | `results/processed/e011_calibration/E011-20261220T084901Z/` |
+| E005-20261220T085530Z | Existing planted hallucination regression: 17/17 caught, 0/13 false rejects. Local SDK text metrics still have misses and false flags | `results/processed/e005_hallucination_evals/E005-20261220T085530Z_summary.json` |
+| E012-20261220T085715Z | Isolated real-case historical replay, 11/11 claims, 37 reference and 21 numerical local checks, 9 local spans; source DB unchanged | `results/raw/e012_offline_workflow/E012-20261220T085715Z/` |
+| P4FIG-20261220T085623Z | PNG/SVG/PDF calibration and assumed-capacity figure from verified E011 JSON | `results/figures/phase4/P4FIG-20261220T085623Z/` |
+
+Test setup failures and intermediate results are retained under `results/raw/phase4_tests/`; final passing
+report is `verified.xml`, included in the P4VALID manifest with source checksums. Audit reports are repeated
+after changes without overwriting prior evidence. `verify-tracing` on 2026-12-20 returned `no_keys`, saved
+under `results/raw/tracing_checks/`; no hosted receipt is claimed.
+
+The E006 first SDK import attempted a metadata fetch outside the loop-level network blocker; the environment
+blocked it. Subsequent runs disable remote cost-map loading. SDK NLI uses a word-overlap fallback. See
+`research/limitations.md` and `docs/checkpoints/phase4_checkpoint.md` for full scope and negative findings.

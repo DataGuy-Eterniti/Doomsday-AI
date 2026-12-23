@@ -10,10 +10,19 @@ The team owns all decisions and reviews all outputs before submission.
 |---|---|---|---|
 | 2026-12-19 | Claude Code (Anthropic, model Claude Opus 5.5) in the VS Code workspace | Phase 1 implementation: workspace inspection; the bounded Esplora connector; the raw block parser and verification; the Benford library and applicability gate; provenance utilities; the test suite; experiments E001–E003; figures; and drafts of CLAUDE.md, README, architecture and research docs | The team wrote the Phase 1 brief (objectives, constraints, required deliverables). It had previously installed and validated agent-learning-kit 0.3.8, including the 1.0 / 0.0 exact-match check. **Pending:** team review of code, results and wording before any commit or submission |
 | 2026-12-19 | Claude Code (Anthropic, model Claude Opus 5.5) in the VS Code workspace | Phase 2: Phase 1 commit audit (local commit `8be1d9d` made after explicit team approval; not pushed); `.gitattributes` CRLF fix; BitcoinHeist metadata check (download deferred by the team); model-provider abstraction; block monitor and SQLite state; empirical signals; investigation agent, tools and case memory; deterministic claim verifier; case store with audit log; tracing wrapper; CLI; E004 and E005; drafts of Phase 2 docs and the checkpoint | The team wrote the revised Phase 2 brief (business framing, steps A–H, judging criteria, constraints) and decided on the commit and dataset deferral. **Pending:** team review of code, results and wording; the analyst decision on the pending E004 demonstration case is left to a human |
+| 2026-12-19 | Claude Code (Anthropic, model Claude Opus 5.5) in the VS Code workspace | Phase 3: local Phase 2 commit `09d2548` (approved by the team; not pushed); OFAC SDN acquisition and XBT extract (E007); address derivation; sanctions screening signal, tools and verifier refs; real sanctions case (E008); backfill pilot (E009); LLM planner fallback and planner log; live-planner experiment script (E010, not yet run, no key); `verify-tracing`; analyst UI; held-out eval template (E006: instructions only, scenarios deliberately left to a human); docs, the Phase 3 checkpoint and the handoff | The team wrote the Phase 3 brief (steps A–F, constraints including no sponsored credits and asking before downloads over 50 MB). **Pending:** team review; LLM key; FI keys; human-written E006 scenarios; analyst decisions on pending cases; approval for the full backfill |
 
 ## Principles
 
-- AI-generated code is tested (189 offline tests and 2 live tests in Phase 1; 303 offline and 2 live after Phase 2). Results come only from executed,
+- AI-generated code is tested (189 offline tests and 2 live tests in Phase 1; 303 offline and 2 live after Phase 2; 330 offline and 2 live after Phase 3). Results come only from executed,
   checksummed runs.
 - No AI-generated numbers appear without an artefact that supports them.
 - Future AI-assisted sessions append to this table.
+# Phase 4 disclosure — 2026-12-20
+
+Codex implemented the offline Phase 4 increment, tests, documentation and figures. It drafted ten E006
+scenarios and expected outcomes under the user's new authorization, froze them before evaluation, and ran
+them provisionally with human review pending. The same assistant then fixed an observed stale-data miss:
+these are author-coupled challenge/regression results, not independent evidence of generalisation.
+Codex also compared fixed anomaly alternatives on previously collected data and did not select production
+thresholds. No live LLM inference, hosted trace receipt, original analyst decision, commit or deployment occurred.

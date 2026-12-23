@@ -1,14 +1,22 @@
 # DOOMSDAYAI
 
+> **Current status: Phase 4 offline validation increment (2026-12-20), incomplete acceptance.**
+> Authenticated local analyst workflow, provisional E006 evaluation, alert calibration, and local Future AGI
+> investigation checks are implemented. Live LLM validation and hosted tracing remain blocked by credentials;
+> independent evaluation remains pending. See [Phase 4 checkpoint](docs/checkpoints/phase4_checkpoint.md),
+> [local operations](docs/phase4_operations.md), and [proposed commit inventory](docs/phase4_commit_inventory.md).
+> Earlier phase descriptions and metrics below are retained as historical context.
+
 **Agentic financial crime detection and prevention support for fintechs, payment processors and
 cryptocurrency platforms.**
 
 Eterniti Squad · Future AGI Hacks · Track: Real Business Problems
 
-> Status: **Phase 2 checkpoint** (2026-12-19). The end-to-end analyst workflow runs live:
-> block monitor → anomaly signals → investigation agent → claim verification → pending case for human approval.
-> See [docs/checkpoints/phase2_checkpoint.md](docs/checkpoints/phase2_checkpoint.md)
-> (Phase 1: [phase1_checkpoint.md](docs/checkpoints/phase1_checkpoint.md)).
+> Status: **Phase 3 checkpoint** (2026-12-19). A real sanctions screening case ran end to end on historical mainnet
+> data: OFAC SDN list → screening hit → agent case note → 11/11 claims verified → pending analyst review in the UI.
+> See [docs/checkpoints/phase3_checkpoint.md](docs/checkpoints/phase3_checkpoint.md) and the handoff notes in
+> [docs/HANDOFF.md](docs/HANDOFF.md). Earlier: [phase2](docs/checkpoints/phase2_checkpoint.md),
+> [phase1](docs/checkpoints/phase1_checkpoint.md).
 
 ## The business problem
 
@@ -38,12 +46,28 @@ claim cites verifiable artefacts. Future AGI evaluations check the reliability o
 | Empirical anomaly signals (rolling per-cohort baselines, outliers, repeated amounts) | Implemented (Phase 2) |
 | Investigation agent (tools, case memory, planning; LLM or deterministic planner) | Implemented (Phase 2); LLM planner tested offline only, no key configured yet |
 | Hallucination control (re-fetch and verify every cited claim) | Implemented (Phase 2); evaluated in E005 |
-| Human approval (pending → approved/dismissed, append-only audit log) | Implemented (Phase 2, CLI) |
-| Future AGI tracing | Wired; inactive without FI keys and **not yet verified** |
+| Human approval (pending → approved/dismissed, append-only audit log) | Implemented (CLI, plus the analyst web UI in Phase 3) |
+| OFAC SDN sanctions screening (official list, exact address match, coverage recorded) | Implemented (Phase 3); real case E008 |
+| Backfill with stated request/byte budget | Implemented (Phase 3); 30-block pilot run, 500-block run awaiting approval |
+| Future AGI tracing | Wired, with a one-command check (`verify-tracing`); inactive without FI keys and **not yet verified** |
 | Fintech integration API (FastAPI) | Planned (Phase 3) |
 | Investigation command center (`web/`) | Planned (Phase 4) |
 
 Architecture: [docs/architecture.md](docs/architecture.md).
+
+## Phase 3 headline results (all from verified runs)
+
+- **A real sanctions screening case (E008).**
+  - The official OFAC SDN list (published 12/18/2026) gave 531 distinct Bitcoin addresses.
+  - A listed address was chosen by a fixed rule, and its historical transaction was traced to block 617123.
+  - Screening that block found 5 hits on addresses listed under one SDN entry.
+  - The agent's note had 11 claims, each re-fetched and verified. The case is pending human review.
+  - Hits are worded as "screening hits for analyst review", never as findings of wrongdoing.
+- **Alert-rate pilot (E009, 30 consecutive blocks).** At untuned default thresholds, 28% of evaluable blocks raised at
+  least one statistical ALERT. That is too many for production triage, and it is reported as a negative finding.
+  The baselines need a longer window (the 500-block backfill awaits approval).
+- **The LLM planner is ready but not yet run live** (no free-tier key yet). The fallback and the per-case planner log
+  are implemented and tested.
 
 ## Phase 2 headline results (all from verified runs)
 
@@ -80,7 +104,7 @@ Architecture: [docs/architecture.md](docs/architecture.md).
 
 ```powershell
 # existing environment; do not recreate
-.venv\Scripts\python.exe -m pytest                         # 303 offline tests
+.venv\Scripts\python.exe -m pytest                         # 330 offline tests
 .venv\Scripts\python.exe -m pytest -m network              # 2 live API tests
 .venv\Scripts\python.exe -m experiments.e002_bitcoin_snapshot
 .venv\Scripts\python.exe -m experiments.e001_futureagi_reference_eval
@@ -93,6 +117,14 @@ Architecture: [docs/architecture.md](docs/architecture.md).
 .venv\Scripts\python.exe -m src.cli cases show <CASE_ID> --db data/state/<run>.sqlite
 .venv\Scripts\python.exe -m src.cli cases approve <CASE_ID> --analyst <name> --reason "<why>" --db data/state/<run>.sqlite
 .venv\Scripts\python.exe -m experiments.e005_hallucination_evals run --label <label> [--fagi-context prose] [--fagi-output claims]
+
+# Phase 3
+.venv\Scripts\python.exe -m experiments.e007_ofac_sanctions                 # official OFAC SDN list -> XBT extract (~30 MB, 50 MB cap)
+.venv\Scripts\python.exe -m experiments.e008_sanctions_case                 # real screening case end to end -> pending case
+.venv\Scripts\python.exe -m experiments.e009_backfill --blocks 30 --dry-run # states the request/byte budget first
+.venv\Scripts\python.exe -m experiments.e010_live_planner                   # needs GROQ_API_KEY or GEMINI_API_KEY
+.venv\Scripts\python.exe -m src.cli verify-tracing                          # needs FI_API_KEY and FI_SECRET_KEY
+.venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite   # http://127.0.0.1:8000
 ```
 
 No API keys are required. Without a key the agent uses the deterministic planner, and tracing stays local.
@@ -103,9 +135,9 @@ To use an LLM planner or Future AGI tracing, copy `.env.example` to `.env` and a
 
 ```
 src/            connectors/ forensics/ evaluation/ provenance.py state.py cli.py
-                llm/ monitoring/ detection/ agents/ compliance/ observability/   (api/: planned)
-experiments/    e001_* … e005_*  (one module per experiment; E004 = src.cli run-e2e)
-evals/          e005/ hallucination-control eval set (snapshot, candidates, expected labels)
+                llm/ monitoring/ detection/ agents/ compliance/ observability/ ui/ pipeline.py
+experiments/    e001_* … e010_*  (one module per experiment; E004 = src.cli run-e2e; E006 = held-out evals)
+evals/          e005/ hallucination eval set · e006/ held-out set template (for a human to write)
 configs/        experiment YAML configs
 tests/          offline unit tests + fixtures/ (real, checksummed) + opt-in network tests
 data/           raw/ processed/ state/ (git-ignored) · manifests/ provenance/ (tracked)

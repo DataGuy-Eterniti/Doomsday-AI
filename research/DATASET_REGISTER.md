@@ -96,6 +96,33 @@ timeout; ZIP CRC and size checks against the values above; read directly from th
 - **Verification:** each block's header hash, Merkle root, proof-of-work and prev-hash continuity were verified at
   ingestion. SHA-256 values are in the E004 manifest. The blocks are immutable and can be re-fetched by hash.
 
+## D7: OFAC SDN list, Bitcoin (XBT) addresses (in use, official, recorded)
+
+- **Publisher:** U.S. Department of the Treasury, Office of Foreign Assets Control. Specially Designated Nationals and
+  Blocked Persons List, classic XML.
+- **URL:** `https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML`. It redirects to a
+  pre-signed URL on OFAC's GovCloud S3 bucket, which is allow-listed for this downloader only.
+- **Retrieved:** 2026-12-19 by E007. Publish_Date 12/18/2026; 19,635 records; 29,717,514 bytes; SHA-256
+  `85678d080394baa053f1cd85ad69e1a3586d781ea17e371e1cc9ef8de4623873`.
+- **Storage:** the raw XML is in `data/raw/ofac/<run>/SDN.XML` (git-ignored). The tracked extract is
+  `results/processed/e007_ofac_sanctions/<run>/xbt_addresses.json`, with an embedded SHA-256 over the address records
+  that is checked on every load. Downstream code uses the newest E007 run whose manifest verifies.
+- **Content used:** 533 valid XBT ids (531 distinct addresses, 65 entries); 1 rejected non-Bitcoin id.
+- **Licence:** U.S. Government work, in the public domain in the U.S. (17 U.S.C. §105).
+- **Personal data:** names of designated persons and entities, as published. They are used only for exact-match
+  screening and shown to analysts with the match. No inference is made about other parties.
+- **Use rule:** a match is a *screening hit for analyst review*, never a determination of wrongdoing.
+
+## D8: Historical block for the E008 case
+
+Block 617123 (`00000000000000000000479c…59be`), 1,168,099 bytes, SHA-256 `b01b5c94…a714c`. It was verified (hash,
+Merkle root, PoW) and stored git-ignored in `data/raw/e008/<run>/`.
+
+## D9: Backfill blocks (E009)
+
+18 new final blocks in the range 980775–980804, 37.5 MB raw downloaded and about 29 MB stored gzip in
+`data/raw/backfill/<run>/` (git-ignored). Each was verified at ingestion. 12 further blocks were reused from D1 and D6.
+
 ## Candidate datasets (not yet acquired; licence review required before use)
 
 | Candidate | Purpose | Open questions |

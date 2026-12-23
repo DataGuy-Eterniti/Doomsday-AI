@@ -30,6 +30,14 @@
    agent stage was shown on live data only through an explicitly labelled demonstration case on a NORMAL signal
    (E004-20261219T141723Z).
 
+9. **The empirical signals alert far too often for production triage** (E009). 7 of 25 evaluable consecutive
+   blocks (28%) raised at least one ALERT, and `empirical_digit_profile` fired on 16% of blocks despite a 99.9%
+   bootstrap bound. A 5–8 block rolling baseline does not capture normal variation. Results also depend on the
+   window (block 980793 flipped from NORMAL to ALERT). The synthetic false-alert test in `tests/test_signals.py`
+   passes, so synthetic calibration did **not** transfer to real blocks.
+10. **The official OFAC list contains a non-Bitcoin id labelled XBT** (E007): `TUCsTq7…` (SDN uid 45404),
+    TRON-format. It is reported in the extract and excluded from screening.
+
 ## Limitations of Phase 1 evidence
 
 - **Small temporal window.** Six consecutive blocks (roughly 1 hour at the 10-minute target, on 2026-12-19). This is not
@@ -82,3 +90,50 @@
   not traced.
 - **No reorg handling** beyond waiting for 6 confirmations and a prev-hash continuity check. A continuity break
   stops ingestion and is recorded. It is not repaired automatically.
+
+## Limitations of Phase 3 evidence
+
+- **Screening coverage is partial on the input side.** Raw blocks do not carry the spent outputs' addresses.
+  Inputs are screened only where prevouts were fetched: one 25-transaction page in E008, and whatever the agent's
+  `fetch_tx` and address-history calls return. Output screening covers every output with a standard address.
+  Coverage is recorded in every screening signal.
+- **Exact-match screening only.** There is no clustering, no change-address heuristics and no multi-hop exposure.
+  A transaction one hop from a listed address is not a hit.
+- **Listing dates are unknown.** The classic SDN XML has no designation dates, so a hit may predate the listing
+  (E008's block 617123 is from 2020). Every screening note states this.
+- **The list is a point-in-time snapshot** (published 12/18/2026). Re-run E007 to refresh it. Screening always records
+  the list version used.
+- **The E008 case uses the deterministic planner.** The "real case" requirement is met for the pipeline, but not yet
+  with an LLM planner.
+- **The analyst UI has no authentication.** The analyst name is free text. Use it on localhost only; add
+  authentication and identity before any deployment.
+- **The backfill pilot is 30 blocks (about 5 hours of chain time).** The alert rates are not a population estimate.
+  The full ~500-block run needs approval (about 1.0 GB).
+- **Address derivation** (`src/connectors/addresses.py`) is checked against real Esplora values for P2PKH, P2SH,
+  P2WPKH, P2WSH and P2TR, plus BIP vectors. Rarer forms (witness v2+, bare multisig) get no address.
+# Phase 4 limitations — 2026-12-20
+
+- Acceptance remains incomplete: no genuine live LLM execution, no verified hosted trace receipt, and no
+  independent human-reviewed evaluation. User instructed offline continuation while credentials are absent.
+- E006 is AI-authored. Its 9/10 to 10/10 before/after result is a provisional regression comparison, not an
+  independent accuracy estimate. It primarily evaluates static notes; H10 acceptance alone does not establish
+  live model prompt-injection resistance. Scripted tests establish tool permission boundaries only.
+- The current-financial-state guard is a conservative lexical rule, not a general temporal reasoning proof.
+- Local Future AGI NLI metrics use a word-overlap fallback because the optional model is unavailable. They
+  remain unsuitable as the sole gate. E006 H01 text context was derived from the candidate's independently
+  source-verified claim; its local overlap score is not independent corroboration.
+- An SDK metadata fetch was attempted before the first E006 prediction-loop network blocker and failed in
+  the environment. The report's zero attempts applies to its blocked prediction loop. Subsequent runs disable
+  the SDK metadata fetch with `LITELLM_LOCAL_MODEL_COST_MAP=True`. No successful download occurred.
+- E011 has only 30 previously seen, correlated blocks. Alert rate is not false-positive rate. Longer baselines
+  have fewer eligible blocks; compare matched chronological subsets. Amount and repetition features remain
+  pooled across script types and can respond to cohort mix. No labelled sensitivity/specificity is established.
+- UI authentication uses HTTP Basic on loopback and environment-held credentials; remote exposure requires
+  a separate reviewed TLS deployment. In-memory request limits and investigation locking assume one process.
+  Public routes expose only a restricted landing page and health. No public inference is available.
+- The UI performs historical investigations only. It does not start live monitoring. Original cache timestamps
+  are preserved; historical verification is not a live source refresh. E012 uses an isolated in-memory copy.
+- Planner deadlines bound admission of new calls and retry delays, but synchronous HTTP timeouts do not
+  provide a hard cancellation guarantee for every pathological transport behavior.
+- Original before-run verifier source was not separately snapshotted; frozen inputs, preserved outputs and
+  the documented fix support the comparison, but are not a fully frozen executable environment.

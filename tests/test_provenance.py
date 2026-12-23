@@ -52,10 +52,10 @@ def test_manifest_roundtrip_and_tamper_detection(tmp_path):
                        config={"seed": 1}, files=[f])
     json.dumps(m)
     assert m["artefacts"][0]["bytes"] == f.stat().st_size
-    # Manifest paths are absolute here (tmp outside repo), so verify against "/".
-    assert verify_manifest(m, root="/") == []
+    # Supports both repository-local and operating-system temporary directories.
+    assert verify_manifest(m) == []
     f.write_text("tampered")
-    assert verify_manifest(m, root="/") and "mismatch" in verify_manifest(m, root="/")[0]
+    assert verify_manifest(m) and "mismatch" in verify_manifest(m)[0]
 
 
 def test_environment_snapshot_has_key_fields():

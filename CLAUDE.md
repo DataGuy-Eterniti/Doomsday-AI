@@ -1,5 +1,14 @@
 # CLAUDE.md: persistent instructions for DOOMSDAYAI
 
+## Phase 4 session update (2026-12-20)
+
+Read `docs/checkpoints/phase4_checkpoint.md` for the current state. The user authorized AI drafting and
+provisional execution of E006, superseding the human-only rule below; independence and human review
+must still be reported as pending. Continue offline until credentials are available. Historical sponsored
+balances are unverified and have not been activated. No commit, push, publish or deployment is authorized.
+The UI now requires configured credentials; run only on loopback. See `docs/phase4_operations.md`.
+The older Phase 1–3 descriptions below are historical where the Phase 4 checkpoint differs.
+
 DOOMSDAYAI is an agentic financial crime detection and prevention-support engine for
 fintechs, payment processors and crypto platforms. It is the Eterniti Squad entry to
 **Future AGI Hacks** (track: Real Business Problems).
@@ -41,7 +50,12 @@ Internal submission target is **2027-01-05**. The final deadline is **2027-01-07
 .venv\Scripts\python.exe -m tests.fixtures.fetch_fixtures            # regenerate test fixtures (--chain: heights 0-11)
 .venv\Scripts\python.exe -m src.cli run-e2e [--demo-if-no-alert]        # E004 live end-to-end -> pending case
 .venv\Scripts\python.exe -m src.cli cases list|show|audit|approve|dismiss --db data/state/<run>.sqlite
-.venv\Scripts\python.exe -m experiments.e005_hallucination_evals record|build|run --label X  # run is offline
+.venv\Scripts\python.exe -m experiments.e005_hallucination_evals record|build|run|validate [--eval-dir evals/e006] --label X
+.venv\Scripts\python.exe -m experiments.e007_ofac_sanctions             # OFAC SDN -> XBT extract (50 MB cap)
+.venv\Scripts\python.exe -m experiments.e008_sanctions_case             # real screening case -> pending case
+.venv\Scripts\python.exe -m experiments.e009_backfill --blocks N --dry-run   # ALWAYS dry-run first; ~2 MB per new block
+.venv\Scripts\python.exe -m experiments.e010_live_planner               # live LLM planner (free-tier key required)
+.venv\Scripts\python.exe -m src.cli verify-tracing | ui --db <sqlite> [--db ...]
 ```
 
 ## Layout
@@ -63,6 +77,12 @@ Internal submission target is **2027-01-05**. The final deadline is **2027-01-07
 | `src/observability/tracing.py` | Local spans; Future AGI OTel export only with both FI keys (unverified until seen in UI) |
 | `src/cli.py` | CLI and `run-e2e` (E004) |
 | `evals/e005/` | Hallucination eval set; the expected labels file is separate from candidates |
+| `evals/e006/` | Held-out set: template and instructions ONLY. A human must write the scenarios, never the AI |
+| `src/connectors/ofac.py`, `addresses.py` | OFAC SDN download/parse/lookup; address derivation from scripts |
+| `src/detection/screening.py` | `sanctions_screening` signal (SCREENING_HIT is a hit for analyst review, never a finding) |
+| `src/pipeline.py` | Shared investigator/case-opening helpers; `load_sanctions()` uses the newest verified E007 |
+| `src/ui/app.py` | Analyst UI (no auth; localhost only) |
+| `docs/HANDOFF.md` | Current state, next steps and gotchas for the next AI tool or person |
 | `src/provenance.py` | Timestamps, SHA-256, deterministic gzip, run manifests, manifest verification |
 | `experiments/` | Numbered experiments (E001, E002, ...). Each writes a manifest to `data/manifests/` |
 | `configs/` | YAML configs for experiments |
@@ -98,6 +118,14 @@ Internal submission target is **2027-01-05**. The final deadline is **2027-01-07
 - Signals: `amount_outliers.score` is -log10(p), threshold 4.0. `repeated_amounts` needs the count to exceed every
   reference max.
 - Never approve or dismiss cases on the analyst's behalf; that decision belongs to a human.
+- No sponsored or third-party credits (Modal, HF, Mistral, OpenRouter, etc.). LLM providers: free-tier Groq or Gemini only.
+- Ask before any download over **50 MB** (Phase 3 rule; stricter than the 500 MB rule above). The full 500-block
+  backfill is about 1.0 GB and needs approval.
+- OFAC SDN.XML redirects to a pre-signed S3 URL: never log or save URLs with query strings (`redact_url`).
+- Sanctions wording: "exact match with an address published on the OFAC SDN list ... for analyst review". The listing
+  may postdate the transaction (the classic SDN file has no designation dates).
+- `MonitorConfig` is frozen: use separate monitors for different raw-save settings.
+- Write test/fixture files with `newline="\n"`; Windows text mode adds CRLF.
 - PowerShell writes files with a UTF-8 BOM by default. Write project files from Python or with the editor tools.
 
 ## Code conventions

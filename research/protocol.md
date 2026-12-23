@@ -1,5 +1,21 @@
 # Research protocol
 
+## Phase 4 amendment (2026-12-20)
+
+- E006 is now an AI-authored **provisional challenge set**, explicitly authorized by the user. Expected labels
+  were frozen before execution (`evals/e006/freeze.json`) and are loaded only after predictions are persisted.
+  It is not independent generalisation evidence. Human review remains pending. A later repeat after a fix is
+  a regression comparison on the same frozen set, not a new held-out result.
+- E006 tests candidate-note verification, including simulated conflicting responses and source outage.
+  Live-agent decision quality and injection resilience cannot be inferred from these scores.
+- E011 declares fixed alternatives and a chronological comparison in its saved protocol before computation.
+  All blocks had previously appeared in E009, so both partitions are exploratory, not untouched validation.
+  No production threshold was selected. E006 is never used for anomaly calibration.
+- Review-capacity projections assume one case per alerted block, 144 blocks/day, 15 minutes/case and 360
+  analyst minutes/day. These are explicit planning assumptions, not observed operational throughput.
+- Source numerical evidence and earlier negative results are preserved. Local SDK results never imply hosted
+  tracing. No live inference, new data download, sponsored credit or personal expenditure is authorized here.
+
 Version 1.0 · 2026-12-19 (Phase 1). Any change to hypotheses or primary metrics after data has been seen is
 recorded in the changelog at the end with a reason.
 
@@ -59,6 +75,20 @@ recorded in the changelog at the end with a reason.
 - **Known threat.** The scenarios and fixes have the same author. A held-out set is required before any claim about
   generalisation.
 
+## Operational alert rate and sanctions screening (Phase 3)
+
+- **RQ5.** How often do the signals fire on consecutive real blocks at their pre-set thresholds?
+  - Measure: per-signal ALERT counts per *evaluable* block over a contiguous backfill (E009), at `SignalConfig`
+    defaults.
+  - Thresholds are never tuned on the same blocks used to report the rate. A future threshold change must be
+    justified on one block range and reported on a different, later range.
+- **Sanctions screening.** An exact, case-sensitive address match against the newest checksum-verified OFAC SDN
+  XBT extract.
+  - A hit is a *screening hit for analyst review*.
+  - Coverage (outputs and screened inputs) and the list version are recorded with every result.
+  - The real-case demonstration (E008) selects its address by a fixed rule stated before the run: the first listed
+    address in sorted order with a small history.
+
 ## Reporting rules
 
 - Report every arm and metric, including those that do not favour the hypothesis.
@@ -71,3 +101,5 @@ recorded in the changelog at the end with a reason.
   a library-reporting rule, not a change to any hypothesis.
 - 2026-12-19 v1.1: added the E005 hallucination-control protocol (RQ4). It was written after the E005 v1 run, so only
   the decision rule stated in the runner before that run counts as pre-registered.
+- 2026-12-19 v1.2: added RQ5 (operational alert rate) and the sanctions screening protocol. E009 is a 30-block pilot of
+  RQ5, and its high rate is reported as a negative finding.
