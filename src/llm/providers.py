@@ -1,6 +1,6 @@
 """LLM providers behind one small interface.
 
-* :class:`OpenAICompatibleProvider` - Groq and Gemini through their documented
+* :class:`OpenAICompatibleProvider` - Groq, Gemini and NVIDIA through their documented
   OpenAI-compatible ``/chat/completions`` endpoints (plain HTTPS via ``requests``;
   the session is injectable so tests never touch the network).
 * :class:`EchoProvider` - offline; returns the last user message (smoke tests).
@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 import requests
 
-from src.llm.settings import FREE_TIER_PROVIDERS, OFFLINE_PROVIDERS, PROVIDER_DEFAULTS, Settings
+from src.llm.settings import FREE_TIER_PROVIDERS, NVIDIA_BASE_URL, NVIDIA_MODEL, OFFLINE_PROVIDERS, PROVIDER_DEFAULTS, Settings
 
 
 class LLMError(RuntimeError):
@@ -111,42 +111,76 @@ class OpenAICompatibleProvider(_Budgeted):
             raise ValueError("provider base_url must be https")
         if not self.api_key:
             raise LLMError(f"no API key configured for provider {self.name!r}")
+        if self.name == "nvidia":
+            if self.base_url != NVIDIA_BASE_URL or self.model != NVIDIA_MODEL:
+                raise PaidInferenceBlocked("NVIDIA endpoint/model not allowlisted")
+            if (not self.api_key.startswith("nvapi-") or len(self.api_key) < 20
+                    or any(char.isspace() for char in self.api_key)):
+                raise LLMError("NVIDIA API key appears incomplete or malformed")
         self.session = self.session or requests.Session()
 
     def complete(self, messages: list[dict], *, json_mode: bool = False) -> LLMResponse:
         body: dict[str, Any] = {"model": self.model, "messages": messages, "temperature": 0,
                                 "max_tokens": self.max_tokens}
-        if json_mode:
+        if self.name == "nvidia":
+            # Text only: no remote image fetching. Match the documented NIM request shape.
+            if any(not isinstance(m.get("content"), str) for m in messages):
+                raise LLMError("NVIDIA adapter accepts text messages only")
+            body["messages"] = [
+                {"role": m["role"], "content": ([{"type": "text", "text": m["content"]}]
+                                               if m["role"] == "user" else m["content"])}
+                for m in messages
+            ]
+            body["stream"] = False
+            body["reasoning_effort"] = "low"
+            body["seed"] = 0
+            body.pop("temperature")
+            # This model-specific API reference does not list response_format.
+            # The investigator already requests JSON and validates it locally.
+        elif json_mode:
             body["response_format"] = {"type": "json_object"}
         url = self.base_url.rstrip("/") + "/chat/completions"
+        deadline = time.monotonic() + self.timeout_s
         for attempt in range(self.max_retries + 1):
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise LLMError("Provider completion deadline exceeded")
             self._spend()
             t0 = time.monotonic()
             try:
-                resp = self.session.post(url, json=body, timeout=self.timeout_s,
-                                         headers={"Authorization": f"Bearer {self.api_key}"})
+                options = {"allow_redirects": False} if self.name == "nvidia" else {}
+                resp = self.session.post(url, json=body, timeout=min(self.timeout_s, remaining),
+                                         headers={"Authorization": f"Bearer {self.api_key}"}, **options)
             except requests.RequestException as exc:
                 if attempt < self.max_retries:
-                    self.sleep(2.0 * 2 ** attempt)
+                    self.sleep(min(2.0 * 2 ** attempt, max(0, deadline - time.monotonic())))
                     continue
                 raise LLMError(f"{self.name} request failed: {type(exc).__name__}") from exc
             latency = (time.monotonic() - t0) * 1000
             if resp.status_code == 200:
-                data = resp.json()
-                usage = data.get("usage") or {}
+                try:
+                    data = resp.json()
+                    content = data["choices"][0]["message"]["content"]
+                    usage = data.get("usage") or {}
+                    if not isinstance(content, str) or not content.strip() or not isinstance(usage, dict):
+                        raise ValueError("unusable completion")
+                    if data["choices"][0].get("finish_reason") in {"length", "content_filter"}:
+                        raise ValueError("incomplete completion")
+                except (ValueError, KeyError, TypeError, IndexError, AttributeError):
+                    raise LLMError(f"{self.name} returned an unusable completion") from None
                 return LLMResponse(
-                    text=data["choices"][0]["message"]["content"] or "",
+                    text=content,
                     model=data.get("model", self.model), provider=self.name, latency_ms=latency,
                     prompt_tokens=usage.get("prompt_tokens"),
                     completion_tokens=usage.get("completion_tokens"),
                 )
             if resp.status_code in (429, 500, 502, 503) and attempt < self.max_retries:
                 retry_after = resp.headers.get("retry-after", "")
-                self.sleep(float(retry_after) if retry_after.replace(".", "", 1).isdigit()
-                           else 2.0 * 2 ** attempt)
+                delay = min(10.0, float(retry_after)) if retry_after.replace(".", "", 1).isdigit() else min(10.0, 2.0 * 2 ** attempt)
+                self.sleep(min(delay, max(0, deadline - time.monotonic())))
                 continue
             # Never echo request headers (they contain the key); body text only, truncated.
-            raise LLMError(f"{self.name} returned HTTP {resp.status_code}: {resp.text[:300]}")
+            raise LLMError(f"{self.name} returned HTTP {resp.status_code}")
         raise LLMError("unreachable")  # pragma: no cover
 
 
@@ -164,6 +198,17 @@ def get_provider(settings: Settings, **overrides: Any):
     if name not in PROVIDER_DEFAULTS:
         raise LLMError(f"unknown provider {name!r}; known: {sorted(PROVIDER_DEFAULTS) + sorted(OFFLINE_PROVIDERS)}")
     d = PROVIDER_DEFAULTS[name]
+    if name == "nvidia":
+        if settings.allow_paid_inference or not settings.nvidia_free_endpoint_confirmed:
+            raise PaidInferenceBlocked(
+                "NVIDIA requires a confirmed free endpoint and ALLOW_PAID_INFERENCE=false"
+            )
+        if settings.llm_model not in (None, NVIDIA_MODEL):
+            raise PaidInferenceBlocked("NVIDIA model not allowlisted")
+        if not 1 <= settings.llm_max_calls <= 12 or not 1 <= settings.llm_max_tokens <= 4096:
+            raise LLMError("NVIDIA requires LLM_MAX_CALLS=1..12 and LLM_MAX_TOKENS=1..4096")
+        if set(overrides) - {"session", "sleep", "max_retries"}:
+            raise LLMError("Unsupported NVIDIA provider override")
     return OpenAICompatibleProvider(
         name=name, base_url=d["base_url"], model=settings.llm_model or d["model"],
         api_key=settings.key(d["key_env"]) or "", max_tokens=settings.llm_max_tokens,

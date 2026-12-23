@@ -14,10 +14,14 @@ from src.provenance import REPO_ROOT
 
 # Providers with a documented free tier. We cannot verify whether billing is enabled on the
 # user's own key, so ALLOW_PAID_INFERENCE=false additionally caps calls per process.
-FREE_TIER_PROVIDERS = frozenset({"groq", "gemini"})
+FREE_TIER_PROVIDERS = frozenset({"groq", "gemini", "nvidia"})
 OFFLINE_PROVIDERS = frozenset({"offline", "echo"})
 
+NVIDIA_MODEL = "moonshotai/kimi-k3.1-pro"
+NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1"
+
 PROVIDER_DEFAULTS = {
+    "nvidia": {"base_url": NVIDIA_BASE_URL, "model": NVIDIA_MODEL, "key_env": "NVIDIA_API_KEY"},
     "groq": {"base_url": "https://api.groq.com/openai/v1", "model": "llama-3.3-70b-versatile",
              "key_env": "GROQ_API_KEY"},
     "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
@@ -40,6 +44,7 @@ class Settings:
     _keys: dict[str, str] = field(default_factory=dict, repr=False)
     fi_tracing_enabled: bool = True
     fi_project_name: str = "doomsdayai"
+    nvidia_free_endpoint_confirmed: bool = False
 
     def key(self, env_name: str) -> str | None:
         return self._keys.get(env_name) or None
@@ -63,6 +68,7 @@ class Settings:
             "llm_provider": self.resolved_provider(),
             "llm_model": self.llm_model or PROVIDER_DEFAULTS.get(self.resolved_provider(), {}).get("model"),
             "allow_paid_inference": self.allow_paid_inference,
+            "nvidia_free_endpoint_confirmed": self.nvidia_free_endpoint_confirmed,
             "llm_max_calls": self.llm_max_calls,
             "keys_present": sorted(k for k, v in self._keys.items() if v),
             "fi_credentials_present": self.fi_credentials_present,
@@ -83,7 +89,7 @@ def load_settings(env_file: Path | None = None, environ: dict | None = None) -> 
         values.update({k: v for k, v in dotenv_values(path).items() if v is not None})
     values.update(environ if environ is not None else os.environ)
 
-    key_names = ("GROQ_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "FI_API_KEY", "FI_SECRET_KEY")
+    key_names = ("NVIDIA_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "FI_API_KEY", "FI_SECRET_KEY")
     return Settings(
         llm_provider=values.get("LLM_PROVIDER", "auto") or "auto",
         llm_model=values.get("LLM_MODEL") or None,
@@ -94,4 +100,5 @@ def load_settings(env_file: Path | None = None, environ: dict | None = None) -> 
         _keys={k: values.get(k, "") for k in key_names},
         fi_tracing_enabled=not values.get("FI_TRACING") or _truthy(values.get("FI_TRACING")),
         fi_project_name=values.get("FI_PROJECT_NAME", "doomsdayai") or "doomsdayai",
+        nvidia_free_endpoint_confirmed=_truthy(values.get("NVIDIA_FREE_ENDPOINT_CONFIRMED")),
     )
