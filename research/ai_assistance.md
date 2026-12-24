@@ -64,3 +64,11 @@ E019 preparation (2026-12-24), under the user's direction: the same AI coding to
 - drafted and froze the E019 protocol, its acceptance criteria and its decision rule.
 The tool also chose the permitted revision wording. No live inference or network access was used in this step. The
 user approved the E018 live run that produced the analysed data and must approve any E019 run.
+
+Product refinement and judge readiness (2026-12-24), under the user's direction: the user supplied the DOOMSDAY AI
+shield logo and the brand colours (Obsidian #10251F, Forest #164E3D, Emerald #4DAE88, Ivory #F7F6F0). The same AI coding
+tool redrew the logo as SVG (`src/ui/static/brand/`) and rewrote the workspace shell: grouped sidebar navigation,
+top bar with search, mobile drawer, legacy-route redirects, the four-question Overview and the Verifier corrections
+panel on case pages. It also wrote the E020 Future AGI integration script (prepared offline; no hosted request was
+sent), the judge walkthrough, the public-demo design and their tests, and retook the README screenshots from recorded
+cases. The user owns all commits. Partner organisations are acknowledged in the footer without implying endorsement.
