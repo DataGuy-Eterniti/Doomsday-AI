@@ -1,4 +1,6 @@
-# Public demo: hosting decision and deployment instructions (prepared, not deployed)
+# Public demo: hosting decision and deployment (deployed 2026-12-24)
+
+**Live:** https://dataguy-eterniti.github.io/Doomsday-AI/ — static export of recorded runs; nothing runs live.
 
 The public demo is the static export of recorded investigations (`src/ui/export_static.py`). It has no server, no
 database, no credentials and no way to start an investigation or record a decision. **Nothing is deployed until the
@@ -43,11 +45,11 @@ GitHub Pages is selected. Eligibility, checked with the GitHub API on 2026-12-24
 
 - The repository `DataGuy-Eterniti/Doomsday-AI` is **public** and owned by a personal account (not an organization).
   The publishing account has admin rights.
-- Pages is **not enabled** yet (the API returns 404 for the Pages site).
+- Pages was not enabled before approval. It was enabled on 2026-12-24, after approval, with source "GitHub Actions".
 - GitHub Free supports Pages for public repositories, so no visibility change and no payment are needed.
 - The site will be public, like the repository.
 
-What is prepared (not active):
+What is deployed:
 
 - **`demo-site/`**: the only folder that is published. It is the export of the six recorded databases, built with
   `--meta-csp`. `demo-site/DEMO.json` lists every file with its SHA-256; that list is what is being approved.
@@ -78,7 +80,22 @@ demo. The pages have no forms, actions or data entry.
 Alternatives, if headers matter: Cloudflare Pages drag-and-drop of the same folder honours `_headers` but needs an
 account. Vercel adds nothing for a static folder.
 
-## Deployment instructions (after approval)
+## Deployment record (2026-12-24)
+
+- **Run 51659891644 failed** at `deploy-pages@v4`, which could not find the uploaded artifact. The check job
+  passed. A re-run failed with a duplicate artifact.
+- **Fix:** the actions were updated to their current major versions (checkout v7, setup-python v7,
+  configure-pages v6, upload-pages-artifact v5, deploy-pages v5).
+- **Run 51661008438 succeeded.**
+- **Public check:**
+  - all 32 pages and 24 of 25 listed assets were fetched byte-identical to the SHA-256 list in `DEMO.json`;
+  - every page carries the recorded-data banner;
+  - `.nojekyll` is not uploaded (v5 skips hidden files; not needed for an Actions deployment);
+  - probes for `data/state/`, `api/cases` and `index.sqlite` return 404;
+  - 96 exact-viewport checks at 390, 820 and 1440 px on the public URL found no overflow.
+- **Later update:** the demo was rebuilt to add the fresh E024 case and republished with the same workflow.
+
+## Deployment instructions (for updates)
 
 1. Rebuild and check, only if the recorded data changed (otherwise skip):
 
@@ -87,7 +104,8 @@ account. Vercel adds nothing for a static folder.
      --db data/state/E009-20261219T144510Z.sqlite --db data/state/E004-20261219T141541Z.sqlite `
      --db data/state/E010-20261223T205312Z-E008.sqlite --db data/state/E010-20261223T212511Z-E008.sqlite `
      --db data/state/E010-20261223T212806Z-E008.sqlite `
-     --db data/state/E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite
+     --db data/state/E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite `
+  --db data/state/E024-20261224T203309Z-E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite
    .venv\Scripts\python.exe -m src.ui.export_static --check demo-site
    .venv\Scripts\python.exe -m http.server 8771 --bind 127.0.0.1 --directory demo-site   # preview
    ```
