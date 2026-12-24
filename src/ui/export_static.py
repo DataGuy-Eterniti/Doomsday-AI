@@ -1,0 +1,147 @@
+"""Export the read-only demo workspace as static files (for a public demo; publishing needs the owner's approval).
+
+The app runs in-process in ``--demo`` mode through Starlette's TestClient: no server, no network, no credentials.
+Every same-origin GET link is crawled, saved as ``<path>/index.html`` (JSON and static assets keep their names), and
+rewritten as a relative link so the folder works from any static host or straight from disk.
+
+What the export removes or refuses:
+* the search form (a static site cannot run ``/search``);
+* any POST form (refused: demo mode should never render one);
+* any text that looks like a credential (refused);
+* query-string and redirect pages other than the queue filters.
+
+usage: python -m src.ui.export_static --out build/demo --db data/state/A.sqlite [--db ...]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+from pathlib import Path
+from urllib.parse import urldefrag, urlsplit
+
+from src.provenance import sha256_file, utc_now_iso
+
+SEEDS = ["/workspace/overview", "/workspace/monitoring", "/", "/workspace/screening", "/workspace/analytics",
+         "/workspace/evaluations", "/workspace/audit", "/workspace/settings"]
+SKIP_PREFIXES = ("/search", "/alerts/", "/favicon.ico")
+LINK = re.compile(r'(href|src|action)="(/[^"]*)"')
+SEARCH_FORM = re.compile(r'<form class="search".*?</form>', re.S)
+POST_FORM = re.compile(r'<form[^>]*method="post"', re.I)
+SECRET_PATTERNS = [re.compile(p) for p in (
+    r"nvapi-[A-Za-z0-9_-]{16,}", r"\bsk-[A-Za-z0-9_-]{16,}", r"\bgsk_[A-Za-z0-9]{16,}", r"AIza[0-9A-Za-z_-]{30,}",
+    r"(FI_API_KEY|FI_SECRET_KEY|NVIDIA_API_KEY|GROQ_API_KEY|GEMINI_API_KEY|UI_ANALYST_PASSWORD)\s*[=:]\s*\S{8,}")]
+HEADERS = """/*
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+"""
+
+
+class ExportError(RuntimeError):
+    pass
+
+
+def target_file(url: str) -> str:
+    """Map a site URL (no fragment) to a relative file path in the export."""
+    parts = urlsplit(url)
+    path = parts.path.strip("/")
+    if parts.query:
+        path = f"{path}/q-{re.sub(r'[^A-Za-z0-9]+', '-', parts.query).strip('-')}".lstrip("/")
+    last = path.rsplit("/", 1)[-1]
+    if "." in last and not parts.query:      # static asset or JSON export keeps its name
+        return path
+    return f"{path}/index.html" if path else "index.html"
+
+
+def relative(from_file: str, to_file: str) -> str:
+    depth = from_file.count("/")
+    return "../" * depth + to_file
+
+
+def crawlable(url: str) -> bool:
+    if url.startswith(SKIP_PREFIXES):
+        return False
+    q = urlsplit(url).query
+    return not q or (urlsplit(url).path == "/" and q.startswith("status="))
+
+
+def check_safe(name: str, body: str) -> None:
+    if POST_FORM.search(body):
+        raise ExportError(f"{name}: a POST form was rendered in demo mode; export refused")
+    for pat in SECRET_PATTERNS:
+        if pat.search(body):
+            raise ExportError(f"{name}: text matching a credential pattern; export refused")
+
+
+def export(db_paths: list[str], out: Path, client=None) -> dict:
+    if client is None:
+        from fastapi.testclient import TestClient
+
+        from src.ui.app import create_app
+        client = TestClient(create_app(db_paths, demo_mode=True), base_url="http://127.0.0.1",
+                            client=("127.0.0.1", 50000))
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    queue, seen, pages, assets = list(SEEDS), set(), [], []
+    while queue:
+        url = queue.pop(0)
+        if url in seen:
+            continue
+        seen.add(url)
+        r = client.get(url, follow_redirects=False)
+        if r.status_code != 200:
+            continue
+        name = target_file(url)
+        ctype = r.headers.get("content-type", "")
+        dest = out / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if "text/html" in ctype:
+            html = SEARCH_FORM.sub("", r.text).replace("Local demo · read-only", "Public demo · read-only")
+
+            def rewrite(m: re.Match) -> str:
+                attr, link = m.group(1), m.group(2)
+                base, frag = urldefrag(link)
+                if attr == "action":
+                    return m.group(0)
+                if crawlable(base) and base not in seen:
+                    queue.append(base)
+                if not crawlable(base):
+                    return f'{attr}="#"'
+                return f'{attr}="{relative(name, target_file(base))}{"#" + frag if frag else ""}"'
+
+            html = LINK.sub(rewrite, html)
+            check_safe(name, html)
+            dest.write_text(html, encoding="utf-8", newline="\n")
+            pages.append(name)
+        else:
+            body = r.content
+            check_safe(name, body.decode("utf-8", "replace"))
+            dest.write_bytes(body)
+            assets.append(name)
+            if name.endswith(".js") or name.endswith(".css"):
+                for m in LINK.finditer(r.text):
+                    if crawlable(m.group(2)):
+                        queue.append(m.group(2))
+    (out / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
+    info = {"generated_at_utc": utc_now_iso(), "mode": "static read-only demo of recorded activity; not a live feed",
+            "sources": [{"db": Path(p).name, "sha256": sha256_file(Path(p))} for p in db_paths if Path(p).exists()],
+            "pages": len(pages), "assets": len(assets), "files": sorted(pages + assets)}
+    (out / "DEMO.json").write_text(json.dumps(info, indent=1), encoding="utf-8", newline="\n")
+    return info
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="build/demo")
+    ap.add_argument("--db", action="append", required=True)
+    a = ap.parse_args()
+    info = export(a.db, Path(a.out))
+    print(f"exported {info['pages']} pages and {info['assets']} assets to {a.out} (not published)")
+
+
+if __name__ == "__main__":
+    main()
