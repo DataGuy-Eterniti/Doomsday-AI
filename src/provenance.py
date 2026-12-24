@@ -184,3 +184,28 @@ def verify_manifest(manifest: Mapping[str, Any], root: Path | str = REPO_ROOT) -
         if actual != art["sha256"]:
             problems.append(f"checksum mismatch: {art['path']} ({actual} != {art['sha256']})")
     return problems
+
+
+def audit_manifests(root: Path | str = REPO_ROOT) -> dict[str, Any]:
+    """Verify every manifest in data/manifests and classify each failure.
+
+    A failure is "superseded" only when SUPERSEDED.json lists the run with a reason; it stays visible, because a
+    superseded run is kept as recorded and is never re-hashed or edited. Any other failure is "unexpected".
+    """
+    root = Path(root)
+    mdir = root / "data" / "manifests"
+    sup_path = mdir / "SUPERSEDED.json"
+    sup = {s["run_id"]: s for s in json.loads(sup_path.read_text(encoding="utf-8")).get("superseded", [])} \
+        if sup_path.exists() else {}
+    out: dict[str, Any] = {"verified": [], "superseded": [], "unexpected": []}
+    for m in sorted(mdir.glob("E*.json")):
+        problems = verify_manifest(json.loads(m.read_text(encoding="utf-8")), root)
+        if not problems:
+            out["verified"].append(m.stem)
+        elif m.stem in sup:
+            out["superseded"].append({"run_id": m.stem, "problems": len(problems),
+                                      "superseded_by": sup[m.stem].get("superseded_by"),
+                                      "reason": sup[m.stem].get("reason")})
+        else:
+            out["unexpected"].append({"run_id": m.stem, "problems": problems})
+    return out

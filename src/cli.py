@@ -206,6 +206,19 @@ def cmd_verify_tracing(a) -> int:
     return {"flushed": 0, "no_keys": 2, "disabled": 2}.get(report["result"], 1)
 
 
+def cmd_verify_manifests(a) -> int:
+    from src.provenance import audit_manifests
+
+    r = audit_manifests()
+    print(f"verified: {len(r['verified'])}")
+    for s in r["superseded"]:
+        print(f"superseded (documented, kept as recorded): {s['run_id']} -> {s['superseded_by']}: "
+              f"{s['problems']} artefact(s) differ")
+    for u in r["unexpected"]:
+        print(f"UNEXPECTED: {u['run_id']}: {u['problems'][:3]}")
+    return 1 if r["unexpected"] else 0
+
+
 def cmd_ui(a) -> int:
     import uvicorn
 
@@ -262,6 +275,9 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("verify-tracing", help="one-shot Future AGI tracing check (needs FI keys)")
     t.add_argument("--project", default=None)
     t.set_defaults(fn=cmd_verify_tracing)
+
+    v = sub.add_parser("verify-manifests", help="re-hash every run manifest; documented superseded runs are listed")
+    v.set_defaults(fn=cmd_verify_manifests)
 
     u = sub.add_parser("ui", help="analyst case queue and review UI (local)")
     u.add_argument("--db", action="append", required=True, help="state DB; repeat to show several")
