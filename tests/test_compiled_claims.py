@@ -62,10 +62,11 @@ def test_unfinished_llm_note_is_labelled_template_narrative():
     db, _, store = make_env()
     sig = make_signal(db)
     inv = Investigator(lambda m, t: ToolRegistry(db, store, m, t),
-                       provider=ScriptedProvider(responses=loop + [{"thought": "no note"}]),
+                       provider=ScriptedProvider(responses=loop + [{"thought": "no note"}] * 2),
                        max_steps=3, compile_claims=True)
     res = inv.investigate(sig, Tracer())
     assert res.planner.endswith("[claims and narrative from template: LLM did not finish its note]")
+    assert any(e["kind"] == "structured_output_repair" for e in res.memory["planner_log"])  # one bounded re-ask
     assert "did not produce" not in res.final_note["headline"]
     assert res.verification["passed"]
 

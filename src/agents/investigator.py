@@ -236,8 +236,26 @@ class DeterministicPlanner:
         }
 
 
+def normalise_reply(reply: Any) -> Any:
+    """Accept two harmless protocol slips seen in E015 instead of discarding a finished note.
+
+    CASE-980781: a valid JSON reply with a case note but no action object was dropped as malformed, so the
+    template replaced the LLM narrative. A bare string action and a note without an action are mapped to
+    the documented shape; anything else is still rejected.
+    """
+    if not isinstance(reply, dict):
+        return reply
+    action = reply.get("action")
+    if isinstance(action, str) and action.strip():
+        reply = dict(reply, action={"tool": action.strip(), "args": reply.get("args") or {}})
+    elif action is None and isinstance(reply.get("case_note"), dict):
+        reply = dict(reply, action={"tool": "finish"})
+    return reply
+
+
 class LLMPlanner:
-    def __init__(self, provider, max_steps: int = 8, timeout_s: float = 180):
+    # 300 s: the E015 maximum was 137 s, and one retried hung request can add up to 50 s.
+    def __init__(self, provider, max_steps: int = 8, timeout_s: float = 300):
         self.provider = provider
         self.max_steps = max_steps
         self.name = f"llm:{provider.name}:{provider.model}"
@@ -246,7 +264,8 @@ class LLMPlanner:
         self.memory: CaseMemory | None = None
 
     def _ask(self, messages: list[dict], tracer: Tracer) -> dict:
-        if time.monotonic() >= self.deadline or self.calls >= self.max_steps + 2:
+        # steps + step-limit finish + one structured-output repair + one revision
+        if time.monotonic() >= self.deadline or self.calls >= self.max_steps + 3:
             raise TimeoutError("Investigation planning budget exhausted")
         with tracer.span("llm.complete", kind="LLM", input=messages[-1]["content"],
                          attrs={"gen_ai.request.model": self.provider.model,
@@ -268,7 +287,8 @@ class LLMPlanner:
         try:
             reply = resp.json()
         except (json.JSONDecodeError, ValueError):
-            reply = {"thought": "invalid JSON", "action": {"tool": "__invalid__"}, "raw": resp.text[:500]}
+            reply = {"thought": "invalid JSON", "action": {"tool": "__invalid__"}, "raw": resp.text[:2000]}
+        reply = normalise_reply(reply)
         if not isinstance(reply, dict) or not isinstance(reply.get("action"), dict):
             reply = {"action": {"tool": "__invalid__"}, "thought": "Malformed structured reply"}
         elif not isinstance(reply["action"].get("args", {}), dict):
@@ -312,6 +332,19 @@ class LLMPlanner:
         messages.append({"role": "user", "content": "Step limit reached. Finish now with your case_note."})
         reply = self._ask(messages, tracer)
         note = reply.get("case_note") if isinstance(reply, dict) else None
+        if not isinstance(note, dict):
+            # One bounded repair attempt (E015 CASE-980775/980781: the final reply was unusable).
+            if self.memory is not None:
+                self.memory.log("structured_output_repair", reason=str(reply.get("thought", ""))[:120])
+            messages.append({"role": "assistant", "content": json.dumps(reply)[:4000]})
+            messages.append({"role": "user", "content": "ERROR: that reply was not a valid finish object. Reply with "
+                             "ONLY {\"thought\": \"...\", \"action\": {\"tool\": \"finish\"}, \"case_note\": {...}} "
+                             "as one JSON object. Keep the note short."})
+            try:
+                reply = self._ask(messages, tracer)
+                note = reply.get("case_note") if isinstance(reply, dict) else None
+            except TimeoutError:
+                note = None
         if not isinstance(note, dict):
             note = {"headline": "Insufficient evidence: agent did not produce a case note.", "claims": [],
                     "assessment": "", "uncertainty": "The agent ran out of steps.",
