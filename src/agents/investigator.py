@@ -130,6 +130,9 @@ class DeterministicPlanner:
         sid = signal["signal_id"]
 
         def add(text, refs):
+            # The same observation fetched twice (e.g. by the LLM and again by the fallback) gives one claim.
+            if any(c["text"] == text for c in claims):
+                return
             claims.append({"id": f"C{len(claims) + 1}", "text": text, "refs": refs})
 
         refs = [{"type": "signal", "id": sid, "field": "status", "value": signal["status"]},
@@ -449,6 +452,7 @@ class Investigator:
                                reason=f"{type(exc).__name__}: planner unavailable; deterministic fallback",
                                detail=detail)
                     draft = messages = None
+            fell_back_from_llm = self.provider is not None and draft is None
             if draft is None:
                 det = DeterministicPlanner()
                 steps = det.plan(signal)
@@ -456,9 +460,19 @@ class Investigator:
                 memory.log("plan", planner=det.name, steps=memory.plan,
                            rationale="Fixed plan: read the block's signals, block metadata, up to 2 transactions "
                                      "named in the signal evidence, then the history of the first output address.")
+                tools.require_known_ids = False
+                if fell_back_from_llm:
+                    # The fallback must not be starved by calls the failed LLM run already spent (E015
+                    # CASE-980793: its fetch_address_history was refused by the shared 12-call budget).
+                    tools.max_calls = max(tools.max_calls, tools.calls + len(steps) + 1)
                 for tool, args in steps:
+                    if fell_back_from_llm and memory.has_evidence(tool, args):
+                        memory.log("evidence_reused", tool=tool, args=args)
+                        continue
                     tools.call(tool, args, "deterministic plan step")
                 for tool, args in det.follow_up(memory):
+                    if fell_back_from_llm and memory.has_evidence(tool, args):
+                        continue
                     tools.call(tool, args, "deterministic follow-up: first output address of a fetched transaction")
                 with tracer.span("agent.write_note", kind="CHAIN"):
                     draft = det.write_note(signal, memory)
