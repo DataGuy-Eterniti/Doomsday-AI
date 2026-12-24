@@ -8,7 +8,7 @@ from experiments import e015_live_reliability as e015
 
 
 def test_frozen_protocol_hash_matches_and_schedule_is_fixed():
-    protocol = e015.load_protocol()   # raises if protocol.json or a source database changed
+    protocol = e015.load_protocol(check_sources=False)   # raises if protocol.json changed; works on a fresh clone
     plan = e015.schedule(protocol)
     assert len(protocol["targets"]) == 10
     assert [p[0] for p in plan[:2]] == ["deterministic", "llm"]
@@ -70,3 +70,16 @@ def test_aggregate_separates_arms_and_counts_skips():
     agg = e015.aggregate(rows)
     assert agg["by_arm"]["llm"]["skipped"] == 1 and agg["by_arm"]["llm"]["completed"] == 0
     assert agg["by_arm"]["deterministic"]["final_pass"] == 1
+
+
+def test_source_databases_are_checked_when_present():
+    sources = [e015.STATE / n for n in e015.load_protocol(check_sources=False)["source_databases"]]
+    if not all(p.exists() for p in sources):
+        pytest.skip("source state databases are git-ignored and absent on a fresh clone")
+    e015.load_protocol()   # raises SystemExit if a source database changed since the freeze
+
+
+def test_missing_source_database_is_refused(monkeypatch, tmp_path):
+    monkeypatch.setattr(e015, "STATE", tmp_path)
+    with pytest.raises(SystemExit, match="missing or changed"):
+        e015.load_protocol()

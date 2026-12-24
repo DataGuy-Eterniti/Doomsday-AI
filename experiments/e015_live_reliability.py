@@ -30,15 +30,15 @@ E015 = REPO_ROOT / "evals" / "e015"
 STATE = REPO_ROOT / "data" / "state"
 
 
-def load_protocol() -> dict:
+def load_protocol(check_sources: bool = True) -> dict:
     expected = (E015 / "protocol.sha256").read_text(encoding="utf-8").split()[0]
     actual = sha256_file(E015 / "protocol.json")
     if actual != expected:
         raise SystemExit(f"Protocol changed since it was frozen ({actual} != {expected}). Nothing was run.")
     protocol = json.loads((E015 / "protocol.json").read_text(encoding="utf-8"))
-    for name, digest in protocol["source_databases"].items():
-        if sha256_file(STATE / name) != digest:
-            raise SystemExit(f"Source database {name} changed since the protocol was frozen. Nothing was run.")
+    for name, digest in (protocol["source_databases"].items() if check_sources else ()):
+        if not (STATE / name).exists() or sha256_file(STATE / name) != digest:
+            raise SystemExit(f"Source database {name} is missing or changed since the protocol was frozen. Nothing was run.")
     return protocol | {"sha256": actual}
 
 
