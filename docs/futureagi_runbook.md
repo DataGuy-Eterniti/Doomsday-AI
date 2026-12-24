@@ -3,6 +3,31 @@
 Status on 2026-12-24: **prepared, not demonstrated.** No hosted trace or hosted evaluation result exists yet. Do not
 describe either as working until the checks in step 4 are complete.
 
+## E020: smallest end-to-end integration test (preferred first hosted run)
+
+`experiments/e020_futureagi_integration.py` replaces steps 2–5 below for the first hosted run. It is one trace plus two
+hosted evaluator calls, and makes no LLM inference.
+
+| | |
+|---|---|
+| Source | Recorded live case `CASE-980780-repeated_amounts-c66672` from E018 (manifest checked first). The model wrote "No sanctions violation indicated."; the verifier rejected it (`unsupported_allegation`); the revision passed with 4/4 claims. |
+| Trace | 20 spans in one trace: the 16 recorded investigation spans re-emitted with `doomsday.replay=true` and their original timings, plus 2 `GUARDRAIL` spans (the narrative check re-run now: rejected, then corrected) and 2 `EVALUATOR` spans. |
+| Hosted evals | `detect_hallucination`, `engine="turing"`, `model="turing_flash"`, inputs `input`, `output`, `context` (the 4 verified claims). One call on the rejected assessment and one on the corrected one. A result whose reported engine is not `turing` is recorded as an error, never as hosted. |
+| Cost | 2 Turing Flash evaluations. The public pricing page lists $1.00 per 1,000 runs, about $0.002, from the Developer plan's one-time onboarding credits. Plus a few KB of trace data within the free Observe allowance. Confirm in your account before running. |
+| Records | `results/e020_futureagi_integration/<run>/` holds spans.json (with `otel_trace_id`), hosted_evaluations.json, payload.json and summary.json, plus a manifest whose `summary.hosted` feeds the AI Evaluations page. |
+
+```powershell
+.venv\Scripts\python.exe -m experiments.e020_futureagi_integration prepare      # offline; writes evals/e020/payload.json
+# after you confirm the allowance and authorize the run:
+.venv\Scripts\python.exe -m experiments.e020_futureagi_integration run --confirm-free-tier --approved-by "Your Name"
+# after you find the trace id in the Future AGI UI (Tracing tab, project from FI_PROJECT_NAME):
+.venv\Scripts\python.exe -m experiments.e020_futureagi_integration confirm --run E020-... --by "Your Name" --trace-seen [--evals-seen]
+```
+
+The workspace shows "Sent; awaiting UI check" after `run` and "Received in Future AGI" only after `confirm`. The
+confirmation is a new manifest; the run manifest is never edited. If register, flush or an evaluation fails, the
+exact error (without credentials) is the recorded result.
+
 ## What is ready
 
 | Piece | Where | State |
