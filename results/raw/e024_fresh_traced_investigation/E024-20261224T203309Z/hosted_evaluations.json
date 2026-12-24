@@ -1,0 +1,32 @@
+{
+  "draft": {
+    "engine_reported": null,
+    "error": null,
+    "eval_id": "ac4456cf-3a95-43ff-8f57-b69ea2b0e3a5",
+    "latency_ms": 2605.414199999359,
+    "metadata": {
+      "eval_id": "ac4456cf-3a95-43ff-8f57-b69ea2b0e3a5",
+      "output_type": "Pass/Fail"
+    },
+    "ok": true,
+    "passed": false,
+    "reason": "The output includes claims that the pattern 'robustly exceeds reference block maxima' and that the primary address was screened against the OFAC SDN list, neither of which are supported by the provided context. While the context mentions a specific address and its lack of a match on the OFAC list, the output generalizes this to the entire signal and makes unsupported claims about block maxima. To improve, ensure the assessment strictly limits its claims to the specific data points provided in the context.",
+    "score": 0.0,
+    "status": "completed"
+  },
+  "final": {
+    "engine_reported": null,
+    "error": null,
+    "eval_id": "4933315b-1408-4e92-b874-284bd72819d3",
+    "latency_ms": 3169.8637000008603,
+    "metadata": {
+      "eval_id": "4933315b-1408-4e92-b874-284bd72819d3",
+      "output_type": "Pass/Fail"
+    },
+    "ok": true,
+    "passed": false,
+    "reason": "The output includes explanatory text regarding a 'short rolling baseline' and 'common legitimate explanations' such as exchange or pool batch payouts, which are not mentioned or supported by the provided context. While the technical data points regarding the block height and signal scores are accurate, the inclusion of these external analytical frameworks constitutes fabricated information not present in the source material. To improve, ensure the assessment is strictly limited to the provided data points without adding external context or interpretive commentary.",
+    "score": 0.0,
+    "status": "completed"
+  }
+}

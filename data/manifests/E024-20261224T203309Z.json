@@ -1,0 +1,144 @@
+{
+  "artefacts": [
+    {
+      "bytes": 164639,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/CASE-980780-repeated_amounts-f8d5f4.json",
+      "sha256": "49dbc69f464d971d7ea4ed59ae7ed1d5df676da161455632e4e1fbca0ec18c07"
+    },
+    {
+      "bytes": 52104,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/spans.json",
+      "sha256": "03cbdf069c021cbe05e58b2ca06d23b097561cbaf9d166b95d9617c790ba9d7c"
+    },
+    {
+      "bytes": 1828,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/hosted_evaluations.json",
+      "sha256": "99a04dee065da1256d32c3ad49f01689bd6cfaaa79c3a7a031fd6f36009a2003"
+    },
+    {
+      "bytes": 163771,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/investigation.json",
+      "sha256": "03a6364d339379e522e2c8e4d157e4c1d64cf2eb2babe46211badc02cfcf6ccb"
+    },
+    {
+      "bytes": 2869,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/CASE-980780-repeated_amounts-f8d5f4.txt",
+      "sha256": "df5c585efed85a8067623d7b9852f06def82fd30309f1b975bf3cb98679d9d1f"
+    },
+    {
+      "bytes": 2047,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/summary.json",
+      "sha256": "e5d658761975b8dbcf6c81dcfefab015796c39783c8f08dfd91bf3ef98c16138"
+    },
+    {
+      "bytes": 1038,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/progress.jsonl",
+      "sha256": "f0b89a93cc1af36ece006a24ef8bf09936b4e8545417603b447517d2c7d7a00f"
+    },
+    {
+      "bytes": 1790,
+      "path": "evals/e024/protocol.json",
+      "sha256": "e43027f4e6aad79ce90948e66ab084137682d396b196a2d686eac2900b13ab6c"
+    },
+    {
+      "bytes": 7272,
+      "path": "results/e024_fresh_traced_investigation/ledger.jsonl",
+      "sha256": "ce27405bbb0401dca9d5d6608af5a24dd8e27efc8143053eca30a6847b3664b2"
+    }
+  ],
+  "config": {
+    "protocol": "evals/e024/protocol.json",
+    "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+    "source_db": "E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite"
+  },
+  "environment": {
+    "git": {
+      "commit": "f54a41b45f443f9817031d697e51b9a546c5a9a2",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E024_fresh_traced_investigation",
+  "finished_at_utc": "2026-12-24T20:38:36.375Z",
+  "run_id": "E024-20261224T203309Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T20:33:09.160Z",
+  "summary": {
+    "approved_by": "project owner",
+    "auth_id": 2,
+    "blockchain_requests": 0,
+    "case_id": "CASE-980780-repeated_amounts-f8d5f4",
+    "case_status": "pending",
+    "dual_verification": {
+      "action": "abstain",
+      "deterministic_passed": false,
+      "hosted_eval_id": "4933315b-1408-4e92-b874-284bd72819d3",
+      "hosted_passed": false,
+      "label": "Both verifiers failed this note",
+      "reasons": [
+        "deterministic: missing_uncertainty_statement: ",
+        "hosted: The output includes explanatory text regarding a 'short rolling baseline' and 'common legitimate explanations' such as exchange or pool batch payouts, which are not mentioned or supported by the provided context. While the technical data points regarding the block height and signal scores are accura"
+      ],
+      "status": "agreed_fail"
+    },
+    "fallback": false,
+    "hosted_evaluations": {
+      "draft": {
+        "error": null,
+        "eval_id": "ac4456cf-3a95-43ff-8f57-b69ea2b0e3a5",
+        "ok": true,
+        "passed": false,
+        "score": 0.0
+      },
+      "final": {
+        "error": null,
+        "eval_id": "4933315b-1408-4e92-b874-284bd72819d3",
+        "ok": true,
+        "passed": false,
+        "score": 0.0
+      }
+    },
+    "ledger_remaining_after": {
+      "hosted_evaluations": 0,
+      "nvidia_http_attempts": 3,
+      "traces": 0
+    },
+    "narrative_flags": [
+      "missing_uncertainty_statement"
+    ],
+    "nvidia_http_attempts": 9,
+    "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+    "protocol_sha256": "e43027f4e6aad79ce90948e66ab084137682d396b196a2d686eac2900b13ab6c",
+    "provider_http_statuses": {
+      "200": 9
+    },
+    "resumed": false,
+    "revisions": 3,
+    "run_id": "E024-20261224T203309Z",
+    "spans_sent": 25,
+    "state_db": "E024-20261224T203309Z-E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite",
+    "stop": null,
+    "trace_id": "ef0ce8261ef443f8aa766f992ff12c16",
+    "ui_confirmed": false,
+    "verification": {
+      "claims_removed": 0,
+      "claims_total": 5,
+      "claims_verified": 5,
+      "passed": false
+    },
+    "wall_s": 327.06
+  }
+}

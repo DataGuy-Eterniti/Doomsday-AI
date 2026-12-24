@@ -1,0 +1,6 @@
+{"at": "2026-12-24T20:33:09.173Z", "event": "started", "approved_by": "project owner", "auth_id": 2, "remaining": {"hosted_evaluations": 2, "nvidia_http_attempts": 12, "traces": 1}, "protocol_sha256": "e43027f4e6aad79ce90948e66ab084137682d396b196a2d686eac2900b13ab6c"}
+{"at": "2026-12-24T20:38:27.324Z", "event": "investigation_done", "nvidia_http_attempts": 9, "provider_http_statuses": {"200": 9}, "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]", "verification_passed": false}
+{"at": "2026-12-24T20:38:33.110Z", "event": "hosted_eval", "item": "final", "ok": true, "passed": false, "eval_id": "4933315b-1408-4e92-b874-284bd72819d3", "error": null}
+{"at": "2026-12-24T20:38:35.787Z", "event": "hosted_eval", "item": "draft", "ok": true, "passed": false, "eval_id": "ac4456cf-3a95-43ff-8f57-b69ea2b0e3a5", "error": null}
+{"at": "2026-12-24T20:38:36.079Z", "event": "trace_flushed", "flush_result": true, "spans": 25}
+{"at": "2026-12-24T20:38:36.365Z", "event": "finished", "stop": null}

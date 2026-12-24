@@ -1,0 +1,65 @@
+{
+  "approved_by": "project owner",
+  "auth_id": 2,
+  "blockchain_requests": 0,
+  "case_id": "CASE-980780-repeated_amounts-f8d5f4",
+  "case_status": "pending",
+  "dual_verification": {
+    "action": "abstain",
+    "deterministic_passed": false,
+    "hosted_eval_id": "4933315b-1408-4e92-b874-284bd72819d3",
+    "hosted_passed": false,
+    "label": "Both verifiers failed this note",
+    "reasons": [
+      "deterministic: missing_uncertainty_statement: ",
+      "hosted: The output includes explanatory text regarding a 'short rolling baseline' and 'common legitimate explanations' such as exchange or pool batch payouts, which are not mentioned or supported by the provided context. While the technical data points regarding the block height and signal scores are accura"
+    ],
+    "status": "agreed_fail"
+  },
+  "fallback": false,
+  "hosted_evaluations": {
+    "draft": {
+      "error": null,
+      "eval_id": "ac4456cf-3a95-43ff-8f57-b69ea2b0e3a5",
+      "ok": true,
+      "passed": false,
+      "score": 0.0
+    },
+    "final": {
+      "error": null,
+      "eval_id": "4933315b-1408-4e92-b874-284bd72819d3",
+      "ok": true,
+      "passed": false,
+      "score": 0.0
+    }
+  },
+  "ledger_remaining_after": {
+    "hosted_evaluations": 0,
+    "nvidia_http_attempts": 3,
+    "traces": 0
+  },
+  "narrative_flags": [
+    "missing_uncertainty_statement"
+  ],
+  "nvidia_http_attempts": 9,
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+  "protocol_sha256": "e43027f4e6aad79ce90948e66ab084137682d396b196a2d686eac2900b13ab6c",
+  "provider_http_statuses": {
+    "200": 9
+  },
+  "resumed": false,
+  "revisions": 3,
+  "run_id": "E024-20261224T203309Z",
+  "spans_sent": 25,
+  "state_db": "E024-20261224T203309Z-E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite",
+  "stop": null,
+  "trace_id": "ef0ce8261ef443f8aa766f992ff12c16",
+  "ui_confirmed": false,
+  "verification": {
+    "claims_removed": 0,
+    "claims_total": 5,
+    "claims_verified": 5,
+    "passed": false
+  },
+  "wall_s": 327.06
+}

@@ -1,0 +1,34 @@
+CASE CASE-980780-repeated_amounts-f8d5f4  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Statistical anomaly signal on block 980780 - repeated amounts flag
+
+Block 980780  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de
+Signal  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal repeated_amounts on block height 980780 has status ALERT over 4845 outputs, score 18.9532 against threshold 3.5.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] The most repeated amount is 6250000 sats, appearing in 341 outputs.
+        cites: signal:0000000000000000...evidence.value_sats, signal:0000000000000000...evidence.count
+  [C3] Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C4] Transaction ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d is confirmed at height 980780 with 130 inputs and 51 outputs totalling 1201330168 sats; fee 21901 sats.
+        cites: tx:ebfa863f7544dded...block_height, tx:ebfa863f7544dded...n_inputs, tx:ebfa863f7544dded...n_outputs, tx:ebfa863f7544dded...total_output_sats, tx:ebfa863f7544dded...fee
+  [C5] Address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has no exact match among XBT addresses on the OFAC SDN list dated 12/18/2026.
+        cites: sanctions:bc1qr35hws365juz...listed, sanctions:bc1qr35hws365juz...list_publish_date
+
+ASSESSMENT:
+  The repeated_amounts signal on block height 980780 has status ALERT over 4845 outputs, score 18.9532 against threshold 3.5. The most repeated amount is 6250000 sats, appearing in 341 outputs. This is a statistical indicator for analyst review against a short rolling baseline. Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies. This note is not a finding of wrongdoing.
+
+UNCERTAINTY:
+  Automated verification found problems in this note; treat all conclusions as unconfirmed.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+REMOVED / FLAGGED BY VERIFIER:
+  (uncertainty) missing_uncertainty_statement: 
+
+Verification: 5/5 claims verified; passed=False
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.
