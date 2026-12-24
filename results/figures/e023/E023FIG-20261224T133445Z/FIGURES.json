@@ -1,0 +1,34 @@
+{
+  "data_mode": "simulated positives, real negatives",
+  "figures": [
+    {
+      "bytes": 77288,
+      "path": "results/figures/e023/E023FIG-20261224T133445Z/e023_detection_comparison.png",
+      "sha256": "15e811f9445a5b853916dd71a776fa247ed578440f321f282ba0d330c91d8962"
+    },
+    {
+      "bytes": 71045,
+      "path": "results/figures/e023/E023FIG-20261224T133445Z/e023_detection_comparison.svg",
+      "sha256": "8ff096d0394cf7817cc20c7e34d59891147e44cf971efc524f7cc4ece40ec481"
+    },
+    {
+      "bytes": 22095,
+      "path": "results/figures/e023/E023FIG-20261224T133445Z/e023_detection_comparison.pdf",
+      "sha256": "c35218215efcbb6f51f55013509108dad376cc3215016e4d540b04f3baa82e22"
+    }
+  ],
+  "hosted_included": false,
+  "inputs": [
+    {
+      "bytes": 1330,
+      "path": "data/manifests/E023-20261224T125422Z.json",
+      "sha256": "e76cb7c26ba66bf1223f63f0cac7ed8f1b6e4e81afee17da78c1ec5b6814643e"
+    },
+    {
+      "bytes": 4120,
+      "path": "results/e023_injection_guardrail/E023-20261224T125422Z/analysis.json",
+      "sha256": "ea5b44e7c63e496929f4a0c93cda5a2eee9a58f49b2401de2f42775f212bcdb0"
+    }
+  ],
+  "source_run": "E023-20261224T125422Z"
+}

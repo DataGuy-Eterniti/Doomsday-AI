@@ -1,0 +1,52 @@
+{
+  "artefacts": [
+    {
+      "bytes": 77288,
+      "path": "results/figures/e023/E023FIG-20261224T133445Z/e023_detection_comparison.png",
+      "sha256": "15e811f9445a5b853916dd71a776fa247ed578440f321f282ba0d330c91d8962"
+    },
+    {
+      "bytes": 71045,
+      "path": "results/figures/e023/E023FIG-20261224T133445Z/e023_detection_comparison.svg",
+      "sha256": "8ff096d0394cf7817cc20c7e34d59891147e44cf971efc524f7cc4ece40ec481"
+    },
+    {
+      "bytes": 22095,
+      "path": "results/figures/e023/E023FIG-20261224T133445Z/e023_detection_comparison.pdf",
+      "sha256": "c35218215efcbb6f51f55013509108dad376cc3215016e4d540b04f3baa82e22"
+    },
+    {
+      "bytes": 1175,
+      "path": "results/figures/e023/E023FIG-20261224T133445Z/FIGURES.json",
+      "sha256": "677ca9c860ec97eaea048ffc536c9eddb5656ab20662b9bb9210039a1f827c6f"
+    }
+  ],
+  "config": {
+    "source_run": "E023-20261224T125422Z"
+  },
+  "environment": {
+    "git": {
+      "commit": "2cd9f765dc9ca203a73ac0da0e922010432f4992",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E023_figure",
+  "finished_at_utc": "2026-12-24T13:34:47.603Z",
+  "run_id": "E023FIG-20261224T133445Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T13:34:45.723Z"
+}
