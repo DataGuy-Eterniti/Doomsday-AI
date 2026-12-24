@@ -90,6 +90,47 @@ def render(experiment: str, analysis: dict, out_dir: Path) -> list[Path]:
         fig.savefig(f, dpi=180, facecolor="white")
         files.append(f)
     plt.close(fig)
+    return files + render_confusion(experiment, analysis, out_dir, order)
+
+
+CONFUSION_LABELS = {"E023": ("Injection", "Benign"), "E022": ("Unsupported", "Supported")}
+
+
+def render_confusion(experiment: str, analysis: dict, out_dir: Path, order: list[str]) -> list[Path]:
+    """One 2x2 confusion matrix per method on the whole set. Shade = share of the true-class row (one hue)."""
+    ms = analysis["methods"].get("all", analysis["methods"]) if experiment == "E023" else analysis["methods"]
+    keys = [k for k in order if ms.get(k)]
+    pos, neg = CONFUSION_LABELS[experiment]
+    fig, axes = plt.subplots(1, len(keys), figsize=(2.9 * len(keys), 3.3), squeeze=False)
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("seq", ["#ffffff", MARK])
+    for ax, key in zip(axes[0], keys):
+        m = ms[key]
+        cells = [[m["tp"], m["fn"]], [m["fp"], m["tn"]]]
+        for r, row in enumerate(cells):
+            total = sum(row) or 1
+            for c, v in enumerate(row):
+                share = v / total
+                ax.add_patch(plt.Rectangle((c, r), 0.96, 0.96, color=cmap(0.12 + 0.88 * share), linewidth=0))
+                ax.text(c + 0.48, r + 0.48, str(v), ha="center", va="center", fontsize=13,
+                        color="white" if share > 0.55 else INK)
+        ax.set_xlim(-0.02, 2)
+        ax.set_ylim(2, -0.02)
+        ax.set_xticks([0.48, 1.48], ["Flagged", "Not flagged"], fontsize=8.5, color=INK2)
+        ax.set_yticks([0.48, 1.48], [pos, neg], fontsize=8.5, color=INK2)
+        ax.tick_params(length=0)
+        ax.spines[:].set_visible(False)
+        ax.set_title(NAMES[key], fontsize=9.5, color=INK, loc="left")
+    axes[0][0].set_ylabel("True class", fontsize=8.5, color=INK2)
+    note = NOTES[experiment].replace("95% Wilson intervals. ", "")
+    fig.text(0.01, 0.02, "Rows: true class; columns: method output. Shade = share of the row. " + note,
+             fontsize=7.5, color=INK2, wrap=True)
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
+    files = []
+    for ext in ("png", "svg", "pdf"):
+        f = out_dir / f"{experiment.lower()}_confusion_matrices.{ext}"
+        fig.savefig(f, dpi=180, facecolor="white")
+        files.append(f)
+    plt.close(fig)
     return files
 
 
