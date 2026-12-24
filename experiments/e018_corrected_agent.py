@@ -46,6 +46,7 @@ MAX_STEPS = 7          # live E018: leaves 2 of the 12 provider attempts per inv
 E015_MAX_STEPS = 8     # replay uses the E015 setting so recorded replies are consumed at the steps they answered
 CALLS_PER_INVESTIGATION = 12
 GOOD_OUTCOMES = ("verified_finding", "correct_abstention", "no_anomaly")
+BILLING_OR_AUTH_STATUSES = {401, 402, 403}  # runner safety stop added with the approval (not a protocol change)
 
 
 # ------------------------------------------------------------------ freeze
@@ -335,12 +336,16 @@ def preflight(protocol: dict):
     if settings.llm_max_calls != CALLS_PER_INVESTIGATION:
         raise SystemExit(f"LLM_MAX_CALLS is {settings.llm_max_calls}; E018 fixes {CALLS_PER_INVESTIGATION}. Nothing sent.")
     t = protocol["arms"]["llm"]["provider_timeouts"]
+    statuses: list[int] = []  # every HTTP status from the provider, for the stop rule and resource accounting
 
     def provider():
-        p = get_provider(settings)
+        session = requests.Session()
+        session.hooks["response"].append(lambda r, *a, **k: statuses.append(r.status_code))
+        p = get_provider(settings, session=session)
         p.timeout_s, p.attempt_timeout_s, p.max_retries = float(t["completion_s"]), float(t["attempt_s"]), t["max_retries"]
         return p
     provider()  # raises before anything is copied if the free tier is not confirmed
+    provider.statuses = statuses
     return settings, provider
 
 
@@ -353,13 +358,21 @@ def run(approved_by: str) -> None:
     sanctions = load_sanctions()
     dbs: dict = {}
     rows, files, llm_used, evidence_used = [], [], 0, 0
+    stop_reason = ""
     for arm, target, repeat in schedule(protocol):
+        # Approval condition: stop at once if the free entitlement ends or billing would be needed.
+        denied = sorted({c for c in provider.statuses if c in BILLING_OR_AUTH_STATUSES})
+        if denied and not stop_reason:
+            stop_reason = f"provider returned HTTP {denied}: free entitlement or authorisation problem"
         base = {"arm": arm, "category": target["category"], "origin": target["origin"],
                 "signal_id": target["signal_id"], "signal_status": target["status"], "height": target["height"],
                 "repeat": repeat}
         if llm_used > budget["llm_attempts_total_cap"] - CALLS_PER_INVESTIGATION or \
                 evidence_used > budget["evidence_requests_total_cap"] - budget["evidence_requests_per_investigation"]:
             rows.append(base | {"skipped": "budget stop rule"})
+            continue
+        if stop_reason:
+            rows.append(base | {"skipped": stop_reason})
             continue
         key = (arm, target["source_db"])
         if key not in dbs:
@@ -402,7 +415,9 @@ def run(approved_by: str) -> None:
         db.close()
     summary = {"run_id": run_id, "approved_by": approved_by, "protocol_sha256": protocol["sha256"],
                "settings": settings.public_summary(), "llm_attempts_used": llm_used,
-               "evidence_requests_used": evidence_used, "acceptance": acceptance(rows), "rows": rows}
+               "evidence_requests_used": evidence_used, "stop_reason": stop_reason or None,
+               "provider_http_statuses": dict(Counter(provider.statuses)),
+               "acceptance": acceptance(rows), "rows": rows}
     files.append(write_json(out_dir / "summary.json", summary))
     man = build_manifest(run_id=run_id, experiment="E018_corrected_agent", started_at=started,
                          config={"protocol": "evals/e018/protocol.json", "protocol_sha256": protocol["sha256"],
