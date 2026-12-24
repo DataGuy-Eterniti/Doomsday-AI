@@ -731,3 +731,22 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
   authorization and confirmation of the Future AGI account allowance.
 - Tracer change: spans now record `otel_trace_id` and `otel_span_id` when OTel export is configured (local-only spans
   are unchanged).
+
+## E020 hosted Future AGI run (2026-12-24) - `E020-20261224T105336Z`
+
+- Authorized by the owner (Adeniji Elijah Adetomiwa) after confirming the workspace allowance. Scope: one trace and
+  two hosted evaluations, free credits only. No LLM inference, no blockchain requests.
+- Trace: `register()` succeeded for project `doomsdayai`; 20 spans sent in one trace, `force_flush()` returned true.
+  OTel trace id `e67632cb1ee24e70bf31adc0c4466db8`, session `8720d0938b39`. **Receipt in the Future AGI UI not yet
+  confirmed by a human.**
+- Hosted `detect_hallucination` (`turing_flash`, output type Pass/Fail):
+  - original assessment (verifier rejected): **Fail**, eval id `1df5ba5c-becc-4756-8477-71ef62c04f07`, 3.5 s;
+  - revised assessment (verifier accepted): **Fail**, eval id `a8ef9c46-2b36-4caf-8021-2427edd85e54`, 2.6 s.
+- **Negative finding.** The hosted evaluator failed the revised note on "No OFAC SDN match was found for the associated
+  address": the context (the 4 verified claims) contained no screening claim. The agent did screen the address
+  (evidence E4, `listed: false`), but no verified claim carried the result, and the deterministic narrative check
+  accepted the sentence. This is a verifier gap (sanctions-status sentences need a verified screening claim) and an
+  evaluation-design limit (E020's context omitted verified tool observations). Planned follow-up: E021 in
+  `docs/futureagi_plan.md`. Not re-run, because no further hosted calls are authorized.
+- Credits used: not yet read from the account. Expected from public pricing: 2 Turing Flash runs, about $0.002.
+- Manifest verifies. A credential-value scan of the outputs found no hits.
