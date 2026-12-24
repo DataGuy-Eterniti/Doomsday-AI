@@ -1,0 +1,88 @@
+{
+  "artefacts": [
+    {
+      "bytes": 14552,
+      "path": "results/e018_corrected_agent/E018-20261224T003507Z/replay.json",
+      "sha256": "24a18b0e29e861b590c7ff07a5f64d801362fa58d8ac623e9c5f8b566ea3d088"
+    }
+  ],
+  "config": {
+    "inference": "none (scripted replies from E015 logs)",
+    "max_steps": 7,
+    "network": "none",
+    "source_run": "E015-20261223T225933Z"
+  },
+  "environment": {
+    "git": {
+      "commit": "8abe4ad3eaf3a01eb01076358ba80e805b53696b",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E018_offline_replay",
+  "finished_at_utc": "2026-12-24T00:35:18.710Z",
+  "run_id": "E018-20261224T003507Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T00:35:07.671Z",
+  "summary": {
+    "deterministic": {
+      "budget_refusals": 0,
+      "control_correct_abstention": "2/2",
+      "duplicate_claims": 0,
+      "e015_paths": {
+        "deterministic": 10
+      },
+      "guard_rejections": 0,
+      "provider_retries": 0,
+      "replay_outcomes": {
+        "correct_abstention": 2,
+        "verified_finding": 8
+      },
+      "replay_paths": {
+        "deterministic": 10
+      },
+      "replayed": 10,
+      "skipped": 0,
+      "stand_in_replies": 0,
+      "unsupported_claims_in_final_notes": 0
+    },
+    "llm": {
+      "budget_refusals": 0,
+      "control_correct_abstention": "2/2",
+      "duplicate_claims": 0,
+      "e015_paths": {
+        "deterministic_fallback": 4,
+        "llm": 6,
+        "llm_template_narrative": 2
+      },
+      "guard_rejections": 8,
+      "provider_retries": 5,
+      "replay_outcomes": {
+        "correct_abstention": 2,
+        "needs_further_investigation": 2,
+        "verified_finding": 8
+      },
+      "replay_paths": {
+        "llm": 10,
+        "llm_template_narrative": 2
+      },
+      "replayed": 12,
+      "skipped": 0,
+      "stand_in_replies": 6,
+      "unsupported_claims_in_final_notes": 0
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "artefacts": [
+    {
+      "bytes": 15597,
+      "path": "results/e018_corrected_agent/E018-20261224T003608Z/replay.json",
+      "sha256": "b83359e0fcbf8b589ee50ec5a3fded49658a2bd92df5427e1ec5ff1c7515632e"
+    }
+  ],
+  "config": {
+    "inference": "none (scripted replies from E015 logs)",
+    "max_steps": 8,
+    "network": "none",
+    "source_run": "E015-20261223T225933Z"
+  },
+  "environment": {
+    "git": {
+      "commit": "8abe4ad3eaf3a01eb01076358ba80e805b53696b",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E018_offline_replay",
+  "finished_at_utc": "2026-12-24T00:36:24.220Z",
+  "run_id": "E018-20261224T003608Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T00:36:08.620Z",
+  "summary": {
+    "deterministic": {
+      "budget_refusals": 0,
+      "cases_with_stand_ins": 0,
+      "control_correct_abstention": "2/2",
+      "duplicate_claims": 0,
+      "e015_paths": {
+        "deterministic": 10
+      },
+      "guard_rejections": 0,
+      "provider_retries": 0,
+      "replay_outcomes": {
+        "correct_abstention": 2,
+        "verified_finding": 8
+      },
+      "replay_outcomes_without_stand_ins": {
+        "correct_abstention": 2,
+        "verified_finding": 8
+      },
+      "replay_paths": {
+        "deterministic": 10
+      },
+      "replayed": 10,
+      "skipped": 0,
+      "stand_in_replies": 0,
+      "unsupported_claims_in_final_notes": 0
+    },
+    "llm": {
+      "budget_refusals": 0,
+      "cases_with_stand_ins": 7,
+      "control_correct_abstention": "2/2",
+      "duplicate_claims": 0,
+      "e015_paths": {
+        "deterministic_fallback": 4,
+        "llm": 6,
+        "llm_template_narrative": 2
+      },
+      "guard_rejections": 9,
+      "provider_retries": 5,
+      "replay_outcomes": {
+        "correct_abstention": 2,
+        "verified_finding": 10
+      },
+      "replay_outcomes_without_stand_ins": {
+        "verified_finding": 5
+      },
+      "replay_paths": {
+        "llm": 12
+      },
+      "replayed": 12,
+      "skipped": 0,
+      "stand_in_replies": 8,
+      "unsupported_claims_in_final_notes": 0
+    }
+  }
+}

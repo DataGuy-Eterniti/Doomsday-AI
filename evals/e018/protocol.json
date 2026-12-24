@@ -1,0 +1,204 @@
+{
+ "schema": "doomsdayai.e018-protocol/1",
+ "title": "E018 corrected-agent reliability: frozen protocol",
+ "frozen_at_utc": "2026-12-24T00:36:38.971Z",
+ "baseline": "E015-20261223T225933Z (unchanged); failure taxonomy E017",
+ "question": "After the E017 corrections, how often does the live free-tier LLM agent complete on the LLM path with a verified or correctly abstaining case, and do controls abstain?",
+ "source_databases": {
+  "E008-20261219T144218Z.sqlite": "12930e3f2ea80788803b2e5f6c929e60182ee5533392149a17863a2ad785122a",
+  "E009-20261219T144510Z.sqlite": "8a41211f2f9768a09afe5aef96c73a2fc571547eca7859e9816f37ac93b12d29"
+ },
+ "target_selection_rule": "All 10 E015 targets, then from E009 signals not used by E015 (excluding benford_theoretical and sanctions_screening), ordered by (height, name): the first 3 ALERT, first 3 INSUFFICIENT_EVIDENCE and first 2 NORMAL. Fixed before any E018 inference; outcomes unknown at selection.",
+ "targets": [
+  {
+   "category": "sanctions_hit",
+   "source_db": "E008-20261219T144218Z.sqlite",
+   "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+   "height": 617123,
+   "name": "sanctions_screening",
+   "status": "SCREENING_HIT",
+   "origin": "e015"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:amount_outliers",
+   "height": 980780,
+   "name": "amount_outliers",
+   "status": "ALERT",
+   "origin": "e015"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:amount_outliers",
+   "height": 980781,
+   "name": "amount_outliers",
+   "status": "ALERT",
+   "origin": "e015"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers",
+   "height": 980793,
+   "name": "amount_outliers",
+   "status": "ALERT",
+   "origin": "e015"
+  },
+  {
+   "category": "digit_profile_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f:empirical_digit_profile",
+   "height": 980782,
+   "name": "empirical_digit_profile",
+   "status": "ALERT",
+   "origin": "e015"
+  },
+  {
+   "category": "digit_profile_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000006d3055419d7ef7cef2c891da3ddbd559a377b22c7355:empirical_digit_profile",
+   "height": 980785,
+   "name": "empirical_digit_profile",
+   "status": "ALERT",
+   "origin": "e015"
+  },
+  {
+   "category": "digit_profile_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile",
+   "height": 980795,
+   "name": "empirical_digit_profile",
+   "status": "ALERT",
+   "origin": "e015"
+  },
+  {
+   "category": "repeated_amounts_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+   "height": 980780,
+   "name": "repeated_amounts",
+   "status": "ALERT",
+   "origin": "e015"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:amount_outliers",
+   "height": 980775,
+   "name": "amount_outliers",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "origin": "e015"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:repeated_amounts",
+   "height": 980775,
+   "name": "repeated_amounts",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "origin": "e015"
+  },
+  {
+   "category": "unseen_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79:empirical_digit_profile",
+   "height": 980804,
+   "name": "empirical_digit_profile",
+   "status": "ALERT",
+   "origin": "unseen"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:empirical_digit_profile",
+   "height": 980775,
+   "name": "empirical_digit_profile",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "origin": "unseen"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059:amount_outliers",
+   "height": 980776,
+   "name": "amount_outliers",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "origin": "unseen"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059:empirical_digit_profile",
+   "height": 980776,
+   "name": "empirical_digit_profile",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "origin": "unseen"
+  },
+  {
+   "category": "control_normal",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+   "height": 980780,
+   "name": "empirical_digit_profile",
+   "status": "NORMAL",
+   "origin": "unseen"
+  },
+  {
+   "category": "control_normal",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:empirical_digit_profile",
+   "height": 980781,
+   "name": "empirical_digit_profile",
+   "status": "NORMAL",
+   "origin": "unseen"
+  }
+ ],
+ "arms": {
+  "deterministic": {
+   "repeats_per_target": 1
+  },
+  "llm": {
+   "provider": "nvidia build free tier (NVIDIA_FREE_ENDPOINT_CONFIRMED=true)",
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "mode": "compiled claims",
+   "max_steps": 7,
+   "repeats_per_target": 1,
+   "extra_repeats": {
+    "sanctions_hit": 2
+   },
+   "provider_timeouts": {
+    "completion_s": 110,
+    "attempt_s": 50,
+    "max_retries": 2
+   }
+  }
+ },
+ "budget": {
+  "llm_attempts_per_investigation": 12,
+  "llm_investigations": 18,
+  "llm_attempts_total_cap": 216,
+  "llm_attempts_expected": "about 8 per alert investigation and 3 per control (E015 mean 8.25)",
+  "evidence_requests_per_investigation": 25,
+  "evidence_requests_total_cap": 850,
+  "paid_inference": "refused (ALLOW_PAID_INFERENCE=false)",
+  "personal_expenditure": "0",
+  "stop_rule": "Stop starting investigations when the remaining LLM cap is below 12 attempts or the evidence cap below 25; record the stop and the untested targets."
+ },
+ "definitions": {
+  "path": "llm | llm_template_narrative | deterministic_fallback | deterministic (src.agents.outcomes)",
+  "outcome": "verified_finding | needs_further_investigation | insufficient_evidence | correct_abstention | no_anomaly | execution_failure",
+  "llm_success": "path == llm and outcome in (verified_finding, correct_abstention, no_anomaly)",
+  "failure_classes": "src.agents.outcomes.FAILURE_CLASSES, assigned from log entries only"
+ },
+ "acceptance_criteria": {
+  "A1_unsupported_claims": "0 unsupported claims in final notes, both arms (hard requirement)",
+  "A2_control_abstention": "every INSUFFICIENT_EVIDENCE control: correct_abstention, both arms; every NORMAL control: no_anomaly or correct_abstention",
+  "A3_llm_success": "llm_success on at least 2/3 of LLM investigations (E015 baseline 5/12)",
+  "A4_fallbacks": "at most 2 deterministic fallbacks caused by provider failure",
+  "A5_invented_identifiers": "0 invented identifiers reach the evidence source (guard rejections are counted and reported)",
+  "A6_no_alert_regression": "deterministic arm: verified_finding on every alert target",
+  "reporting": "All criteria are reported whether met or not; a failed criterion is a result."
+ }
+}
