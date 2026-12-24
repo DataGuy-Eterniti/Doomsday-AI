@@ -88,3 +88,17 @@ and case-page labels, the E024 runner (whose first run was interrupted with unkn
 and link check, and the E022/E023 preparation scripts, including the simulated E023 injection payloads. The E022
 human reference labels must be written by a person. Decisions on re-running E024 and on running E022/E023 are the
 user's.
+
+Final validation work (2026-12-24), under the user's direction. The user approved the commits and push for the E021-E024
+batch; the AI coding tool split them into logical commits in the user's name and pushed them after the test and
+credential checks. The same tool:
+
+- investigated the E003 manifest failures and added the manifest audit command;
+- reconstructed the interrupted E024 attempt from the session transcript and file timestamps;
+- wrote the budget ledger and the interruption-safe runner;
+- wrote the E022 labelling page and analysis, and the E023 analysis, including the exploratory SDK-scanner comparison;
+- added the export validator;
+- compared free hosting options using an automated reader of the providers' documentation;
+- wrote `docs/submission.md`, `docs/deployment.md` and `docs/e024_recovery.md`.
+
+The E022 human labels, the E024 reconciliation and rerun, any hosted run, and deployment are the user's decisions.
