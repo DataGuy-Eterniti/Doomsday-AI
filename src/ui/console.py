@@ -110,6 +110,7 @@ tr.hl td{background:#eef6f1!important;box-shadow:inset 3px 0 0 var(--clay)}tr:ta
 #rail:checked~.sidebar{width:72px}#rail:checked~.sidebar .brand{justify-content:center;padding:18px 0 16px}#rail:checked~.sidebar .brand span,#rail:checked~.sidebar .navcap,#rail:checked~.sidebar .navlink em,#rail:checked~.sidebar .navlink .count,#rail:checked~.sidebar .sidefoot{display:none}
 #rail:checked~.sidebar .navlink{justify-content:center;padding:10px 0}#rail:checked~.workspace{margin-left:72px}
 section.card,div.card,[id]{scroll-margin-top:78px}
+.appbar>.mode{margin-left:auto}.appbar>.search~.mode{margin-left:0}
 .toggle{position:absolute;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
 .scrim{display:none}
 @media(max-width:1180px){.split,.narrative{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.funnel{grid-template-columns:repeat(3,minmax(0,1fr))}.fstep:after{display:none}.answers{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-o{grid-template-columns:1fr}}
