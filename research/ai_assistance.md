@@ -80,3 +80,11 @@ results to the AI Evaluations page, and wrote the static demo exporter (`src/ui/
 also wrote the Future AGI capability assessment and the E021–E024 designs (`docs/futureagi_plan.md`), using an
 automated reader of the official documentation and pricing pages. Confirmation in the Future AGI UI, credit readings
 and approval of any further hosted run are the user's.
+
+E021-E024 work (2026-12-24), under the user's direction: the user authorized the E021 hosted pair and one E024 run.
+The same AI coding tool wrote the screening-assertion rules, the screening-claim compiler branch, the E021 analysis
+and hosted runner (results recorded as returned, including the negative hosted result), the dual-verification module
+and case-page labels, the E024 runner (whose first run was interrupted with unknown usage), the static-export banner
+and link check, and the E022/E023 preparation scripts, including the simulated E023 injection payloads. The E022
+human reference labels must be written by a person. Decisions on re-running E024 and on running E022/E023 are the
+user's.
