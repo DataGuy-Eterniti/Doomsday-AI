@@ -1,16 +1,22 @@
-"""Operational views over recorded execution data and a bounded, offline investigation action."""
+"""Workspace sections over recorded execution data, search, and a bounded offline investigation action.
+
+Every figure on these pages is read from a stored state database or a checksummed result; nothing is computed
+from live network data, and recorded activity is always labelled as recorded.
+"""
 from __future__ import annotations
 
 import json
+import re
 import threading
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
 from fastapi import Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
-from src.agents.recorded import RecordedClient, RecordedEvidenceStore
 from src.agents.investigator import Investigator
+from src.agents.recorded import RecordedClient, RecordedEvidenceStore
 from src.agents.tools import ToolRegistry
 from src.compliance.cases import CaseStore
 from src.forensics.benford import CAVEAT
@@ -18,29 +24,71 @@ from src.observability.tracing import Tracer
 from src.pipeline import load_sanctions
 from src.provenance import REPO_ROOT, verify_manifest
 from src.state import StateDB
-from src.ui.security import require_csrf
 from src.ui.console import OVERVIEW, RESEARCH, verified_research
-from collections import Counter
+from src.ui.security import require_csrf
 
-NAV = [("overview", "Intelligence Overview"), ("monitor", "Blockchain Monitor"),
-       ("alerts", "Risk Alerts"), ("/", "Investigations"), ("sanctions", "Sanctions Screening"),
-       ("statistics", "Statistical Intelligence"), ("evaluations", "Future AGI Evaluations"),
-       ("audit", "Audit and Evidence"), ("settings", "Settings")]
+SECTIONS = {
+    "overview": ("Overview", "What is being monitored, what needs investigation, what has been verified and what "
+                             "needs a human decision."),
+    "monitoring": ("Monitoring", "Recorded Bitcoin blocks and the signals computed on them. Alerts and sanctions "
+                                 "screening hits are the starting points for investigations."),
+    "screening": ("Sanctions screening", "Exact matches between addresses in a block and addresses published on the "
+                                         "OFAC SDN list. A match is for qualified analyst review, never a finding."),
+    "analytics": ("Analytics", "Statistical signals, Benford and digit-profile analysis, and the research evidence "
+                               "behind them."),
+    "evaluations": ("AI Evaluations", "How the agent's work is checked: claim verification, hallucination control and "
+                                      "every recorded evaluation run, including failures and superseded runs."),
+    "audit": ("Audit", "Append-only record of case creation and named analyst decisions."),
+    "settings": ("Settings", "Access, budgets and deployment state of this workspace."),
+}
+# Earlier section URLs stay valid: they redirect to the section that now holds their content.
+LEGACY = {"monitor": "/workspace/monitoring", "alerts": "/workspace/monitoring#alerts",
+          "sanctions": "/workspace/screening", "statistics": "/workspace/analytics"}
+ALERT_STATUSES = ("ALERT", "SCREENING_HIT")
 
 PAGE = """{% extends 'base' %}{% block body %}
-<div class="pagehead"><div><h1>{{ title }}</h1><p>{{ description }}</p></div>{% if active=="overview" %}<a class="action" href="/">Open investigations →</a>{% endif %}</div>
+{% if active != "overview" %}<div class="pagehead"><div><p class="eyebrow">{{ nav_group_of.get(active, '') }}</p><h1>{{ title }}</h1><p>{{ description }}</p></div>
+{% if active=="monitoring" %}<a class="action" href="/">Open investigations →</a>{% endif %}</div>{% endif %}
 {% if active=="overview" %}""" + OVERVIEW + """{% endif %}
-{% if active=="statistics" %}""" + RESEARCH + """{% endif %}
-{% for card in cards %}<section class="card"><h2>{{ card.title }}</h2><p>{{ card.note }}</p>
+{% if active=="monitoring" %}
+<div class="banner">Recorded activity from stored runs. This page is not a live feed; live polling runs only through the bounded command-line monitor.</div>
+<div class="split"><section class="card"><div class="sectionhead"><h2>Recorded blockchain activity</h2><span class="meta">Transactions per verified block</span></div>
+{% if overview.blocks %}<div class="chart" role="img" aria-label="Recorded transaction count by block">{% for b in overview.blocks %}<div class="column" title="Block {{ b.height }}: {{ b.tx_count }} transactions"><i style="height:{{ b.pct }}%"></i></div>{% endfor %}</div><div class="chartlabels"><span>Block {{ overview.blocks[0].height }}</span><span>Peak {{ overview.max_tx }} transactions</span><span>Block {{ overview.blocks[-1].height }}</span></div>{% else %}<p class="muted">No recorded blocks.</p>{% endif %}</section>
+<section class="card"><div class="sectionhead"><h2>Signals for review</h2><span class="meta">Alerts and screening hits</span></div>
+{% for s in overview.signals %}<div class="signalrow"><span>{{ s.name }}</span><b>{{ s.count }}</b><span class="track"><i style="width:{{ s.pct }}%"></i></span></div>{% else %}<p class="muted">No alerts recorded.</p>{% endfor %}</section></div>
+<section class="card" id="alerts" style="margin-top:20px"><div class="sectionhead"><h2>Alerts and screening hits</h2><span class="meta">{{ alert_rows|length }} distinct signals · each is a starting point for review, not a finding</span></div>
+<div class="tablewrap"><table><tr><th>Block</th><th>Signal</th><th>Status</th><th>Score</th><th>Case</th></tr>
+{% for a in alert_rows %}<tr><td>{{ a.height }}</td><td style="text-transform:capitalize">{{ a.name|replace('_',' ') }}</td><td><span class="badge {{ 'failed' if a.status=='SCREENING_HIT' else 'pending' }}">{{ a.status|replace('_',' ')|lower }}</span></td><td>{{ a.score if a.score is not none else '–' }}</td>
+<td>{% if a.case %}<a class="textlink" href="/cases/{{ a.case }}">Open case</a>{% else %}<span class="muted">Not investigated</span>{% endif %}</td></tr>{% else %}<tr><td colspan="5">No alerts recorded.</td></tr>{% endfor %}</table></div></section>
+{% endif %}
+{% if active=="analytics" %}<section class="card"><div class="sectionhead"><h2>Signal distribution</h2><span class="meta">Alerts and screening hits by signal type, distinct signals across stored runs</span></div>
+{% for s in overview.signals %}<div class="signalrow"><span>{{ s.name }}</span><b>{{ s.count }}</b><span class="track"><i style="width:{{ s.pct }}%"></i></span></div>{% else %}<p class="muted">No alerts recorded.</p>{% endfor %}</section>""" + RESEARCH + """{% endif %}
+{% if active=="evaluations" %}<div class="split"><section class="card"><div class="sectionhead"><h2>Hallucination control</h2><span class="meta">Across stored cases</span></div>
+<div class="shield"><div><b>{{ overview.llm_checked }}</b><span>claims written by a live model, re-checked against source</span></div>
+<div class="blocked"><b>{{ overview.llm_blocked }}</b><span>rejected by the verifier</span></div>
+<div class="{{ 'zero' if overview.unverified_in_notes == 0 else 'blocked' }}"><b>{{ overview.unverified_in_notes }}</b><span>unverified claims in a final case</span></div></div>
+<div class="proof"><span><b>{{ overview.verified }}/{{ overview.claims }}</b> case claims verified</span><span><b>{{ overview.evaluated }}</b> cases with local Future AGI SDK checks</span></div></section>
+<section class="card"><div class="sectionhead"><h2>Future AGI hosted tracing</h2><span class="badge {{ 'passed' if hosted.verified else 'pending' }}">{{ hosted.status }}</span></div><p>{{ hosted.detail }}</p>
+{% if hosted.rows %}<div class="tablewrap"><table><tr><th>Item</th><th>Value</th></tr>{% for k, v in hosted.rows %}<tr><td>{{ k }}</td><td class="mono">{{ v }}</td></tr>{% endfor %}</table></div>{% endif %}</section></div>{% endif %}
+{% for card in cards %}<section class="card"{% if loop.first and active not in ('monitoring','evaluations') %}{% else %} style="margin-top:20px"{% endif %}><h2>{{ card.title }}</h2>{% if card.note %}<p class="meta">{{ card.note }}</p>{% endif %}
 <div class="tablewrap"><table><tr>{% for col in card.columns %}<th>{{ col }}</th>{% endfor %}</tr>
 {% for row in card.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
 {% else %}<tr><td>No recorded results available.</td></tr>{% endfor %}</table></div></section>{% endfor %}
-{% if alerts and demo_mode %}<div class="banner">Recorded alerts are viewable in demo mode. New investigations require authenticated analyst mode.</div>{% elif alerts %}<div class="card"><h2>Open an investigation from recorded evidence</h2>
-<p>Uses the deterministic planner and locally recorded evidence. Missing evidence causes abstention. No model or network expenditure.</p>
+{% if active=="monitoring" %}{% if alerts and demo_mode %}<div class="banner" style="margin-top:20px">Opening a new investigation requires authenticated analyst mode; this demo is read-only.</div>{% elif alerts %}<div class="card" style="margin-top:20px"><h2>Open an investigation from recorded evidence</h2>
+<p>Uses the deterministic planner and locally recorded evidence. Missing evidence causes abstention. No model or network use.</p>
 {% for a in alerts %}<form method="post" action="/alerts/investigate">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="database" value="{{ a.database }}">
-<input type="hidden" name="signal_id" value="{{ a.signal_id }}"><button>{{ a.height }} · {{ a.name }} · Investigate historical record</button></form>{% endfor %}</div>{% endif %}
-{% if caveat %}<div class="banner">{{ caveat }}</div>{% endif %}
+<input type="hidden" name="signal_id" value="{{ a.signal_id }}"><button>{{ a.height }} · {{ a.name }} · Investigate historical record</button></form>{% endfor %}</div>{% endif %}{% endif %}
+{% if active=="screening" %}<div class="banner" style="margin-top:20px">An exact address match with the OFAC SDN list requires qualified interpretation. The listing may postdate the transaction, addresses can be shared, and a match is never a determination that anyone acted unlawfully.</div>{% endif %}
+{% if caveat %}<div class="banner" style="margin-top:20px">{{ caveat }}</div>{% endif %}
+{% endblock %}"""
+
+SEARCH = """{% extends 'base' %}{% block body %}
+<div class="pagehead"><div><p class="eyebrow">Search</p><h1>{% if query %}Results for “{{ query }}”{% else %}Search{% endif %}</h1>
+<p>Searches stored cases, blocks, signals and every transaction or address cited by a verified claim. Recorded data only.</p></div></div>
+{% if note %}<div class="banner">{{ note }}</div>{% endif %}
+<section class="card"><ul class="results">{% for r in results %}<li><span class="pill">{{ r.kind }}</span> <a class="textlink" href="{{ r.href }}">{{ r.label }}</a><div class="meta">{{ r.detail }}</div></li>
+{% else %}<li class="muted">{{ 'No matches in the stored data.' if query else 'Enter a case id, block height, block hash, txid, address or signal name.' }}</li>{% endfor %}</ul></section>
 {% endblock %}"""
 
 
@@ -85,7 +133,27 @@ def _e015(s):
             f"unsupported claims in final notes: {d['unsupported_claims_in_final_notes'] + l['unsupported_claims_in_final_notes']}")
 
 
+def _e018(s):
+    a = s["acceptance"]
+    return (f"LLM success {a['A3_llm_success']['value']} as frozen (11/18 when verification is also required, "
+            f"E019 analysis) · fallbacks {a['A4_fallbacks']['value']} · controls abstaining "
+            f"{a['A2_control_abstention']['insufficient']} and {a['A2_control_abstention']['normal']} · "
+            f"unsupported claims in final notes {a['A1_unsupported_claims']['value']}")
+
+
+def _e019(s):
+    r = s["revision"]
+    return (f"Offline only: {r['first_verification_reproduced_offline']}/{r['failed_first_verification']} E018 failures "
+            f"reproduced; recorded revision fixed {r['recorded_revision_fixed']}/{r['failed_first_verification']}; "
+            f"guided revision passes the unchanged verifier in {r['simulated_guided_narrative_passes']}/"
+            f"{r['failed_first_verification']} simulated cases (no inference). Live E019 not run.")
+
+
 EVAL_SUITES = [
+    ("E019", "Revision and outcome corrections (offline analysis)",
+     "Re-verification of every recorded E018 revision failure; simulated compliance is not model behaviour.", _e019),
+    ("E018", "Corrected agent, live reliability (frozen protocol)",
+     "Live free-tier LLM against the deterministic planner on 16 targets, 6 never seen before. Failures are kept.", _e018),
     ("E015", "Live agent reliability (frozen protocol)",
      "Real signals; deterministic planner versus live free-tier LLM. Failures are kept.", _e015),
     ("E014", "Assertion checker: ownership, intent, speculation",
@@ -99,63 +167,126 @@ EVAL_SUITES = [
 ]
 
 
+def hosted_status() -> dict:
+    """State of the hosted Future AGI integration, read from the newest verified E020 manifest only."""
+    for p in sorted((REPO_ROOT / "data/manifests").glob("E020-*.json"), reverse=True):
+        m = json.loads(p.read_text(encoding="utf-8"))
+        if verify_manifest(m):
+            continue
+        s = m.get("summary", {})
+        if not s.get("hosted"):
+            continue
+        rows = [("Run", m["run_id"]), ("Project", s.get("project", "-")), ("Session id", s.get("session_id", "-")),
+                ("Trace id", s.get("trace_id", "-")), ("Spans sent", s.get("spans_sent", "-")),
+                ("Hosted evaluations", s.get("hosted_evaluations", "-"))]
+        confirmed = bool(s.get("ui_confirmed"))
+        return {"verified": confirmed, "status": "Received in Future AGI" if confirmed else "Sent; awaiting UI check",
+                "detail": s.get("detail", ""), "rows": rows}
+    return {"verified": False, "status": "Not yet run",
+            "detail": "Hosted tracing and hosted evaluation are prepared (experiments.e020_futureagi_integration) and "
+                      "run only after explicit authorization. Until a run is recorded and confirmed in the Future AGI "
+                      "UI, every evaluation shown here is local.", "rows": []}
+
+
 def register_dashboard(app, paths, env):
     env.loader.mapping["dashboard"] = PAGE
-    env.globals["navigation"] = NAV
+    env.loader.mapping["search"] = SEARCH
     investigation_lock = threading.Lock()
 
     def source_label(path, index: int) -> str:
         stem = Path(str(path)).stem
         kinds = {"E004": "Live end-to-end run", "E008": "Sanctions screening case", "E009": "Block backfill",
-                 "E010": "Live LLM investigation", "E015": "Reliability study"}
+                 "E010": "Live LLM investigation", "E015": "Reliability study", "E018": "Reliability study"}
         run = stem.split("-E0")[0] if stem[:4] in kinds else ""
         return f"{kinds[stem[:4]]} · {run}" if run else f"Source {index + 1}"
 
+    def collect() -> dict:
+        """Distinct blocks, signals and cases across every stored database (copies are counted once)."""
+        blocks, signals, cases, sources = {}, {}, {}, []
+        for index, path in enumerate(paths):
+            with closing(StateDB(path)) as db:
+                for block in db.query("SELECT hash,height,tx_count FROM blocks WHERE verified=1"):
+                    blocks[block["hash"]] = dict(block)
+                for row in db.query("SELECT payload FROM signals"):
+                    s = json.loads(row["payload"])
+                    signals.setdefault(s["signal_id"], dict(s, database=index))
+                store = CaseStore(db)
+                for row in store.list():
+                    if row["case_id"] in cases:
+                        continue
+                    c = store.get(row["case_id"])
+                    note, ver = c["note"], c["verification"]
+                    sig = db.signal(c["signal_id"]) or {}
+                    cases[c["case_id"]] = dict(
+                        id=c["case_id"], signal_id=c["signal_id"], signal=str(sig.get("name", "Signal")).replace("_", " "),
+                        height=note.get("height"), status=c["status"], verified=ver.get("claims_verified", 0),
+                        total=ver.get("claims_total", 0), passed=bool(ver.get("passed")),
+                        headline=note.get("headline", ""),
+                        tools=len((c["memory"] or {}).get("steps") or []),
+                        evaluated=(note.get("evaluations") or {}).get("status") == "completed",
+                        created=c["created_at"], **_llm_claim_stats(c))
+                sources.append([source_label(path, index), len(db.heights()), len(store.list("pending")),
+                                db.one("SELECT COUNT(*) AS n FROM signals WHERE status='ALERT'")["n"],
+                                db.one("SELECT COUNT(*) AS n FROM signals WHERE status='SCREENING_HIT'")["n"]])
+        return {"blocks": blocks, "signals": signals, "cases": cases, "sources": sources}
+
+    def summarise(data: dict) -> dict:
+        blocks, signals = data["blocks"], data["signals"]
+        cases = sorted(data["cases"].values(), key=lambda c: c["created"], reverse=True)
+        alerts = {k: s for k, s in signals.items() if s["status"] in ALERT_STATUSES}
+        series = sorted(blocks.values(), key=lambda b: b["height"])[-24:]
+        max_tx = max((b["tx_count"] for b in series), default=0)
+        for b in series:
+            b["pct"] = round(b["tx_count"] / max(max_tx, 1) * 100, 2)
+        counts = Counter(s["name"].replace("_", " ") for s in alerts.values())
+        heights = [b["height"] for b in blocks.values()]
+        pending = [c for c in cases if c["status"] == "pending"]
+        return dict(
+            blocks=series, max_tx=max_tx, block_count=len(blocks),
+            height_lo=min(heights, default=None), height_hi=max(heights, default=None),
+            signal_count=len(signals), alert_count=len(alerts),
+            hit_count=sum(s["status"] == "SCREENING_HIT" for s in alerts.values()),
+            signals=[dict(name=n, count=v, pct=round(v / max(counts.values()) * 100, 2)) for n, v in counts.most_common()],
+            cases=cases[:6], case_count=len(cases), pending=pending, pending_count=len(pending),
+            decided=sum(c["status"] in ("approved", "dismissed") for c in cases),
+            passed_cases=sum(c["passed"] for c in cases), tool_calls=sum(c["tools"] for c in cases),
+            evaluated=sum(c["evaluated"] for c in cases),
+            verified=sum(c["verified"] for c in cases), claims=sum(c["total"] for c in cases),
+            sources=len(paths),
+            llm_checked=sum(c["llm_checked"] or 0 for c in cases),
+            llm_blocked=sum((c["llm_checked"] or 0) - (c["llm_verified"] or 0) for c in cases),
+            unverified_in_notes=sum(c["unverified_in_note"] for c in cases))
+
     @app.get("/workspace/{section}", response_class=HTMLResponse)
     def workspace(section: str):
-        titles = dict(NAV)
-        if section not in titles:
+        if section in LEGACY:
+            return RedirectResponse(LEGACY[section], status_code=307)
+        if section not in SECTIONS:
             raise HTTPException(404)
-        cards, alerts = [], []
-        blocks, signal_index, case_index, all_signals, source_rows = {}, {}, {}, set(), []
+        cards, alerts, alert_rows = [], [], []
+
         def card(title, columns, rows, note=""):
             cards.append(dict(title=title, columns=columns, rows=rows, note=note))
+        data = collect()
+        overview = summarise(data)
+        if section == "monitoring":
+            case_of = {c["signal_id"]: c["id"] for c in data["cases"].values()}
+            alert_rows = sorted(({**s, "case": case_of.get(s["signal_id"])} for s in data["signals"].values()
+                                 if s["status"] in ALERT_STATUSES), key=lambda s: (-s["height"], s["name"]))
+            alerts = [s for s in alert_rows if not s["case"]][:50]
         for index, path in enumerate(paths):
             with closing(StateDB(path)) as db:
                 name = source_label(path, index)
-                if section == "overview":
-                    for block in db.query("SELECT hash,height,tx_count FROM blocks WHERE verified=1"):
-                        blocks[block["hash"]] = block
-                    for signal in db.query("SELECT signal_id,name,status FROM signals"):
-                        all_signals.add(signal["signal_id"])
-                        if signal["status"] in ("ALERT", "SCREENING_HIT"):
-                            signal_index[signal["signal_id"]] = signal
-                    store = CaseStore(db)
-                    for row in store.list():
-                        c = store.get(row["case_id"])
-                        note, ver = c["note"], c["verification"]
-                        sig = db.signal(c["signal_id"]) or {}
-                        case_index[c["case_id"]] = dict(id=c["case_id"], signal=str(sig.get("name", "Signal")).replace("_"," "),
-                            height=note.get("height"), status=c["status"], verified=ver.get("claims_verified",0),
-                            total=ver.get("claims_total",0), evaluated=(note.get("evaluations") or {}).get("status")=="completed",
-                            created=c["created_at"], **_llm_claim_stats(c))
-                    source_rows.append([name, len(db.heights()), len(CaseStore(db).list("pending")),
-                        db.one("SELECT COUNT(*) AS n FROM signals WHERE status='ALERT'")["n"],
-                        db.one("SELECT COUNT(*) AS n FROM signals WHERE status='SCREENING_HIT'")["n"]])
-                elif section == "monitor":
-                    card(name, ["Height", "Source at ingestion", "Ingested UTC", "Transactions", "Verified"],
+                if section == "monitoring":
+                    card(f"Recorded blocks · {name}", ["Height", "Source at ingestion", "Ingested UTC", "Transactions", "Verified"],
                          [[r[k] for k in ("height", "source", "ingested_at", "tx_count", "verified")]
                           for r in db.query("SELECT * FROM blocks ORDER BY height DESC LIMIT 50")],
-                         "Live polling runs through the bounded local CLI. These are stored results, not a current live feed.")
-                elif section in ("alerts", "sanctions", "statistics"):
+                         "Stored results from this run, not a current feed.")
+                elif section in ("screening", "analytics"):
                     signals = [json.loads(r["payload"]) for r in db.query("SELECT payload FROM signals ORDER BY height DESC LIMIT 500")]
-                    if section == "sanctions":
-                        signals = [s for s in signals if s["name"] == "sanctions_screening"]
-                    elif section == "statistics":
-                        signals = [s for s in signals if s["name"] != "sanctions_screening"]
-                    else:
-                        signals = [s for s in signals if s["status"] in ("ALERT", "SCREENING_HIT")]
-                        alerts.extend(dict(s, database=index) for s in signals[:50])
+                    signals = [s for s in signals if (s["name"] == "sanctions_screening") == (section == "screening")]
+                    if not signals:
+                        continue
                     card(name, ["Height", "Signal", "Status", "Score", "Sample size", "Evidence / applicability"],
                          [[s["height"], s["name"], s["status"], s.get("score"), s.get("sample_size"),
                            s.get("explanation", "") + " Applicability: " + str(s.get("evidence", {}).get("applicability", "see cohort evidence"))]
@@ -172,7 +303,7 @@ def register_dashboard(app, paths, env):
                 for p in sorted((REPO_ROOT / "data/manifests").glob(prefix + "-*.json"), reverse=True)[:6]:
                     m = json.loads(p.read_text())
                     if verify_manifest(m):
-                        rows.append([m["run_id"], "Integrity check failed", "Unavailable"])
+                        rows.append([m["run_id"], "Integrity check failed", "Unavailable", "-"])
                         continue
                     summary = dict(m.get("summary", {}))
                     for art in m["artefacts"]:
@@ -183,7 +314,7 @@ def register_dashboard(app, paths, env):
                     except (KeyError, TypeError, ZeroDivisionError):
                         value = "See recorded results"
                     status = "Superseded" if m["run_id"] in superseded else "Current"
-                    rows.append([m["run_id"], summary.get("label", "-"), value, status])
+                    rows.append([m["run_id"], summary.get("label", m.get("experiment", "-")), value, status])
                 if rows:
                     card(title, ["Run", "Label", "Outcome", "Status"], rows, note)
         if section == "settings":
@@ -194,37 +325,61 @@ def register_dashboard(app, paths, env):
                 ["Public access", "Restricted landing page and health only"],
                 ["Download authorization", "No new backfill authorized"],
                 ["Deployment", "Local only; no deployment authorized"]])
-        if source_rows:
-            card("Data sources", ["Source", "Recorded blocks", "Pending cases", "Alert signals", "Screening hits"], source_rows,
-                 "Counts are per source; overlapping sources are not summed.")
-        series = sorted(blocks.values(), key=lambda b: b["height"])[-24:]
-        max_tx = max((b["tx_count"] for b in series), default=0)
-        for b in series:
-            b["pct"] = round(b["tx_count"] / max(max_tx, 1) * 100, 2)
-        counts = Counter(s["name"].replace("_", " ") for s in signal_index.values())
-        cases = sorted(case_index.values(), key=lambda c: c["created"], reverse=True)
-        overview = dict(metrics=[
-            ("Verified blocks", len(blocks), "Distinct recorded block hashes"),
-            ("Alert signals", len(signal_index), "Distinct alerts + screening matches"),
-            ("Pending cases", sum(c["status"]=="pending" for c in cases), "Awaiting human review"),
-            ("Verified claims", sum(c["verified"] for c in cases), "Across distinct recorded cases")],
-            blocks=series, max_tx=max_tx,
-            signals=[dict(name=n,count=v,pct=round(v/max(counts.values())*100,2)) for n,v in counts.most_common()],
-            cases=cases[:6], evaluated=sum(c["evaluated"] for c in cases),
-            verified=sum(c["verified"] for c in cases), claims=sum(c["total"] for c in cases),
-            funnel=[("Verified blocks", len(blocks), ""), ("Signals computed", len(all_signals), ""),
-                    ("Alerts and screening hits", len(signal_index), "hot"), ("Cases opened", len(cases), ""),
-                    ("Awaiting analyst", sum(c["status"] == "pending" for c in cases), "hot"),
-                    ("Human decisions", sum(c["status"] in ("approved", "dismissed") for c in cases), "human")],
-            llm_cases=sum(c["llm_checked"] is not None for c in cases),
-            llm_checked=sum(c["llm_checked"] or 0 for c in cases),
-            llm_blocked=sum((c["llm_checked"] or 0) - (c["llm_verified"] or 0) for c in cases),
-            unverified_in_notes=sum(c["unverified_in_note"] for c in cases))
-        return env.get_template("dashboard").render(title=titles[section],
-            description="Recorded activity: blockchain intelligence and evidence-backed investigations.",
-            active=section, demo_mode=app.state.demo_mode, overview=overview,
-            research=verified_research() if section=="statistics" else [],
-            cards=cards, alerts=alerts, csrf_token=app.state.csrf_token, caveat=CAVEAT if section == "statistics" else "")
+            card("Data sources", ["Source", "Recorded blocks", "Pending cases", "Alert signals", "Screening hits"],
+                 data["sources"], "Counts are per source; overlapping sources are not summed.")
+        title, description = SECTIONS[section]
+        return env.get_template("dashboard").render(
+            title=title, description=description, active=section, demo_mode=app.state.demo_mode, overview=overview,
+            research=verified_research() if section == "analytics" else [], alert_rows=alert_rows,
+            hosted=hosted_status() if section == "evaluations" else {},
+            cards=cards, alerts=alerts, csrf_token=app.state.csrf_token,
+            caveat=CAVEAT if section == "analytics" else "")
+
+    @app.get("/search", response_class=HTMLResponse)
+    def search(q: str = ""):
+        query = q.strip()[:120]
+        results, note = [], ""
+        if query and len(query) < 2:
+            note, query = "Enter at least two characters.", ""
+        if query:
+            needle = query.lower()
+            digits = query.isdigit()
+            data = collect()
+            seen = set()
+
+            def add(kind, label, href, detail):
+                key = (kind, href, label)
+                if key not in seen and len(results) < 60:
+                    seen.add(key)
+                    results.append(dict(kind=kind, label=label, href=href, detail=detail))
+            for c in data["cases"].values():
+                if needle in c["id"].lower() or (digits and str(c["height"]) == query) or needle in c["headline"].lower() \
+                        or needle in c["signal"].lower():
+                    add("Case", f"{c['signal'].capitalize()} · block {c['height']}", f"/cases/{c['id']}",
+                        f"{c['id']} · {c['status']} · {c['verified']}/{c['total']} claims verified")
+            for b in data["blocks"].values():
+                if (digits and str(b["height"]) == query) or (len(needle) >= 6 and b["hash"].startswith(needle)):
+                    add("Block", f"Block {b['height']}", "/workspace/monitoring",
+                        f"{b['hash'][:16]}… · {b['tx_count']} transactions · recorded")
+            for s in data["signals"].values():
+                if (digits and str(s["height"]) == query) or needle in s["name"].replace("_", " ") or needle == s["name"]:
+                    if s["status"] in ALERT_STATUSES or digits:
+                        add("Signal", f"{s['name'].replace('_', ' ').capitalize()} · block {s['height']}",
+                            "/workspace/screening" if s["name"] == "sanctions_screening" else "/workspace/monitoring#alerts",
+                            f"status {s['status'].lower().replace('_', ' ')}")
+            if len(needle) >= 8 and re.fullmatch(r"[0-9a-zA-Z]+", query):
+                for path in paths:
+                    with closing(StateDB(path)) as db:
+                        store = CaseStore(db)
+                        for row in store.list():
+                            c = store.get(row["case_id"])
+                            for r in (c["verification"] or {}).get("results", []):
+                                for ref in r.get("refs", []):
+                                    if needle in str(ref.get("id", "")).lower():
+                                        add(ref.get("type", "item").capitalize(), str(ref["id"]), f"/cases/{c['case_id']}#claim-{r['claim_id']}",
+                                            f"cited by claim {r['claim_id']} in {c['case_id']} · {r.get('outcome', '').lower()}")
+        return env.get_template("search").render(results=results, query=query, note=note, active="search",
+                                                 title="Search", demo_mode=app.state.demo_mode)
 
     @app.post("/alerts/investigate")
     def investigate(request: Request, database: int = Form(...), signal_id: str = Form(..., max_length=160), csrf_token: str = Form("")):
@@ -236,7 +391,7 @@ def register_dashboard(app, paths, env):
         try:
             with closing(StateDB(paths[database])) as db:
                 signal = db.signal(signal_id)
-                if not signal or signal["status"] not in ("ALERT", "SCREENING_HIT"):
+                if not signal or signal["status"] not in ALERT_STATUSES:
                     raise HTTPException(400, "A recorded alert or screening hit is required")
                 existing = db.one("SELECT case_id FROM cases WHERE signal_id=? ORDER BY created_at LIMIT 1", (signal_id,))
                 if existing:
