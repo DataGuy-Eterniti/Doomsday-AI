@@ -270,3 +270,18 @@
   the automated methods' predictions on these items, but not of the project.
 - The E024 ledger counts attempt 1 at its upper bound until it is reconciled from the provider dashboards. If less
   was spent, the true remaining budget is larger than recorded.
+
+## Added 2026-12-24 (final experimental validation)
+
+- **E023 hosted injection check:**
+  - 36/40 recall rests on 40 simulated attacks.
+  - Paraphrased recall is 16/20 with a 95% interval of 58–92%, and four paraphrases passed.
+  - Overall recall equals the pre-registered H1 threshold (0.90) exactly, so one more miss would fail it.
+  - The analysis that first reported H2 as failed had a falsy-zero fault (superseded, fixed).
+- **E024 attempt 1** remains unreconciled: its NVIDIA, trace and evaluation usage is unknown, and it is counted at
+  the upper bound.
+- **Future AGI credit balance:** never read from the account. Only the published Developer-plan terms (hard cap, no
+  overage) and the per-run list price were checked.
+- **E024 attempt 2:** the fresh live note failed both verifiers. One fresh run is not a reliability measurement.
+- **GitHub Pages:** cannot send anti-framing headers; `.nojekyll` is not uploaded by upload-pages-artifact v5
+  (no effect on an Actions deployment).
