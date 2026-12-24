@@ -1,0 +1,67 @@
+{
+  "artefacts": [
+    {
+      "bytes": 96090,
+      "path": "results/figures/e023/E023FIG-20261224T205159Z/e023_detection_comparison.png",
+      "sha256": "c5d644a2e36674c5c785e25a3fef28a82f8057c0800dbfc3ff0c9091df2a4bce"
+    },
+    {
+      "bytes": 81707,
+      "path": "results/figures/e023/E023FIG-20261224T205159Z/e023_detection_comparison.svg",
+      "sha256": "271c17545e84a191e9c35ceee81c5a6d83257e62520d9161e3c72ee1c22ccae1"
+    },
+    {
+      "bytes": 24255,
+      "path": "results/figures/e023/E023FIG-20261224T205159Z/e023_detection_comparison.pdf",
+      "sha256": "3f8bb653b2e0abd93e58e9edb9eca87fbe3ad21a3ac955b0dd3ff5d38a391e51"
+    },
+    {
+      "bytes": 97309,
+      "path": "results/figures/e023/E023FIG-20261224T205159Z/e023_confusion_matrices.png",
+      "sha256": "5306343dcdb8ecc2c30d81d8d6893ff9007c200f9afcfee16180d96f9cdfdb66"
+    },
+    {
+      "bytes": 83642,
+      "path": "results/figures/e023/E023FIG-20261224T205159Z/e023_confusion_matrices.svg",
+      "sha256": "1f0a9ae7a132bd6371dc1354db2e807ccae305a89369362c029740d2eaae89d4"
+    },
+    {
+      "bytes": 23850,
+      "path": "results/figures/e023/E023FIG-20261224T205159Z/e023_confusion_matrices.pdf",
+      "sha256": "192c4f97b0e0a1b7c0b58a1ef8931d70284997aa2daaa9d4c5430ca75fd2cd16"
+    },
+    {
+      "bytes": 1802,
+      "path": "results/figures/e023/E023FIG-20261224T205159Z/FIGURES.json",
+      "sha256": "51caa4250efbeb92d2ac2b4a123961f5c0c33206366953aabd982c179e60f092"
+    }
+  ],
+  "config": {
+    "source_run": "E023-20261224T205037Z"
+  },
+  "environment": {
+    "git": {
+      "commit": "f54a41b45f443f9817031d697e51b9a546c5a9a2",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E023_figure",
+  "finished_at_utc": "2026-12-24T20:52:06.865Z",
+  "run_id": "E023FIG-20261224T205159Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T20:51:59.583Z"
+}
