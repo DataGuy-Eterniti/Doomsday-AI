@@ -38,11 +38,16 @@ investigation, and hosted evaluator scores on the same narratives, next to the d
 
 ## Trace fields for separate evaluation (added after E017)
 
-Every investigation's root span (`agent.investigate`) now carries three attributes:
+Every investigation's root span (`agent.investigate`) carries these attributes:
 - `doomsday.path`: llm / llm_template_narrative / deterministic_fallback / deterministic;
-- `doomsday.outcome`: verified_finding / needs_further_investigation / insufficient_evidence / correct_abstention /
-  no_anomaly / execution_failure;
-- `doomsday.failure_classes`: comma-separated classes, if any.
+- `doomsday.outcome`: outcome definition v2 (since E019): verified_finding / correct_abstention / no_anomaly /
+  insufficient_evidence / missed_abstention / verification_failure / execution_failure. Every outcome that counts
+  as a success, including an abstention, needs passed verification. E017/E018 traces used the earlier definition
+  (needs_further_investigation instead of verification_failure, and non-alert outcomes without verification);
+- `doomsday.outcome_definition`: `v2`;
+- `doomsday.verification_passed`: true / false;
+- `doomsday.revision_requests`: 0 to 2;
+- `doomsday.failure_classes`: comma-separated classes, if any (E019 adds revision_unusable and revision_rejected).
 
 Child spans already separate the stages:
 - planning: `llm.complete`;
@@ -52,7 +57,8 @@ Child spans already separate the stages:
 - evaluation: `evaluate.investigation`.
 
 The planner log records `decision_policy`, `structured_output_repair`, `evidence_reused`, `fallback` (with the
-provider's error text) and `outcome` events.
+provider's error text), `verifier_feedback` (targeted: rejected text, reason, count of verified evidence items),
+`revision_unusable`, `revision_verified`, `revision_outcome` and `outcome` events.
 
 ## Evaluation-driven improvement: what to show once hosted access works
 
@@ -61,6 +67,8 @@ provider's error text) and `outcome` events.
 2. Fix: the changes listed in `research/experiment_log.md` ("Corrective changes after E017").
 3. After: the approved E018 live run, traced to Future AGI. Compare the path and outcome distributions and the
    failure classes per stage, against the criteria frozen in `evals/e018/protocol.json`.
+4. Second iteration: E019 (`evals/e019/protocol.json`) tests outcome definition v2 and targeted revision. A hosted
+   evaluator can score `verify.revision` spans separately: revision fix rate is the stage E018 left weakest (2/8).
 
 Only claim the hosted part once traces and scores are visible in the Future AGI UI. Until then, E017/E018 are local
 results.
