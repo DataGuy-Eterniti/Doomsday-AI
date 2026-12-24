@@ -56,3 +56,11 @@ E015 reliability work (2026-12-24), under the user's direction: the same AI codi
 wrote the failure classifier (`src/agents/outcomes.py`), E017 and the E018 runner. It also wrote the provider, planner,
 tool-guard, fallback and decision-policy fixes and their regression tests, and drafted the E018 protocol and its
 acceptance criteria. The E018 protocol was frozen before any new inference. No live inference was run in this step.
+
+E019 preparation (2026-12-24), under the user's direction: the same AI coding tool:
+- wrote the full E018 report against E015;
+- wrote outcome definition v2 and the targeted revision mechanism (`src/agents/revision.py`);
+- wrote the offline revision and timeout analyses, the E019 runner and their regression tests;
+- drafted and froze the E019 protocol, its acceptance criteria and its decision rule.
+The tool also chose the permitted revision wording. No live inference or network access was used in this step. The
+user approved the E018 live run that produced the analysed data and must approve any E019 run.
