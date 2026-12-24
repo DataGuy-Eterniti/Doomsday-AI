@@ -30,31 +30,37 @@ EXPLORER = "https://blockstream.info"
 from src.ui.console import BASE
 
 QUEUE = """{% extends "base" %}{% block body %}
-<div class="pagehead"><div><h1>Investigations</h1><p>Every case waits for a named analyst. The agent never approves, blocks or files.</p></div>
+<div class="pagehead"><div><p class="eyebrow">Investigation queue</p><h1>Cases awaiting a decision</h1><p>Each case was investigated by the agent and checked claim by claim against the blockchain and the OFAC list. A named analyst makes every decision.</p></div>
 <div class="tabs">{% for s in ["pending","approved","dismissed","all"] %}<a class="{{ 'on' if s==status }}" href="/?status={{ s }}">{{ s }} <b>{{ counts.get(s, 0) }}</b></a>{% endfor %}</div></div>
 <div class="caselist">{% for c in cases %}<a class="casecard k-{{ c.kind }}" href="/cases/{{ c.case_id }}">
-<div class="cc-top"><span class="kindtag">{{ c.kind_label }}</span><span class="meta">block {{ c.height }} · {{ c.signal_status }} · opened {{ c.opened }}</span><span class="badge {{ c.status }}">{{ 'awaiting analyst' if c.status == 'pending' else c.status }}</span></div>
-<h2>{{ c.headline }}</h2>
-<div class="cc-row"><div class="cc-claims"><span class="meta">claims verified</span><b class="{{ 'okc' if c.passed else 'badc' }}">{{ c.verified }}/{{ c.total }}</b><span class="track"><i class="{{ '' if c.passed else 'badbar' }}" style="width:{{ c.pct }}%"></i></span></div>
-{% if c.graph %}<div class="cc-stat"><b>{{ c.graph.sdn_matches }}</b><span class="meta">SDN-listed addresses</span></div><div class="cc-stat"><b>{{ c.graph.transactions }}</b><span class="meta">transactions</span></div>{% endif %}
-<div class="cc-stat"><b>{{ c.tools }}</b><span class="meta">tool calls</span></div>
-<div class="cc-planner"><span class="chip {{ 'llm' if c.llm else '' }}">{{ c.planner_label }}</span>{% if c.demo %}<span class="chip warnchip">demonstration</span>{% endif %}<span class="mono meta">{{ c.case_id }}</span></div></div></a>
+<div class="cc-head"><div><span class="kindtag">{{ c.kind_label }}</span><div class="who">Block {{ c.height }}</div><div class="meta">{{ c.signal_status }} · opened {{ c.opened }}</div></div>
+<div class="scorebox {{ 'okc' if c.passed else 'badc' }}"><b>{{ c.verified }}/{{ c.total }}</b><span>claims<br>verified</span></div></div>
+<div class="cc-body"><h2>{{ c.headline }}</h2>
+<div class="cc-stats">{% if c.graph %}<span class="chip">{{ c.graph.sdn_matches }} SDN-listed addresses</span><span class="chip">{{ c.graph.transactions }} transactions</span>{% endif %}<span class="chip">{{ c.tools }} tool calls</span><span class="chip {{ 'llm' if c.llm else '' }}">{{ c.planner_label }}</span>{% if c.demo %}<span class="chip warnchip">demonstration</span>{% endif %}</div>
+<div class="cc-foot"><span class="badge {{ c.status }}">{{ 'awaiting analyst' if c.status == 'pending' else c.status }}</span><span class="open">Open case →</span></div></div></a>
 {% else %}<div class="card"><p class="muted">No cases with this status.</p></div>{% endfor %}</div>{% endblock %}"""
 
 DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %}{% block body %}
 {% if error %}<div class="err">Refused: {{ error }}</div>{% endif %}
-<section class="card hero"><div class="herohead"><div>
+<section class="card hero k-{{ kind }}"><div class="herohead"><div>
 <p class="eyebrow">{{ signal_label }} · block {{ note.height }}</p><h1>{{ note.headline }}</h1>
-<p class="mono meta">{{ case.case_id }} · opened {{ case.created_at }} · updated {{ case.updated_at }}</p></div>
+<p class="meta" style="margin-top:12px">Opened {{ case.created_at[:16].replace("T", " ") }} UTC · <span class="mono">{{ case.case_id }}</span></p></div>
 <span class="badge big {{ case.status }}">{{ 'awaiting analyst' if case.status == 'pending' else case.status }}</span></div>
-{% if note.demonstration %}<div class="banner">{{ note.demonstration }}</div>{% endif %}
+<div class="herobody">{% if note.demonstration %}<div class="banner">{{ note.demonstration }}</div>{% endif %}
 <div class="kpis">
 <div class="kpi {{ 'good' if ver.passed else 'bad' }}"><b>{{ ver.claims_verified }}/{{ ver.claims_total }}</b><span>claims verified against source</span></div>
 {% if graph %}<div class="kpi {{ 'alert' if graph.counts.sdn_matches else '' }}"><b>{{ graph.counts.sdn_matches }}</b><span>unique SDN-listed addresses</span></div>
 <div class="kpi"><b>{{ graph.counts.transactions }}</b><span>transactions examined</span></div>{% endif %}
 <div class="kpi"><b>{{ (memory.steps or [])|length }}</b><span>agent tool calls</span></div>
-<div class="kpi {{ 'bad' if ver.narrative_flags else 'good' }}"><b>{{ (ver.narrative_flags or [])|length }}</b><span>narrative flags</span></div></div>
-<p class="meta">Planner: {{ case.planner }} · Block <a class="mono" href="{{ explorer }}/block/{{ note.block_hash }}" rel="noopener" target="_blank">{{ note.block_hash }}</a></p></section>
+<div class="kpi {{ 'bad' if ver.narrative_flags else 'good' }}"><b>{{ (ver.narrative_flags or [])|length }}</b><span>narrative statements removed</span></div></div>
+<p class="meta" style="margin:14px 0 0"><span class="chip {{ 'llm' if planner_is_llm else '' }}">{{ planner_text }}</span> · Block <a class="mono textlink" href="{{ explorer }}/block/{{ note.block_hash }}" rel="noopener" target="_blank">{{ note.block_hash[:12] }}…{{ note.block_hash[-8:] }} ↗</a></p></div></section>
+
+<section class="card"><div class="sectionhead"><h2>Investigator's note</h2><span class="meta">{{ ('Claims checked; some narrative statements flagged' if recheck else 'Checked against source evidence') if ver.passed else 'Failed verification: shown for audit, not as findings' }}</span></div>
+{% if recheck %}<div class="banner warnbanner"><b>Flagged by the current assertion checker.</b> Its stored verification predates the ownership, intent and speculation checks added in E014. The statements below are not supported by the cited evidence:<ul class="flaglist">{% for f in recheck %}<li><span class="chip">{{ f.issue|replace('_', ' ') }}</span> “{{ f.text }}” <span class="meta">({{ f.field }})</span></li>{% endfor %}</ul></div>{% endif %}
+{% if not ver.passed %}<div class="banner warnbanner">The verifier could not confirm this draft. Treat the text below as the agent's unverified working, not evidence. The claims table shows each item that failed.</div>{% endif %}
+<div class="narrative {{ 'unverified' if not ver.passed else '' }}"><div><h3>Assessment</h3><p>{{ note.assessment }}</p></div><div><h3>Uncertainty</h3><p>{{ note.uncertainty }}</p></div>
+<div><h3>Recommended action</h3><p>{{ (note.recommended_action or '')|replace('_', ' ')|capitalize }}</p><p class="meta" style="margin-top:8px">No automated blocking, freezing or filing.</p></div></div>
+<p class="meta" style="margin:14px 0 0">{{ note.disclaimer }}</p></section>
 
 <section class="card"><div class="sectionhead"><h2>Investigation trace</h2><span class="meta">signal → agent tool calls → deterministic verifier → human decision</span></div>
 <ol class="trace">{% for t in trace %}<li class="tstep {{ t.kind }} {{ 'pending' if t.pending else ('ok' if t.ok else 'fail') }}"{% if t.thought %} title="{{ t.thought }}"{% endif %}>
@@ -86,14 +92,12 @@ DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %
 {% for r in ver.results %}<tr id="claim-{{ r.claim_id }}" data-claim="{{ r.claim_id }}"><td>{% if r.outcome != "VERIFIED" %}<s>{{ r.text }}</s>{% else %}{{ r.text }}{% endif %}<br><span class="muted">{{ r.claim_id }}</span>
 {% if r.reasons %}<br><span class="muted">{{ r.reasons|join("; ") }}</span>{% endif %}</td>
 <td class="nowrap"><span class="badge {{ r.outcome }}">{{ r.outcome }}</span></td><td>{% for ref in r.refs %}<div>
-<span class="badge {{ ref.outcome }}" title="{{ ref.outcome }}">{{ "✓" if ref.outcome == "VERIFIED" else ref.outcome[:4] }}</span> {{ ref.type }} ·
+<span class="badge {{ ref.outcome }}" title="{{ ref.outcome }}">{{ "✓" if ref.outcome == "VERIFIED" else "✕" }}</span> {{ ref.type }} ·
 {% set rid = ref.id|string %}{% set shown = rid[:10] ~ '…' ~ rid[-22:] if rid|length > 70 else rid %}{% if ref.link %}<a class="mono" href="{{ ref.link }}" rel="noopener" target="_blank" title="{{ rid }}">{{ shown }}</a>{% else %}<span class="mono" title="{{ rid }}">{{ shown }}</span>{% endif %}
 · <code>{{ ref.field }}</code>: <code>{{ ref.claimed }}</code> → <code>{{ ref.actual }}</code>{% if ref.reason %} <span class="muted">({{ ref.reason }})</span>{% endif %}</div>{% endfor %}</td></tr>{% endfor %}</table></div>
 {% if ver.narrative_flags %}<h2 style="margin-top:14px">Narrative flags</h2><ul>{% for f in ver.narrative_flags %}<li><b>{{ f.issue }}</b> in {{ f.field }}: {{ f.text }}</li>{% endfor %}</ul>{% endif %}</div>
 
-<div class="card"><h2>Assessment</h2><p>{{ note.assessment }}</p><h2>Uncertainty</h2><p>{{ note.uncertainty }}</p>
-<p><b>Recommended action:</b> {{ note.recommended_action }} <span class="muted">(no automated blocking, freezing or filing)</span></p>
-<p class="muted">{{ note.disclaimer }}</p></div>
+
 
 <div class="card"><h2>Analyst decision</h2>
 <p><a href="/cases/{{ case.case_id }}/export.json">Export case and audit evidence</a></p>
@@ -124,6 +128,26 @@ DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %
 
 ENV = Environment(loader=DictLoader({"base": BASE, "queue": QUEUE, "detail": DETAIL}),
                   autoescape=select_autoescape(default=True, default_for_string=True))
+
+
+def current_assertion_flags(note: dict, results: list, stored: list) -> list[dict]:
+    """Re-run today's assertion checker on the displayed narrative. Cases opened before the
+    checker existed (E014) can contain statements it now flags; show them instead of hiding them."""
+    from src.agents.assertions import EvidenceContext, assess_assertions
+    ctx = EvidenceContext.from_refs([ref for r in results if r.get("outcome") == "VERIFIED" for ref in r.get("refs", [])])
+    seen = {f.get("text") for f in stored}
+    flags = []
+    for field in ("assessment", "uncertainty"):
+        for f in assess_assertions(str(note.get(field) or ""), ctx):
+            if f["text"] not in seen:
+                flags.append(dict(f, field=field))
+    return flags
+
+
+def case_kind(note: dict, signal: dict) -> str:
+    if note.get("demonstration"):
+        return "demo"
+    return "sanctions" if signal.get("status") == "SCREENING_HIT" else "alert"
 
 
 def planner_label(planner: str) -> str:
@@ -201,7 +225,7 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
                 sig = st.db.signal(c["signal_id"]) or {}
                 planner = c["planner"] or ""
                 llm = planner.startswith("llm:")
-                kind = "demo" if note.get("demonstration") else ("sanctions" if sig.get("status") == "SCREENING_HIT" else "alert")
+                kind = case_kind(note, sig)
                 total = ver.get("claims_total") or 0
                 graph = build_graph(ver.get("results", []))
                 rows.append({"kind": kind, "kind_label": {"demo": "Demonstration", "sanctions": "Sanctions screening match",
@@ -228,6 +252,7 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
             r["refs"] = [dict(ref, link=_link(ref)) for ref in r.get("refs", [])]
             results.append(r)
         ver["results"] = results
+        recheck = current_assertion_flags(c["note"], results, ver.get("narrative_flags") or [])
         graph = build_graph(results)
         kinds = {"tx": "tx", "block": "block", "address": "address"}
         for n in (graph or {}).get("nodes", []):
@@ -235,6 +260,10 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
         memory = c["memory"] or {}
         html = ENV.get_template("detail").render(case=c, note=c["note"], ver=ver, memory=memory, graph=graph,
                                                  trace=trace_steps(memory, ver, c["status"]),
+                                                 recheck=recheck,
+                                                 kind=case_kind(c["note"], st.db.signal(c["signal_id"]) or {}),
+                                                 planner_text=planner_label(c["planner"] or ""),
+                                                 planner_is_llm=str(c["planner"] or "").startswith("llm:"),
                                                  signal_label=c["signal_id"].split(":", 1)[-1].replace("_", " "),
                                                  audit=st.audit(case_id), explorer=EXPLORER, error=error,
                                                  csrf_token=app.state.csrf_token, demo_mode=demo_mode, active="/", title="Case details")

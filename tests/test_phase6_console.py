@@ -16,7 +16,7 @@ def test_local_demo_read_only(tmp_path):
                     "/workspace/audit", "/workspace/settings", "/", "/cases/CASE-UI-1",
                     "/cases/CASE-UI-1/export.json"):
             assert c.get(url).status_code == 200, url
-        assert "LOCAL DEMO" in c.get("/").text
+        assert "Local demo · read-only" in c.get("/").text
         assert "Approve escalation</button>" not in c.get("/cases/CASE-UI-1").text
         assert c.post("/cases/CASE-UI-1/decision", data={"decision": "approve"}).status_code == 403
         assert c.post("/alerts/investigate", data={}).status_code == 403
