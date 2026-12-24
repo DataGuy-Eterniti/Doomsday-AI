@@ -718,3 +718,16 @@ E018 target whose LLM run failed first verification or fell back, so these infor
 controls never used by E015/E018. Up to 3 held-out alerts would come from a new E009 backfill made after the freeze,
 because no unused alert remains locally. The plan is 16 LLM investigations, with a cap of 192 attempts
 (12 each) and an expected count of about 135. Criteria B1 to B8 and a decision rule are frozen with it. Not run.
+
+## E020 Future AGI integration test: prepared only (2026-12-24)
+
+- Script: `experiments/e020_futureagi_integration.py`. `prepare` ran offline and wrote `evals/e020/payload.json`. It
+  made no network call, wrote no manifest and produced no results.
+- Source: E018 live case `CASE-980780-repeated_amounts-c66672` (manifest `E018-20261224T005043Z` verified first).
+  Re-running the narrative check reproduces the recorded verdicts: draft assessment rejected (`unsupported_allegation`,
+  "No sanctions violation indicated."), revised assessment passes.
+- Planned hosted run: one trace of 20 spans (16 recorded spans marked `doomsday.replay=true`, 2 GUARDRAIL, 2
+  EVALUATOR) and 2 hosted `detect_hallucination` calls (`turing_flash`). **Not run**: it needs the owner's
+  authorization and confirmation of the Future AGI account allowance.
+- Tracer change: spans now record `otel_trace_id` and `otel_span_id` when OTel export is configured (local-only spans
+  are unchanged).
