@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import threading
 from contextlib import closing
+from pathlib import Path
 
 from fastapi import Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -57,10 +58,58 @@ def _llm_claim_stats(case: dict) -> dict:
     return {"llm_checked": checked, "llm_verified": verified, "unverified_in_note": in_note}
 
 
+def _e005(s):
+    v = s["verifier"]
+    return (f"{v['reject_detected']}/{v['reject_total']} faulty notes caught · "
+            f"{v['false_rejects_on_good_or_abstain']}/{v['good_or_abstain_total']} good notes rejected")
+
+
+def _e006(s):
+    return f"{s['correct']}/{s['scenario_count']} scenarios correct" if "correct" in s else str(s["verifier"]["accuracy"])
+
+
+def _rate(x):
+    return f"{x['tp']}/{x['tp'] + x['fn']} caught, {x['fp']}/{x['fp'] + x['tn']} false alarms"
+
+
+def _e014(s):
+    f = s["frozen_set"]
+    return f"Before: {_rate(f['before'])} · after: {_rate(f['after'])}"
+
+
+def _e015(s):
+    arms = s["aggregate"]["by_arm"]
+    d, l = arms["deterministic"], arms["llm"]
+    return (f"Deterministic {d['final_pass']}/{d['attempted']} passed · live LLM {l['final_pass']}/{l['attempted']} passed, "
+            f"{l['llm_claims_verified']}/{l['llm_claims_written']} own claims verified, {l['fallback']} fallbacks · "
+            f"unsupported claims in final notes: {d['unsupported_claims_in_final_notes'] + l['unsupported_claims_in_final_notes']}")
+
+
+EVAL_SUITES = [
+    ("E015", "Live agent reliability (frozen protocol)",
+     "Real signals; deterministic planner versus live free-tier LLM. Failures are kept.", _e015),
+    ("E014", "Assertion checker: ownership, intent, speculation",
+     "Frozen set of 57 statements written by the same AI tool that wrote the checker, so the result is author-coupled.", _e014),
+    ("E005", "Hallucination evaluation set",
+     "Synthetic faulty and good notes checked by the deterministic verifier; local Future AGI SDK checks recorded alongside.", _e005),
+    ("E006", "Held-out scenarios",
+     "AI-drafted under user authorization; independent human review is still pending, so results are provisional.", _e006),
+    ("E011", "Local metric calibration",
+     "Calibration of local Future AGI metrics. Hosted tracing has not been verified.", lambda s: "See recorded calibration results"),
+]
+
+
 def register_dashboard(app, paths, env):
     env.loader.mapping["dashboard"] = PAGE
     env.globals["navigation"] = NAV
     investigation_lock = threading.Lock()
+
+    def source_label(path, index: int) -> str:
+        stem = Path(str(path)).stem
+        kinds = {"E004": "Live end-to-end run", "E008": "Sanctions screening case", "E009": "Block backfill",
+                 "E010": "Live LLM investigation", "E015": "Reliability study"}
+        run = stem.split("-E0")[0] if stem[:4] in kinds else ""
+        return f"{kinds[stem[:4]]} · {run}" if run else f"Source {index + 1}"
 
     @app.get("/workspace/{section}", response_class=HTMLResponse)
     def workspace(section: str):
@@ -73,7 +122,7 @@ def register_dashboard(app, paths, env):
             cards.append(dict(title=title, columns=columns, rows=rows, note=note))
         for index, path in enumerate(paths):
             with closing(StateDB(path)) as db:
-                name = f"Source {index + 1}"
+                name = source_label(path, index)
                 if section == "overview":
                     for block in db.query("SELECT hash,height,tx_count FROM blocks WHERE verified=1"):
                         blocks[block["hash"]] = block
@@ -116,24 +165,27 @@ def register_dashboard(app, paths, env):
                          [[r[k] for k in ("ts", "case_id", "actor", "action", "reason")]
                           for r in db.query("SELECT * FROM audit_log ORDER BY id DESC LIMIT 100")])
         if section == "evaluations":
-            for pattern in ("E006-*.json", "E005-*.json", "E011-*.json"):
+            superseded = {e["run_id"]: e.get("reason", "") for e in json.loads(
+                (REPO_ROOT / "data/manifests/SUPERSEDED.json").read_text()).get("superseded", [])}
+            for prefix, title, note, outcome in EVAL_SUITES:
                 rows = []
-                for p in sorted((REPO_ROOT / "data/manifests").glob(pattern), reverse=True)[:6]:
+                for p in sorted((REPO_ROOT / "data/manifests").glob(prefix + "-*.json"), reverse=True)[:6]:
                     m = json.loads(p.read_text())
-                    issues = verify_manifest(m)
-                    if issues:
-                        rows.append([m["run_id"], "Integrity failure", "Unavailable", "Unavailable"])
+                    if verify_manifest(m):
+                        rows.append([m["run_id"], "Integrity check failed", "Unavailable"])
                         continue
-                    summary = m.get("summary", {})
-                    for a in m["artefacts"]:
-                        if a["path"].endswith("/summary.json"):
-                            summary = json.loads((REPO_ROOT / a["path"]).read_text())
-                    value = (f"{summary['correct']}/{summary['scenario_count']}" if "correct" in summary
-                             else str(summary.get("verifier", {}).get("accuracy", "See recorded calibration results")))
-                    rows.append([m["run_id"], summary.get("label", m["experiment"]), value,
-                                 "Synthetic candidate / historical replay; local SDK only"])
-                card("Verified recorded evaluations", ["Run", "Label", "Outcome", "Mode"], rows,
-                     "Hosted trace receipt is not verified. AI-authored E006 results are provisional. Local NLI metrics may use a word-overlap fallback.")
+                    summary = dict(m.get("summary", {}))
+                    for art in m["artefacts"]:
+                        if art["path"].endswith("summary.json"):
+                            summary = json.loads((REPO_ROOT / art["path"]).read_text())
+                    try:
+                        value = outcome(summary)
+                    except (KeyError, TypeError, ZeroDivisionError):
+                        value = "See recorded results"
+                    status = "Superseded" if m["run_id"] in superseded else "Current"
+                    rows.append([m["run_id"], summary.get("label", "-"), value, status])
+                if rows:
+                    card(title, ["Run", "Label", "Outcome", "Status"], rows, note)
         if section == "settings":
             card("Access and budgets", ["Setting", "Value"], [
                 ["Authentication", "Password-free local read-only demo" if app.state.demo_mode else "Required for all evidence and analyst actions"],
