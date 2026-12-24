@@ -44,3 +44,10 @@ Phase 7 (2026-12-23), under the user's direction: the same AI coding tool wrote 
 checker (`src/agents/assertions.py`) and its tests, the E014 regression set and experiment, and the README rewrite,
 and took the README screenshots of real recorded cases. The E014 set was written by the tool that wrote the checker,
 so it is author-coupled and not an independent evaluation.
+
+UI restyle (2026-12-24), under the user's direction: the user supplied two style references (used only as a colour and
+type guide, not copied) and asked for a warm, editorial look. The same AI coding tool rewrote the console theme, the
+investigation queue, the case page and the evaluations page. It also added a render-time re-check that runs the current
+assertion checker on older case notes and shows any statement it flags. That check found one speculative sentence
+("pattern matches known CYBER2 program usage ...") in a live case verified before E014, and the case page now shows
+it. The README screenshots were retaken from the same recorded cases.

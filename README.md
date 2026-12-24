@@ -76,7 +76,7 @@ flowchart LR
 | Assertion check, before and after | On a frozen set of 57 sentences with paraphrases, detection rose from 6/34 to 34/34, with 0/23 false positives. On the 23 real LLM-written narrative fields: 0 flagged before, 3 after, including "pattern matches known CYBER2 program usage". The set is author-coupled (same tool wrote checker and set); one error found on it was fixed. | E014-20261223T224030Z |
 | Alert rate (negative) | At untuned thresholds, 28% of evaluable blocks raised at least one statistical alert. That is too many for production triage; baselines need a longer window. | E009 |
 | Benford digit features (negative) | On the BitcoinHeist benchmark with temporal folds, adding digit features improved average precision in 1 of 4 eligible years (mean change −0.00028). | E013 |
-| Tests | 426 offline tests pass; 2 live network tests are opt-in. | `pytest` |
+| Tests | 431 offline tests pass (430 plus 1 skipped on a fresh clone, which lacks the private state databases); 2 live network tests are opt-in. | `pytest` |
 
 Failures are kept. Every live run, including the 403s, fallbacks and failed notes, is logged with its manifest.
 Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
@@ -124,7 +124,7 @@ Requires Python 3.12. Commands run from the repository root.
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest                       # 426 offline tests (network tests deselected)
+.venv\Scripts\python.exe -m pytest                       # 431 offline tests (network tests deselected)
 
 # Open the analyst workspace on recorded cases, read-only, loopback only
 .venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite --demo   # http://127.0.0.1:8000
