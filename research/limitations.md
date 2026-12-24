@@ -188,3 +188,24 @@
 - One fallback came after three consecutive provider timeouts. A slow free tier can still defeat bounded retries.
 - The LLM arm is about 20 times slower than the deterministic workflow, and its own claims verify 10/57. Its
   contribution is the narrative, which the verifier must keep checking.
+
+## E019 offline analysis and corrections (2026-12-24)
+
+- The revision improvements are tested offline only. The simulated narratives show the feedback can be followed in a
+  way that passes the unchanged verifier; whether the free-tier model follows it is unknown until the E019 live run.
+- The 9 E019 regression targets informed the fixes, so their results measure regression, not generalisation. No
+  unused alert remains in the local data: held-out alerts need a new E009 backfill (about 48 MB), and without it
+  E019's held-out stratum contains only controls.
+- E019 is small (16 LLM investigations at most), so its revision criterion (B4) is reported as not assessable
+  if fewer than 4 first verifications fail. Its criteria were written by the same AI tool that wrote the fixes.
+- The timeout analysis treats stalls as censored at the attempt timeout. It assumes a stalled attempt stays stalled
+  for a longer timeout (supported by E015: 0 of 5 finished within 60 s), and it cannot tell whether the triple stall
+  in E018 would have recovered with a longer completion budget.
+- The verifier rejects crime and sanctions-violation terms even when negated ("no sanctions violation indicated").
+  This is deliberate and unchanged, and the revision feedback now says so. It does mean some honest negative
+  statements are rejected.
+- In both NORMAL E018 controls, the LLM described a different signal of the same block ("an amount_outliers alert")
+  as if it were the signal under review. Outcome v2 now classes such notes as verification failures when the
+  verifier flags them. A wrong-signal description that the verifier does not flag would not be caught.
+- Re-running `experiments.e018_corrected_agent replay` now uses the E019 revision code, so it would not reproduce
+  the E018 replay manifest exactly. The recorded E018 results are unchanged and remain the reference.
