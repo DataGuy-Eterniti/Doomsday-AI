@@ -569,8 +569,20 @@ class Investigator:
                           "height": signal["height"], "planner": planner_name, "disclaimer": disclaimer_for(signal),
                           "evidence_index": {eid: {k: e[k] for k in ("tool", "args", "fetched_at", "source", "sha256")}
                                              for eid, e in memory.evidence.items()}})
+            # Path, outcome and failure classes are recorded separately so a hosted evaluator can score each one
+            # (a fallback is never an LLM success; an abstention is not a failure).
+            from src.agents.outcomes import execution_path, failure_classes, outcome
+            classes = sorted({c["class"] for c in failure_classes(memory.planner_log, memory.steps,
+                                                                  signal.get("status"), final,
+                                                                  getattr(self.provider, "timeout_s", 110.0))})
+            result_fields = {"path": execution_path(planner_name),
+                             "outcome": outcome(signal.get("status"), final, out["report"]),
+                             "failure_classes": classes}
+            memory.log("outcome", **result_fields)
+            for key, value in result_fields.items():
+                root.set_attr(f"doomsday.{key}", ",".join(value) if isinstance(value, list) else value)
             root.set_output({"claims_verified": out["report"]["claims_verified"],
-                             "passed": out["report"]["passed"]})
+                             "passed": out["report"]["passed"], **result_fields})
             from src.evaluation.investigation import evaluate_investigation
             with tracer.span("evaluate.investigation", kind="EVALUATOR") as evaluation_span:
                 evaluations = evaluate_investigation(final, out["report"])
