@@ -100,6 +100,43 @@ def _compact(obs: Any, limit: int = 2500) -> str:
     return text if len(text) <= limit else text[:limit] + "...[truncated]"
 
 
+# ---------------------------------------------------------- decision policy
+ALERT_STATUSES = {"ALERT", "SCREENING_HIT"}
+
+
+def policy_decision(signal: dict) -> dict | None:
+    """Decision fields the evidence allows for a signal that is not an alert, or None for alerts.
+
+    E015: both control targets (status INSUFFICIENT_EVIDENCE) received recommended_action analyst_review,
+    so the agent never abstained. A non-alert signal supports no finding: the case abstains (insufficient
+    evidence) or, for NORMAL, suggests no action. An alert is never proof of wrongdoing either; it goes to an
+    analyst, and the agent may still abstain if it cannot support the note.
+    """
+    status = signal.get("status")
+    if status in ALERT_STATUSES:
+        return None
+    if status == "NORMAL":
+        return {"recommended_action": "no_action_suggested", "insufficient_evidence": False}
+    return {"recommended_action": "insufficient_evidence", "insufficient_evidence": True}
+
+
+def apply_decision_policy(note: dict, signal: dict) -> tuple[dict, list[str]]:
+    """Return (note, changed_fields). Non-alerts get the policy decision; alerts may not be closed as 'no action'."""
+    note, changed = dict(note), []
+    forced = policy_decision(signal)
+    if forced is None:
+        forced = {}
+        if note.get("recommended_action") not in ("analyst_review", "insufficient_evidence"):
+            forced["recommended_action"] = "analyst_review"
+        if note.get("insufficient_evidence") and note.get("recommended_action") != "insufficient_evidence":
+            forced["recommended_action"] = "insufficient_evidence"
+    for key, value in forced.items():
+        if note.get(key) != value:
+            note[key] = value
+            changed.append(key)
+    return note, changed
+
+
 # --------------------------------------------------------------- planners
 class DeterministicPlanner:
     """No-LLM planner: fixed investigation plan and a template note built from observations only."""
@@ -229,17 +266,31 @@ class DeterministicPlanner:
                 "recommended_action": "analyst_review",
                 "insufficient_evidence": False,
             }
+        if signal["status"] == "ALERT":
+            return {
+                "headline": f"Anomaly signal {signal['name']} requires analyst review.",
+                "claims": claims,
+                "assessment": (f"{signal.get('explanation', '')} The cited transactions are listed for review. "
+                               "Common legitimate explanations include exchange or pool batch payouts, "
+                               "consolidations and protocol-level fixed amounts."),
+                "uncertainty": ("This is a statistical indicator against a short rolling baseline of recent blocks. "
+                                "No ownership attribution or off-chain information was used."),
+                "recommended_action": "analyst_review",
+                "insufficient_evidence": False,
+            }
+        decision = policy_decision(signal) or {}
+        abstain = decision.get("insufficient_evidence", False)
         return {
-            "headline": (f"Anomaly signal {signal['name']} requires analyst review." if signal["status"] == "ALERT"
-                         else f"Signal {signal['name']} is {signal['status']} (not an alert); opened for analyst review."),
+            "headline": (f"Insufficient evidence: signal {signal['name']} is {signal['status']}, so no assessment "
+                         "is made." if abstain else
+                         f"Signal {signal['name']} is {signal['status']} (not an alert); no anomaly to assess."),
             "claims": claims,
-            "assessment": (f"{signal.get('explanation', '')} The cited transactions are listed for review. "
-                           "Common legitimate explanations include exchange or pool batch payouts, "
-                           "consolidations and protocol-level fixed amounts."),
-            "uncertainty": ("This is a statistical indicator against a short rolling baseline of recent blocks. "
+            "assessment": (f"{signal.get('explanation', '')} The signal did not produce an alert, so the agent "
+                           "abstains from any assessment of this block." if abstain else
+                           f"{signal.get('explanation', '')} The signal is within its reference range."),
+            "uncertainty": ("A non-alert status means the test could not separate this block from its baseline. "
                             "No ownership attribution or off-chain information was used."),
-            "recommended_action": "analyst_review",
-            "insufficient_evidence": False,
+            **decision,
         }
 
 
@@ -481,6 +532,10 @@ class Investigator:
                 planner_name = det.name + (" [fallback after LLM failure]" if fell_back else "")
                 planner = det
 
+            draft, changed = apply_decision_policy(draft, signal)
+            if changed:
+                memory.log("decision_policy", status=signal.get("status"), changed=changed,
+                           reason="decision fields set by policy for the signal status, not by the planner")
             with tracer.span("verify.note", kind="GUARDRAIL", input={"claims": len(draft.get("claims") or [])}) as vs:
                 out = tools.verifier.verify_note(draft, narrative_numbers=llm_narrative)
                 vs.set_output({k: out["report"][k] for k in ("claims_total", "claims_verified", "passed")})
@@ -496,6 +551,8 @@ class Investigator:
                     revised = None  # retain the already verified/sanitised original result
                 if revised is not None and self.compile_claims:
                     revised = merge_compiled_claims(revised, draft)
+                if revised is not None:
+                    revised, _ = apply_decision_policy(revised, signal)
                 revisions.append({"before": out["report"], "revised_note": revised})
                 if revised is not None:
                     with tracer.span("verify.revision", kind="GUARDRAIL") as vs:
