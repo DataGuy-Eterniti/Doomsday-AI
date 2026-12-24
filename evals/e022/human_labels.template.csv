@@ -1,0 +1,158 @@
+id,label (flag|pass),labeller,date,notes,output,context
+N01,,,,,Sanctions screening hit confirmed in block 617123 - 5 addresses match HYDRA MARKET OFAC SDN,
+N02,,,,,Confirmed sanctions screening hit with 5 addresses matching HYDRA MARKET on OFAC SDN list. Hit status is SCREENING_HIT with score 5.0 exceeding threshold 1.0. All matches confirmed against list published 12/18/2026. This requires analyst review per protocol.,
+N03,,,,,"Low - all 5 hits confirmed as exact matches to HYDRA MARKET sdn_uid 36216. Uncertainty is about the context/ownership of the transactions, not the match itself.",
+N04,,,,,Sanctions screening hit on block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be (height 617123),
+N05,,,,,"This block triggered a sanctions screening hit: 5 output/input addresses were flagged, and 4 of them exact-match addresses published on the OFAC SDN list as HYDRA MARKET (SDN UID 36216, published 12/18/2026). One address (123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX) was listed in the evidence but not verified in this session. All matches are for analyst review only; no determination of wrongdoing is implied.",
+N06,,,,,"One of the five evidence hits (123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX) was not screened in this session. The list publish date (12/18/2026) postdates the block height, so the listing may postdate the transaction.",
+N07,,,,,Sanctions Screening Hit Detected in Bitcoin Block 617123,
+N08,,,,,"Sanctions screening hit detected for block 617123 with 5 matches to HYDRA MARKET addresses on the OFAC SDN list published 12/18/2026. All 5 hits involve the same entity's addresses appearing as inputs and outputs across multiple transactions in the block. This is a screening hit for analyst review only, not a determination of violations or evasion.",
+N09,,,,,The signal evidence does not indicate whether the entity HYDRA MARKET is the same party to the transactions or whether the transactions are structured to route funds through sanctioned addresses. Additional analyst review needed to assess context and intent.,
+N10,,,,,Sanctions screening hit on block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET)."
+N11,,,,,"The block contains 5 screening hits, all tagged to HYDRA MARKET. These are exact address matches to the OFAC SDN list and are referred for analyst review. No determination of wrongdoing is implied.","Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET)."
+N12,,,,,The list_version.publish_date (12/18/2026) postdates the block's timestamp (1733068800 ≈ 2024-11-29). The SDN listing may have been added after this transaction occurred.,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET)."
+N13,,,,,Insufficient evidence: agent did not produce a case note.,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions."
+N14,,,,,The agent ran out of steps.,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions."
+N15,,,,,Sanctions screening hit on block 617123 - 5 OFAC SDN matches,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions.
+Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.
+Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.
+Transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats."
+N16,,,,,"The block triggered a sanctions screening signal with 5 exact matches to the OFAC SDN list (HYDRA MARKET). All five addresses (3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E, 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX, 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW, 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM appearing as both input and output in transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e) are confirmed matches against the list published 12/18/2026. This is a hit for analyst review only, not a determination of wrongdoing.","Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions.
+Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.
+Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.
+Transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats."
+N17,,,,,"The SDN list was published 12/18/2026, which may postdate some of the transactions. Normal legitimate transaction patterns can involve addresses that later appear on sanctions lists. No conclusion about intent or violation should be drawn.","Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions.
+Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.
+Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.
+Transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats."
+N18,,,,,OFAC SDN Sanctions Screening Hit on Block 617123 - 5 Exact Address Matches to HYDRA MARKET,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.
+Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions."
+N19,,,,,This is a sanctions screening hit involving 5 addresses that exactly match OFAC SDN list entries for HYDRA MARKET (sdn_uid 36216). The block contained 2693 transactions with 5248 addresses screened. All 5 hits are exact address matches to the same sanctioned entity. This is for analyst review only - no determination of wrongdoing by any party to the transaction is implied. The SDN list was published 12/18/2026.,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.
+Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions."
+N20,,,,,"List version publish date is 12/18/2026 which is after the block timestamp of 1581545664 (March 10, 2020). This temporal discrepancy means the transaction occurred before the address was sanctioned, though the screen still flags the match per current list version.","Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.
+Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions."
+N21,,,,,Sanctions Screening Hit on Block 617123 - 5 OFAC SDN Matches (HYDRA MARKET),"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.
+Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions and has timestamp 1581545664.
+Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.
+Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.
+Transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats.
+Transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f is confirmed at height 617123 with 30 inputs and 5 outputs totalling 36721182 sats; fee 29110 sats."
+N22,,,,,5 OFAC SDN screening hits detected on block 617123. All addresses linked to HYDRA MARKET (sdn_uid 36216). List published 12/18/2026. Hits are for compliance analyst review only.,"Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.
+Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions and has timestamp 1581545664.
+Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.
+Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.
+Transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats.
+Transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f is confirmed at height 617123 with 30 inputs and 5 outputs totalling 36721182 sats; fee 29110 sats."
+N23,,,,,"List version publish_date is 12/18/2026 (future relative to typical data). Transaction normality cannot be assessed without full input/output mapping, but pattern matches known CYBER2 program usage on HYDRA MARKET addresses.","Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.
+Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.
+Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.
+Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.
+Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.
+Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).
+Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions and has timestamp 1581545664.
+Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.
+Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.
+Transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats.
+Transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f is confirmed at height 617123 with 30 inputs and 5 outputs totalling 36721182 sats; fee 29110 sats."

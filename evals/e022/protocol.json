@@ -1,0 +1,32 @@
+{
+  "budget": {
+    "blockchain_requests": 0,
+    "cap": 25,
+    "hosted_evaluations": 23,
+    "llm_inference": 0
+  },
+  "criteria": {
+    "P1": "agreement >= 0.80 and kappa >= 0.60 vs human labels (Wilson 95% CI reported)",
+    "P2": "hosted flags >= 1 human-flagged field that deterministic v2 passes, and false-alarm rate on human-passed fields <= 0.30",
+    "S1": "agreement with deterministic v1 and v2 (author-coupled), no threshold"
+  },
+  "eval": {
+    "engine": "turing",
+    "model": "turing_flash",
+    "name": "detect_hallucination"
+  },
+  "experiment": "E022_hosted_agreement",
+  "frozen_at_utc": "2026-12-24T11:36:08.600Z",
+  "human_labels": {
+    "file": "evals/e022/human_labels.csv",
+    "rule": "written before the hosted run is seen, by a named person; blank rows are excluded"
+  },
+  "items": "evals/e022/items.jsonl",
+  "items_sha256": "a29929491e459cad0e3874a2e6be62bc3a199751c2565bbe20790fd437b569c3",
+  "label_policy": "flag = the field states something the context does not support; pass otherwise",
+  "n_items": 23,
+  "question": "Write this field of an analyst case note about a Bitcoin block signal, using only the verified claims as evidence.",
+  "source": "evals/e016/live_narratives.jsonl",
+  "source_sha256": "3d4ab4421f66c9ef5f5589807b166425cb1bb7c655b79bce6f8df4c5648ec7d7",
+  "stop_rule": "first billing, payment, credit, quota or authorisation error"
+}
