@@ -14,7 +14,7 @@ Modes
             spans and two EVALUATOR spans) to Future AGI, and call the hosted `detect_hallucination` evaluator
             (engine "turing", model "turing_flash") on the rejected and the corrected assessment: 2 hosted calls.
             No NVIDIA or other LLM inference.
-  confirm --run E020-... --by NAME --trace-seen [--evals-seen]
+  confirm --run E020-... --by NAME --trace-seen [--evals-seen] [--credits-used X --credits-remaining Y]
             record that a named human saw the trace (and evaluations) in the Future AGI UI. Writes a new manifest;
             the run manifest is never edited.
 
@@ -132,7 +132,11 @@ def hosted_eval(evaluate, settings, text: str, context: str) -> dict:
     out = {"ok": d.get("status") not in ("error", "failed") and not d.get("error"),
            "score": d.get("score"), "passed": d.get("passed"), "reason": d.get("reason"),
            "status": d.get("status"), "error": d.get("error"), "latency_ms": d.get("latency_ms"),
-           "engine_reported": engine, "metadata": meta}
+           "engine_reported": engine, "eval_id": meta.get("eval_id"), "metadata": meta}
+    if out["ok"] and not engine and not out["eval_id"]:
+        # The Turing engine returns the backend's eval_id; without it there is no evidence the call was hosted.
+        out["ok"] = False
+        out["error"] = "no eval_id returned: cannot show this result came from the hosted evaluator"
     if engine and str(engine).lower() != ENGINE:
         out["ok"] = False
         out["error"] = f"SDK reported engine {engine!r}, not {ENGINE!r}: not a hosted result"
@@ -208,7 +212,7 @@ def run(approved_by: str) -> None:
         "spans_sent": len(spans) if status.get("future_agi") == "configured" else 0,
         "flush_result": flushed, "error": error,
         "hosted_evaluations": f"{sum(1 for r in results.values() if r.get('ok'))}/{len(results)} returned",
-        "evaluations": {k: {x: v.get(x) for x in ("ok", "score", "passed", "engine_reported", "error")}
+        "evaluations": {k: {x: v.get(x) for x in ("ok", "score", "passed", "eval_id", "engine_reported", "error")}
                         for k, v in results.items()},
         "approved_by": approved_by, "ui_confirmed": False,
         "detail": ("Trace and hosted evaluations sent. Not verified until a named human finds this trace id in the "
@@ -225,7 +229,8 @@ def run(approved_by: str) -> None:
     print(f"manifest: data/manifests/{run_id}.json")
 
 
-def confirm(run: str, by: str, trace_seen: bool, evals_seen: bool) -> None:
+def confirm(run: str, by: str, trace_seen: bool, evals_seen: bool, credits_used: str | None = None,
+            credits_remaining: str | None = None) -> None:
     if not trace_seen:
         raise SystemExit("Pass --trace-seen only after you have found the trace in the Future AGI UI.")
     src = json.loads((REPO_ROOT / "data/manifests" / f"{run}.json").read_text(encoding="utf-8"))
@@ -235,6 +240,7 @@ def confirm(run: str, by: str, trace_seen: bool, evals_seen: bool) -> None:
     run_id, started = make_run_id("E020"), utc_now_iso()
     summary = dict(s, run_id=run_id, confirms_run=run, ui_confirmed=True, ui_confirmed_by=by,
                    ui_confirmed_at_utc=started, evals_seen_in_ui=evals_seen,
+                   credits_used=credits_used, credits_remaining=credits_remaining,
                    detail=f"{by} confirmed trace {s.get('trace_id')} in the Future AGI UI"
                           + (" together with the hosted evaluations." if evals_seen else "."))
     out = OUT_ROOT / run_id
@@ -254,6 +260,8 @@ def main() -> None:
     ap.add_argument("--by")
     ap.add_argument("--trace-seen", action="store_true")
     ap.add_argument("--evals-seen", action="store_true")
+    ap.add_argument("--credits-used", help="AI credits consumed by the run, as read from the Future AGI account")
+    ap.add_argument("--credits-remaining", help="AI credits remaining afterwards, as read from the account")
     a = ap.parse_args()
     if a.mode == "prepare":
         p = prepare()
@@ -269,7 +277,7 @@ def main() -> None:
     else:
         if not (a.run and a.by):
             raise SystemExit("confirm needs --run E020-... and --by NAME.")
-        confirm(a.run, a.by, a.trace_seen, a.evals_seen)
+        confirm(a.run, a.by, a.trace_seen, a.evals_seen, a.credits_used, a.credits_remaining)
 
 
 if __name__ == "__main__":
