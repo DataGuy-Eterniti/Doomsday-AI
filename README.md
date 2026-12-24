@@ -11,6 +11,10 @@ shown as removed. A named human makes every decision: the system never blocks, f
 
 Eterniti Squad · Future AGI Hacks · Track: Real Business Problems
 
+**Live demo (read-only):** https://dataguy-eterniti.github.io/Doomsday-AI/ shows a static export of recorded,
+checksummed investigations on GitHub Pages. Nothing on it runs live: no monitoring, no AI calls, no analyst
+decisions, no backend. Start at [Overview](https://dataguy-eterniti.github.io/Doomsday-AI/workspace/overview/).
+
 ![Case page: evidence graph from a real OFAC sanctions screening case](docs/screenshots/case_evidence_graph.png)
 *A real case (block 617123). Five outputs and inputs match addresses published on the OFAC SDN list under one entry,
 HYDRA MARKET. The graph is drawn only from references the verifier re-fetched. A screening match is for analyst
@@ -74,6 +78,8 @@ flowchart LR
 | Planted hallucinations | The verifier caught 17/17 planted errors with 0/13 false rejects. Re-confirmed after the Phase 7 changes. | E005-20261223T224651Z |
 | Challenge set (AI-authored, provisional) | 10/10. Human review is pending; not independent evidence. | E006-20261223T224749Z |
 | Assertion check, before and after | On a frozen set of 57 sentences with paraphrases, detection rose from 6/34 to 34/34, with 0/23 false positives. On the 23 real LLM-written narrative fields: 0 flagged before, 3 after, including "pattern matches known CYBER2 program usage". The set is author-coupled (same tool wrote checker and set); one error found on it was fixed. | E014-20261223T224030Z |
+| Prompt-injection screening (Future AGI hosted vs local) | On 40 simulated attacks inside copies of real tool outputs, plus 80 real tool outputs. Local patterns caught 18/20 direct and **0/20 paraphrased** attacks; the Future AGI SDK local scanner caught 8/20 and **0/20**. The Future AGI hosted check caught 20/20 and 16/20, with 0/80 false positives for every method. Combining local and hosted adds nothing over hosted alone. | E023-20261224T203916Z, E023-20261224T205037Z |
+| Fresh traced investigation | A live free-tier NVIDIA investigation traced end to end in Future AGI (25 spans, 2 hosted evaluations). 5/5 claims verified, but both verifiers failed the note for different reasons, so the system abstained and the case waits for an analyst. | E024-20261224T203309Z |
 | Alert rate (negative) | At untuned thresholds, 28% of evaluable blocks raised at least one statistical alert. That is too many for production triage; baselines need a longer window. | E009 |
 | Benford digit features (negative) | On the BitcoinHeist benchmark with temporal folds, adding digit features improved average precision in 1 of 4 eligible years (mean change −0.00028). | E013 |
 
@@ -88,7 +94,7 @@ Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
 | Historical replay | Working: investigations re-run offline from recorded, checksummed evidence (E012, the UI's "investigate" action). |
 | Live LLM inference | Working on the NVIDIA build free tier. Under the frozen E015 protocol it produced a verified LLM-written case in 5 of 12 investigations. Every other case still reached the analyst verified, through the template or the deterministic fallback, and is labelled as such. Paid inference is refused by configuration. |
 | Future AGI evaluation (local) | Working: the SDK's local evaluators run on case notes (E001, E005, E006, E012). Their text metrics could not gate notes on their own, so the deterministic verifier is the gate. |
-| Future AGI tracing and hosted evaluation | Sent (E020, E021): one trace of 20 spans and four hosted `detect_hallucination` evaluations, with their ids recorded. The hosted evaluator and the deterministic verifier disagreed in both directions; both runs are kept as negative findings. Receipt in the Future AGI UI is not yet confirmed by a person. Disagreements are escalated to the analyst (dual verification). See [docs/submission.md](docs/submission.md#6-future-agi-integration-evidence). |
+| Future AGI tracing and hosted evaluation | Sent, with every id recorded. E020 and E021: one trace of 20 spans and four hosted `detect_hallucination` evaluations; the hosted evaluator and the deterministic verifier disagreed in both directions, and both runs are kept as negative findings. E024: one live trace of 25 spans and two evaluations, where both verifiers agreed to fail the note. E023: 120 hosted `prompt_injection` checks. Receipt in the Future AGI UI is not yet confirmed by a person. Disagreements are escalated to the analyst (dual verification). See [docs/submission.md](docs/submission.md#6-future-agi-integration-evidence). |
 
 ## The analyst workspace
 
