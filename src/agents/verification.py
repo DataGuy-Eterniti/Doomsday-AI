@@ -34,6 +34,7 @@ from src.agents.evidence import (
     summarize_block,
     summarize_tx,
 )
+from src.agents.screening_assertions import screening_flags
 from src.connectors.bitcoin import validate_address
 from src.state import StateDB
 
@@ -249,10 +250,11 @@ def allegation_sentences(text: str) -> list[str]:
 
 
 class ClaimVerifier:
-    def __init__(self, evidence: EvidenceStore, db: StateDB, sanctions=None):
+    def __init__(self, evidence: EvidenceStore, db: StateDB, sanctions=None, as_of=None):
         self.evidence = evidence
         self.db = db
         self.sanctions = sanctions  # src.connectors.ofac.SanctionsList or None
+        self.as_of = as_of          # date for the sanctions-list staleness rule; None = today (UTC)
         self._fresh: dict[tuple[str, str], Any] = {}  # one fresh fetch per item per verification run
 
     def _item(self, typ: str, ident: str) -> dict:
@@ -286,6 +288,15 @@ class ClaimVerifier:
             raise
         self._fresh[key] = item
         return item
+
+    def _as_of(self):
+        from datetime import datetime, timezone
+        return self.as_of or datetime.now(timezone.utc).date()
+
+    def _list_date(self):
+        if self.sanctions is None:
+            return None
+        return (getattr(self.sanctions, "source", None) or {}).get("publish_info", {}).get("Publish_Date")
 
     def _check_ref(self, ref: dict) -> RefCheck:
         typ, ident, path = ref.get("type"), ref.get("id"), ref.get("field", "exists")
@@ -359,6 +370,8 @@ class ClaimVerifier:
                 res.reasons.append(f"number in text not backed by a reference: {token}")
         for s in allegation_sentences(text):
             res.reasons.append(f"unsupported allegation: {s[:120]}")
+        for f in screening_flags(text, res.refs, as_of=self._as_of(), list_date=self._list_date()):
+            res.reasons.append(f"{f['issue'].replace('_', ' ')}: {f['text'][:120]} ({f['reason']})")
         for s in overclaim_sentences(text):
             res.reasons.append(f"overclaiming certainty a statistical signal cannot support: {s[:120]}")
         for f in _assertion_flags(text, res.refs, already=allegation_sentences(text)):
@@ -394,6 +407,7 @@ class ClaimVerifier:
 
         narrative_flags = []
         verified_refs = [ref for r in results if r.outcome == VERIFIED for ref in r.refs]
+        all_refs = [ref for r in results for ref in r.refs if r.outcome == VERIFIED or ref.type == "sanctions"]
         backed_ids = {ref.id for r in results if r.outcome == VERIFIED for ref in r.refs}
         backed_ids |= {str(ref.actual) for r in results if r.outcome == VERIFIED
                        for ref in r.refs if isinstance(ref.actual, str)}
@@ -427,6 +441,8 @@ class ClaimVerifier:
             for s in overclaim_sentences(text):
                 narrative_flags.append({"field": key, "issue": "overclaiming_certainty", "text": s[:200]})
             for f in _assertion_flags(text, verified_refs, already=allegation_sentences(text)):
+                narrative_flags.append({"field": key, **f})
+            for f in screening_flags(text, all_refs, as_of=self._as_of(), list_date=self._list_date()):
                 narrative_flags.append({"field": key, **f})
             for ident in HEX64_ANYCASE.findall(text) + ADDRESS_IN_TEXT.findall(text):
                 if ident not in backed_ids:
