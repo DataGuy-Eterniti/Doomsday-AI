@@ -39,7 +39,17 @@
       "run_id": "E023-20261224T125302Z",
       "superseded_by": "E023-20261224T125322Z",
       "reason": "Analysis fault: F1 was reported as null instead of 0.0 when positives existed and none was caught (paraphrased subset, recall 0). All other numbers are unchanged. Kept as recorded."
+    },
+    {
+      "run_id": "E023-20261224T204930Z",
+      "superseded_by": "E023-20261224T205037Z",
+      "reason": "Analysis fault: criterion H2 was computed with `rate or 1`, so a measured hosted false-rejection rate of 0.0 was read as 1.0 and H2 reported false. Counts and metrics were correct. Fixed in criteria() with a regression test. The same fault affects only the criteria block of the analysis.json inside hosted run E023-20261224T203916Z, whose hosted results remain the primary evidence. Kept as recorded."
+    },
+    {
+      "run_id": "E023FIG-20261224T205159Z",
+      "superseded_by": "E023FIG-20261224T205225Z",
+      "reason": "Figure wording: the confusion-matrix footnote said '95% Wilson intervals', which applies only to the comparison figure. Same input analysis (E023-20261224T205037Z), same numbers. Kept as recorded."
     }
   ],
-  "updated_at_utc": "2026-12-24T12:53:22.921Z"
+  "updated_at_utc": "2026-12-24T20:52:00.000Z"
 }
