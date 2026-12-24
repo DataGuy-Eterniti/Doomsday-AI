@@ -73,7 +73,12 @@ PAGE = """{% extends 'base' %}{% block body %}
 {% if hosted.evals %}<h3 style="margin-top:16px">Hosted evaluation vs deterministic verifier</h3><div class="tablewrap"><table><tr><th>Assessment</th><th>Deterministic verifier</th><th>Hosted {{ hosted.eval_name }}</th><th>Evaluator's reason</th></tr>
 {% for e in hosted.evals %}<tr><td>{{ e.label }}</td><td><span class="badge {{ 'passed' if e.deterministic_passed else 'failed' }}">{{ 'passed' if e.deterministic_passed else 'rejected' }}</span></td>
 <td>{% if e.ok %}<span class="badge {{ 'passed' if e.passed else 'failed' }}">{{ 'pass' if e.passed else 'fail' }}</span><br><span class="mono meta">{{ e.eval_id }}</span>{% else %}<span class="badge failed">error</span> {{ e.error }}{% endif %}</td><td>{{ e.reason }}</td></tr>{% endfor %}</table></div>
-{% if hosted.finding %}<p class="banner warnbanner" style="margin-top:12px">{{ hosted.finding }}</p>{% endif %}{% endif %}</section>{% endif %}
+{% if hosted.finding %}<p class="banner warnbanner" style="margin-top:12px">{{ hosted.finding }}</p>{% endif %}{% endif %}
+{% if e021 %}<h3 style="margin-top:22px">E021: verifier fix and complete evidence context, measured separately</h3>
+<p class="meta">Same two notes as above. Deterministic cells are offline ({{ e021.analysis_run }}); hosted cells are {{ e021.hosted_run or 'not run' }} with the verified screening result added to the context.</p>
+<div class="tablewrap"><table><tr><th>Assessment</th><th>Old verifier</th><th>New verifier, claims only</th><th>New verifier, with verified screening claim</th><th>Hosted, claims-only context (E020)</th><th>Hosted, complete context (E021)</th></tr>
+{% for r in e021.rows %}<tr><td>{{ r.label }}</td>{% for c in r.cells %}<td>{% if c is none %}<span class="meta">not run</span>{% else %}<span class="badge {{ 'passed' if c else 'failed' }}">{{ 'pass' if c else 'fail' }}</span>{% endif %}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<ul class="meta">{% for line in e021.notes %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}</section>{% endif %}
 {% for card in cards %}<section class="card"{% if loop.first and active not in ('monitoring','evaluations') %}{% else %} style="margin-top:20px"{% endif %}><h2>{{ card.title }}</h2>{% if card.note %}<p class="meta">{{ card.note }}</p>{% endif %}
 <div class="tablewrap"><table><tr>{% for col in card.columns %}<th>{{ col }}</th>{% endfor %}</tr>
 {% for row in card.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
@@ -216,6 +221,41 @@ def hosted_status() -> dict:
             "detail": "Hosted tracing and hosted evaluation are prepared (experiments.e020_futureagi_integration) and "
                       "run only after explicit authorization. Until a run is recorded and confirmed in the Future AGI "
                       "UI, every evaluation shown here is local.", "rows": [], "evals": []}
+
+
+def e021_status() -> dict:
+    """E021 attribution table, read only from verified E021 manifests."""
+    analysis = hosted = None
+    for p in sorted((REPO_ROOT / "data/manifests").glob("E021-*.json")):
+        m = json.loads(p.read_text(encoding="utf-8"))
+        if verify_manifest(m):
+            continue
+        if m.get("experiment") == "E021_offline_analysis":
+            analysis = m
+        elif m.get("experiment") == "E021_hosted_context":
+            hosted = m
+    if analysis is None:
+        return {}
+    att = json.loads((REPO_ROOT / "results/e021_screening_verification" / analysis["run_id"] / "attribution.json")
+                     .read_text(encoding="utf-8"))
+    hres = (hosted or {}).get("summary", {}).get("evaluations", {})
+    rows = []
+    for key, label in (("original", "Original (with \"No sanctions violation indicated.\")"),
+                       ("revised", "Revised (accepted by the old verifier)")):
+        c = att["cells"][key]
+        h = hres.get(key) or {}
+        rows.append({"label": label, "cells": [
+            c["old_verifier"]["passed"], c["new_verifier_claims_only"]["passed"],
+            c["new_verifier_complete_evidence"]["passed"], c["hosted_claims_only_context_E020"]["passed"],
+            h.get("passed") if h.get("ok") else None]})
+    sweep = analysis["summary"]["sweep"]
+    notes = [f"Sweep of {sweep.get('notes', 0)} stored notes: {sweep.get('notes_flagged', 0)} contain screening "
+             f"statements without verified screening evidence (candidates; a manual pass found a few false positives).",
+             "The new verifier rejects compliance language ('No sanctions violation indicated.') even with a verified "
+             "no-match; the hosted evaluator passed that note once the no-match was in its context.",
+             "Pre-registered hosted criteria H2a and H2b were both not met; results are shown as returned."]
+    return {"analysis_run": analysis["run_id"], "hosted_run": (hosted or {}).get("run_id"), "rows": rows,
+            "notes": notes}
 
 
 def register_dashboard(app, paths, env):
@@ -362,6 +402,7 @@ def register_dashboard(app, paths, env):
             title=title, description=description, active=section, demo_mode=app.state.demo_mode, overview=overview,
             research=verified_research() if section == "analytics" else [], alert_rows=alert_rows,
             hosted=hosted_status() if section == "evaluations" else {},
+            e021=e021_status() if section == "evaluations" else {},
             cards=cards, alerts=alerts, csrf_token=app.state.csrf_token,
             caveat=CAVEAT if section == "analytics" else "")
 
