@@ -41,3 +41,16 @@ def test_export_refuses_credentials_and_post_forms():
     with pytest.raises(ex.ExportError, match="POST"):
         ex.check_safe("p", '<form method="post" action="/x">')
     ex.check_safe("p", "<p>FI_API_KEY is configured</p>")      # naming a variable is fine
+
+
+def test_export_banner_and_link_check(tmp_path):
+    db = str(tmp_path / "b.sqlite")
+    _seed(db)
+    out = tmp_path / "site"
+    ex.export([db], out)
+    assert ex.check_links(out) == []
+    for f in out.rglob("*.html"):
+        assert "data-static-export" in f.read_text(encoding="utf-8"), f
+    (out / "index.html").write_text('<g data-src="addr:1abc" data-dst="tx:00ff"></g><a href="missing/index.html">x</a>',
+                                    encoding="utf-8")  # graph data attributes are not links
+    assert ex.check_links(out) == ["index.html -> missing/index.html"]

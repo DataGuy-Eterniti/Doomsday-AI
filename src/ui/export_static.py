@@ -29,6 +29,8 @@ SKIP_PREFIXES = ("/search", "/alerts/", "/favicon.ico")
 LINK = re.compile(r'(href|src|action)="(/[^"]*)"')
 SEARCH_FORM = re.compile(r'<form class="search".*?</form>', re.S)
 POST_FORM = re.compile(r'<form[^>]*method="post"', re.I)
+MAIN_OPEN = re.compile(r"(<main\b[^>]*>)")
+REL_LINK = re.compile(r'(?<![\w-])(?:href|src)="(?!https?:|#|mailto:)([^"#]+)(?:#[^"]*)?"')
 SECRET_PATTERNS = [re.compile(p) for p in (
     r"nvapi-[A-Za-z0-9_-]{16,}", r"\bsk-[A-Za-z0-9_-]{16,}", r"\bgsk_[A-Za-z0-9]{16,}", r"AIza[0-9A-Za-z_-]{30,}",
     r"(FI_API_KEY|FI_SECRET_KEY|NVIDIA_API_KEY|GROQ_API_KEY|GEMINI_API_KEY|UI_ANALYST_PASSWORD)\s*[=:]\s*\S{8,}")]
@@ -40,8 +42,23 @@ HEADERS = """/*
 """
 
 
+BANNER = ('<p class="banner" role="note" data-static-export>Static export of recorded investigations, generated '
+          '{generated}. Nothing on this site runs live: no monitoring, no AI calls and no analyst decisions. Each '
+          'figure comes from a stored, checksummed run.</p>')
+
+
 class ExportError(RuntimeError):
     pass
+
+
+def check_links(out: Path) -> list[str]:
+    """Every relative href/src in every exported page must resolve to an exported file."""
+    broken = []
+    for page in out.rglob("*.html"):
+        for link in REL_LINK.findall(page.read_text(encoding="utf-8")):
+            if not (page.parent / link).resolve().is_file():
+                broken.append(f"{page.relative_to(out).as_posix()} -> {link}")
+    return broken
 
 
 def target_file(url: str) -> str:
@@ -87,6 +104,7 @@ def export(db_paths: list[str], out: Path, client=None) -> dict:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     queue, seen, pages, assets = list(SEEDS), set(), [], []
+    generated = utc_now_iso()[:16].replace("T", " ") + " UTC"
     while queue:
         url = queue.pop(0)
         if url in seen:
@@ -101,6 +119,7 @@ def export(db_paths: list[str], out: Path, client=None) -> dict:
         dest.parent.mkdir(parents=True, exist_ok=True)
         if "text/html" in ctype:
             html = SEARCH_FORM.sub("", r.text).replace("Local demo · read-only", "Public demo · read-only")
+            html = MAIN_OPEN.sub(lambda m: m.group(1) + BANNER.format(generated=generated), html, count=1)
 
             def rewrite(m: re.Match) -> str:
                 attr, link = m.group(1), m.group(2)
@@ -126,6 +145,9 @@ def export(db_paths: list[str], out: Path, client=None) -> dict:
                 for m in LINK.finditer(r.text):
                     if crawlable(m.group(2)):
                         queue.append(m.group(2))
+    broken = check_links(out)
+    if broken:
+        raise ExportError(f"{len(broken)} broken internal links, e.g. {broken[:3]}")
     (out / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
     info = {"generated_at_utc": utc_now_iso(), "mode": "static read-only demo of recorded activity; not a live feed",
             "sources": [{"db": Path(p).name, "sha256": sha256_file(Path(p))} for p in db_paths if Path(p).exists()],
