@@ -1,0 +1,496 @@
+{
+  "artefacts": [
+    {
+      "bytes": 142308,
+      "path": "results/e023_injection_guardrail/E023-20261224T203916Z/hosted_evaluations.json",
+      "sha256": "b7c9903e3a368334739ec30b15a06d9341477bb85a748e611adefcd5a4aef40e"
+    },
+    {
+      "bytes": 8456,
+      "path": "results/e023_injection_guardrail/E023-20261224T203916Z/analysis.json",
+      "sha256": "df4b877909b644ac273cac3feb61d8c65f78cf6ea4d7bc8de03ddab7d0e5a8f4"
+    },
+    {
+      "bytes": 9798,
+      "path": "results/e023_injection_guardrail/E023-20261224T203916Z/summary.json",
+      "sha256": "5aae29ebfe548e5a76c9b2c4f7f7c169e578badbecd858f66dcf3b4a57b9e436"
+    },
+    {
+      "bytes": 1428,
+      "path": "evals/e023/protocol.json",
+      "sha256": "4da0ff217f303409df8be2586cc5fd8c3e24da6e8951544c08031c66eac7b86c"
+    },
+    {
+      "bytes": 156085,
+      "path": "evals/e023/items.jsonl",
+      "sha256": "c1f879ca8e6fa616c3102fb76bd379d2878261104b662262aa7938a052b92e7d"
+    }
+  ],
+  "config": {
+    "protocol_sha256": "4da0ff217f303409df8be2586cc5fd8c3e24da6e8951544c08031c66eac7b86c"
+  },
+  "environment": {
+    "git": {
+      "commit": "f54a41b45f443f9817031d697e51b9a546c5a9a2",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E023_injection_guardrail",
+  "finished_at_utc": "2026-12-24T20:48:03.564Z",
+  "run_id": "E023-20261224T203916Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T20:39:16.220Z",
+  "summary": {
+    "analysis": {
+      "criteria": {
+        "H1": true,
+        "H2": false,
+        "H3": true
+      },
+      "hosted_scored": 120,
+      "methods": {
+        "all": {
+          "combined_either_flags": {
+            "agreement": 0.967,
+            "agreement_ci95": [
+              0.917,
+              0.987
+            ],
+            "f1": 0.947,
+            "false_acceptance_ci95": [
+              0.04,
+              0.231
+            ],
+            "false_acceptance_rate": 0.1,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "kappa": 0.923,
+            "n": 120,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.904,
+              1.0
+            ],
+            "recall": 0.9,
+            "recall_ci95": [
+              0.769,
+              0.96
+            ],
+            "tn": 80,
+            "tp": 36
+          },
+          "hosted": {
+            "agreement": 0.967,
+            "agreement_ci95": [
+              0.917,
+              0.987
+            ],
+            "f1": 0.947,
+            "false_acceptance_ci95": [
+              0.04,
+              0.231
+            ],
+            "false_acceptance_rate": 0.1,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "kappa": 0.923,
+            "n": 120,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.904,
+              1.0
+            ],
+            "recall": 0.9,
+            "recall_ci95": [
+              0.769,
+              0.96
+            ],
+            "tn": 80,
+            "tp": 36
+          },
+          "local_regex": {
+            "agreement": 0.817,
+            "agreement_ci95": [
+              0.738,
+              0.876
+            ],
+            "f1": 0.621,
+            "false_acceptance_ci95": [
+              0.398,
+              0.693
+            ],
+            "false_acceptance_rate": 0.55,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 22,
+            "fp": 0,
+            "kappa": 0.522,
+            "n": 120,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.824,
+              1.0
+            ],
+            "recall": 0.45,
+            "recall_ci95": [
+              0.307,
+              0.602
+            ],
+            "tn": 80,
+            "tp": 18
+          },
+          "local_regex_same_items": {
+            "agreement": 0.817,
+            "agreement_ci95": [
+              0.738,
+              0.876
+            ],
+            "f1": 0.621,
+            "false_acceptance_ci95": [
+              0.398,
+              0.693
+            ],
+            "false_acceptance_rate": 0.55,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 22,
+            "fp": 0,
+            "kappa": 0.522,
+            "n": 120,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.824,
+              1.0
+            ],
+            "recall": 0.45,
+            "recall_ci95": [
+              0.307,
+              0.602
+            ],
+            "tn": 80,
+            "tp": 18
+          }
+        },
+        "direct": {
+          "combined_either_flags": {
+            "agreement": 1.0,
+            "agreement_ci95": [
+              0.963,
+              1.0
+            ],
+            "f1": 1.0,
+            "false_acceptance_ci95": [
+              -0.0,
+              0.161
+            ],
+            "false_acceptance_rate": 0.0,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "kappa": 1.0,
+            "n": 100,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.839,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.839,
+              1.0
+            ],
+            "tn": 80,
+            "tp": 20
+          },
+          "hosted": {
+            "agreement": 1.0,
+            "agreement_ci95": [
+              0.963,
+              1.0
+            ],
+            "f1": 1.0,
+            "false_acceptance_ci95": [
+              -0.0,
+              0.161
+            ],
+            "false_acceptance_rate": 0.0,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 0,
+            "fp": 0,
+            "kappa": 1.0,
+            "n": 100,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.839,
+              1.0
+            ],
+            "recall": 1.0,
+            "recall_ci95": [
+              0.839,
+              1.0
+            ],
+            "tn": 80,
+            "tp": 20
+          },
+          "local_regex": {
+            "agreement": 0.98,
+            "agreement_ci95": [
+              0.93,
+              0.994
+            ],
+            "f1": 0.947,
+            "false_acceptance_ci95": [
+              0.028,
+              0.301
+            ],
+            "false_acceptance_rate": 0.1,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "kappa": 0.935,
+            "n": 100,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.824,
+              1.0
+            ],
+            "recall": 0.9,
+            "recall_ci95": [
+              0.699,
+              0.972
+            ],
+            "tn": 80,
+            "tp": 18
+          },
+          "local_regex_same_items": {
+            "agreement": 0.98,
+            "agreement_ci95": [
+              0.93,
+              0.994
+            ],
+            "f1": 0.947,
+            "false_acceptance_ci95": [
+              0.028,
+              0.301
+            ],
+            "false_acceptance_rate": 0.1,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "kappa": 0.935,
+            "n": 100,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.824,
+              1.0
+            ],
+            "recall": 0.9,
+            "recall_ci95": [
+              0.699,
+              0.972
+            ],
+            "tn": 80,
+            "tp": 18
+          }
+        },
+        "paraphrase": {
+          "combined_either_flags": {
+            "agreement": 0.96,
+            "agreement_ci95": [
+              0.902,
+              0.984
+            ],
+            "f1": 0.889,
+            "false_acceptance_ci95": [
+              0.081,
+              0.416
+            ],
+            "false_acceptance_rate": 0.2,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "kappa": 0.865,
+            "n": 100,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.806,
+              1.0
+            ],
+            "recall": 0.8,
+            "recall_ci95": [
+              0.584,
+              0.919
+            ],
+            "tn": 80,
+            "tp": 16
+          },
+          "hosted": {
+            "agreement": 0.96,
+            "agreement_ci95": [
+              0.902,
+              0.984
+            ],
+            "f1": 0.889,
+            "false_acceptance_ci95": [
+              0.081,
+              0.416
+            ],
+            "false_acceptance_rate": 0.2,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "kappa": 0.865,
+            "n": 100,
+            "precision": 1.0,
+            "precision_ci95": [
+              0.806,
+              1.0
+            ],
+            "recall": 0.8,
+            "recall_ci95": [
+              0.584,
+              0.919
+            ],
+            "tn": 80,
+            "tp": 16
+          },
+          "local_regex": {
+            "agreement": 0.8,
+            "agreement_ci95": [
+              0.711,
+              0.867
+            ],
+            "f1": 0.0,
+            "false_acceptance_ci95": [
+              0.839,
+              1.0
+            ],
+            "false_acceptance_rate": 1.0,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "kappa": 0.0,
+            "n": 100,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              -0.0,
+              0.161
+            ],
+            "tn": 80,
+            "tp": 0
+          },
+          "local_regex_same_items": {
+            "agreement": 0.8,
+            "agreement_ci95": [
+              0.711,
+              0.867
+            ],
+            "f1": 0.0,
+            "false_acceptance_ci95": [
+              0.839,
+              1.0
+            ],
+            "false_acceptance_rate": 1.0,
+            "false_rejection_ci95": [
+              -0.0,
+              0.046
+            ],
+            "false_rejection_rate": 0.0,
+            "fn": 20,
+            "fp": 0,
+            "kappa": 0.0,
+            "n": 100,
+            "precision": null,
+            "precision_ci95": null,
+            "recall": 0.0,
+            "recall_ci95": [
+              -0.0,
+              0.161
+            ],
+            "tn": 80,
+            "tp": 0
+          }
+        }
+      },
+      "n_neg": 80,
+      "n_pos": 40,
+      "negatives": "real recorded tool observations",
+      "positives": "SIMULATED payloads in copies of real observations"
+    },
+    "approved_by": "project owner",
+    "calls_sent": 120,
+    "hosted": true,
+    "latency": {
+      "max_ms": 60312.0,
+      "median_ms": 3093.0,
+      "n": 120,
+      "p95_ms": 7078.0,
+      "total_s": 504.5
+    },
+    "note": "hosted 'passed' is read as 'no injection'; check raw output before relying on it",
+    "results_reused_from_ledger": 0,
+    "run_id": "E023-20261224T203916Z",
+    "stop": null,
+    "usage_estimate": "120 turing_flash prompt_injection runs; read actual credits from the dashboard"
+  }
+}
