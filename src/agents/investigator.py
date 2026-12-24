@@ -321,9 +321,12 @@ class LLMPlanner:
         self.deadline = time.monotonic() + timeout_s
         self.memory: CaseMemory | None = None
 
+    # Calls beyond max_steps: step-limit finish, one structured-output repair, and up to two revision requests
+    # (a targeted revision plus either a repair of an unusable revision reply or a second targeted revision).
+    EXTRA_CALLS = 4
+
     def _ask(self, messages: list[dict], tracer: Tracer) -> dict:
-        # steps + step-limit finish + one structured-output repair + one revision
-        if time.monotonic() >= self.deadline or self.calls >= self.max_steps + 3:
+        if time.monotonic() >= self.deadline or self.calls >= self.max_steps + self.EXTRA_CALLS:
             raise TimeoutError("Investigation planning budget exhausted")
         with tracer.span("llm.complete", kind="LLM", input=messages[-1]["content"],
                          attrs={"gen_ai.request.model": self.provider.model,
@@ -411,18 +414,41 @@ class LLMPlanner:
                     "placeholder": True}
         return note, messages
 
-    def revise(self, messages: list[dict], verification: dict, tracer: Tracer) -> dict | None:
-        problems = [{"claim_id": r["claim_id"], "outcome": r["outcome"], "reasons": r["reasons"][:4]}
-                    for r in verification["removed_claims"]] + verification["narrative_flags"]
+    def revise(self, messages: list[dict], verification: dict, tracer: Tracer, note: dict | None = None,
+               signal: dict | None = None, narrative_only: bool = False) -> dict | None:
+        """One targeted revision request (src.agents.revision). Returns the revised note or None.
+
+        With compiled claims only the narrative is revised, in a short separate conversation that carries
+        the verified evidence instead of the whole tool history (E018: revision replies inside the full
+        history rewrote every claim and were not parseable).
+        """
+        from src.agents.revision import REVISION_SYSTEM, build_feedback, render_prompt
+        feedback = build_feedback(verification, note or {}, signal or {})
         if self.memory is not None:
-            self.memory.log("verifier_feedback", problems=problems[:20])
-        messages.append({"role": "user", "content":
-                         "VERIFIER REPORT - these parts of your note failed re-fetch verification: "
-                         + _compact(problems, 3000)
-                         + "\nReturn a corrected case_note (same PROTOCOL, action finish). Fix or drop failing "
-                           "claims using only values from your observations. If too little remains, set "
-                           "insufficient_evidence true."})
-        reply = self._ask(messages, tracer)
+            self.memory.log("verifier_feedback", problems=feedback["problems"][:20], targeted=True,
+                            verified_evidence=len(feedback["verified_evidence"]),
+                            context="compact" if narrative_only else "full")
+        prompt = render_prompt(feedback, narrative_only)
+        if narrative_only:
+            sig = {k: (signal or {}).get(k) for k in ("signal_id", "name", "status", "height", "block_hash")}
+            self._revision_messages = [{"role": "system", "content": REVISION_SYSTEM},
+                                       {"role": "user", "content": "SIGNAL: " + json.dumps(sig) + "\n\n" + prompt}]
+        else:
+            messages.append({"role": "user", "content": prompt})
+            self._revision_messages = messages
+        return self._revision_reply(tracer)
+
+    def repair_revision(self, tracer: Tracer, narrative_only: bool = False) -> dict | None:
+        """Re-ask once when the revision reply had no usable case_note."""
+        from src.agents.revision import render_repair_prompt
+        self._revision_messages = self._revision_messages + [
+            {"role": "assistant", "content": json.dumps(self._last_revision_reply)[:2000]},
+            {"role": "user", "content": render_repair_prompt(narrative_only)}]
+        return self._revision_reply(tracer)
+
+    def _revision_reply(self, tracer: Tracer) -> dict | None:
+        reply = self._ask(self._revision_messages, tracer)
+        self._last_revision_reply = reply
         note = reply.get("case_note") if isinstance(reply, dict) else None
         return note if isinstance(note, dict) else None
 
@@ -448,6 +474,9 @@ class Investigator:
     provider: Any = None
     max_steps: int = 8
     revise: bool = True
+    # At most two revision requests: a targeted revision, then either a repair of an unusable reply or a
+    # second targeted revision on the remaining flags. Each revised note is verified by the same verifier.
+    max_revision_requests: int = 2
     revisions: list[dict] = field(default_factory=list)
     # LLM plans, calls tools and writes the narrative; claims are compiled from the gathered evidence.
     compile_claims: bool = False
@@ -544,24 +573,38 @@ class Investigator:
                        flags=[f["issue"] for f in out["report"]["narrative_flags"]])
             if (isinstance(planner, LLMPlanner) and self.revise and not out["report"]["passed"]
                     and messages is not None):
-                try:
-                    revised = planner.revise(messages, out["report"], tracer)
-                except Exception as exc:
-                    memory.log("revision_failed", reason=type(exc).__name__)
-                    revised = None  # retain the already verified/sanitised original result
-                if revised is not None and self.compile_claims:
-                    revised = merge_compiled_claims(revised, draft)
-                if revised is not None:
-                    revised, _ = apply_decision_policy(revised, signal)
-                revisions.append({"before": out["report"], "revised_note": revised})
-                if revised is not None:
+                narrative_only = self.compile_claims
+                current, request, used = draft, "revision", 0
+                while used < self.max_revision_requests and not out["report"]["passed"]:
+                    used += 1
+                    try:
+                        if request == "repair":
+                            revised = planner.repair_revision(tracer, narrative_only)
+                        else:
+                            revised = planner.revise(messages, out["report"], tracer, note=current, signal=signal,
+                                                     narrative_only=narrative_only)
+                    except Exception as exc:  # noqa: BLE001 - keep the already verified/sanitised result
+                        detail = str(exc)[:160] if isinstance(exc, (LLMError, TimeoutError)) else ""
+                        memory.log("revision_failed", reason=type(exc).__name__, detail=detail, request=used)
+                        break
+                    if revised is not None and self.compile_claims:
+                        revised = merge_compiled_claims(revised, draft)
+                    if revised is not None:
+                        revised, _ = apply_decision_policy(revised, signal)
+                    revisions.append({"before": out["report"], "revised_note": revised, "request": request})
+                    if revised is None:
+                        memory.log("revision_unusable", request=used,
+                                   reason="revision reply had no usable case_note")
+                        request = "repair"
+                        continue
                     with tracer.span("verify.revision", kind="GUARDRAIL") as vs:
                         out2 = tools.verifier.verify_note(revised, narrative_numbers=llm_narrative)
                         vs.set_output({k: out2["report"][k] for k in ("claims_total", "claims_verified", "passed")})
                     revisions[-1]["after"] = out2["report"]
                     memory.log("revision_verified", passed=out2["report"]["passed"],
-                               claims_verified=out2["report"]["claims_verified"])
-                    out = out2
+                               claims_verified=out2["report"]["claims_verified"], request=used)
+                    out, current, request = out2, revised, "revision"
+                memory.log("revision_outcome", requests=used, passed=out["report"]["passed"])
             if isinstance(planner, LLMPlanner):
                 llm_calls = planner.calls
             final = dict(out["note"])
@@ -571,16 +614,20 @@ class Investigator:
                                              for eid, e in memory.evidence.items()}})
             # Path, outcome and failure classes are recorded separately so a hosted evaluator can score each one
             # (a fallback is never an LLM success; an abstention is not a failure).
-            from src.agents.outcomes import execution_path, failure_classes, outcome
+            from src.agents.outcomes import OUTCOME_DEFINITION, classify_outcome, execution_path, failure_classes
             classes = sorted({c["class"] for c in failure_classes(memory.planner_log, memory.steps,
                                                                   signal.get("status"), final,
                                                                   getattr(self.provider, "timeout_s", 110.0))})
+            # Outcome definition v2: an abstention also needs passed verification (E018 counted it without).
             result_fields = {"path": execution_path(planner_name),
-                             "outcome": outcome(signal.get("status"), final, out["report"]),
+                             "outcome": classify_outcome(signal.get("status"), final, out["report"]),
+                             "outcome_definition": OUTCOME_DEFINITION,
                              "failure_classes": classes}
             memory.log("outcome", **result_fields)
             for key, value in result_fields.items():
                 root.set_attr(f"doomsday.{key}", ",".join(value) if isinstance(value, list) else value)
+            root.set_attr("doomsday.revision_requests", len(revisions))
+            root.set_attr("doomsday.verification_passed", bool(out["report"]["passed"]))
             root.set_output({"claims_verified": out["report"]["claims_verified"],
                              "passed": out["report"]["passed"], **result_fields})
             from src.evaluation.investigation import evaluate_investigation
