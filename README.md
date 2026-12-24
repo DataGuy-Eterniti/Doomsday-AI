@@ -1,7 +1,7 @@
-# DOOMSDAYAI
+# DOOMSDAY AI: Financial Crime Intelligence
 
-**DOOMSDAYAI investigates suspicious blockchain activity and verifies its own findings before a compliance
-analyst sees them.**
+**Detect. Investigate. Verify.** DOOMSDAY AI investigates suspicious blockchain activity and verifies its own
+findings before a compliance analyst sees them.
 
 It is an agentic financial crime investigation platform for fintechs, payment processors and crypto businesses.
 It watches confirmed Bitcoin blocks, screens them against the official OFAC sanctions list, raises statistical
@@ -76,7 +76,7 @@ flowchart LR
 | Assertion check, before and after | On a frozen set of 57 sentences with paraphrases, detection rose from 6/34 to 34/34, with 0/23 false positives. On the 23 real LLM-written narrative fields: 0 flagged before, 3 after, including "pattern matches known CYBER2 program usage". The set is author-coupled (same tool wrote checker and set); one error found on it was fixed. | E014-20261223T224030Z |
 | Alert rate (negative) | At untuned thresholds, 28% of evaluable blocks raised at least one statistical alert. That is too many for production triage; baselines need a longer window. | E009 |
 | Benford digit features (negative) | On the BitcoinHeist benchmark with temporal folds, adding digit features improved average precision in 1 of 4 eligible years (mean change −0.00028). | E013 |
-| Tests | 461 offline tests pass (460 plus 1 skipped on a fresh clone, which lacks the private state databases); 2 live network tests are opt-in. | `pytest` |
+| Tests | 499 offline tests pass (497 plus 2 skipped on a fresh clone, which lacks the private state databases); 2 live network tests are opt-in. | `pytest` |
 
 Failures are kept. Every live run, including the 403s, fallbacks and failed notes, is logged with its manifest.
 Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
@@ -93,16 +93,25 @@ Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
 
 ## The analyst workspace
 
-| Investigation queue | Overview |
+![Overview: what is monitored, what needs investigation, what has been verified and what needs a human decision](docs/screenshots/overview.png)
+
+| Investigation queue | Verifier corrections |
 |---|---|
-| ![Queue](docs/screenshots/investigation_queue.png) | ![Overview](docs/screenshots/overview.png) |
+| ![Queue](docs/screenshots/investigation_queue.png) | ![A live model's unsupported sentence rejected, then corrected](docs/screenshots/verifier_correction.png) |
+
+- **Navigation:** Operations (Overview, Monitoring, Investigations, Screening), Intelligence (Analytics, AI
+  Evaluations) and Administration (Audit, Settings). The sidebar collapses on desktop and becomes a drawer on mobile.
+  Search covers case ids, block heights, hashes, txids and addresses. Old URLs redirect to the new sections.
 
 - **Case page:** a summary, the investigation trace (signal → each tool call → verifier → analyst), an interactive
   evidence graph (select a node to highlight the claims that cite it) and every claim with its cited evidence.
-  Rejected claims are struck through and red.
+  Rejected claims are struck through and red. **Verifier corrections** lists any statement the verifier rejected
+  during the investigation, and whether the model's revision then passed.
 - **Queue:** one card per case, with the verified-claim ratio and which planner wrote it (live LLM, compiled claims
   or template fallback).
-- **Overview:** the detection pipeline funnel and a hallucination-control panel computed from the case records.
+- **Overview:** four answers computed from the stored runs: what is monitored, what needs investigation, what has
+  been verified and what needs a human decision. Detailed metrics live in Analytics and AI Evaluations.
+- **Judges:** a six-step tour is in [docs/judge_walkthrough.md](docs/judge_walkthrough.md).
 
 ![A live LLM note in which no claim could be verified](docs/screenshots/case_rejected_claims.png)
 *A live run in which every claim the LLM wrote failed verification. The case shows "insufficient evidence" instead of
@@ -124,7 +133,7 @@ Requires Python 3.12. Commands run from the repository root.
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest                       # 461 offline tests (network tests deselected)
+.venv\Scripts\python.exe -m pytest                       # 499 offline tests (network tests deselected)
 
 # Open the analyst workspace on recorded cases, read-only, loopback only
 .venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite --demo   # http://127.0.0.1:8000
