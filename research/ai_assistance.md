@@ -118,3 +118,20 @@ The AI coding tool did the following:
 
 Recorded evidence files keep their original approver fields. No labels, hosted runs, commits, pushes or
 deployments were made by the AI tool in this step.
+
+### Deployment and final experimental validation (2026-12-24)
+
+With the owner's approval, the AI coding tool did the following:
+
+- committed and pushed the validated batch in the owner's name;
+- enabled GitHub Pages and ran the publish workflow. The first run failed on outdated action versions; they were
+  updated and the second run succeeded;
+- verified the public site;
+- recorded the new E024 authorization;
+- ran E024 attempt 2 and the E023 hosted benchmark;
+- found and fixed the H2 criteria fault;
+- added confusion matrices to the figures;
+- rebuilt the demo with the E024 case;
+- updated the README, the submission document and the logs.
+
+E022 human labels were not created, and the AI tool did not substitute AI-generated labels for them.
