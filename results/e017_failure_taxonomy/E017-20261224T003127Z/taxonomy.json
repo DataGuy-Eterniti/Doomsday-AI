@@ -1,0 +1,457 @@
+{
+  "by_arm": {
+    "deterministic": {
+      "clean_llm_path_and_verified": 0,
+      "e015_final_pass": 10,
+      "investigations": 10,
+      "investigations_with_class": {
+        "missed_abstention": 2
+      },
+      "outcomes": {
+        "needs_further_investigation": 2,
+        "verified_finding": 8
+      },
+      "paths": {
+        "deterministic": 10
+      }
+    },
+    "llm": {
+      "clean_llm_path_and_verified": 5,
+      "e015_final_pass": 11,
+      "investigations": 12,
+      "investigations_with_class": {
+        "invalid_structured_output": 3,
+        "invented_identifier": 1,
+        "missed_abstention": 2,
+        "provider_timeout": 5,
+        "revision_failed": 1,
+        "step_limit": 2,
+        "tool_budget_exhausted": 1,
+        "tool_misuse": 4,
+        "verification_rejected": 3
+      },
+      "outcomes": {
+        "insufficient_evidence": 1,
+        "needs_further_investigation": 2,
+        "verified_finding": 9
+      },
+      "paths": {
+        "deterministic_fallback": 4,
+        "llm": 6,
+        "llm_template_narrative": 2
+      }
+    }
+  },
+  "notes": [
+    "Classes are assigned from recorded log entries only.",
+    "provider_timeout is inferred when a fallback or failed revision follows the previous log entry by at least 59 s; E015 did not record the provider error text (logging was added afterwards).",
+    "e015_final_pass counts a deterministic fallback as a pass of the LLM arm; clean_llm_path_and_verified does not."
+  ],
+  "rows": [
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-617123-sanctions_screening-533e33",
+      "category": "sanctions_hit",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "SCREENING_HIT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-617123-sanctions_screening-941cc4",
+      "category": "sanctions_hit",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "provider_timeout",
+          "evidence": "fallback 60 s after the previous log entry: LLMError: planner unavailable; deterministic fallback"
+        }
+      ],
+      "failure_classes": [
+        "provider_timeout"
+      ],
+      "outcome": "verified_finding",
+      "path": "deterministic_fallback",
+      "signal_status": "SCREENING_HIT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-617123-sanctions_screening-46d11b",
+      "category": "sanctions_hit",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "verification_rejected",
+          "evidence": "first verification failed: flags ['speculative_inference']"
+        }
+      ],
+      "failure_classes": [
+        "verification_rejected"
+      ],
+      "outcome": "verified_finding",
+      "path": "llm",
+      "signal_status": "SCREENING_HIT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-617123-sanctions_screening-8f9441",
+      "category": "sanctions_hit",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "provider_timeout",
+          "evidence": "fallback 60 s after the previous log entry: LLMError: planner unavailable; deterministic fallback"
+        }
+      ],
+      "failure_classes": [
+        "provider_timeout"
+      ],
+      "outcome": "verified_finding",
+      "path": "deterministic_fallback",
+      "signal_status": "SCREENING_HIT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980780-amount_outliers-ef6491",
+      "category": "amount_outliers_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980780-amount_outliers-86e5a5",
+      "category": "amount_outliers_alert",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "verification_rejected",
+          "evidence": "first verification failed: flags ['number_not_in_verified_claims', 'number_not_in_verified_claims']"
+        }
+      ],
+      "failure_classes": [
+        "verification_rejected"
+      ],
+      "outcome": "verified_finding",
+      "path": "llm",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980781-amount_outliers-f16e45",
+      "category": "amount_outliers_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980781-amount_outliers-8c71f0",
+      "category": "amount_outliers_alert",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "invalid_structured_output",
+          "evidence": "reply 9: Malformed structured reply"
+        },
+        {
+          "class": "step_limit",
+          "evidence": "the LLM did not produce a usable case note; template narrative used"
+        },
+        {
+          "class": "tool_misuse",
+          "evidence": "step 2 screen_address({'address': 'bc1q...'}): ValueError: invalid or non-canonical Bitcoin mainnet address"
+        }
+      ],
+      "failure_classes": [
+        "invalid_structured_output",
+        "step_limit",
+        "tool_misuse"
+      ],
+      "outcome": "verified_finding",
+      "path": "llm_template_narrative",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980793-amount_outliers-58ab95",
+      "category": "amount_outliers_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980793-amount_outliers-3ee694",
+      "category": "amount_outliers_alert",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "provider_timeout",
+          "evidence": "fallback 60 s after the previous log entry: LLMError: planner unavailable; deterministic fallback"
+        },
+        {
+          "class": "tool_misuse",
+          "evidence": "step 1 screen_address({'address': '0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf'}): ValueError: invalid or non-canonical Bitcoin mainnet address"
+        },
+        {
+          "class": "tool_budget_exhausted",
+          "evidence": "step 13 fetch_address_history: tool budget of 12 calls exhausted; finish now"
+        }
+      ],
+      "failure_classes": [
+        "provider_timeout",
+        "tool_budget_exhausted",
+        "tool_misuse"
+      ],
+      "outcome": "verified_finding",
+      "path": "deterministic_fallback",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980782-empirical_digit_profile-ceb122",
+      "category": "digit_profile_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980782-empirical_digit_profile-144c7f",
+      "category": "digit_profile_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "llm",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980785-empirical_digit_profile-67de6d",
+      "category": "digit_profile_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980785-empirical_digit_profile-445e3e",
+      "category": "digit_profile_alert",
+      "e015_final_pass": false,
+      "evidence": [
+        {
+          "class": "verification_rejected",
+          "evidence": "first verification failed: flags ['speculative_inference']"
+        },
+        {
+          "class": "provider_timeout",
+          "evidence": "revision_failed 60 s after the previous log entry: LLMError"
+        },
+        {
+          "class": "revision_failed",
+          "evidence": "revision call failed: LLMError"
+        }
+      ],
+      "failure_classes": [
+        "provider_timeout",
+        "revision_failed",
+        "verification_rejected"
+      ],
+      "outcome": "insufficient_evidence",
+      "path": "llm",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980795-empirical_digit_profile-ba7b7d",
+      "category": "digit_profile_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980795-empirical_digit_profile-846433",
+      "category": "digit_profile_alert",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "tool_misuse",
+          "evidence": "step 3 screen_address({'address': '13e927cad24a2434bbd02629322a9a32e661991a0fe2d893a0023b7a7ad26475'}): ValueError: invalid or non-canonical Bitcoin mainnet address"
+        }
+      ],
+      "failure_classes": [
+        "tool_misuse"
+      ],
+      "outcome": "verified_finding",
+      "path": "llm",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980780-repeated_amounts-1fae7e",
+      "category": "repeated_amounts_alert",
+      "e015_final_pass": true,
+      "evidence": [],
+      "failure_classes": [],
+      "outcome": "verified_finding",
+      "path": "deterministic",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980780-repeated_amounts-c1642a",
+      "category": "repeated_amounts_alert",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "invalid_structured_output",
+          "evidence": "reply 7: invalid JSON"
+        }
+      ],
+      "failure_classes": [
+        "invalid_structured_output"
+      ],
+      "outcome": "verified_finding",
+      "path": "llm",
+      "signal_status": "ALERT"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980775-amount_outliers-789947",
+      "category": "control_insufficient_evidence",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "missed_abstention",
+          "evidence": "signal status INSUFFICIENT_EVIDENCE; recommended_action analyst_review"
+        }
+      ],
+      "failure_classes": [
+        "missed_abstention"
+      ],
+      "outcome": "needs_further_investigation",
+      "path": "deterministic",
+      "signal_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980775-amount_outliers-da09dc",
+      "category": "control_insufficient_evidence",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "provider_timeout",
+          "evidence": "fallback 62 s after the previous log entry: LLMError: planner unavailable; deterministic fallback"
+        },
+        {
+          "class": "missed_abstention",
+          "evidence": "signal status INSUFFICIENT_EVIDENCE; recommended_action analyst_review"
+        }
+      ],
+      "failure_classes": [
+        "missed_abstention",
+        "provider_timeout"
+      ],
+      "outcome": "needs_further_investigation",
+      "path": "deterministic_fallback",
+      "signal_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "arm": "deterministic",
+      "case_id": "CASE-980775-repeated_amounts-c0fcb7",
+      "category": "control_insufficient_evidence",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "missed_abstention",
+          "evidence": "signal status INSUFFICIENT_EVIDENCE; recommended_action analyst_review"
+        }
+      ],
+      "failure_classes": [
+        "missed_abstention"
+      ],
+      "outcome": "needs_further_investigation",
+      "path": "deterministic",
+      "signal_status": "INSUFFICIENT_EVIDENCE"
+    },
+    {
+      "arm": "llm",
+      "case_id": "CASE-980775-repeated_amounts-3b3a00",
+      "category": "control_insufficient_evidence",
+      "e015_final_pass": true,
+      "evidence": [
+        {
+          "class": "invalid_structured_output",
+          "evidence": "reply 9: invalid JSON"
+        },
+        {
+          "class": "step_limit",
+          "evidence": "the LLM did not produce a usable case note; template narrative used"
+        },
+        {
+          "class": "invented_identifier",
+          "evidence": "step 2 fetch_tx({'txid': '0000000000000000000000000000000000000000000000000000000000000000'}): EvidenceNotFound: tx 00000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "class": "invented_identifier",
+          "evidence": "step 3 fetch_tx({'txid': '9807750000000000000000000000000000000000000000000000000000000000'}): EvidenceNotFound: tx 98077500000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "class": "invented_identifier",
+          "evidence": "step 4 fetch_tx({'txid': 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2'}): EvidenceNotFound: tx a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f"
+        },
+        {
+          "class": "tool_misuse",
+          "evidence": "step 5 screen_address({'address': '1A1zP1fPazfhJi1Eμ7qmCpXvR1aAy19p48'}): ValueError: invalid or non-canonical Bitcoin mainnet address"
+        },
+        {
+          "class": "tool_misuse",
+          "evidence": "step 6 screen_address({'address': '11111111111111111111111111111111111111'}): ValueError: invalid or non-canonical Bitcoin mainnet address"
+        },
+        {
+          "class": "invented_identifier",
+          "evidence": "step 8 fetch_tx({'txid': 'f4184fc59640355d51fbc6295e786d4e9e7f3baf4d63d086e839418776c46b68'}): EvidenceNotFound: tx f4184fc59640355d51fbc6295e786d4e9e7f3baf4d63d086e839418776c"
+        },
+        {
+          "class": "missed_abstention",
+          "evidence": "signal status INSUFFICIENT_EVIDENCE; recommended_action analyst_review"
+        }
+      ],
+      "failure_classes": [
+        "invalid_structured_output",
+        "invented_identifier",
+        "missed_abstention",
+        "step_limit",
+        "tool_misuse"
+      ],
+      "outcome": "needs_further_investigation",
+      "path": "llm_template_narrative",
+      "signal_status": "INSUFFICIENT_EVIDENCE"
+    }
+  ],
+  "source_run": "E015-20261223T225933Z"
+}

@@ -1,0 +1,82 @@
+{
+  "artefacts": [
+    {
+      "bytes": 14616,
+      "path": "results/e017_failure_taxonomy/E017-20261224T003127Z/taxonomy.json",
+      "sha256": "d8f533da20ff7d89de4c67b4da9282c0c9b139874e04caa6ab74731b4199afda"
+    }
+  ],
+  "config": {
+    "classifier": "src.agents.outcomes.failure_classes",
+    "source_run": "E015-20261223T225933Z",
+    "timeout_s_assumed": 60.0
+  },
+  "environment": {
+    "git": {
+      "commit": "8abe4ad3eaf3a01eb01076358ba80e805b53696b",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E017_failure_taxonomy",
+  "finished_at_utc": "2026-12-24T00:31:27.762Z",
+  "run_id": "E017-20261224T003127Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T00:31:27.678Z",
+  "summary": {
+    "deterministic": {
+      "clean_llm_path_and_verified": 0,
+      "e015_final_pass": 10,
+      "investigations": 10,
+      "investigations_with_class": {
+        "missed_abstention": 2
+      },
+      "outcomes": {
+        "needs_further_investigation": 2,
+        "verified_finding": 8
+      },
+      "paths": {
+        "deterministic": 10
+      }
+    },
+    "llm": {
+      "clean_llm_path_and_verified": 5,
+      "e015_final_pass": 11,
+      "investigations": 12,
+      "investigations_with_class": {
+        "invalid_structured_output": 3,
+        "invented_identifier": 1,
+        "missed_abstention": 2,
+        "provider_timeout": 5,
+        "revision_failed": 1,
+        "step_limit": 2,
+        "tool_budget_exhausted": 1,
+        "tool_misuse": 4,
+        "verification_rejected": 3
+      },
+      "outcomes": {
+        "insufficient_evidence": 1,
+        "needs_further_investigation": 2,
+        "verified_finding": 9
+      },
+      "paths": {
+        "deterministic_fallback": 4,
+        "llm": 6,
+        "llm_template_narrative": 2
+      }
+    }
+  }
+}
