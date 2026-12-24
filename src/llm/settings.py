@@ -42,7 +42,7 @@ class Settings:
     allow_paid_inference: bool = False
     llm_max_calls: int = 40
     llm_max_tokens: int = 1800
-    llm_timeout_s: float = 60.0
+    llm_timeout_s: float = 110.0
     _keys: dict[str, str] = field(default_factory=dict, repr=False)
     fi_tracing_enabled: bool = True
     fi_project_name: str = "doomsdayai"
@@ -101,7 +101,7 @@ def load_settings(env_file: Path | None | object = _REPO_ENV, environ: dict | No
         allow_paid_inference=_truthy(values.get("ALLOW_PAID_INFERENCE")),
         llm_max_calls=int(values.get("LLM_MAX_CALLS", 40)),
         llm_max_tokens=int(values.get("LLM_MAX_TOKENS", 1800)),
-        llm_timeout_s=float(values.get("LLM_TIMEOUT_S", 60)),
+        llm_timeout_s=float(values.get("LLM_TIMEOUT_S", 110)),
         _keys={k: values.get(k, "") for k in key_names},
         fi_tracing_enabled=not values.get("FI_TRACING") or _truthy(values.get("FI_TRACING")),
         fi_project_name=values.get("FI_PROJECT_NAME", "doomsdayai") or "doomsdayai",

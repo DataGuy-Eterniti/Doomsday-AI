@@ -118,7 +118,12 @@ class OpenAICompatibleProvider(_Budgeted):
     model: str = PROVIDER_DEFAULTS["groq"]["model"]
     api_key: str = field(default="", repr=False)
     max_tokens: int = 1800
-    timeout_s: float = 60.0
+    # timeout_s bounds the whole completion (all attempts); attempt_timeout_s bounds one HTTP attempt.
+    # E015: with both equal to 60 s, one hung request used the whole budget and the retry never ran
+    # (five provider failures, each exactly 60 s after the previous reply). Successful E015 replies
+    # took at most 48.2 s, so one attempt gets 50 s and a hung attempt still leaves room to retry.
+    timeout_s: float = 110.0
+    attempt_timeout_s: float = 50.0
     max_retries: int = 2
     session: requests.Session | None = None
     sleep: Callable[[float], None] = time.sleep
@@ -162,21 +167,25 @@ class OpenAICompatibleProvider(_Budgeted):
             body["response_format"] = {"type": "json_object"}
         url = self.base_url.rstrip("/") + "/chat/completions"
         deadline = time.monotonic() + self.timeout_s
+        last_failure = ""
         for attempt in range(self.max_retries + 1):
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise LLMError("Provider completion deadline exceeded")
+                raise LLMError(f"Provider completion deadline exceeded after {attempt} attempt(s)"
+                               + (f"; last failure: {last_failure}" if last_failure else ""))
             self._spend()
             t0 = time.monotonic()
             try:
                 options = {"allow_redirects": False} if self.name == "nvidia" else {}
-                resp = self.session.post(url, json=body, timeout=min(self.timeout_s, remaining),
+                resp = self.session.post(url, json=body, timeout=min(self.attempt_timeout_s, self.timeout_s, remaining),
                                          headers={"Authorization": f"Bearer {self.api_key}"}, **options)
             except requests.RequestException as exc:
+                last_failure = type(exc).__name__
                 if attempt < self.max_retries:
                     self.sleep(min(2.0 * 2 ** attempt, max(0, deadline - time.monotonic())))
                     continue
-                raise LLMError(f"{self.name} request failed: {type(exc).__name__}") from exc
+                raise LLMError(f"{self.name} request failed after {attempt + 1} attempt(s): "
+                               f"{type(exc).__name__}") from exc
             latency = (time.monotonic() - t0) * 1000
             if resp.status_code == 200:
                 try:
@@ -195,7 +204,8 @@ class OpenAICompatibleProvider(_Budgeted):
                     prompt_tokens=usage.get("prompt_tokens"),
                     completion_tokens=usage.get("completion_tokens"),
                 )
-            if resp.status_code in (429, 500, 502, 503) and attempt < self.max_retries:
+            last_failure = f"HTTP {resp.status_code}"
+            if resp.status_code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
                 retry_after = resp.headers.get("retry-after", "")
                 delay = min(10.0, float(retry_after)) if retry_after.replace(".", "", 1).isdigit() else min(10.0, 2.0 * 2 ** attempt)
                 self.sleep(min(delay, max(0, deadline - time.monotonic())))
