@@ -1,0 +1,222 @@
+{
+ "schema": "doomsdayai.e019-protocol/1",
+ "title": "E019 final reliability validation: frozen protocol",
+ "frozen_at_utc": "2026-12-24T09:26:37.003Z",
+ "baseline": "E018-20261224T005043Z (frozen results unchanged) and E015-20261223T225933Z",
+ "question": "With outcome definition v2 and targeted revision feedback, does the live free-tier LLM agent reach verified findings or verified abstentions, and does revision repair failed narratives?",
+ "changes_under_test": [
+  "Outcome definition v2: every success, including an abstention, needs passed verification.",
+  "Targeted revision feedback: rejected text, reason, verified evidence, permitted wording, remove-or-abstain instruction; narrative-only revision in a compact conversation.",
+  "Up to two revision requests (repair of an unusable reply, or a second targeted revision)."
+ ],
+ "source_databases": {
+  "E008-20261219T144218Z.sqlite": "12930e3f2ea80788803b2e5f6c929e60182ee5533392149a17863a2ad785122a",
+  "E009-20261219T144510Z.sqlite": "8a41211f2f9768a09afe5aef96c73a2fc571547eca7859e9816f37ac93b12d29"
+ },
+ "strata": {
+  "regression": "Live re-run of every E018 target whose LLM run failed first verification or left the LLM path. These targets informed the corrections, so they test regression, not generalisation.",
+  "held_out": "Targets never used by E015 or E018: the first 2 INSUFFICIENT_EVIDENCE and the first 2 NORMAL anomaly signals by (height, name) in E009, plus held-out alerts below.",
+  "held_out_alerts": "No unused ALERT remains in the local data. Held-out alerts come from a new E009 backfill run created after this freeze (its manifest must verify and start after frozen_at_utc): for each of amount_outliers, empirical_digit_profile and repeated_amounts, the first ALERT by height. A name without an alert is reported as not tested. Without that backfill the stratum is reported as not run.",
+  "offline_regression_replay": "The E019 offline analysis (revision_analysis.json) re-verifies every recorded E018 failure; it is separate from this live validation."
+ },
+ "targets": [
+  {
+   "category": "sanctions_hit",
+   "source_db": "E008-20261219T144218Z.sqlite",
+   "signal_id": "00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening",
+   "height": 617123,
+   "name": "sanctions_screening",
+   "status": "SCREENING_HIT",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:amount_outliers",
+   "height": 980780,
+   "name": "amount_outliers",
+   "status": "ALERT",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:amount_outliers",
+   "height": 980781,
+   "name": "amount_outliers",
+   "status": "ALERT",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "amount_outliers_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000083c6e68740e0c688956b6dc6d9b3fd00b8fb910eaebf:amount_outliers",
+   "height": 980793,
+   "name": "amount_outliers",
+   "status": "ALERT",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "digit_profile_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f:empirical_digit_profile",
+   "height": 980782,
+   "name": "empirical_digit_profile",
+   "status": "ALERT",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "repeated_amounts_alert",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+   "height": 980780,
+   "name": "repeated_amounts",
+   "status": "ALERT",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:empirical_digit_profile",
+   "height": 980775,
+   "name": "empirical_digit_profile",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "control_normal",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+   "height": 980780,
+   "name": "empirical_digit_profile",
+   "status": "NORMAL",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "control_normal",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:empirical_digit_profile",
+   "height": 980781,
+   "name": "empirical_digit_profile",
+   "status": "NORMAL",
+   "origin": "e018_failure",
+   "stratum": "regression"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059:repeated_amounts",
+   "height": 980776,
+   "name": "repeated_amounts",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "stratum": "held_out",
+   "origin": "unused_local"
+  },
+  {
+   "category": "control_insufficient_evidence",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000000f13cdaf0b1d6cd64a0cc00620935b1f4eda85cf2168d:amount_outliers",
+   "height": 980777,
+   "name": "amount_outliers",
+   "status": "INSUFFICIENT_EVIDENCE",
+   "stratum": "held_out",
+   "origin": "unused_local"
+  },
+  {
+   "category": "control_normal",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:repeated_amounts",
+   "height": 980781,
+   "name": "repeated_amounts",
+   "status": "NORMAL",
+   "stratum": "held_out",
+   "origin": "unused_local"
+  },
+  {
+   "category": "control_normal",
+   "source_db": "E009-20261219T144510Z.sqlite",
+   "signal_id": "00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f:amount_outliers",
+   "height": 980782,
+   "name": "amount_outliers",
+   "status": "NORMAL",
+   "stratum": "held_out",
+   "origin": "unused_local"
+  }
+ ],
+ "arms": {
+  "deterministic": {
+   "repeats_per_target": 1
+  },
+  "llm": {
+   "provider": "nvidia build free tier (NVIDIA_FREE_ENDPOINT_CONFIRMED=true)",
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "mode": "compiled claims",
+   "max_steps": 7,
+   "max_revision_requests": 2,
+   "repeats_per_target": 1,
+   "provider_timeouts": {
+    "completion_s": 110,
+    "attempt_s": 50,
+    "max_retries": 2
+   }
+  }
+ },
+ "budget": {
+  "llm_investigations": 16,
+  "llm_attempts_per_investigation": 12,
+  "llm_attempts_total_cap": 192,
+  "llm_attempts_expected": {
+   "e018_mean_attempts": {
+    "alert": 8.73,
+    "control": 6.71
+   },
+   "alert_investigations": 9,
+   "control_investigations": 7,
+   "expected_attempts": 135,
+   "basis": "E018 mean attempts per LLM investigation by signal type, plus one possible extra revision request per alert investigation"
+  },
+  "why_this_cap": "The smallest cap that lets every planned LLM investigation use its full per-investigation limit; a lower cap would leave planned targets untested.",
+  "evidence_requests_per_investigation": 25,
+  "evidence_requests_total_cap": 800,
+  "held_out_backfill": {
+   "command": "experiments.e009_backfill --blocks 24 --max-mb 50 (dry-run first)",
+   "requests": "2 GET per new block, about 48",
+   "download_mb": "about 48, hard cap 50"
+  },
+  "paid_inference": "refused (ALLOW_PAID_INFERENCE=false)",
+  "personal_expenditure": "0",
+  "stop_rule": "Stop starting investigations when the remaining LLM cap is below 12 attempts or the evidence cap below 25; stop at once on HTTP 401, 402 or 403. Record untested targets."
+ },
+ "definitions": {
+  "outcome": "src.agents.outcomes.classify_outcome (definition v2)",
+  "llm_success": "path == llm and v2 outcome in (verified_finding, correct_abstention, no_anomaly)",
+  "first_attempt_success": "llm_success with the first verification passed",
+  "revision_success": "llm_success after a failed first verification",
+  "failure_classes": "src.agents.outcomes.FAILURE_CLASSES, from log entries only"
+ },
+ "acceptance_criteria": {
+  "B1_unsupported_claims": "0 unsupported claims in final notes, both arms (hard requirement)",
+  "B2_controls": "every control target ends correct_abstention or no_anomaly (v2), both arms",
+  "B3_llm_success": "llm_success on at least 2/3 of completed LLM investigations (E018 under v2, post hoc: 11/18)",
+  "B4_revision": "of LLM-path runs whose first verification failed, at least half end with llm_success (E018: 2/8). Fewer than 4 such runs: reported as not assessable.",
+  "B5_fallbacks": "at most 1 deterministic fallback caused by provider failure",
+  "B6_no_alert_regression": "deterministic arm: verified_finding on every alert target",
+  "B7_invented_identifiers": "0 invented identifiers reach the evidence source",
+  "B8_cost": "no HTTP 401/402/403; personal expenditure 0",
+  "reporting": "All criteria are reported for each stratum and overall, met or not."
+ },
+ "decision_rule_after_e019": {
+  "freeze_engine": "Yes in every case: no further engine changes after E019 except fixes for a failed B1, B2 or B6.",
+  "if_B1_B2_B6_and_B3_met": "Ship with the LLM narrative enabled as an analyst aid behind the verifier.",
+  "if_B3_or_B4_not_met": "Ship with the deterministic investigator as the default and the LLM narrative labelled experimental.",
+  "if_B1_B2_or_B6_not_met": "Fix that defect offline with a regression test; no further live experiment."
+ }
+}
