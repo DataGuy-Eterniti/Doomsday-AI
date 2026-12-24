@@ -1,0 +1,73 @@
+{
+  "artefacts": [
+    {
+      "bytes": 5999,
+      "path": "results/e021_screening_verification/E021-20261224T111646Z/attribution.json",
+      "sha256": "b7d94cefa5d7eadbdbc4099d774c4ce94dd421328f7fc65b9e866656dd8ab2e5"
+    },
+    {
+      "bytes": 41983,
+      "path": "results/e021_screening_verification/E021-20261224T111646Z/sweep.json",
+      "sha256": "eb8ec21b9978b2494ce5816fad1a20350c4b4d932fbe574e65a1820e6d225c2a"
+    },
+    {
+      "bytes": 597,
+      "path": "results/e021_screening_verification/E021-20261224T111646Z/summary.json",
+      "sha256": "2a0aea36f4b61c8f02fdef5f803aceac4e8e3d9cf63ede0ea9af26c259942bae"
+    }
+  ],
+  "config": {
+    "as_of": "2026-12-24",
+    "inference": "none",
+    "network": "none",
+    "source_runs": [
+      "E020-20261224T105336Z",
+      "E018-20261224T005043Z"
+    ]
+  },
+  "environment": {
+    "git": {
+      "commit": "56f707d08e041dfbc6c756c669f07d532a63a199",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E021_offline_analysis",
+  "finished_at_utc": "2026-12-24T11:16:46.441Z",
+  "run_id": "E021-20261224T111646Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T11:16:46.396Z",
+  "summary": {
+    "hosted": false,
+    "max_list_age_days": 31,
+    "network": "none",
+    "reproduction": {
+      "e020_revised_hosted_fail": true,
+      "new_verifier_accepts_revised_with_verified_screening_claim": true,
+      "new_verifier_flags_revised_without_screening_claim": true,
+      "new_verifier_still_rejects_original_compliance_language": true,
+      "old_verifier_accepts_revised": true
+    },
+    "run_id": "E021-20261224T111646Z",
+    "sweep": {
+      "no_match_is_not_compliance": 2,
+      "notes": 140,
+      "notes_flagged": 42,
+      "unsupported_negative_screening": 84,
+      "unsupported_positive_screening": 25
+    }
+  }
+}

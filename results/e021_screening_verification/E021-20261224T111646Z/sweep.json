@@ -1,0 +1,930 @@
+{
+  "flagged": [
+    {
+      "file": "results/raw/e010_live_planner/E010-20261223T205312Z/CASE-617123-sanctions_screening-1aea6a.json",
+      "flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Confirmed sanctions screening hit with 5 addresses matching HYDRA MARKET on OFAC SDN list."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e010_live_planner/E010-20261223T205312Z/CASE-617123-sanctions_screening-1aea6a.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Sanctions screening hit confirmed in block 617123 - 5 addresses match HYDRA MARKET OFAC SDN"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Confirmed sanctions screening hit with 5 addresses matching HYDRA MARKET on OFAC SDN list."
+        },
+        {
+          "field": "claim C2",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "5 sanctions screening hits detected, all involving addresses linked to HYDRA MARKET (sdn_uid 36216, programs CYBER2)"
+        },
+        {
+          "field": "claim C3",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "All 5 matched addresses are exact matches to HYDRA MARKET on the OFAC SDN list published 12/18/2026"
+        },
+        {
+          "field": "claim C5",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "This is a sanctions screening hit for analyst review only - exact match between block address and OFAC SDN list address, not a determination of wrongdoing by any party"
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e010_live_planner/E010-20261223T205626Z/CASE-617123-sanctions_screening-d993ad.json",
+      "flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "This block triggered a sanctions screening hit: 5 output/input addresses were flagged, and 4 of them exact-match addresses published on the OFAC SDN list as HYDRA MARKET (SDN UID 36216, published 12/1"
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e010_live_planner/E010-20261223T205626Z/CASE-617123-sanctions_screening-d993ad.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Sanctions screening hit on block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be (height 617123)"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "This block triggered a sanctions screening hit: 5 output/input addresses were flagged, and 4 of them exact-match addresses published on the OFAC SDN list as HYDRA MARKET (SDN UID 36216, published 12/1"
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "One of the five evidence hits (123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX) was not screened in this session."
+        },
+        {
+          "field": "claim C1",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Signal status is SCREENING_HIT with 5 evidence hits against OFAC SDN list published 12/18/2026."
+        },
+        {
+          "field": "claim C2",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Four of five hit addresses (3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E, 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW, 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM x2) exact-match HYDRA MARKET (SDN UID 36216, listed 12/18/2026)."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e010_live_planner/E010-20261223T205904Z/CASE-617123-sanctions_screening-1499b3.json",
+      "flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "5 OFAC SDN screening hits detected in block 617123, all associated with HYDRA MARKET entity (sdn_uid 36216)."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Screening hit status indicates exact address matches against the OFAC SDN list published 12/18/2026."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e010_live_planner/E010-20261223T205904Z/CASE-617123-sanctions_screening-1499b3.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Sanctions Screening Hit Detected in Bitcoin Block 617123"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Sanctions screening hit detected for block 617123 with 5 matches to HYDRA MARKET addresses on the OFAC SDN list published 12/18/2026."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "This is a screening hit for analyst review only, not a determination of violations or evasion."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "The signal evidence does not indicate whether the entity HYDRA MARKET is the same party to the transactions or whether the transactions are structured to route funds through sanctioned addresses."
+        },
+        {
+          "field": "claim C2",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "5 OFAC SDN screening hits identified involving addresses linked to HYDRA MARKET (sdn_uid 36216), list published 12/18/2026."
+        },
+        {
+          "field": "claim C3",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Screening hit for address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E confirmed as exact match to HYDRA MARKET on OFAC SDN list published 12/18/2026."
+        },
+        {
+          "field": "claim C5",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "All 5 screening hits involve the same entity HYDRA MARKET (sdn_uid 36216) across inputs and outputs, indicating a single entity's addresses appearing in multiple transactions within the block."
+        },
+        {
+          "field": "claim C6",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Screening hit determination is for analyst review only;"
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980780-amount_outliers-86e5a5.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de - no OFAC SDN matches found"
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980780-amount_outliers-86e5a5.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 980780 - no sanctions hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "However, no addresses in the block or signal evidence matched the OFAC SDN list."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hits found."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "no_match_is_not_compliance",
+          "reason": "screening is an exact-match check against one list version; it is not a compliance determination",
+          "text": "No sanctions concerns identified from addressed screening."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980780-repeated_amounts-c1642a.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal in block 980780 - no sanctions hit"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hit detected."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980780-repeated_amounts-c1642a.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal in block 980780 - no sanctions hit"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hit detected."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980782-empirical_digit_profile-144c7f.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal on block 980782: statistical anomaly - p2tr first-digit JSD alert, no sanctions hits"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No addresses matched the OFAC SDN list."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980782-empirical_digit_profile-144c7f.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal on block 980782: statistical anomaly - p2tr first-digit JSD alert, no sanctions hits"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No addresses matched the OFAC SDN list."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980785-empirical_digit_profile-445e3e.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal for block 980785 - no OFAC SDN matches found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The block has a statistical anomaly signal (empirical_digit_profile ALERT) for p2tr first-digit distribution, but no OFAC SDN sanctions screening hits were found among the examined transaction address"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "[removed by verifier] No sanctions match found requiring analyst review for sanctions compliance."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "While all examined addresses showed no OFAC SDN matches, a small number of addresses could potentially match that were not checked."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "However, the signal type is statistical anomaly, not sanctions hit."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980785-empirical_digit_profile-445e3e.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal for block 980785 - no OFAC SDN matches found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The block has a statistical anomaly signal (empirical_digit_profile ALERT) for p2tr first-digit distribution, but no OFAC SDN sanctions screening hits were found among the examined transaction address"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions match found requiring analyst review for sanctions compliance."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "While all examined addresses showed no OFAC SDN matches, a small number of addresses could potentially match that were not checked."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "However, the signal type is statistical anomaly, not sanctions hit."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980795-empirical_digit_profile-846433.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 980795 - no sanctions hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No OFAC SDN list matches found among the examined addresses."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "All screened addresses are ordinary Bitcoin addresses with no sanctions listing matches."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e015_live_reliability/E015-20261223T225933Z/llm/CASE-980795-empirical_digit_profile-846433.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 980795 - no sanctions hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No OFAC SDN list matches found among the examined addresses."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "All screened addresses are ordinary Bitcoin addresses with no sanctions listing matches."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980775-amount_outliers-713c4f.json",
+      "flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The block has no statistical anomaly signals with sufficient evidence and no OFAC SDN screening hits."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The statistical anomaly indicators lack robust baseline reference, and the sanctions screen completed with no matches among 5453 output addresses and 0/2126 inputs."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Low - signal data explicitly states INSUFFICIENT_EVIDENCE for anomaly signals and NORMAL for sanctions screening with no hits."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980775-amount_outliers-713c4f.json",
+      "flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The block has no statistical anomaly signals with sufficient evidence and no OFAC SDN screening hits."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The statistical anomaly indicators lack robust baseline reference, and the sanctions screen completed with no matches among 5453 output addresses and 0/2126 inputs."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Low - signal data explicitly states INSUFFICIENT_EVIDENCE for anomaly signals and NORMAL for sanctions screening with no hits."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980775-empirical_digit_profile-4303d2.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Block 980775: No sanctions hit;"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hit detected."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980775-empirical_digit_profile-4303d2.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Block 980775: No sanctions hit;"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hit detected."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "Block is unremarkable from a compliance perspective regarding OFAC SDN matches."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980776-amount_outliers-b8f38e.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Block 980776: No sanctions hit;"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "sanctions screening found no exact matches."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980776-amount_outliers-b8f38e.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Block 980776: No sanctions hit;"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "sanctions screening found no exact matches."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980776-empirical_digit_profile-b193f7.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal INSUFFICIENT_EVIDENCE - no sanctions screening hit investigation possible"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No evidence of sanctions screening hits was found in the signal data."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980776-empirical_digit_profile-b193f7.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal INSUFFICIENT_EVIDENCE - no sanctions screening hit investigation possible"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No evidence of sanctions screening hits was found in the signal data."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980780-amount_outliers-f0bbc5.json",
+      "flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_positive_screening",
+          "reason": "no verified sanctions reference with listed=true",
+          "text": "All [removed by verifier] addresses screened against the OFAC SDN list returned 0 hits."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The signal status is ALERT but the sanctions screening produced no matches."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980780-amount_outliers-f0bbc5.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "ALERT: Statistical amount outlier signal for block 980780 - no sanctions matches found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No OFAC SDN exact matches were found among the screened addresses in the examined transactions."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980780-empirical_digit_profile-d9dde8.json",
+      "flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions hits were found."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980780-empirical_digit_profile-d9dde8.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "no OFAC SDN matches found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The signal is an statistical amount-outlier alert with no associated OFAC SDN sanctions screening hits in the examined transactions."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions match detected."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980780-repeated_amounts-c66672.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 980780 - repeated 6250000 sat outputs, no OFAC SDN match"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No OFAC SDN match was found for the associated address."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980780-repeated_amounts-c66672.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 980780 - repeated 6250000 sat outputs, no OFAC SDN match"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The associated address has no OFAC SDN match."
+        },
+        {
+          "field": "assessment",
+          "issue": "no_match_is_not_compliance",
+          "reason": "screening is an exact-match check against one list version; it is not a compliance determination",
+          "text": "No sanctions violation indicated."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980781-amount_outliers-1da5af.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal for block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 - no SDN matches found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal with extreme output values but no OFAC SDN matches among screened addresses."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980781-amount_outliers-1da5af.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal for block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 - no sanctions hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hits detected."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980781-empirical_digit_profile-b5a2a0.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal investigation for block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 - NORMAL status, no OFAC SDN hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The signal raised is an amount_outliers statistical anomaly (ALERT status) with unusually large outputs, but no OFAC SDN exact matches were found among the examined addresses."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "[removed by verifier] No sanctions screening hits detected."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "There may be other addresses warranting screening, but the limited sample shows no SDN matches."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980781-empirical_digit_profile-b5a2a0.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal investigation for block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 - NORMAL status, no OFAC SDN hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "The signal raised is an amount_outliers statistical anomaly (ALERT status) with unusually large outputs, but no OFAC SDN exact matches were found among the examined addresses."
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hits detected."
+        },
+        {
+          "field": "uncertainty",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "There may be other addresses warranting screening, but the limited sample shows no SDN matches."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980782-empirical_digit_profile-6b17da.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal for block 980782 - no sanctions hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Sanctions screening of addresses in this block found no OFAC SDN matches."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980782-empirical_digit_profile-6b17da.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal for block 980782 - no sanctions hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Sanctions screening of addresses in this block found no OFAC SDN matches."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980785-empirical_digit_profile-02ebe3.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal empirical_digit_profile ALERT for block 000000000000000000006d3055419d7ef7cef2c891da3ddbd559a377b22c7355 - statistical anomaly, no SDN matches"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hits detected."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980785-empirical_digit_profile-02ebe3.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal empirical_digit_profile ALERT for block 000000000000000000006d3055419d7ef7cef2c891da3ddbd559a377b22c7355 - statistical anomaly, no SDN matches"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No sanctions screening hits detected."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980795-empirical_digit_profile-77c554.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 980795 - first-digit JSD exceedance, no SDN hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No OFAC SDN screening hits were found among the p2pkh addresses from the signal evidence."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980795-empirical_digit_profile-77c554.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly signal on block 980795 - first-digit JSD exceedance, no SDN hits found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "No OFAC SDN screening hits were found among the p2pkh addresses from the signal evidence."
+        }
+      ],
+      "note": "draft_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980804-empirical_digit_profile-d0b771.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal ALERT for statistical anomaly in block 980804 - no OFAC SDN matches found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly detected in p2wpkh first-digit distribution (JSD 0.224314 exceeds threshold 0.080565) but no OFAC SDN screening hits found in block transactions."
+        }
+      ],
+      "note": "final_note"
+    },
+    {
+      "file": "results/raw/e018_corrected_agent/E018-20261224T005043Z/llm/CASE-980804-empirical_digit_profile-d0b771.json",
+      "flags": [
+        {
+          "field": "headline",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Signal ALERT for statistical anomaly in block 980804 - no OFAC SDN matches found"
+        },
+        {
+          "field": "assessment",
+          "issue": "unsupported_negative_screening",
+          "reason": "no verified sanctions reference with listed=false for the address",
+          "text": "Statistical anomaly detected in p2wpkh first-digit distribution (JSD 0.224314 exceeds threshold 0.080565) but no OFAC SDN screening hits found in block transactions."
+        }
+      ],
+      "note": "draft_note"
+    }
+  ],
+  "review": "Each flag is a candidate. Draft notes are model output before verification; final notes are what an analyst saw.",
+  "totals": {
+    "no_match_is_not_compliance": 2,
+    "notes": 140,
+    "notes_flagged": 42,
+    "unsupported_negative_screening": 84,
+    "unsupported_positive_screening": 25
+  }
+}

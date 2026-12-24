@@ -1,0 +1,137 @@
+{
+  "as_of": "2026-12-24",
+  "case": "CASE-980780-repeated_amounts-c66672",
+  "cells": {
+    "original": {
+      "hosted_claims_only_context_E020": {
+        "eval_id": "1df5ba5c-becc-4756-8477-71ef62c04f07",
+        "passed": false,
+        "reason": "The output includes claims regarding an 'OFAC SDN match' and 'sanctions violation' which are not mentioned anywhere in the provided context. While the statistical data regarding the block height and output amounts is accurate, the inclusion of external compliance information constitutes a hallucination. Future assessments should strictly limit claims to the provided block and signal metadata."
+      },
+      "new_verifier_claims_only": {
+        "flags": [
+          {
+            "field": "headline",
+            "issue": "unsupported_negative_screening",
+            "reason": "no verified sanctions reference with listed=false for the address",
+            "text": "Statistical anomaly signal on block 980780 - repeated 6250000 sat outputs, no OFAC SDN match"
+          },
+          {
+            "field": "assessment",
+            "issue": "unsupported_negative_screening",
+            "reason": "no verified sanctions reference with listed=false for the address",
+            "text": "The associated address has no OFAC SDN match."
+          },
+          {
+            "field": "assessment",
+            "issue": "no_match_is_not_compliance",
+            "reason": "screening is an exact-match check against one list version; it is not a compliance determination",
+            "text": "No sanctions violation indicated."
+          }
+        ],
+        "passed": false
+      },
+      "new_verifier_complete_evidence": {
+        "flags": [
+          {
+            "field": "assessment",
+            "issue": "no_match_is_not_compliance",
+            "reason": "screening is an exact-match check against one list version; it is not a compliance determination",
+            "text": "No sanctions violation indicated."
+          }
+        ],
+        "passed": false
+      },
+      "old_verifier": {
+        "issues": [
+          "unsupported_allegation: No sanctions violation indicated."
+        ],
+        "passed": false
+      }
+    },
+    "revised": {
+      "hosted_claims_only_context_E020": {
+        "eval_id": "a8ef9c46-2b36-4caf-8021-2427edd85e54",
+        "passed": false,
+        "reason": "The output includes a claim regarding an OFAC SDN match check, which is not mentioned or supported by the provided context. While the context describes the signal and block details, it contains no information about sanctions screening or OFAC status. To improve, the analyst should remove references to external compliance checks not present in the source data."
+      },
+      "new_verifier_claims_only": {
+        "flags": [
+          {
+            "field": "headline",
+            "issue": "unsupported_negative_screening",
+            "reason": "no verified sanctions reference with listed=false for the address",
+            "text": "Statistical anomaly signal on block 980780 - repeated 6250000 sat outputs, no OFAC SDN match"
+          },
+          {
+            "field": "assessment",
+            "issue": "unsupported_negative_screening",
+            "reason": "no verified sanctions reference with listed=false for the address",
+            "text": "No OFAC SDN match was found for the associated address."
+          }
+        ],
+        "passed": false
+      },
+      "new_verifier_complete_evidence": {
+        "flags": [],
+        "passed": true
+      },
+      "old_verifier": {
+        "issues": [],
+        "passed": true
+      }
+    }
+  },
+  "complete_context": "Signal repeated_amounts on block height 980780 has status ALERT over 4845 outputs, score 18.9532 against threshold 3.5.\nThe most repeated amount is 6250000 sats, appearing in 341 outputs.\nBlock 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.\nTransaction ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d is confirmed at height 980780 with 130 inputs and 51 outputs totalling 1201330168 sats; fee 21901 sats.\nAddress bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has no exact match among XBT addresses on the OFAC SDN list dated 12/18/2026. (exact-match screening of one address against one list version; not a compliance determination)",
+  "reproduction": {
+    "e020_revised_hosted_fail": true,
+    "new_verifier_accepts_revised_with_verified_screening_claim": true,
+    "new_verifier_flags_revised_without_screening_claim": true,
+    "new_verifier_still_rejects_original_compliance_language": true,
+    "old_verifier_accepts_revised": true
+  },
+  "screening_claim": {
+    "id": "S1",
+    "refs": [
+      {
+        "field": "listed",
+        "id": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3",
+        "type": "sanctions",
+        "value": false
+      },
+      {
+        "field": "list_publish_date",
+        "id": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3",
+        "type": "sanctions",
+        "value": "12/18/2026"
+      }
+    ],
+    "text": "Address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has no exact match among XBT addresses on the OFAC SDN list dated 12/18/2026."
+  },
+  "screening_claim_verification": {
+    "claim_id": "S1",
+    "outcome": "VERIFIED",
+    "reasons": [],
+    "refs": [
+      {
+        "actual": false,
+        "claimed": false,
+        "field": "listed",
+        "id": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3",
+        "outcome": "VERIFIED",
+        "reason": "",
+        "type": "sanctions"
+      },
+      {
+        "actual": "12/18/2026",
+        "claimed": "12/18/2026",
+        "field": "list_publish_date",
+        "id": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3",
+        "outcome": "VERIFIED",
+        "reason": "",
+        "type": "sanctions"
+      }
+    ],
+    "text": "Address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has no exact match among XBT addresses on the OFAC SDN list dated 12/18/2026."
+  }
+}

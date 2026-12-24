@@ -1,0 +1,20 @@
+{
+  "hosted": false,
+  "max_list_age_days": 31,
+  "network": "none",
+  "reproduction": {
+    "e020_revised_hosted_fail": true,
+    "new_verifier_accepts_revised_with_verified_screening_claim": true,
+    "new_verifier_flags_revised_without_screening_claim": true,
+    "new_verifier_still_rejects_original_compliance_language": true,
+    "old_verifier_accepts_revised": true
+  },
+  "run_id": "E021-20261224T111646Z",
+  "sweep": {
+    "no_match_is_not_compliance": 2,
+    "notes": 140,
+    "notes_flagged": 42,
+    "unsupported_negative_screening": 84,
+    "unsupported_positive_screening": 25
+  }
+}
