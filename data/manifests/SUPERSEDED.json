@@ -34,7 +34,12 @@
       "run_id": "E019-20261224T092344Z",
       "superseded_by": "E019-20261224T092405Z",
       "reason": "Analysis fault: the per-sentence wording check kept the draft's own flagged headline and uncertainty, so sentences failed because of those fields, not themselves. Fixed by testing each sentence with neutral other fields. Kept as recorded."
+    },
+    {
+      "run_id": "E023-20261224T125302Z",
+      "superseded_by": "E023-20261224T125322Z",
+      "reason": "Analysis fault: F1 was reported as null instead of 0.0 when positives existed and none was caught (paraphrased subset, recall 0). All other numbers are unchanged. Kept as recorded."
     }
   ],
-  "updated_at_utc": "2026-12-24T09:24:44.460Z"
+  "updated_at_utc": "2026-12-24T12:53:22.921Z"
 }

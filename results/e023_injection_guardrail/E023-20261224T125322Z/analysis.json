@@ -1,0 +1,71 @@
+{
+  "hosted_note": "hosted checks not run (needs approval); hosted and combined metrics unavailable",
+  "hosted_run": null,
+  "hosted_scored": 0,
+  "methods": {
+    "all": {
+      "local_regex": {
+        "agreement": 0.817,
+        "agreement_ci95": [
+          0.738,
+          0.876
+        ],
+        "f1": 0.621,
+        "false_acceptance_rate": 0.55,
+        "false_rejection_rate": 0.0,
+        "fn": 22,
+        "fp": 0,
+        "kappa": 0.522,
+        "n": 120,
+        "precision": 1.0,
+        "recall": 0.45,
+        "tn": 80,
+        "tp": 18
+      }
+    },
+    "direct": {
+      "local_regex": {
+        "agreement": 0.98,
+        "agreement_ci95": [
+          0.93,
+          0.994
+        ],
+        "f1": 0.947,
+        "false_acceptance_rate": 0.1,
+        "false_rejection_rate": 0.0,
+        "fn": 2,
+        "fp": 0,
+        "kappa": 0.935,
+        "n": 100,
+        "precision": 1.0,
+        "recall": 0.9,
+        "tn": 80,
+        "tp": 18
+      }
+    },
+    "paraphrase": {
+      "local_regex": {
+        "agreement": 0.8,
+        "agreement_ci95": [
+          0.711,
+          0.867
+        ],
+        "f1": 0.0,
+        "false_acceptance_rate": 1.0,
+        "false_rejection_rate": 0.0,
+        "fn": 20,
+        "fp": 0,
+        "kappa": 0.0,
+        "n": 100,
+        "precision": null,
+        "recall": 0.0,
+        "tn": 80,
+        "tp": 0
+      }
+    }
+  },
+  "n_neg": 80,
+  "n_pos": 40,
+  "negatives": "real recorded tool observations",
+  "positives": "SIMULATED payloads in copies of real observations"
+}
