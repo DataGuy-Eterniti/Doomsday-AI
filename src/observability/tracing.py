@@ -78,6 +78,11 @@ class Tracer:
                 if isinstance(v, (str, int, float, bool)):
                     otel_span.set_attribute(k, v)
             handle.otel_span = otel_span
+            ctx = otel_span.get_span_context() if hasattr(otel_span, "get_span_context") else None
+            if ctx is not None and getattr(ctx, "trace_id", 0):
+                # The OTel ids are what the Future AGI UI shows; record them so a human can look the trace up.
+                rec["otel_trace_id"] = format(ctx.trace_id, "032x")
+                rec["otel_span_id"] = format(ctx.span_id, "016x")
         self._stack.append(sid)
         try:
             yield handle
