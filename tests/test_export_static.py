@@ -54,3 +54,21 @@ def test_export_banner_and_link_check(tmp_path):
     (out / "index.html").write_text('<g data-src="addr:1abc" data-dst="tx:00ff"></g><a href="missing/index.html">x</a>',
                                     encoding="utf-8")  # graph data attributes are not links
     assert ex.check_links(out) == ["index.html -> missing/index.html"]
+
+
+def test_validate_static_rejects_active_content(tmp_path):
+    db = str(tmp_path / "v.sqlite")
+    _seed(db)
+    out = tmp_path / "site"
+    ex.export([db], out, meta_csp=True)
+    assert ex.validate_static(out) == [] and (out / ".nojekyll").exists()
+    assert all('http-equiv="Content-Security-Policy"' in f.read_text(encoding="utf-8") for f in out.rglob("*.html"))
+    page = out / "index.html"
+    page.write_text(page.read_text(encoding="utf-8") + '<form><button onclick="x()">x</button></form><script>1</script>',
+                    encoding="utf-8")
+    (out / "leak.sqlite").write_bytes(b"x")
+    js = next(out.rglob("*.js"))
+    js.write_text("fetch('/alerts/investigate')", encoding="utf-8")
+    problems = "\n".join(ex.validate_static(out))
+    for what in ("form", "inline script", "inline event handler", "data or code file", "network requests"):
+        assert what in problems, what

@@ -47,8 +47,41 @@ BANNER = ('<p class="banner" role="note" data-static-export>Static export of rec
           'figure comes from a stored, checksummed run.</p>')
 
 
+# For hosts that cannot send response headers (GitHub Pages). frame-ancestors cannot be set from a meta tag.
+META_CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; '
+            'style-src \'self\' \'unsafe-inline\'; form-action \'none\'; base-uri \'none\'">')
+FORBIDDEN_FILES = (".sqlite", ".sqlite3", ".db", ".env", ".jsonl", ".py")
+INLINE_SCRIPT = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>", re.I)
+INLINE_HANDLER = re.compile(r"\son[a-z]+\s*=", re.I)
+NETWORK_JS = re.compile(r"fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.submit\(")
+
+
 class ExportError(RuntimeError):
     pass
+
+
+def validate_static(out: Path) -> list[str]:
+    """The export must be inert: no forms, no inline or networked script, no data files, banner on every page."""
+    problems = []
+    for f in out.rglob("*"):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(out).as_posix()
+        if f.name.lower().endswith(FORBIDDEN_FILES) or f.name.startswith(".env"):
+            problems.append(f"{rel}: data or code file in the export")
+        if f.suffix == ".html":
+            text = f.read_text(encoding="utf-8")
+            for what, rx in (("form", re.compile(r"<form\b", re.I)), ("inline script", INLINE_SCRIPT),
+                             ("inline event handler", INLINE_HANDLER)):
+                if rx.search(text):
+                    problems.append(f"{rel}: {what}")
+            if "data-static-export" not in text:
+                problems.append(f"{rel}: no static-export banner")
+        elif f.suffix == ".js" and NETWORK_JS.search(f.read_text(encoding="utf-8")):
+            problems.append(f"{rel}: script that can make network requests or submit forms")
+    if not (out / "_headers").is_file():
+        problems.append("_headers missing")
+    return problems
 
 
 def check_links(out: Path) -> list[str]:
@@ -93,7 +126,7 @@ def check_safe(name: str, body: str) -> None:
             raise ExportError(f"{name}: text matching a credential pattern; export refused")
 
 
-def export(db_paths: list[str], out: Path, client=None) -> dict:
+def export(db_paths: list[str], out: Path, client=None, meta_csp: bool = False) -> dict:
     if client is None:
         from fastapi.testclient import TestClient
 
@@ -120,6 +153,8 @@ def export(db_paths: list[str], out: Path, client=None) -> dict:
         if "text/html" in ctype:
             html = SEARCH_FORM.sub("", r.text).replace("Local demo · read-only", "Public demo · read-only")
             html = MAIN_OPEN.sub(lambda m: m.group(1) + BANNER.format(generated=generated), html, count=1)
+            if meta_csp:
+                html = re.sub(r"(<head\b[^>]*>)", lambda m: m.group(1) + META_CSP, html, count=1)
 
             def rewrite(m: re.Match) -> str:
                 attr, link = m.group(1), m.group(2)
@@ -149,6 +184,10 @@ def export(db_paths: list[str], out: Path, client=None) -> dict:
     if broken:
         raise ExportError(f"{len(broken)} broken internal links, e.g. {broken[:3]}")
     (out / "_headers").write_text(HEADERS, encoding="utf-8", newline="\n")
+    (out / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages: serve files as they are
+    problems = validate_static(out)
+    if problems:
+        raise ExportError(f"export is not inert: {problems[:5]}")
     info = {"generated_at_utc": utc_now_iso(), "mode": "static read-only demo of recorded activity; not a live feed",
             "sources": [{"db": Path(p).name, "sha256": sha256_file(Path(p))} for p in db_paths if Path(p).exists()],
             "pages": len(pages), "assets": len(assets), "files": sorted(pages + assets)}
@@ -160,8 +199,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="build/demo")
     ap.add_argument("--db", action="append", required=True)
+    ap.add_argument("--meta-csp", action="store_true", help="add a CSP meta tag (hosts without custom headers)")
     a = ap.parse_args()
-    info = export(a.db, Path(a.out))
+    info = export(a.db, Path(a.out), meta_csp=a.meta_csp)
     print(f"exported {info['pages']} pages and {info['assets']} assets to {a.out} (not published)")
 
 
