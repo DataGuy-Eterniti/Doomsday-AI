@@ -177,3 +177,14 @@
   evaluation.
 - Your local `.env` sets `LLM_TIMEOUT_S=60`. The E018 runner sets the timeouts from the frozen protocol, but other
   commands still use the `.env` value until it is changed to 110.
+
+## E018 live run (2026-12-24)
+
+- The frozen `no_anomaly` outcome ignores verification. Both NORMAL LLM controls failed narrative verification but
+  counted as successes, so the strict LLM success is 11/18 (61%), below the 2/3 target that the frozen definition
+  reports as met (13/18).
+- Revision is weak: it fixed 2 of 8 failed narratives. The 3 runs where the revision reply had no usable note are not
+  a taxonomy class yet (they show as verification_rejected only).
+- One fallback came after three consecutive provider timeouts. A slow free tier can still defeat bounded retries.
+- The LLM arm is about 20 times slower than the deterministic workflow, and its own claims verify 10/57. Its
+  contribution is the narrative, which the verifier must keep checking.
