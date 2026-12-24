@@ -31,6 +31,9 @@ FAILURE_CLASSES = (
     "verification_rejected",       # the first verification failed (claims or narrative flags)
     "revision_failed",             # the revision call failed
     "missed_abstention",           # non-alert signal, but the case did not abstain
+    # Added for E019 from log kinds that E018 did not write, so E017/E018 classifications are unchanged.
+    "revision_unusable",           # a revision reply had no usable case note
+    "revision_rejected",           # the revision requests ended with a note that still failed verification
 )
 ALERTS = {"ALERT", "SCREENING_HIT"}
 
@@ -44,6 +47,12 @@ def execution_path(planner: str) -> str:
 
 
 def outcome(signal_status: str, note: dict, report: dict) -> str:
+    """Outcome as frozen for E017/E018. Kept unchanged so those results stay reproducible.
+
+    Known flaw (found after the E018 live run): a non-alert case is classed without checking verification,
+    so a NORMAL control whose narrative failed verification still counts as no_anomaly. New runs use
+    ``classify_outcome`` (definition v2) instead.
+    """
     if not note:
         return "execution_failure"
     abstained = bool(note.get("insufficient_evidence")) or note.get("recommended_action") == "insufficient_evidence"
@@ -54,6 +63,50 @@ def outcome(signal_status: str, note: dict, report: dict) -> str:
     if abstained:
         return "insufficient_evidence"
     return "verified_finding" if report.get("passed") else "needs_further_investigation"
+
+
+# ----------------------------------------------------------- definition v2 (E019 onwards)
+OUTCOME_DEFINITION = "v2"
+OUTCOMES_V2 = (
+    "verified_finding",       # alert or screening hit; decision analyst_review; note passed verification
+    "correct_abstention",     # INSUFFICIENT_EVIDENCE signal; agent abstained; note passed verification
+    "no_anomaly",             # NORMAL signal; no action suggested (or abstained); note passed verification
+    "insufficient_evidence",  # alert, but the agent abstained; the abstaining note passed verification
+    "missed_abstention",      # non-alert signal, but the note recommends review; verification passed
+    "verification_failure",   # a usable note whose claims or narrative failed verification
+    "execution_failure",      # no usable note at all
+)
+SUCCESSFUL_ABSTENTIONS = ("correct_abstention", "no_anomaly")
+GOOD_OUTCOMES_V2 = ("verified_finding",) + SUCCESSFUL_ABSTENTIONS
+
+
+def _abstained(note: dict) -> bool:
+    return bool(note.get("insufficient_evidence")) or note.get("recommended_action") == "insufficient_evidence"
+
+
+def classify_outcome(signal_status: str, note: dict, report: dict) -> str:
+    """Outcome definition v2: every outcome that counts as a success also requires passed verification.
+
+    Separates successful abstention, verification failure, insufficient evidence and execution failure.
+    An abstention is judged by the same verifier as a finding: a NORMAL control whose narrative carries a
+    speculative or unsupported sentence is a verification failure, not a successful abstention.
+    """
+    if not note or not report:
+        return "execution_failure"
+    if not report.get("passed"):
+        return "verification_failure"
+    abstained = _abstained(note)
+    if signal_status in ALERTS:
+        return "insufficient_evidence" if abstained else "verified_finding"
+    if signal_status == "NORMAL":
+        return "no_anomaly" if abstained or note.get("recommended_action") == "no_action_suggested" \
+            else "missed_abstention"
+    return "correct_abstention" if abstained else "missed_abstention"
+
+
+def llm_success(path: str, outcome_v2: str) -> bool:
+    """An LLM success needs the LLM path (no fallback, no template narrative) and a v2 good outcome."""
+    return path == "llm" and outcome_v2 in GOOD_OUTCOMES_V2
 
 
 def _ts(value: str) -> datetime:
@@ -94,6 +147,10 @@ def failure_classes(planner_log: list[dict], tool_calls: list[dict], signal_stat
         elif kind == "verification" and not e.get("passed") and not any(f["class"] == "verification_rejected"
                                                                         for f in found):
             add("verification_rejected", f"first verification failed: flags {e.get('flags')}")
+        elif kind == "revision_unusable":
+            add("revision_unusable", f"revision request {e.get('request')}: {e.get('reason')}")
+        elif kind == "revision_outcome" and not e.get("passed"):
+            add("revision_rejected", f"after {e.get('requests')} revision request(s) the note still failed verification")
     for t in tool_calls:
         err = str(t.get("error") or "")
         if not err:
