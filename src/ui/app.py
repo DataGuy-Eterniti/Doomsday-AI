@@ -27,10 +27,10 @@ GRAPH_JS = (Path(__file__).parent / "static" / "graph.js").read_bytes()
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 EXPLORER = "https://blockstream.info"
 
-from src.ui.console import BASE
+from src.ui.console import BASE, STATIC_DIR, STATIC_FILES, install_shell_globals
 
 QUEUE = """{% extends "base" %}{% block body %}
-<div class="pagehead"><div><p class="eyebrow">Investigation queue</p><h1>Cases awaiting a decision</h1><p>Each case was investigated by the agent and checked claim by claim against the blockchain and the OFAC list. A named analyst makes every decision.</p></div>
+<div class="pagehead"><div><p class="eyebrow">Operations · Investigations</p><h1>Investigation queue</h1><p>Each case was investigated by the agent and checked claim by claim against the blockchain and the OFAC list. A named analyst makes every decision. Alerts not yet investigated are listed under <a class="textlink" href="/workspace/monitoring#alerts">Monitoring</a>.</p></div>
 <div class="tabs">{% for s in ["pending","approved","dismissed","all"] %}<a class="{{ 'on' if s==status }}" href="/?status={{ s }}">{{ s }} <b>{{ counts.get(s, 0) }}</b></a>{% endfor %}</div></div>
 <div class="caselist">{% for c in cases %}<a class="casecard k-{{ c.kind }}" href="/cases/{{ c.case_id }}">
 <div class="cc-head"><div><span class="kindtag">{{ c.kind_label }}</span><div class="who">Block {{ c.height }}</div><div class="meta">{{ c.signal_status }} · opened {{ c.opened }}</div></div>
@@ -61,6 +61,11 @@ DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %
 <div class="narrative {{ 'unverified' if not ver.passed else '' }}"><div><h3>Assessment</h3><p>{{ note.assessment }}</p></div><div><h3>Uncertainty</h3><p>{{ note.uncertainty }}</p></div>
 <div><h3>Recommended action</h3><p>{{ (note.recommended_action or '')|replace('_', ' ')|capitalize }}</p><p class="meta" style="margin-top:8px">No automated blocking, freezing or filing.</p></div></div>
 <p class="meta" style="margin:14px 0 0">{{ note.disclaimer }}</p></section>
+
+{% if corrections %}<section class="card" id="corrections"><div class="sectionhead"><h2>Verifier corrections</h2><span class="meta">AI statements the deterministic verifier rejected before this note reached an analyst</span></div>
+<div class="tablewrap"><table><tr><th>Rejected statement</th><th>Field</th><th>Reason</th><th>What happened next</th></tr>
+{% for x in corrections %}<tr><td><s>{{ x.text }}</s></td><td class="nowrap">{{ x.field }}</td><td><span class="badge CONTRADICTED">{{ x.issue|replace("_", " ") }}</span></td><td>{{ x.next }}</td></tr>{% endfor %}</table></div>
+<p class="meta" style="margin:10px 0 0">The verifier is deterministic and was not relaxed: a statement is accepted only when it is backed by re-checked evidence. Rejected text never appears in the final note.</p></section>{% endif %}
 
 <section class="card"><div class="sectionhead"><h2>Investigation trace</h2><span class="meta">signal → agent tool calls → deterministic verifier → human decision</span></div>
 <ol class="trace">{% for t in trace %}<li class="tstep {{ t.kind }} {{ 'pending' if t.pending else ('ok' if t.ok else 'fail') }}"{% if t.thought %} title="{{ t.thought }}"{% endif %}>
@@ -128,6 +133,7 @@ DETAIL = """{% extends "base" %}{% block title %}{{ case.case_id }}{% endblock %
 
 ENV = Environment(loader=DictLoader({"base": BASE, "queue": QUEUE, "detail": DETAIL}),
                   autoescape=select_autoescape(default=True, default_for_string=True))
+install_shell_globals(ENV)
 
 
 def current_assertion_flags(note: dict, results: list, stored: list) -> list[dict]:
@@ -175,6 +181,30 @@ def _link(ref: dict) -> str | None:
     return None
 
 
+def verifier_corrections(memory: dict) -> list[dict]:
+    """Statements the verifier rejected during the investigation, with what the revision did, from the planner log."""
+    log = (memory or {}).get("planner_log") or []
+    out = []
+    for i, e in enumerate(log):
+        if e.get("kind") != "verifier_feedback":
+            continue
+        after = next((x for x in log[i + 1:] if x.get("kind") in ("revision_verified", "revision_outcome",
+                                                                     "revision_unusable", "revision_failed")), None)
+        if after is None:
+            nxt = "No revision was requested; the statement was redacted from the note."
+        elif after.get("kind") in ("revision_unusable", "revision_failed"):
+            nxt = "The model's revision was unusable; the statement was redacted from the note."
+        elif after.get("passed"):
+            nxt = (f"The model revised the note; the revision passed verification"
+                   + (f" with {after['claims_verified']} claims verified." if after.get("claims_verified") is not None else "."))
+        else:
+            nxt = "The revision was also rejected; the statement was redacted from the note."
+        for p in e.get("problems") or []:
+            out.append({"text": p.get("text") or "(missing statement)", "field": p.get("field", ""),
+                        "issue": p.get("issue", ""), "next": nxt})
+    return out
+
+
 def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None, demo_mode: bool = False) -> FastAPI:
     paths = [str(Path(p)) for p in ([db_paths] if isinstance(db_paths, str) else db_paths)]
     app = FastAPI(title="DOOMSDAYAI analyst UI", docs_url=None, redoc_url=None, openapi_url=None)
@@ -202,6 +232,17 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
     @app.get("/static/graph.js")
     def graph_js():
         return Response(GRAPH_JS, media_type="application/javascript")
+
+    @app.get("/static/{name:path}")
+    def static_file(name: str):
+        # Allow-listed files only: no directory listing and no path traversal.
+        if name not in STATIC_FILES:
+            raise HTTPException(404)
+        return Response((STATIC_DIR / name).read_bytes(), media_type=STATIC_FILES[name])
+
+    @app.get("/favicon.ico")
+    def favicon():
+        return RedirectResponse("/static/brand/favicon.svg", status_code=308)
 
     @app.get("/healthz")
     def healthz():
@@ -241,7 +282,7 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
                              "planner": c["planner"], "created_at": c["created_at"],
                              "demo": bool(note.get("demonstration"))})
         rows.sort(key=lambda r: r["created_at"], reverse=True)
-        return ENV.get_template("queue").render(cases=rows, counts=counts, status=status, active="/", demo_mode=demo_mode, title="Investigations")
+        return ENV.get_template("queue").render(cases=rows, counts=counts, status=status, active="investigations", demo_mode=demo_mode, title="Investigations")
 
     def render_detail(case_id: str, error: str | None = None, code: int = 200):
         _, st, c = find(case_id)
@@ -261,12 +302,13 @@ def create_app(db_paths: list[str] | str, *, access: AccessConfig | None = None,
         html = ENV.get_template("detail").render(case=c, note=c["note"], ver=ver, memory=memory, graph=graph,
                                                  trace=trace_steps(memory, ver, c["status"]),
                                                  recheck=recheck,
+                                                 corrections=verifier_corrections(memory),
                                                  kind=case_kind(c["note"], st.db.signal(c["signal_id"]) or {}),
                                                  planner_text=planner_label(c["planner"] or ""),
                                                  planner_is_llm=str(c["planner"] or "").startswith("llm:"),
                                                  signal_label=c["signal_id"].split(":", 1)[-1].replace("_", " "),
                                                  audit=st.audit(case_id), explorer=EXPLORER, error=error,
-                                                 csrf_token=app.state.csrf_token, demo_mode=demo_mode, active="/", title="Case details")
+                                                 csrf_token=app.state.csrf_token, demo_mode=demo_mode, active="investigations", title="Case details")
         st.db.close()
         return HTMLResponse(html, status_code=code)
 
