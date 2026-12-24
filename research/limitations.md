@@ -223,3 +223,12 @@
 - Responsive layout was checked by exact-viewport screenshots (1920, 1440, 1366, 820, 390 px) and a scripted overflow
   check in headless Edge only. It has not been tested on physical devices, other browsers or with a screen reader.
 - The public read-only demo is a design (`docs/public_demo.md`). The static exporter it describes is not written.
+
+## E020 hosted run (2026-12-24)
+
+- The deterministic narrative check accepts a sanctions-status sentence ("No OFAC SDN match was found ...") with no
+  verified screening claim behind it. Found by the hosted evaluator in E020; not fixed yet (E021).
+- E020 gave the hosted evaluator only the verified claims as context. Its Fail on the revised note mixes a real
+  citation gap with missing context. Two evaluations are a demonstration, not a measurement of evaluator accuracy.
+- Trace receipt and credit consumption depend on a human reading the Future AGI UI; neither is confirmed yet.
+  Developer-plan trace retention is 14 days, so the trace must be checked before about 2027-01-07.
