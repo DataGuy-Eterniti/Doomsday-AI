@@ -51,3 +51,8 @@ investigation queue, the case page and the evaluations page. It also added a ren
 assertion checker on older case notes and shows any statement it flags. That check found one speculative sentence
 ("pattern matches known CYBER2 program usage ...") in a live case verified before E014, and the case page now shows
 it. The README screenshots were retaken from the same recorded cases.
+
+E015 reliability work (2026-12-24), under the user's direction: the same AI coding tool analysed the E015 traces and
+wrote the failure classifier (`src/agents/outcomes.py`), E017 and the E018 runner. It also wrote the provider, planner,
+tool-guard, fallback and decision-policy fixes and their regression tests, and drafted the E018 protocol and its
+acceptance criteria. The E018 protocol was frozen before any new inference. No live inference was run in this step.

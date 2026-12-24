@@ -489,3 +489,90 @@ LLM arm by category (first-attempt / after revision / failed / template / fallba
   them, so this is not a controlled comparison.
 - Small n, two historical windows, one model: this is not a general reliability estimate. The target selection rule
   is outcome-independent, but no human-written independent scenario set exists yet.
+
+## E017 failure taxonomy of E015 (2026-12-24) — `E017-20261224T003127Z`
+
+Offline analysis of the recorded E015 traces (`experiments/e017_failure_taxonomy.py`, classifier
+`src/agents/outcomes.py`). No inference, no network. Each class is assigned from a planner-log or tool-call entry,
+and that entry is quoted in `results/e017_failure_taxonomy/E017-20261224T003127Z/taxonomy.json`.
+
+| LLM-arm class | Investigations | Evidence |
+|---|---:|---|
+| provider_timeout | 5 | fallback or failed revision exactly 60 s after the previous log entry; successful replies took 2–48 s |
+| tool_misuse | 4 | block hash passed to `screen_address` |
+| invalid_structured_output | 3 | unusable reply (one valid note without an `action` object; one invalid JSON) |
+| verification_rejected | 3 | first verification failed (speculation; unbacked numbers) |
+| step_limit | 2 | no usable note at the step limit; template narrative used |
+| missed_abstention | 2 | INSUFFICIENT_EVIDENCE control sent to `analyst_review` (also 2/2 in the deterministic arm) |
+| tool_budget_exhausted | 1 | fallback's `fetch_address_history` refused by the shared 12-call budget |
+| invented_identifier | 1 | four invented txids (all-zero, `a1b2c3…`, padded height) returned 404 |
+| revision_failed | 1 | revision call failed (provider timeout) |
+
+**Root cause of the provider failures.** `OpenAICompatibleProvider.complete` used one 60 s deadline for the whole
+completion and the same 60 s as each attempt's read timeout. A hung first attempt used the whole budget, so
+`max_retries=2` never ran. This is inferred from timing: E015 did not record the error text.
+
+**Corrections to the E015 entry.**
+- CASE-980785 did not fail because the speculation persisted after revision. Its revision call failed with a
+  provider error (`revision_failed: LLMError`), so 5 of 12 LLM runs, not 4, were affected by provider failures.
+- E015's `final_pass` counted the 4 deterministic fallbacks as passes of the LLM arm (11/12). With the execution path
+  kept separate from the outcome, the LLM path completed with a verified case in 5/12.
+
+## Corrective changes after E017 (2026-12-24)
+
+- Provider: 50 s per attempt within a 110 s completion deadline; 504 is retried; error text names the attempts and
+  the last failure.
+- Planner: tolerant mapping of a note without an `action` object and of a string action; one bounded
+  structured-output repair at the step limit; the call cap allows that repair and a revision.
+- Tools: when the LLM plans, identifiers must appear in the signal or an earlier observation. Rejection happens
+  before any budget is spent, with guidance. Block hashes passed as addresses are rejected with a hint.
+- Fallback: reuses evidence the LLM already fetched and gets its own budget; duplicate claims are removed.
+- Decision policy: INSUFFICIENT_EVIDENCE gives an abstention (`insufficient_evidence`); NORMAL gives
+  `no_action_suggested`. An alert is never closed as "no action". Every override is logged.
+- Outcomes: `path` (llm / llm_template_narrative / deterministic_fallback / deterministic) is kept separate from
+  `outcome` (verified_finding / needs_further_investigation / insufficient_evidence / correct_abstention /
+  no_anomaly / execution_failure). Both are on the trace root span with the failure classes.
+- Regression tests: `tests/test_e017_regressions.py` (20 tests, one or more per class).
+
+## E018 offline replay (2026-12-24) — `E018-20261224T003608Z`
+
+All 22 E015 investigations were replayed through the corrected code with recorded evidence (checksum-checked state
+caches) and scripted replies taken from the E015 logs. No network, no inference. Replies the logs did not record
+are stand-ins, counted per case: the reply after a timeout, repair answers, and invalid replies without an excerpt.
+
+| Arm | Replayed | Outcomes | Controls abstained | Unsupported claims | Notes |
+|---|---:|---|---:|---:|---|
+| deterministic | 10 | 8 verified_finding, 2 correct_abstention | 2/2 | 0 | no stand-ins |
+| LLM | 12 | 10 verified_finding, 2 correct_abstention | 2/2 | 0 | 7 cases use stand-ins |
+
+LLM-arm mechanics: all 5 provider timeouts were recovered by a retry, and the path is now `llm` in 12/12 (E015: 6/12).
+The guard rejected 9 invented or misused identifiers before any request. There were 0 budget refusals and 0
+duplicate claims. Without stand-ins, 5 cases are fully recorded, and all 5 verify.
+
+**What the replay does not show.** It is non-adaptive: recorded actions are replayed even when the corrected code
+answers differently. The 7 stand-in outcomes therefore show that the mechanics work, not that the model will produce
+good notes. Model behaviour needs the live E018 run.
+
+Superseded replay runs (kept, listed in `SUPERSEDED.json`): `E018-20261224T003507Z` (replayed with max_steps 7
+instead of the E015 value 8) and `E018-20261224T003540Z` (harness bug: recorded revisions replayed with unrevised
+text).
+
+## E018 protocol frozen (2026-12-24) — sha256 `e98711fc…8839`
+
+`evals/e018/protocol.json` covers the 10 E015 targets and 6 previously unseen E009 targets: the only unused ALERT
+(digit profile, block 980804), 3 INSUFFICIENT_EVIDENCE controls and 2 NORMAL controls. That makes 34 investigations
+(18 LLM), with caps of 216 LLM attempts and 850 evidence requests. The cost is $0: NVIDIA build free tier and public
+Esplora GET.
+
+The acceptance criteria were fixed before inference:
+- A1: 0 unsupported claims;
+- A2: all controls abstain or show no anomaly;
+- A3: the LLM path succeeds in at least 2/3 of LLM investigations;
+- A4: at most 2 provider fallbacks;
+- A5: no invented identifier reaches the source;
+- A6: no alert regression in the deterministic arm.
+
+The dry run passed. The live run has not been started: it needs the user's approval.
+
+E016 keeps its earlier meaning (Future AGI hosted evaluation, prepared). The corrected-agent protocol that the user
+called "E016" is numbered E018 to keep the history consistent.

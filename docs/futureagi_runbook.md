@@ -35,3 +35,33 @@ The eval-driven fix already exists. A live run (E010-20261223T212806Z) passed wh
 matches known CYBER2 program usage". E014 measured the gap (0 of 23 live narrative fields flagged before, 3 after) and
 added the evidence-aware check. The hosted part should show the same story in Future AGI: the trace of an
 investigation, and hosted evaluator scores on the same narratives, next to the deterministic verdict.
+
+## Trace fields for separate evaluation (added after E017)
+
+Every investigation's root span (`agent.investigate`) now carries three attributes:
+- `doomsday.path`: llm / llm_template_narrative / deterministic_fallback / deterministic;
+- `doomsday.outcome`: verified_finding / needs_further_investigation / insufficient_evidence / correct_abstention /
+  no_anomaly / execution_failure;
+- `doomsday.failure_classes`: comma-separated classes, if any.
+
+Child spans already separate the stages:
+- planning: `llm.complete`;
+- tool calls: `tool.*`, where guard rejections show as failed calls with `rejected_before_call`;
+- verification: `verify.note`;
+- revision: `verify.revision`;
+- evaluation: `evaluate.investigation`.
+
+The planner log records `decision_policy`, `structured_output_repair`, `evidence_reused`, `fallback` (with the
+provider's error text) and `outcome` events.
+
+## Evaluation-driven improvement: what to show once hosted access works
+
+1. Baseline: the E015 traces as recorded. E017 gives one failure class per log entry. 5/12 LLM investigations
+   finished on the LLM path with a verified case.
+2. Fix: the changes listed in `research/experiment_log.md` ("Corrective changes after E017").
+3. After: the approved E018 live run, traced to Future AGI. Compare the path and outcome distributions and the
+   failure classes per stage, against the criteria frozen in `evals/e018/protocol.json`.
+
+Only claim the hosted part once traces and scores are visible in the Future AGI UI. Until then, E017/E018 are local
+results.
+

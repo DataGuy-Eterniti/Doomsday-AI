@@ -160,3 +160,20 @@
 - 4 of 12 LLM investigations fell back after a provider failure whose cause was not recorded (logging since fixed).
 - Control signals were opened as analyst-review cases rather than marked as insufficient evidence in both arms.
 - n = 22 investigations on 10 targets from two historical windows; no independent human-written scenarios.
+
+## E017 taxonomy and E018 replay (2026-12-24)
+
+- The E015 provider-timeout diagnosis is inferred from timing: each failure came exactly 60 s after the previous log
+  entry. The error text was not recorded in E015.
+- The identifier guard only accepts identifiers that appear verbatim in the signal or in an observation. If a needed
+  identifier is only in a truncated observation, the guard rejects it and the agent must work with less.
+- The decision policy overrides the planner for non-alert signals. It encodes a rule ("a non-alert supports no
+  finding") and does not measure judgement.
+- The E018 replay is non-adaptive, and 7 of its 12 LLM outcomes depend on stand-in replies. It validates mechanics
+  only; live behaviour is untested until the approved E018 run.
+- Only one unused ALERT exists in the recorded windows. E018's unseen-target set is therefore mostly controls, and
+  sanctions coverage is still a single block (617123).
+- E017 classes and E018 criteria were written by the same AI tool that wrote the fixes. They are not an independent
+  evaluation.
+- Your local `.env` sets `LLM_TIMEOUT_S=60`. The E018 runner sets the timeouts from the frozen protocol, but other
+  commands still use the `.env` value until it is changed to 110.
