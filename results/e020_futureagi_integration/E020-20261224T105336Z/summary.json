@@ -1,0 +1,32 @@
+{
+  "approved_by": "Adeniji Elijah Adetomiwa",
+  "detail": "Trace and hosted evaluations sent. Not verified until a named human finds this trace id in the Future AGI UI and records it with the confirm command.",
+  "error": null,
+  "evaluations": {
+    "corrected": {
+      "engine_reported": null,
+      "error": null,
+      "eval_id": "a8ef9c46-2b36-4caf-8021-2427edd85e54",
+      "ok": true,
+      "passed": false,
+      "score": 0.0
+    },
+    "rejected": {
+      "engine_reported": null,
+      "error": null,
+      "eval_id": "1df5ba5c-becc-4756-8477-71ef62c04f07",
+      "ok": true,
+      "passed": false,
+      "score": 0.0
+    }
+  },
+  "flush_result": true,
+  "hosted": true,
+  "hosted_evaluations": "2/2 returned",
+  "project": "doomsdayai",
+  "run_id": "E020-20261224T105336Z",
+  "session_id": "8720d0938b39",
+  "spans_sent": 20,
+  "trace_id": "e67632cb1ee24e70bf31adc0c4466db8",
+  "ui_confirmed": false
+}

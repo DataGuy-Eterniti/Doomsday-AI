@@ -1,0 +1,90 @@
+{
+  "artefacts": [
+    {
+      "bytes": 40531,
+      "path": "results/e020_futureagi_integration/E020-20261224T105336Z/spans.json",
+      "sha256": "5dc2c5ca8cf1a98de764b555cf8c67197a7498a34923e49d9c149593cbdf5b96"
+    },
+    {
+      "bytes": 1511,
+      "path": "results/e020_futureagi_integration/E020-20261224T105336Z/hosted_evaluations.json",
+      "sha256": "7291bad770c8470befd46bf55badc77a40f93ee2bbf152cf0cdf02fa8c5a1984"
+    },
+    {
+      "bytes": 4153,
+      "path": "results/e020_futureagi_integration/E020-20261224T105336Z/payload.json",
+      "sha256": "75b3f8714473f17b8a6e00dfb17e276b99fe7d498b043c944bfc5dc3d44e38ba"
+    },
+    {
+      "bytes": 915,
+      "path": "results/e020_futureagi_integration/E020-20261224T105336Z/summary.json",
+      "sha256": "855638041cd110e8635c0da723b35e1418bc4b3bd4a5ba3ac3db247185a9e3ad"
+    }
+  ],
+  "config": {
+    "case_id": "CASE-980780-repeated_amounts-c66672",
+    "engine": "turing",
+    "eval_name": "detect_hallucination",
+    "inference": "none",
+    "max_hosted_evals": 2,
+    "model": "turing_flash",
+    "source_run": "E018-20261224T005043Z"
+  },
+  "environment": {
+    "git": {
+      "commit": "ffa51812686e3d4ef70ea6e60b40e68b45ae6881",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E020_futureagi_integration",
+  "finished_at_utc": "2026-12-24T10:53:47.303Z",
+  "run_id": "E020-20261224T105336Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T10:53:36.610Z",
+  "summary": {
+    "approved_by": "Adeniji Elijah Adetomiwa",
+    "detail": "Trace and hosted evaluations sent. Not verified until a named human finds this trace id in the Future AGI UI and records it with the confirm command.",
+    "error": null,
+    "evaluations": {
+      "corrected": {
+        "engine_reported": null,
+        "error": null,
+        "eval_id": "a8ef9c46-2b36-4caf-8021-2427edd85e54",
+        "ok": true,
+        "passed": false,
+        "score": 0.0
+      },
+      "rejected": {
+        "engine_reported": null,
+        "error": null,
+        "eval_id": "1df5ba5c-becc-4756-8477-71ef62c04f07",
+        "ok": true,
+        "passed": false,
+        "score": 0.0
+      }
+    },
+    "flush_result": true,
+    "hosted": true,
+    "hosted_evaluations": "2/2 returned",
+    "project": "doomsdayai",
+    "run_id": "E020-20261224T105336Z",
+    "session_id": "8720d0938b39",
+    "spans_sent": 20,
+    "trace_id": "e67632cb1ee24e70bf31adc0c4466db8",
+    "ui_confirmed": false
+  }
+}

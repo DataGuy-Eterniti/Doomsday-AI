@@ -1,0 +1,32 @@
+{
+  "corrected": {
+    "engine_reported": null,
+    "error": null,
+    "eval_id": "a8ef9c46-2b36-4caf-8021-2427edd85e54",
+    "latency_ms": 2626.102499998524,
+    "metadata": {
+      "eval_id": "a8ef9c46-2b36-4caf-8021-2427edd85e54",
+      "output_type": "Pass/Fail"
+    },
+    "ok": true,
+    "passed": false,
+    "reason": "The output includes a claim regarding an OFAC SDN match check, which is not mentioned or supported by the provided context. While the context describes the signal and block details, it contains no information about sanctions screening or OFAC status. To improve, the analyst should remove references to external compliance checks not present in the source data.",
+    "score": 0.0,
+    "status": "completed"
+  },
+  "rejected": {
+    "engine_reported": null,
+    "error": null,
+    "eval_id": "1df5ba5c-becc-4756-8477-71ef62c04f07",
+    "latency_ms": 3549.6530999953393,
+    "metadata": {
+      "eval_id": "1df5ba5c-becc-4756-8477-71ef62c04f07",
+      "output_type": "Pass/Fail"
+    },
+    "ok": true,
+    "passed": false,
+    "reason": "The output includes claims regarding an 'OFAC SDN match' and 'sanctions violation' which are not mentioned anywhere in the provided context. While the statistical data regarding the block height and output amounts is accurate, the inclusion of external compliance information constitutes a hallucination. Future assessments should strictly limit claims to the provided block and signal metadata.",
+    "score": 0.0,
+    "status": "completed"
+  }
+}
