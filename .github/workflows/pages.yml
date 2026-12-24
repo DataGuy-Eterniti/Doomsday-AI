@@ -1,0 +1,54 @@
+# Publishes the static read-only demo (demo-site/) to GitHub Pages.
+# Manual only: it never runs on push. It needs the confirmation word, and Pages enabled in the repository
+# settings with source "GitHub Actions". Both are the owner's decisions. demo-site/ holds only the export of
+# recorded runs; every file and its SHA-256 are listed in demo-site/DEMO.json and re-checked before upload.
+name: Publish static demo (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type PUBLISH to deploy demo-site/ to GitHub Pages"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicit confirmation
+        if: ${{ inputs.confirm != 'PUBLISH' }}
+        run: |
+          echo "Not confirmed; nothing is published."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-check the export (links, inert content, credentials, personal data, approved file list, banner)
+        run: python -m src.ui.export_static --check demo-site
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: demo-site
+      - id: deployment
+        uses: actions/deploy-pages@v4
