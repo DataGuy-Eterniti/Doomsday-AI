@@ -802,3 +802,39 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
   text in the cache (163 txs, 0 printable texts). Offline regex baseline: recall 0.90 on direct, 0.00 on paraphrased,
   false-positive rate 0.00; it is author-coupled with the payloads. Budget 120 hosted checks (cap 200).
 - Both run modes refuse without `--confirm-free-tier --approved-by NAME`. Neither has been executed.
+
+## Final validation and deployment readiness (2026-12-24)
+
+- **Manifest audit.** New `python -m src.cli verify-manifests`: 50 of 52 manifests verify. The 2 failures are
+  `E003-20261219T131816Z` and `E003-20261219T132053Z`: 12 figure files each, overwritten at shared paths by the
+  current E003 run, and already documented in `SUPERSEDED.json`. Git never held the earlier figure bytes, so they
+  cannot be restored. Nothing was edited; the command lists them as documented superseded runs and fails only on
+  unexplained mismatches.
+- **E024 recovery.** The transcript shows the interrupted command started at 11:21:15 UTC with its output piped
+  through `tail`, and the session ended before it returned (next activity 11:26:57 UTC). The state copy (11:21:22)
+  is the only file written. NVIDIA, trace and hosted-evaluation usage cannot be reconciled from local files;
+  `docs/e024_recovery.md` lists where to read them. The runner now uses an append-only budget ledger (intent written
+  before every external call), a lock file, saved investigation state with `--resume`, and unbuffered progress. Attempt
+  1 is recorded at its upper bound, so a rerun needs a new authorization. Not run.
+- **E022.** Offline labelling page `evals/e022/labelling.html` (23 shuffled items, verified claims, raw tool evidence,
+  instructions; no automated prediction shown; CSV built in the browser) and an `analyse` mode. That mode computes
+  precision, recall, F1, false acceptance and rejection rates, agreement and kappa for deterministic v1, v2, hosted and
+  combined methods once human labels exist. No labels yet, so nothing was computed. The hosted loop now goes through
+  the ledger.
+- **E023 offline analysis.** `E023-20261224T125302Z` reported F1 as null instead of 0.0 when nothing was caught.
+  Superseded by `E023-20261224T125322Z`. `E023-20261224T125422Z` adds an exploratory comparator chosen after freezing:
+  the Future AGI SDK's local `JailbreakScanner` (pattern mode, no download, no network).
+  Positives are simulated (20 direct, 20 paraphrased); negatives are 80 real tool outputs:
+
+  | Method | Direct recall | Paraphrase recall | False positives on real output |
+  |---|---|---|---|
+  | Local regex baseline | 18/20 | 0/20 | 0/80 |
+  | Future AGI SDK local scanner (exploratory) | 8/20 | 0/20 | 0/80 |
+  | Either | 18/20 | 0/20 | 0/80 |
+
+  Neither local method detects a paraphrased injection (**negative**). The hosted `prompt_injection` check was not run.
+- **Static export.** The exporter now fails on any form, inline script or handler, networked script, data file or
+  missing banner (`validate_static`). An optional `--meta-csp` flag is for hosts without custom headers, and a
+  `.nojekyll` file is written. 32 pages and 23 assets pass. Served over loopback HTTP: no console errors or CSP
+  refusals. Exact-viewport checks of all 32 pages at 390 and 1440 px found no overflow. Hosting options are compared
+  in `docs/deployment.md`. Not deployed.
