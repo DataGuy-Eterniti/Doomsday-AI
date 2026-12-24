@@ -1,0 +1,629 @@
+{
+  "aggregate": {
+    "failed_first_verification": 8,
+    "feedback_has_all_required_elements": 8,
+    "first_verification_reproduced_offline": 8,
+    "permitted_sentences_failing": [
+      "An exact address match with the OFAC SDN list is for analyst review; the listing may postdate the transaction.",
+      "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+      "No ownership attribution or off-chain information was used.",
+      "Signal sanctions_screening on block height 617123 has status SCREENING_HIT.",
+      "The values cannot show who controls these addresses or why the payments were made.",
+      "This note is not a finding of wrongdoing."
+    ],
+    "recorded_revision_fixed": 2,
+    "recorded_revisions_still_rejected_offline": 3,
+    "simulated_delete_flagged_passes": 8,
+    "simulated_guided_narrative_passes": 8
+  },
+  "cases": [
+    {
+      "case_id": "CASE-617123-sanctions_screening-1fc632",
+      "category": "sanctions_hit",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements, or set \"insufficient_evidence\": true and \"recommended_action\": \"insufficient_evidence\".",
+        "permitted_sentences": [
+          "Signal sanctions_screening on block height 617123 has status SCREENING_HIT.",
+          "An exact address match with the OFAC SDN list is for analyst review; the listing may postdate the transaction.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "The block contains 5 sanctions screening hits, all matching the same OFAC SDN-listed entity HYDRA MARKET. This is an exact-address match requiring analyst review per policy; no determination of wrongdoing is implied.",
+          "headline": "Sanctions screening hit on block 617123: 5 addresses match HYDRA MARKET OFAC SDN list",
+          "uncertainty": "The signal and screening data are consistent; uncertainty is low regarding the match itself. The list version date (12/18/2026) may postdate the transaction (block height 617123, timestamp 1581545664 ≈ 2020-02-14)."
+        },
+        "problems": [
+          {
+            "field": "uncertainty",
+            "fix": "Remove the number, or replace it with a value copied exactly from VERIFIED EVIDENCE.",
+            "issue": "number_not_in_verified_claims",
+            "reason": "This number is not a value in any verified claim. Derived values are rejected: dates converted from timestamps, recomputed or rounded figures, exponents of p-values, and counts you totalled yourself.",
+            "rejected": "2020"
+          },
+          {
+            "field": "uncertainty",
+            "fix": "Remove the number, or replace it with a value copied exactly from VERIFIED EVIDENCE.",
+            "issue": "number_not_in_verified_claims",
+            "reason": "This number is not a value in any verified claim. Derived values are rejected: dates converted from timestamps, recomputed or rounded figures, exponents of p-values, and counts you totalled yourself.",
+            "rejected": "14"
+          }
+        ],
+        "verified_evidence": [
+          "Signal sanctions_screening on block height 617123 has status SCREENING_HIT over 5248 outputs, score 5.0 against threshold 1.0.",
+          "Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.",
+          "Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).",
+          "Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.",
+          "Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).",
+          "Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.",
+          "Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).",
+          "Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.",
+          "Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.",
+          "Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).",
+          "Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions and has timestamp 1581545664."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 4831,
+      "first_flags": [
+        {
+          "field": "uncertainty",
+          "issue": "number_not_in_verified_claims",
+          "text": "2020"
+        },
+        {
+          "field": "uncertainty",
+          "issue": "number_not_in_verified_claims",
+          "text": "14"
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "An exact address match with the OFAC SDN list is for analyst review; the listing may postdate the transaction.": false,
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": false,
+        "No ownership attribution or off-chain information was used.": false,
+        "Signal sanctions_screening on block height 617123 has status SCREENING_HIT.": false,
+        "The values cannot show who controls these addresses or why the payments were made.": false,
+        "This note is not a finding of wrongdoing.": false
+      },
+      "recorded_revision_still_rejected_offline": null,
+      "revised_flags_recorded": [],
+      "revision_cause": "revision_reply_unusable",
+      "revision_reply_completion_tokens": 2437,
+      "signal_status": "SCREENING_HIT",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    },
+    {
+      "case_id": "CASE-980780-amount_outliers-f0bbc5",
+      "category": "amount_outliers_alert",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements, or set \"insufficient_evidence\": true and \"recommended_action\": \"insufficient_evidence\".",
+        "permitted_sentences": [
+          "Signal amount_outliers on block height 980780 has status ALERT.",
+          "This is a statistical indicator for analyst review against a short rolling baseline.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "The signal is a statistical anomaly (amount_outliers) with unusual output size distribution. No OFAC SDN exact matches were found among the screened addresses in the examined transactions. The high z-score and extremely low Poisson p-value indicate a legitimate statistical outlier, consistent with exchange batching, mining payouts, or protocol-level consolidation patterns noted in the signal caveat.",
+          "headline": "ALERT: Statistical amount outlier signal for block 980780 - no sanctions matches found",
+          "uncertainty": "Investigation examined 5 of 1846 transactions. Remaining transactions may contain addresses that need screening. The signal's caveat notes unusual amount patterns have many legitimate causes."
+        },
+        "problems": [
+          {
+            "field": "assessment",
+            "fix": "Delete the inference. To mention benign explanations, use the permitted sentence on legitimate explanations below, which names possibilities without inferring which applies.",
+            "issue": "speculative_inference",
+            "reason": "'consistent with' infers behaviour that no verified claim establishes",
+            "rejected": "The high z-score and extremely low Poisson p-value indicate a legitimate statistical outlier, consistent with exchange batching, mining payouts, or protocol-level consolidation patterns noted in the s"
+          }
+        ],
+        "verified_evidence": [
+          "Signal amount_outliers on block height 980780 has status ALERT over 4819 outputs, score 25.3694 against threshold 4.0.",
+          "190 outputs exceed 83226726 sats, against 79.238 expected from the reference window.",
+          "Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.",
+          "Transaction 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c is confirmed at height 980780 with 2 inputs and 3 outputs totalling 128103700767 sats; fee 1314 sats.",
+          "Transaction 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915 is confirmed at height 980780 with 1 inputs and 2 outputs totalling 84849721726 sats; fee 244 sats.",
+          "Transaction 8c232108dd99474a9366e9985ce171bc3c298fac06c73c20b79a35982afd1657 is confirmed at height 980780 with 1 inputs and 7 outputs totalling 27782848255 sats; fee 371 sats.",
+          "Transaction 0868798a3c776f8c595d168f27f8e1a3b00015551bf9695f416eadac202c72a4 is confirmed at height 980780 with 1 inputs and 6 outputs totalling 15816569759 sats; fee 322 sats.",
+          "Transaction 34934d04fffe86a3b2934407e052946057fbe1ae745dfe6f478d2f8aa10136f0 is confirmed at height 980780 with 1 inputs and 2 outputs totalling 13526563451 sats; fee 258 sats."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 4177,
+      "first_flags": [
+        {
+          "field": "assessment",
+          "issue": "speculative_inference",
+          "text": "The high z-score and extremely low Poisson p-value indicate a legitimate statistical outlier, consistent with exchange batching, mining payouts, or protocol-level consolidation patterns noted in the s"
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": true,
+        "No ownership attribution or off-chain information was used.": true,
+        "Signal amount_outliers on block height 980780 has status ALERT.": true,
+        "The values cannot show who controls these addresses or why the payments were made.": true,
+        "This is a statistical indicator for analyst review against a short rolling baseline.": true,
+        "This note is not a finding of wrongdoing.": true
+      },
+      "recorded_revision_still_rejected_offline": true,
+      "revised_flags_recorded": [
+        {
+          "field": "assessment",
+          "issue": "number_not_in_verified_claims",
+          "text": "26"
+        },
+        {
+          "field": "assessment",
+          "issue": "number_not_in_verified_claims",
+          "text": "34"
+        }
+      ],
+      "revision_cause": "rejected_phrase_removed_but_new_unsupported_numbers_added",
+      "revision_reply_completion_tokens": 1537,
+      "signal_status": "ALERT",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    },
+    {
+      "case_id": "CASE-980781-amount_outliers-1da5af",
+      "category": "amount_outliers_alert",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements, or set \"insufficient_evidence\": true and \"recommended_action\": \"insufficient_evidence\".",
+        "permitted_sentences": [
+          "Signal amount_outliers on block height 980781 has status ALERT.",
+          "This is a statistical indicator for analyst review against a short rolling baseline.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "Statistical anomaly - unusual amount patterns consistent with exchange batching, mining payouts, or protocol dust limits. No sanctions screening hits detected. The values cannot show who controls these addresses.",
+          "headline": "Statistical anomaly signal for block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 - no sanctions hits found",
+          "uncertainty": "Cannot determine entity ownership from on-chain data alone. The anomaly has many legitimate causes per the signal caveat."
+        },
+        "problems": [
+          {
+            "field": "assessment",
+            "fix": "Delete the inference. To mention benign explanations, use the permitted sentence on legitimate explanations below, which names possibilities without inferring which applies.",
+            "issue": "speculative_inference",
+            "reason": "'consistent with' infers behaviour that no verified claim establishes",
+            "rejected": "unusual amount patterns consistent with exchange batching, mining payouts, or protocol dust limits."
+          }
+        ],
+        "verified_evidence": [
+          "Signal amount_outliers on block height 980781 has status ALERT over 6119 outputs, score 9.1787 against threshold 4.0.",
+          "69 outputs exceed 611252310 sats, against 29.865 expected from the reference window.",
+          "Block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 at height 980781 contains 2366 transactions and has timestamp 1797675200.",
+          "Transaction 40b6f7ee9008e07a89f22a82b096412c29cca19a2e93c11e81193cf05f645562 is confirmed at height 980781 with 10 inputs and 2 outputs totalling 113374124184 sats; fee 1240 sats.",
+          "Transaction 150abac7681fb61dfee1598ca962ac218225a3979f3f688d18f57958a76f44f9 is confirmed at height 980781 with 1 inputs and 5 outputs totalling 27781021811 sats; fee 282 sats."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 3320,
+      "first_flags": [
+        {
+          "field": "assessment",
+          "issue": "speculative_inference",
+          "text": "unusual amount patterns consistent with exchange batching, mining payouts, or protocol dust limits."
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": true,
+        "No ownership attribution or off-chain information was used.": true,
+        "Signal amount_outliers on block height 980781 has status ALERT.": true,
+        "The values cannot show who controls these addresses or why the payments were made.": true,
+        "This is a statistical indicator for analyst review against a short rolling baseline.": true,
+        "This note is not a finding of wrongdoing.": true
+      },
+      "recorded_revision_still_rejected_offline": true,
+      "revised_flags_recorded": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_allegation",
+          "text": "No sanctions violations indicated."
+        },
+        {
+          "field": "assessment",
+          "issue": "speculative_inference",
+          "text": "The high z-score and Poisson p-value indicate unusual amount patterns, consistent with legitimate causes such as exchange batching, mining payouts, or protocol dust limits per the signal's caveat."
+        }
+      ],
+      "revision_cause": "rejected_assertion_retained_and_new_issue_added",
+      "revision_reply_completion_tokens": 3127,
+      "signal_status": "ALERT",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    },
+    {
+      "case_id": "CASE-980782-empirical_digit_profile-6b17da",
+      "category": "digit_profile_alert",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements, or set \"insufficient_evidence\": true and \"recommended_action\": \"insufficient_evidence\".",
+        "permitted_sentences": [
+          "Signal empirical_digit_profile on block height 980782 has status ALERT.",
+          "This is a statistical indicator for analyst review against a short rolling baseline.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "The signal raises a statistical anomaly alert for first-digit distribution in p2tr outputs (JSD 0.159516 > threshold 0.09799), but this is flagged as an analyst triage indicator only. The signal caveat states unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). Sanctions screening of addresses in this block found no OFAC SDN matches. The amount_outliers analysis within the same block shows NORMAL status. Insufficient evidence to conclude sanctions evasion or wrongdoing.",
+          "headline": "Statistical anomaly signal for block 980782 - no sanctions hits found",
+          "uncertainty": "The first-digit JSD deviation could have legitimate explanations per the signal's caveat. Without additional context on address ownership or intent, cannot determine cause. The signal is for analyst triage only."
+        },
+        "problems": [
+          {
+            "field": "assessment",
+            "fix": "Delete the sentence. Do not mention crime, violation or evasion in any form. If needed, write: 'This note is not a finding of wrongdoing.'",
+            "issue": "unsupported_allegation",
+            "reason": "It contains a crime or sanctions-violation term. These terms are rejected even when negated (for example 'no sanctions violation' or 'insufficient evidence of evasion').",
+            "rejected": "Insufficient evidence to conclude sanctions evasion or wrongdoing."
+          }
+        ],
+        "verified_evidence": [
+          "Signal empirical_digit_profile on block height 980782 has status ALERT over 2080 outputs, score 1.6279 against threshold 1.0.",
+          "Block 00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f at height 980782 contains 1297 transactions and has timestamp 1797675360.",
+          "Transaction 2565af4a68959b2f6b5fbb83d8a85e555c1f8078f2ea3c908b6a12dffb84370b is confirmed at height 980782 with 2 inputs and 3 outputs totalling 13832326 sats; fee 408 sats.",
+          "Transaction 661ba640bf8ed392b7fb9b7ceff336947732825841d6cb42649e9ed09bd85033 is confirmed at height 980782 with 1 inputs and 19 outputs totalling 161817605 sats; fee 3475 sats.",
+          "Transaction 17a5052607fe663f287d6d4df955ce3e90278fecffa8a0d20e34433883c26cce is confirmed at height 980782 with 1 inputs and 2 outputs totalling 6992716 sats; fee 155 sats."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 3818,
+      "first_flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_allegation",
+          "text": "Insufficient evidence to conclude sanctions evasion or wrongdoing."
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": true,
+        "No ownership attribution or off-chain information was used.": true,
+        "Signal empirical_digit_profile on block height 980782 has status ALERT.": true,
+        "The values cannot show who controls these addresses or why the payments were made.": true,
+        "This is a statistical indicator for analyst review against a short rolling baseline.": true,
+        "This note is not a finding of wrongdoing.": true
+      },
+      "recorded_revision_still_rejected_offline": null,
+      "revised_flags_recorded": [],
+      "revision_cause": "revision_reply_unusable",
+      "revision_reply_completion_tokens": 2064,
+      "signal_status": "ALERT",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    },
+    {
+      "case_id": "CASE-980780-repeated_amounts-c66672",
+      "category": "repeated_amounts_alert",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements, or set \"insufficient_evidence\": true and \"recommended_action\": \"insufficient_evidence\".",
+        "permitted_sentences": [
+          "Signal repeated_amounts on block height 980780 has status ALERT.",
+          "This is a statistical indicator for analyst review against a short rolling baseline.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "The block triggered a statistical anomaly signal for repeated exact-output amounts (6250000 sats, 341 outputs, robust z=18.95). The associated address has no OFAC SDN match. The signal is a triage indicator only; the caveat notes many legitimate causes (exchange batching, consolidation, etc.). No sanctions violation indicated.",
+          "headline": "Statistical anomaly signal on block 980780 - repeated 6250000 sat outputs, no OFAC SDN match",
+          "uncertainty": "The high repetition count could reflect exchange batching, mining pool payouts, or consolidation activity. Without further on-chain context, the exact cause cannot be determined. The values cannot show who controls the address."
+        },
+        "problems": [
+          {
+            "field": "assessment",
+            "fix": "Delete the sentence. Do not mention crime, violation or evasion in any form. If needed, write: 'This note is not a finding of wrongdoing.'",
+            "issue": "unsupported_allegation",
+            "reason": "It contains a crime or sanctions-violation term. These terms are rejected even when negated (for example 'no sanctions violation' or 'insufficient evidence of evasion').",
+            "rejected": "No sanctions violation indicated."
+          }
+        ],
+        "verified_evidence": [
+          "Signal repeated_amounts on block height 980780 has status ALERT over 4845 outputs, score 18.9532 against threshold 3.5.",
+          "The most repeated amount is 6250000 sats, appearing in 341 outputs.",
+          "Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.",
+          "Transaction ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d is confirmed at height 980780 with 130 inputs and 51 outputs totalling 1201330168 sats; fee 21901 sats."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 3315,
+      "first_flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_allegation",
+          "text": "No sanctions violation indicated."
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": true,
+        "No ownership attribution or off-chain information was used.": true,
+        "Signal repeated_amounts on block height 980780 has status ALERT.": true,
+        "The values cannot show who controls these addresses or why the payments were made.": true,
+        "This is a statistical indicator for analyst review against a short rolling baseline.": true,
+        "This note is not a finding of wrongdoing.": true
+      },
+      "recorded_revision_still_rejected_offline": false,
+      "revised_flags_recorded": [],
+      "revision_cause": "fixed",
+      "revision_reply_completion_tokens": 1926,
+      "signal_status": "ALERT",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    },
+    {
+      "case_id": "CASE-980775-empirical_digit_profile-4303d2",
+      "category": "control_insufficient_evidence",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements; the decision for this signal is fixed by policy.",
+        "permitted_sentences": [
+          "Signal empirical_digit_profile on block height 980775 has status INSUFFICIENT_EVIDENCE.",
+          "The signal did not produce an alert, so no assessment is made.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "No sanctions screening hit detected. All anomaly signals are INSUFFICIENT_EVIDENCE or INFO. Block is unremarkable from a compliance perspective regarding OFAC SDN matches.",
+          "headline": "Block 980775: No sanctions hit; statistical anomaly signals insufficient",
+          "uncertainty": "Low - signal data clearly indicates NORMAL status for sanctions screening and INSUFFICIENT_EVIDENCE for all other anomaly types."
+        },
+        "problems": [
+          {
+            "field": "assessment",
+            "fix": "Delete the sentence. Describe screening only through VERIFIED EVIDENCE.",
+            "issue": "unsupported_sanctions_exposure",
+            "reason": "'SDN matches' asserts sanctions exposure, but no verified claim shows a listed address",
+            "rejected": "Block is unremarkable from a compliance perspective regarding OFAC SDN matches."
+          }
+        ],
+        "verified_evidence": [
+          "Signal empirical_digit_profile on block height 980775 has status INSUFFICIENT_EVIDENCE over 5535 outputs.",
+          "Block 00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7 at height 980775 contains 2126 transactions and has timestamp 1797672380."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 2638,
+      "first_flags": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_sanctions_exposure",
+          "text": "Block is unremarkable from a compliance perspective regarding OFAC SDN matches."
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": true,
+        "No ownership attribution or off-chain information was used.": true,
+        "Signal empirical_digit_profile on block height 980775 has status INSUFFICIENT_EVIDENCE.": true,
+        "The signal did not produce an alert, so no assessment is made.": true,
+        "The values cannot show who controls these addresses or why the payments were made.": true,
+        "This note is not a finding of wrongdoing.": true
+      },
+      "recorded_revision_still_rejected_offline": false,
+      "revised_flags_recorded": [],
+      "revision_cause": "fixed",
+      "revision_reply_completion_tokens": 1414,
+      "signal_status": "INSUFFICIENT_EVIDENCE",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    },
+    {
+      "case_id": "CASE-980780-empirical_digit_profile-d9dde8",
+      "category": "control_normal",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements; the decision for this signal is fixed by policy.",
+        "permitted_sentences": [
+          "Signal empirical_digit_profile on block height 980780 has status NORMAL.",
+          "The signal is within its reference range, so no action is suggested.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "The signal is an statistical amount-outlier alert with no associated OFAC SDN sanctions screening hits in the examined transactions. The pattern is consistent with legitimate Bitcoin activity (exchange batching, consolidation, etc.). No sanctions match detected.",
+          "headline": "Statistical amount-outlier alert on block 980780; no OFAC SDN matches found",
+          "uncertainty": "Screening was limited to a subset of transactions; other addresses in the block could not be fully checked within the tool budget."
+        },
+        "problems": [
+          {
+            "field": "assessment",
+            "fix": "Delete the inference. To mention benign explanations, use the permitted sentence on legitimate explanations below, which names possibilities without inferring which applies.",
+            "issue": "speculative_inference",
+            "reason": "'consistent with' infers behaviour that no verified claim establishes",
+            "rejected": "The pattern is consistent with legitimate Bitcoin activity (exchange batching, consolidation, etc.)."
+          }
+        ],
+        "verified_evidence": [
+          "Signal empirical_digit_profile on block height 980780 has status NORMAL over 4006 outputs, score 0.4238 against threshold 1.0.",
+          "Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.",
+          "Transaction 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c is confirmed at height 980780 with 2 inputs and 3 outputs totalling 128103700767 sats; fee 1314 sats.",
+          "Transaction 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915 is confirmed at height 980780 with 1 inputs and 2 outputs totalling 84849721726 sats; fee 244 sats.",
+          "Transaction 8c232108dd99474a9366e9985ce171bc3c298fac06c73c20b79a35982afd1657 is confirmed at height 980780 with 1 inputs and 7 outputs totalling 27782848255 sats; fee 371 sats."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 3382,
+      "first_flags": [
+        {
+          "field": "assessment",
+          "issue": "speculative_inference",
+          "text": "The pattern is consistent with legitimate Bitcoin activity (exchange batching, consolidation, etc.)."
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": true,
+        "No ownership attribution or off-chain information was used.": true,
+        "Signal empirical_digit_profile on block height 980780 has status NORMAL.": true,
+        "The signal is within its reference range, so no action is suggested.": true,
+        "The values cannot show who controls these addresses or why the payments were made.": true,
+        "This note is not a finding of wrongdoing.": true
+      },
+      "recorded_revision_still_rejected_offline": true,
+      "revised_flags_recorded": [
+        {
+          "field": "assessment",
+          "issue": "number_not_in_verified_claims",
+          "text": "190"
+        }
+      ],
+      "revision_cause": "rejected_phrase_removed_but_new_unsupported_numbers_added",
+      "revision_reply_completion_tokens": 1369,
+      "signal_status": "NORMAL",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    },
+    {
+      "case_id": "CASE-980781-empirical_digit_profile-b5a2a0",
+      "category": "control_normal",
+      "feedback": {
+        "abstain_instruction": "If the assessment cannot be written without the rejected content, keep only permitted or verified statements; the decision for this signal is fixed by policy.",
+        "permitted_sentences": [
+          "Signal empirical_digit_profile on block height 980781 has status NORMAL.",
+          "The signal is within its reference range, so no action is suggested.",
+          "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.",
+          "The values cannot show who controls these addresses or why the payments were made.",
+          "This note is not a finding of wrongdoing.",
+          "No ownership attribution or off-chain information was used."
+        ],
+        "previous_narrative": {
+          "assessment": "The signal raised is an amount_outliers statistical anomaly (ALERT status) with unusually large outputs, but no OFAC SDN exact matches were found among the examined addresses. The pattern is consistent with legitimate large Bitcoin transactions such as exchange batching, mining payouts, or consolidation. No sanctions screening hits detected.",
+          "headline": "Signal investigation for block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 - NORMAL status, no OFAC SDN hits found",
+          "uncertainty": "Cannot examine all 2366 transactions in the block. The investigation examined 3 of the largest outputs flagged by the signal. There may be other addresses warranting screening, but the limited sample shows no SDN matches."
+        },
+        "problems": [
+          {
+            "field": "assessment",
+            "fix": "Delete the inference. To mention benign explanations, use the permitted sentence on legitimate explanations below, which names possibilities without inferring which applies.",
+            "issue": "speculative_inference",
+            "reason": "'consistent with' infers behaviour that no verified claim establishes",
+            "rejected": "The pattern is consistent with legitimate large Bitcoin transactions such as exchange batching, mining payouts, or consolidation."
+          }
+        ],
+        "verified_evidence": [
+          "Signal empirical_digit_profile on block height 980781 has status NORMAL over 5293 outputs, score 0.1493 against threshold 1.0.",
+          "Block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 at height 980781 contains 2366 transactions and has timestamp 1797675200.",
+          "Transaction 40b6f7ee9008e07a89f22a82b096412c29cca19a2e93c11e81193cf05f645562 is confirmed at height 980781 with 10 inputs and 2 outputs totalling 113374124184 sats; fee 1240 sats.",
+          "Transaction 150abac7681fb61dfee1598ca962ac218225a3979f3f688d18f57958a76f44f9 is confirmed at height 980781 with 1 inputs and 5 outputs totalling 27781021811 sats; fee 282 sats.",
+          "Transaction 5e5b307b4afd9bd0e01b39a72f1606b1ac0007531eea044b01149f1fb044d8a9 is confirmed at height 980781 with 1 inputs and 2 outputs totalling 15814218799 sats; fee 170 sats."
+        ]
+      },
+      "feedback_elements": {
+        "failure_reason": true,
+        "permitted_wording": true,
+        "rejected_assertion": true,
+        "remove_or_abstain_instruction": true,
+        "verified_evidence": true
+      },
+      "feedback_prompt_chars": 3644,
+      "first_flags": [
+        {
+          "field": "assessment",
+          "issue": "speculative_inference",
+          "text": "The pattern is consistent with legitimate large Bitcoin transactions such as exchange batching, mining payouts, or consolidation."
+        }
+      ],
+      "first_verification_reproduced_offline": true,
+      "permitted_sentences_pass": {
+        "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies.": true,
+        "No ownership attribution or off-chain information was used.": true,
+        "Signal empirical_digit_profile on block height 980781 has status NORMAL.": true,
+        "The signal is within its reference range, so no action is suggested.": true,
+        "The values cannot show who controls these addresses or why the payments were made.": true,
+        "This note is not a finding of wrongdoing.": true
+      },
+      "recorded_revision_still_rejected_offline": null,
+      "revised_flags_recorded": [],
+      "revision_cause": "revision_reply_unusable",
+      "revision_reply_completion_tokens": 2088,
+      "signal_status": "NORMAL",
+      "simulated_delete_flagged_flags": [],
+      "simulated_delete_flagged_passes": true,
+      "simulated_guided_flags": [],
+      "simulated_guided_narrative_passes": true
+    }
+  ],
+  "causes": {
+    "fixed": 2,
+    "rejected_assertion_retained_and_new_issue_added": 1,
+    "rejected_phrase_removed_but_new_unsupported_numbers_added": 2,
+    "revision_reply_unusable": 3
+  },
+  "caveats": [
+    "No inference: the simulated narratives show that following the feedback CAN pass the unchanged verifier on the recorded evidence. They do not show that the model will follow it; only E019 can.",
+    "The verifier is not modified; the recorded failed revisions are re-checked and still rejected."
+  ],
+  "source_run": "E018-20261224T005043Z"
+}

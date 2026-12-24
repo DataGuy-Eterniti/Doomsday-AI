@@ -1,0 +1,177 @@
+{
+  "configurations_on_e018_stalls": [
+    {
+      "added_latency_s_on_recovery": [],
+      "attempt_s": 50,
+      "label": "private .env (LLM_TIMEOUT_S=60) with the 50 s attempt timeout",
+      "lost_to_fallback_or_revision_failure": 3,
+      "recovered_by_retry": 0,
+      "stalled_completions": 3,
+      "successful_replies_cut_off": 0,
+      "total_s": 60,
+      "worst_case_completion_s": 60
+    },
+    {
+      "added_latency_s_on_recovery": [],
+      "attempt_s": 60,
+      "label": "E015 (one 60 s limit, retries starved)",
+      "lost_to_fallback_or_revision_failure": 3,
+      "recovered_by_retry": 0,
+      "stalled_completions": 3,
+      "successful_replies_cut_off": 0,
+      "total_s": 60,
+      "worst_case_completion_s": 60
+    },
+    {
+      "added_latency_s_on_recovery": [
+        52.0,
+        52.0
+      ],
+      "attempt_s": 50,
+      "label": "E018 / recommended",
+      "lost_to_fallback_or_revision_failure": 1,
+      "recovered_by_retry": 2,
+      "stalled_completions": 3,
+      "successful_replies_cut_off": 0,
+      "total_s": 110,
+      "worst_case_completion_s": 110
+    },
+    {
+      "added_latency_s_on_recovery": [
+        47.0,
+        47.0
+      ],
+      "attempt_s": 45,
+      "label": "shorter attempt",
+      "lost_to_fallback_or_revision_failure": 1,
+      "recovered_by_retry": 2,
+      "stalled_completions": 3,
+      "successful_replies_cut_off": 1,
+      "total_s": 110,
+      "worst_case_completion_s": 110
+    },
+    {
+      "added_latency_s_on_recovery": [
+        42.0,
+        42.0
+      ],
+      "attempt_s": 40,
+      "label": "shorter attempt",
+      "lost_to_fallback_or_revision_failure": 1,
+      "recovered_by_retry": 2,
+      "stalled_completions": 3,
+      "successful_replies_cut_off": 4,
+      "total_s": 110,
+      "worst_case_completion_s": 110
+    },
+    {
+      "added_latency_s_on_recovery": [
+        52.0,
+        52.0
+      ],
+      "attempt_s": 50,
+      "label": "longer completion budget (room for a full third attempt)",
+      "lost_to_fallback_or_revision_failure": 1,
+      "recovered_by_retry": 2,
+      "stalled_completions": 3,
+      "successful_replies_cut_off": 0,
+      "total_s": 160,
+      "worst_case_completion_s": 156
+    }
+  ],
+  "evidence": [
+    "E015 (one 60 s limit per completion): no reply arrived between 48.2 s and 60 s; all 5 stalled requests were still running at 60 s and ended the LLM run or revision.",
+    "E018 (50 s per attempt, 110 s per completion, 2 retries): 2 of 3 stalled completions recovered on retry with replies of about 39 s; the third stalled three times and fell back."
+  ],
+  "recommendation": {
+    "LLM_TIMEOUT_S": 110,
+    "attempt_timeout_s": 50,
+    "investigation_deadline_s": 300,
+    "max_retries": 2,
+    "not_changed": "The private .env is not edited. E019 sets these values from its protocol, as E018 did.",
+    "reason": "Stalls are not slow replies: replies finish within 50 s and stalls exceed 60 s, so a longer attempt timeout only adds waiting. Retries recover stalls, and they need a completion budget of at least two attempts (50 + 2 + 50 s). 60 s leaves about 8 s for the retry, so both stalls recovered in E018 would have failed. 160 s helps only a completion with two stalls (1 of 143 attempts' completions in E018) at up to 50 s more latency."
+  },
+  "reply_latency_s": {
+    "e015": 94,
+    "e018": 138,
+    "max": 49.9,
+    "median": 4.5,
+    "over_40": 5,
+    "over_45": 2,
+    "over_50": 0,
+    "p90": 25.8,
+    "p95": 33.6,
+    "p99": 44.5,
+    "replies": 232
+  },
+  "stalls": {
+    "e015_censored_at_60s": [
+      {
+        "case_id": "CASE-617123-sanctions_screening-941cc4",
+        "gap_s": 60.0,
+        "kind": "fallback",
+        "recovered": false,
+        "reply_latency_s": null,
+        "stalled_attempts": 1
+      },
+      {
+        "case_id": "CASE-617123-sanctions_screening-8f9441",
+        "gap_s": 60.0,
+        "kind": "fallback",
+        "recovered": false,
+        "reply_latency_s": null,
+        "stalled_attempts": 1
+      },
+      {
+        "case_id": "CASE-980793-amount_outliers-3ee694",
+        "gap_s": 60.3,
+        "kind": "fallback",
+        "recovered": false,
+        "reply_latency_s": null,
+        "stalled_attempts": 1
+      },
+      {
+        "case_id": "CASE-980785-empirical_digit_profile-445e3e",
+        "gap_s": 60.0,
+        "kind": "revision_failed",
+        "recovered": false,
+        "reply_latency_s": null,
+        "stalled_attempts": 1
+      },
+      {
+        "case_id": "CASE-980775-amount_outliers-da09dc",
+        "gap_s": 62.0,
+        "kind": "fallback",
+        "recovered": false,
+        "reply_latency_s": null,
+        "stalled_attempts": 1
+      }
+    ],
+    "e018_censored_at_50s": [
+      {
+        "case_id": "CASE-980793-amount_outliers-a824d7",
+        "gap_s": 111.1,
+        "kind": "fallback",
+        "recovered": false,
+        "reply_latency_s": null,
+        "stalled_attempts": 2
+      },
+      {
+        "case_id": "CASE-980782-empirical_digit_profile-6b17da",
+        "gap_s": 91.1,
+        "kind": "llm_reply",
+        "recovered": true,
+        "reply_latency_s": 38.8,
+        "stalled_attempts": 1
+      },
+      {
+        "case_id": "CASE-980780-repeated_amounts-c66672",
+        "gap_s": 91.6,
+        "kind": "llm_reply",
+        "recovered": true,
+        "reply_latency_s": 39.6,
+        "stalled_attempts": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,946 @@
+{
+  "definitions": {
+    "first_attempt_success": "LLM path, first verification passed, v2 outcome good (no revision needed)",
+    "llm_success_frozen_e018_definition": "E018 A3 as frozen (non-alert outcomes ignore verification)",
+    "llm_success_v2_strict": "LLM path and v2 outcome good: every success needs passed verification",
+    "percentages": "of completed investigations in that arm unless stated",
+    "revision_assisted_success": "LLM path, first verification failed, v2 outcome good after revision"
+  },
+  "e015": {
+    "deterministic": {
+      "abstention": {
+        "abstained_on_alert": 0,
+        "control_targets": 2,
+        "correct_and_verified": 0,
+        "correct_decision_but_failed_verification": 0,
+        "missed_abstention": 2
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 0,
+        "llm_authored_claims_written": 0,
+        "narrative_flags_first_by_issue": {},
+        "narrative_flags_first_verification": 0,
+        "narrative_flags_remaining_final_marked_for_analyst": 0,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 10,
+      "completion_tokens": 0,
+      "deterministic_fallback_rate": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "evidence_requests": 70,
+      "first_attempt_success": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "first_verification_failed_on_llm_path": 0,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 22.67,
+        "median": 5.890000000000001
+      },
+      "llm_replies": 0,
+      "llm_requests_or_attempts": 0,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 0,
+      "llm_success_frozen_e018_definition": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "llm_success_v2_strict": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "outcomes_frozen_e018_definition": {
+        "needs_further_investigation": 2,
+        "verified_finding": 8
+      },
+      "outcomes_v2_post_hoc": {
+        "missed_abstention": 2,
+        "verified_finding": 8
+      },
+      "paths": {
+        "deterministic": 10
+      },
+      "prompt_tokens": 0,
+      "revision_assisted_success": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "revision_fix_rate": {
+        "n": 0,
+        "of": 0,
+        "pct": null
+      },
+      "revision_provider_failed": 0,
+      "revision_reply_unusable": 0,
+      "revision_requested": 0,
+      "scheduled": 10,
+      "template_narrative": 0,
+      "verification_by_category": {
+        "amount_outliers_alert (ALERT)": {
+          "final_pass": 3,
+          "first_pass": 3,
+          "n": 3
+        },
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 2
+        },
+        "digit_profile_alert (ALERT)": {
+          "final_pass": 3,
+          "first_pass": 3,
+          "n": 3
+        },
+        "repeated_amounts_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        },
+        "sanctions_hit (SCREENING_HIT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        }
+      },
+      "verification_final_pass": {
+        "n": 10,
+        "of": 10,
+        "pct": 100.0
+      }
+    },
+    "llm": {
+      "abstention": {
+        "abstained_on_alert": 1,
+        "control_targets": 2,
+        "correct_and_verified": 0,
+        "correct_decision_but_failed_verification": 0,
+        "missed_abstention": 2
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 19,
+        "llm_authored_claims_written": 23,
+        "narrative_flags_first_by_issue": {
+          "number_not_in_verified_claims": 2,
+          "speculative_inference": 2
+        },
+        "narrative_flags_first_verification": 4,
+        "narrative_flags_remaining_final_marked_for_analyst": 1,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 12,
+      "completion_tokens": 34086,
+      "deterministic_fallback_rate": {
+        "n": 4,
+        "of": 12,
+        "pct": 33.3
+      },
+      "evidence_requests": 111,
+      "first_attempt_success": {
+        "n": 3,
+        "of": 12,
+        "pct": 25.0
+      },
+      "first_verification_failed_on_llm_path": 3,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 136.66,
+        "median": 92.195
+      },
+      "llm_replies": 94,
+      "llm_requests_or_attempts": 99,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 4,
+      "llm_success_frozen_e018_definition": {
+        "n": 5,
+        "of": 12,
+        "pct": 41.7
+      },
+      "llm_success_v2_strict": {
+        "n": 5,
+        "of": 12,
+        "pct": 41.7
+      },
+      "outcomes_frozen_e018_definition": {
+        "insufficient_evidence": 1,
+        "needs_further_investigation": 2,
+        "verified_finding": 9
+      },
+      "outcomes_v2_post_hoc": {
+        "missed_abstention": 2,
+        "verification_failure": 1,
+        "verified_finding": 9
+      },
+      "paths": {
+        "deterministic_fallback": 4,
+        "llm": 6,
+        "llm_template_narrative": 2
+      },
+      "prompt_tokens": 485835,
+      "revision_assisted_success": {
+        "n": 2,
+        "of": 12,
+        "pct": 16.7
+      },
+      "revision_fix_rate": {
+        "n": 2,
+        "of": 3,
+        "pct": 66.7
+      },
+      "revision_provider_failed": 1,
+      "revision_reply_unusable": 1,
+      "revision_requested": 3,
+      "scheduled": 12,
+      "template_narrative": 2,
+      "verification_by_category": {
+        "amount_outliers_alert (ALERT)": {
+          "final_pass": 3,
+          "first_pass": 2,
+          "n": 3
+        },
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 2
+        },
+        "digit_profile_alert (ALERT)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 3
+        },
+        "repeated_amounts_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        },
+        "sanctions_hit (SCREENING_HIT)": {
+          "final_pass": 3,
+          "first_pass": 2,
+          "n": 3
+        }
+      },
+      "verification_final_pass": {
+        "n": 11,
+        "of": 12,
+        "pct": 91.7
+      }
+    }
+  },
+  "e018": {
+    "deterministic": {
+      "abstention": {
+        "abstained_on_alert": 0,
+        "control_targets": 7,
+        "correct_and_verified": 7,
+        "correct_decision_but_failed_verification": 0,
+        "missed_abstention": 0
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 0,
+        "llm_authored_claims_written": 0,
+        "narrative_flags_first_by_issue": {},
+        "narrative_flags_first_verification": 0,
+        "narrative_flags_remaining_final_marked_for_analyst": 0,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 16,
+      "completion_tokens": 0,
+      "deterministic_fallback_rate": {
+        "n": 0,
+        "of": 16,
+        "pct": 0.0
+      },
+      "evidence_requests": 85,
+      "first_attempt_success": {
+        "n": 0,
+        "of": 16,
+        "pct": 0.0
+      },
+      "first_verification_failed_on_llm_path": 0,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 12.19,
+        "median": 4.82
+      },
+      "llm_replies": 0,
+      "llm_requests_or_attempts": 0,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 0,
+      "llm_success_frozen_e018_definition": {
+        "n": 0,
+        "of": 16,
+        "pct": 0.0
+      },
+      "llm_success_v2_strict": {
+        "n": 0,
+        "of": 16,
+        "pct": 0.0
+      },
+      "outcomes_frozen_e018_definition": {
+        "correct_abstention": 5,
+        "no_anomaly": 2,
+        "verified_finding": 9
+      },
+      "outcomes_v2_post_hoc": {
+        "correct_abstention": 5,
+        "no_anomaly": 2,
+        "verified_finding": 9
+      },
+      "paths": {
+        "deterministic": 16
+      },
+      "prompt_tokens": 0,
+      "revision_assisted_success": {
+        "n": 0,
+        "of": 16,
+        "pct": 0.0
+      },
+      "revision_fix_rate": {
+        "n": 0,
+        "of": 0,
+        "pct": null
+      },
+      "revision_provider_failed": 0,
+      "revision_reply_unusable": 0,
+      "revision_requested": 0,
+      "scheduled": 16,
+      "template_narrative": 0,
+      "verification_by_category": {
+        "amount_outliers_alert (ALERT)": {
+          "final_pass": 3,
+          "first_pass": 3,
+          "n": 3
+        },
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 5,
+          "first_pass": 5,
+          "n": 5
+        },
+        "control_normal (NORMAL)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 2
+        },
+        "digit_profile_alert (ALERT)": {
+          "final_pass": 3,
+          "first_pass": 3,
+          "n": 3
+        },
+        "repeated_amounts_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        },
+        "sanctions_hit (SCREENING_HIT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        },
+        "unseen_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        }
+      },
+      "verification_final_pass": {
+        "n": 16,
+        "of": 16,
+        "pct": 100.0
+      }
+    },
+    "llm": {
+      "abstention": {
+        "abstained_on_alert": 0,
+        "control_targets": 7,
+        "correct_and_verified": 5,
+        "correct_decision_but_failed_verification": 2,
+        "missed_abstention": 0
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 47,
+        "llm_authored_claims_written": 57,
+        "narrative_flags_first_by_issue": {
+          "number_not_in_verified_claims": 2,
+          "speculative_inference": 4,
+          "unsupported_allegation": 2,
+          "unsupported_sanctions_exposure": 1
+        },
+        "narrative_flags_first_verification": 9,
+        "narrative_flags_remaining_final_marked_for_analyst": 9,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 18,
+      "completion_tokens": 77696,
+      "deterministic_fallback_rate": {
+        "n": 1,
+        "of": 18,
+        "pct": 5.6
+      },
+      "evidence_requests": 131,
+      "first_attempt_success": {
+        "n": 9,
+        "of": 18,
+        "pct": 50.0
+      },
+      "first_verification_failed_on_llm_path": 8,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 178.23,
+        "median": 99.84
+      },
+      "llm_replies": 138,
+      "llm_requests_or_attempts": 143,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 1,
+      "llm_success_frozen_e018_definition": {
+        "n": 13,
+        "of": 18,
+        "pct": 72.2
+      },
+      "llm_success_v2_strict": {
+        "n": 11,
+        "of": 18,
+        "pct": 61.1
+      },
+      "outcomes_frozen_e018_definition": {
+        "correct_abstention": 5,
+        "needs_further_investigation": 4,
+        "no_anomaly": 2,
+        "verified_finding": 7
+      },
+      "outcomes_v2_post_hoc": {
+        "correct_abstention": 5,
+        "verification_failure": 6,
+        "verified_finding": 7
+      },
+      "paths": {
+        "deterministic_fallback": 1,
+        "llm": 17
+      },
+      "prompt_tokens": 725363,
+      "revision_assisted_success": {
+        "n": 2,
+        "of": 18,
+        "pct": 11.1
+      },
+      "revision_fix_rate": {
+        "n": 2,
+        "of": 8,
+        "pct": 25.0
+      },
+      "revision_provider_failed": 0,
+      "revision_reply_unusable": 3,
+      "revision_requested": 8,
+      "scheduled": 18,
+      "template_narrative": 0,
+      "verification_by_category": {
+        "amount_outliers_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 3
+        },
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 5,
+          "first_pass": 4,
+          "n": 5
+        },
+        "control_normal (NORMAL)": {
+          "final_pass": 0,
+          "first_pass": 0,
+          "n": 2
+        },
+        "digit_profile_alert (ALERT)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 3
+        },
+        "repeated_amounts_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 0,
+          "n": 1
+        },
+        "sanctions_hit (SCREENING_HIT)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 3
+        },
+        "unseen_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        }
+      },
+      "verification_final_pass": {
+        "n": 12,
+        "of": 18,
+        "pct": 66.7
+      }
+    }
+  },
+  "e018_on_e015_targets": {
+    "deterministic": {
+      "abstention": {
+        "abstained_on_alert": 0,
+        "control_targets": 2,
+        "correct_and_verified": 2,
+        "correct_decision_but_failed_verification": 0,
+        "missed_abstention": 0
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 0,
+        "llm_authored_claims_written": 0,
+        "narrative_flags_first_by_issue": {},
+        "narrative_flags_first_verification": 0,
+        "narrative_flags_remaining_final_marked_for_analyst": 0,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 10,
+      "completion_tokens": 0,
+      "deterministic_fallback_rate": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "evidence_requests": 70,
+      "first_attempt_success": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "first_verification_failed_on_llm_path": 0,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 12.19,
+        "median": 5.29
+      },
+      "llm_replies": 0,
+      "llm_requests_or_attempts": 0,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 0,
+      "llm_success_frozen_e018_definition": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "llm_success_v2_strict": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "outcomes_frozen_e018_definition": {
+        "correct_abstention": 2,
+        "verified_finding": 8
+      },
+      "outcomes_v2_post_hoc": {
+        "correct_abstention": 2,
+        "verified_finding": 8
+      },
+      "paths": {
+        "deterministic": 10
+      },
+      "prompt_tokens": 0,
+      "revision_assisted_success": {
+        "n": 0,
+        "of": 10,
+        "pct": 0.0
+      },
+      "revision_fix_rate": {
+        "n": 0,
+        "of": 0,
+        "pct": null
+      },
+      "revision_provider_failed": 0,
+      "revision_reply_unusable": 0,
+      "revision_requested": 0,
+      "scheduled": 10,
+      "template_narrative": 0,
+      "verification_by_category": {
+        "amount_outliers_alert (ALERT)": {
+          "final_pass": 3,
+          "first_pass": 3,
+          "n": 3
+        },
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 2
+        },
+        "digit_profile_alert (ALERT)": {
+          "final_pass": 3,
+          "first_pass": 3,
+          "n": 3
+        },
+        "repeated_amounts_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        },
+        "sanctions_hit (SCREENING_HIT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        }
+      },
+      "verification_final_pass": {
+        "n": 10,
+        "of": 10,
+        "pct": 100.0
+      }
+    },
+    "llm": {
+      "abstention": {
+        "abstained_on_alert": 0,
+        "control_targets": 2,
+        "correct_and_verified": 2,
+        "correct_decision_but_failed_verification": 0,
+        "missed_abstention": 0
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 31,
+        "llm_authored_claims_written": 34,
+        "narrative_flags_first_by_issue": {
+          "number_not_in_verified_claims": 2,
+          "speculative_inference": 2,
+          "unsupported_allegation": 2
+        },
+        "narrative_flags_first_verification": 6,
+        "narrative_flags_remaining_final_marked_for_analyst": 7,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 12,
+      "completion_tokens": 45520,
+      "deterministic_fallback_rate": {
+        "n": 1,
+        "of": 12,
+        "pct": 8.3
+      },
+      "evidence_requests": 91,
+      "first_attempt_success": {
+        "n": 6,
+        "of": 12,
+        "pct": 50.0
+      },
+      "first_verification_failed_on_llm_path": 5,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 178.23,
+        "median": 103.625
+      },
+      "llm_replies": 92,
+      "llm_requests_or_attempts": 97,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 1,
+      "llm_success_frozen_e018_definition": {
+        "n": 7,
+        "of": 12,
+        "pct": 58.3
+      },
+      "llm_success_v2_strict": {
+        "n": 7,
+        "of": 12,
+        "pct": 58.3
+      },
+      "outcomes_frozen_e018_definition": {
+        "correct_abstention": 2,
+        "needs_further_investigation": 4,
+        "verified_finding": 6
+      },
+      "outcomes_v2_post_hoc": {
+        "correct_abstention": 2,
+        "verification_failure": 4,
+        "verified_finding": 6
+      },
+      "paths": {
+        "deterministic_fallback": 1,
+        "llm": 11
+      },
+      "prompt_tokens": 500686,
+      "revision_assisted_success": {
+        "n": 1,
+        "of": 12,
+        "pct": 8.3
+      },
+      "revision_fix_rate": {
+        "n": 1,
+        "of": 5,
+        "pct": 20.0
+      },
+      "revision_provider_failed": 0,
+      "revision_reply_unusable": 2,
+      "revision_requested": 5,
+      "scheduled": 12,
+      "template_narrative": 0,
+      "verification_by_category": {
+        "amount_outliers_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 3
+        },
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 2
+        },
+        "digit_profile_alert (ALERT)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 3
+        },
+        "repeated_amounts_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 0,
+          "n": 1
+        },
+        "sanctions_hit (SCREENING_HIT)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 3
+        }
+      },
+      "verification_final_pass": {
+        "n": 8,
+        "of": 12,
+        "pct": 66.7
+      }
+    }
+  },
+  "e018_unseen_targets": {
+    "deterministic": {
+      "abstention": {
+        "abstained_on_alert": 0,
+        "control_targets": 5,
+        "correct_and_verified": 5,
+        "correct_decision_but_failed_verification": 0,
+        "missed_abstention": 0
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 0,
+        "llm_authored_claims_written": 0,
+        "narrative_flags_first_by_issue": {},
+        "narrative_flags_first_verification": 0,
+        "narrative_flags_remaining_final_marked_for_analyst": 0,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 6,
+      "completion_tokens": 0,
+      "deterministic_fallback_rate": {
+        "n": 0,
+        "of": 6,
+        "pct": 0.0
+      },
+      "evidence_requests": 15,
+      "first_attempt_success": {
+        "n": 0,
+        "of": 6,
+        "pct": 0.0
+      },
+      "first_verification_failed_on_llm_path": 0,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 5.33,
+        "median": 1.435
+      },
+      "llm_replies": 0,
+      "llm_requests_or_attempts": 0,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 0,
+      "llm_success_frozen_e018_definition": {
+        "n": 0,
+        "of": 6,
+        "pct": 0.0
+      },
+      "llm_success_v2_strict": {
+        "n": 0,
+        "of": 6,
+        "pct": 0.0
+      },
+      "outcomes_frozen_e018_definition": {
+        "correct_abstention": 3,
+        "no_anomaly": 2,
+        "verified_finding": 1
+      },
+      "outcomes_v2_post_hoc": {
+        "correct_abstention": 3,
+        "no_anomaly": 2,
+        "verified_finding": 1
+      },
+      "paths": {
+        "deterministic": 6
+      },
+      "prompt_tokens": 0,
+      "revision_assisted_success": {
+        "n": 0,
+        "of": 6,
+        "pct": 0.0
+      },
+      "revision_fix_rate": {
+        "n": 0,
+        "of": 0,
+        "pct": null
+      },
+      "revision_provider_failed": 0,
+      "revision_reply_unusable": 0,
+      "revision_requested": 0,
+      "scheduled": 6,
+      "template_narrative": 0,
+      "verification_by_category": {
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 3,
+          "first_pass": 3,
+          "n": 3
+        },
+        "control_normal (NORMAL)": {
+          "final_pass": 2,
+          "first_pass": 2,
+          "n": 2
+        },
+        "unseen_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        }
+      },
+      "verification_final_pass": {
+        "n": 6,
+        "of": 6,
+        "pct": 100.0
+      }
+    },
+    "llm": {
+      "abstention": {
+        "abstained_on_alert": 0,
+        "control_targets": 5,
+        "correct_and_verified": 3,
+        "correct_decision_but_failed_verification": 2,
+        "missed_abstention": 0
+      },
+      "assertions": {
+        "llm_authored_claims_rejected": 16,
+        "llm_authored_claims_written": 23,
+        "narrative_flags_first_by_issue": {
+          "speculative_inference": 2,
+          "unsupported_sanctions_exposure": 1
+        },
+        "narrative_flags_first_verification": 3,
+        "narrative_flags_remaining_final_marked_for_analyst": 2,
+        "note": "Claims in final notes are compiled from evidence; flagged narrative text is redacted and the case is marked as failed verification, never presented as verified.",
+        "unsupported_claims_admitted_in_final_notes": 0
+      },
+      "completed": 6,
+      "completion_tokens": 32176,
+      "deterministic_fallback_rate": {
+        "n": 0,
+        "of": 6,
+        "pct": 0.0
+      },
+      "evidence_requests": 40,
+      "first_attempt_success": {
+        "n": 3,
+        "of": 6,
+        "pct": 50.0
+      },
+      "first_verification_failed_on_llm_path": 3,
+      "interrupted_not_run": 0,
+      "latency_s": {
+        "max": 115.98,
+        "median": 91.675
+      },
+      "llm_replies": 46,
+      "llm_requests_or_attempts": 46,
+      "llm_run_interrupted_by_provider_then_completed_by_fallback": 0,
+      "llm_success_frozen_e018_definition": {
+        "n": 6,
+        "of": 6,
+        "pct": 100.0
+      },
+      "llm_success_v2_strict": {
+        "n": 4,
+        "of": 6,
+        "pct": 66.7
+      },
+      "outcomes_frozen_e018_definition": {
+        "correct_abstention": 3,
+        "no_anomaly": 2,
+        "verified_finding": 1
+      },
+      "outcomes_v2_post_hoc": {
+        "correct_abstention": 3,
+        "verification_failure": 2,
+        "verified_finding": 1
+      },
+      "paths": {
+        "llm": 6
+      },
+      "prompt_tokens": 224677,
+      "revision_assisted_success": {
+        "n": 1,
+        "of": 6,
+        "pct": 16.7
+      },
+      "revision_fix_rate": {
+        "n": 1,
+        "of": 3,
+        "pct": 33.3
+      },
+      "revision_provider_failed": 0,
+      "revision_reply_unusable": 1,
+      "revision_requested": 3,
+      "scheduled": 6,
+      "template_narrative": 0,
+      "verification_by_category": {
+        "control_insufficient_evidence (INSUFFICIENT_EVIDENCE)": {
+          "final_pass": 3,
+          "first_pass": 2,
+          "n": 3
+        },
+        "control_normal (NORMAL)": {
+          "final_pass": 0,
+          "first_pass": 0,
+          "n": 2
+        },
+        "unseen_alert (ALERT)": {
+          "final_pass": 1,
+          "first_pass": 1,
+          "n": 1
+        }
+      },
+      "verification_final_pass": {
+        "n": 4,
+        "of": 6,
+        "pct": 66.7
+      }
+    }
+  },
+  "provider": {
+    "e015": {
+      "evidence_requests": 181,
+      "investigations_ending_in_provider_timeout": 5,
+      "planner_requests": 99,
+      "unit": "planner requests (E015 did not record provider attempts or HTTP statuses)"
+    },
+    "e018": {
+      "attempts": 143,
+      "attempts_without_http_response_timeouts": 5,
+      "authorised_caps": {
+        "attempts": 216,
+        "investigations": 34,
+        "llm_investigations": 18
+      },
+      "evidence_requests": 216,
+      "http_errors": 0,
+      "http_statuses": {
+        "200": 138
+      },
+      "stop_reason": null
+    },
+    "expenditure_basis": "NVIDIA build free endpoint (NVIDIA_FREE_ENDPOINT_CONFIRMED=true), ALLOW_PAID_INFERENCE=false, no billing or auth status returned in E018",
+    "expenditure_usd": 0
+  }
+}
