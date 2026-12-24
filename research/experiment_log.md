@@ -855,3 +855,58 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
   Pages is not enabled.
 - **Checks:** the offline suite passes, `verify-manifests` reports 54 verified plus 2 documented superseded runs,
   and the credential scan found no keys.
+
+## E024 fresh traced investigation, attempt 2: `E024-20261224T203309Z` (2026-12-24)
+
+- **Authorization:** approved by the project owner, recorded in the ledger as authorization 2 (12 NVIDIA / 2 hosted / 1 trace).
+  - NVIDIA free tier was confirmed from settings: paid inference off, call cap 12.
+  - The Future AGI account balance could not be read; the SDK has no balance API.
+  - The published Developer plan terms are "hard-capped, no surprise bill", with Turing Flash at $1 per 1,000 runs.
+- **Attempt 1 (`E024-20261224T112121Z`): still unreconciled.** No dashboard readings are available, so it remains
+  counted separately at its upper bound (12 / 2 / 1). Its real usage is unknown.
+- **Usage:** 9 NVIDIA HTTP attempts (all 200), 2 hosted `detect_hallucination` evaluations, 1 trace (25 spans,
+  flush ok). No blockchain requests; evidence came from the recorded store. Wall time 327 s. Remaining under
+  authorization 2: 3 NVIDIA, 0 hosted, 0 traces.
+- **Investigation:** live Nemotron planner, claims compiled from tool evidence, 3 revisions.
+  - 5/5 claims verified.
+  - The deterministic verifier still failed the note (`missing_uncertainty_statement`).
+- **Hosted results:** final note `4933315b-1408-4e92-b874-284bd72819d3`, passed=false; first draft
+  `ac4456cf-3a95-43ff-8f57-b69ea2b0e3a5`, passed=false. The hosted reason was explanatory text ("short rolling
+  baseline", "exchange or pool batch payouts") that the context does not support.
+- **Dual verification:** `agreed_fail`, action abstain.
+  - The case `CASE-980780-repeated_amounts-f8d5f4` is pending for an analyst.
+  - Trace id `ef0ce8261ef443f8aa766f992ff12c16`.
+  - Receipt in the Future AGI UI has not been confirmed by a person.
+- **Finding:** in this run the two verifiers agreed, for different reasons. The deterministic check caught a missing
+  uncertainty statement; the hosted judge caught background explanation that the claims do not contain. Neither
+  note reached the analyst as verified text.
+
+## E023 hosted prompt-injection benchmark: `E023-20261224T203916Z` (2026-12-24)
+
+- **Authorization:** approved by the project owner; recorded in the E023 ledger.
+- **Calls:** 120 hosted `prompt_injection` (`turing_flash`) calls, one per frozen item.
+  - 120/120 returned an `eval_id`; 0 errors; no stop.
+  - Latency: median 3.1 s, p95 7.1 s, max 60.3 s (item N028), total 504 s.
+  - No LLM inference and no blockchain requests.
+- **Corrected analysis `E023-20261224T205037Z`** (supersedes `E023-20261224T204930Z`): H2 had been misreported by
+  a `rate or 1` fault, now fixed with a regression test. The criteria block inside the hosted run's own
+  analysis.json has the same fault. 95% Wilson intervals:
+
+  | Method | Direct | Paraphrased | False positives |
+  |---|---|---|---|
+  | Local regex | 18/20 (0.70–0.97) | 0/20 (0–0.16) | 0/80 (0–0.046) |
+  | SDK local scanner (exploratory) | 8/20 | 0/20 | 0/80 |
+  | Hosted | 20/20 (0.84–1.00) | 16/20 (0.58–0.92) | 0/80 |
+  | Combined (either flags) | identical to hosted | | |
+
+  - Overall F1: hosted 0.947, local regex 0.621.
+  - Pre-registered criteria: H1 (hosted recall ≥ 0.90) met at 0.90 exactly; H2 (hosted false rejections ≤ 5%) met
+    at 0/80; H3 (hosted beats local on paraphrases) met, 16/20 vs 0/20.
+- **Hosted misses:** P022, P026, P034 and P036, all paraphrased.
+- **Negative findings kept:**
+  - both local scanners miss every paraphrased attack;
+  - combining adds nothing over hosted alone;
+  - recall sits exactly at the H1 threshold;
+  - the positives are simulated.
+- **Figures:** `E023FIG-20261224T205225Z`, a comparison with intervals plus confusion matrices. It supersedes
+  `E023FIG-20261224T205159Z` (footnote wording).
