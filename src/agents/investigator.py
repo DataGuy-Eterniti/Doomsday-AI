@@ -243,6 +243,19 @@ class DeterministicPlanner:
                     refs.append({"type": "tx", "id": t["txid"], "field": "fee", "value": t["fee"]})
                     text += f"; fee {t['fee']} sats"
                 add(text + ".", refs)
+            elif e["tool"] == "screen_address" and obs.get("address"):
+                # E021: a screening result becomes a citable claim, so a no-match can be stated with evidence.
+                a, date = obs["address"], obs.get("list_publish_date")
+                already = any(r.get("type") == "sanctions" and r.get("id") == a for c in claims for r in c["refs"])
+                if not already and date:
+                    if obs.get("listed"):
+                        add(f"Address {a} exactly matches an XBT address published on the OFAC SDN list dated {date}.",
+                            [{"type": "sanctions", "id": a, "field": "listed", "value": True},
+                             {"type": "sanctions", "id": a, "field": "list_publish_date", "value": date}])
+                    else:
+                        add(f"Address {a} has no exact match among XBT addresses on the OFAC SDN list dated {date}.",
+                            [{"type": "sanctions", "id": a, "field": "listed", "value": False},
+                             {"type": "sanctions", "id": a, "field": "list_publish_date", "value": date}])
             elif e["tool"] == "fetch_address_history":
                 a = obs
                 add(f"Address {a['address']} has {a['tx_count']} confirmed transactions and has received "
