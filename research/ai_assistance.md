@@ -102,3 +102,19 @@ credential checks. The same tool:
 - wrote `docs/submission.md`, `docs/deployment.md` and `docs/e024_recovery.md`.
 
 The E022 human labels, the E024 reconciliation and rerun, any hosted run, and deployment are the user's decisions.
+
+### Final competition readiness (2026-12-24)
+
+The AI coding tool did the following:
+
+- wrote the Future AGI dashboard checklist (`docs/dashboard_checklist.md`);
+- added offline `preflight` modes, latency and usage summaries, and Wilson intervals to E022 and E023;
+- wrote the detection-comparison figure script;
+- extended the export check with an approved-file hash list and a personal-data scan;
+- built `demo-site/`;
+- wrote the manual-only GitHub Pages workflow;
+- rewrote `docs/submission.md` around the "Detect. Investigate. Verify." workflow;
+- removed personal names from project documents and from the E024 runner's authorization label.
+
+Recorded evidence files keep their original approver fields. No labels, hosted runs, commits, pushes or
+deployments were made by the AI tool in this step.
