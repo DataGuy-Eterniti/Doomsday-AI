@@ -576,3 +576,64 @@ The dry run passed. The live run has not been started: it needs the user's appro
 
 E016 keeps its earlier meaning (Future AGI hosted evaluation, prepared). The corrected-agent protocol that the user
 called "E016" is numbered E018 to keep the history consistent.
+
+## E018 live run (2026-12-24) — `E018-20261224T005043Z`
+
+Approved by Adeniji Elijah Adetomiwa: at most 34 investigations, 18 LLM-assisted and 216 NVIDIA calls including
+retries, with free tier only and $0. The run followed frozen protocol `e98711fc…8839` with no changes.
+
+With the approval, a runner-side safety stop was added before the run: it records every provider HTTP status and
+starts no further investigation after 401/402/403. This is not a protocol change. It never triggered.
+
+**Resources.**
+- 143 of 216 LLM attempts: 138 HTTP 200 and 5 read timeouts.
+- 725,363 prompt and 77,696 completion tokens.
+- 216 of 850 evidence requests (public Esplora GET).
+- $0. No stop rule triggered; all 34 investigations ran.
+
+**Acceptance criteria (frozen definitions).** All six were met:
+- A1: 0 unsupported claims;
+- A2: controls abstained 10/10 (INSUFFICIENT_EVIDENCE, both arms), NORMAL 4/4;
+- A3: LLM success 13/18;
+- A4: 1 fallback;
+- A5: 0 invented identifiers reached the source (the guard rejected them in 7 runs);
+- A6: deterministic alerts 9/9.
+
+**A3 has a definitional weakness, found after the run.** `outcome()` labels a NORMAL signal `no_anomaly` without
+checking verification. Both NORMAL controls on the LLM path failed narrative verification (speculative wording) and
+still counted as successes. If final verification is also required, LLM success is **11/18 (61%)**, below the 2/3
+target. The frozen result is reported unchanged, and this stricter reading is reported next to it.
+
+| LLM arm | E015 (12 runs) | E018 on the same 10 targets (12 runs) | E018 unseen targets (6 runs) |
+|---|---:|---:|---:|
+| Path: llm / template / fallback | 6 / 2 / 4 | 11 / 0 / 1 | 6 / 0 / 0 |
+| Success, strict (LLM path, good outcome, verified) | 5 | 7 | 4 |
+| Controls abstaining (INSUFFICIENT_EVIDENCE) | 0/2 | 2/2 | 3/3 |
+| Final verification passed (any path) | 11 | 8 | 4 |
+| First verification failed (LLM narrative) | 3 | 5 | 3 |
+| Revision fixed it | 2 | 1 | 1 |
+| Unsupported claims in final notes | 0 | 0 | 0 |
+| LLM's own claims verified | 4/23 | 3/34 | 7/23 |
+
+Deterministic baseline (E018): 16/16 correct outcomes (9 verified alerts, 5 abstentions, 2 no anomaly). Median
+4.8 s against 99.8 s for the LLM arm (max 12.2 s against 178.2 s).
+
+**What improved.**
+- The execution path: fallbacks fell from 4/12 to 1/18 and template narratives from 2 to 0.
+- Two hung requests were recovered by retry (about 91 s gaps). The one fallback came after three consecutive
+  timeouts (`nvidia request failed after 3 attempt(s): ReadTimeout`), so retrying could not help there.
+- Unusable final replies were repaired in 9 runs.
+- Controls now abstain: 0/2 in E015, 5/5 LLM and 5/5 deterministic in E018.
+- On the same targets, strict LLM success went from 5/12 to 7/12.
+
+**What did not improve, or got worse.**
+- Because more runs reached the LLM's own narrative, more narratives failed verification. Revision fixed only 2 of 8:
+  in 3 runs the revision reply contained no usable note, and in 3 the revised text was flagged again. In those runs the
+  verifier removed the flagged statements and the case stayed "needs further investigation".
+- Final verification on the E015 targets is 8/12 against 11/12. E015's 11 included 4 fallbacks and 2 template
+  narratives, so it was not an LLM-path figure.
+- The LLM's own claims are mostly unusable (10/57 verified). Compiled claims remain necessary.
+- The deterministic workflow remains more reliable and about 20 times faster.
+
+n is small (18 LLM runs, one model, recorded windows, one sanctions block). The protocol and criteria were written by
+the same AI tool that wrote the fixes. These are measured results, not a general reliability estimate.
