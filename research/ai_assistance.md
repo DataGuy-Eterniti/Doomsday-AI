@@ -72,3 +72,11 @@ top bar with search, mobile drawer, legacy-route redirects, the four-question Ov
 panel on case pages. It also wrote the E020 Future AGI integration script (prepared offline; no hosted request was
 sent), the judge walkthrough, the public-demo design and their tests, and retook the README screenshots from recorded
 cases. The user owns all commits. Partner organisations are acknowledged in the footer without implying endorsement.
+
+E020 hosted run and follow-up (2026-12-24), under the user's direction: the user confirmed the Future AGI workspace
+allowance and authorized one trace and two hosted evaluations. The same AI coding tool ran E020, recorded the
+results as returned (including the hosted evaluator's disagreement with the deterministic verifier), added the hosted
+results to the AI Evaluations page, and wrote the static demo exporter (`src/ui/export_static.py`) and its tests. It
+also wrote the Future AGI capability assessment and the E021–E024 designs (`docs/futureagi_plan.md`), using an
+automated reader of the official documentation and pricing pages. Confirmation in the Future AGI UI, credit readings
+and approval of any further hosted run are the user's.
