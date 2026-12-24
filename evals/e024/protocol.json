@@ -1,0 +1,38 @@
+{
+  "approval": "owner, 2026-12-24: <=12 NVIDIA free-tier calls, 1 trace, 2 hosted evaluations, cached data only",
+  "budget": {
+    "blockchain_requests": 0,
+    "hosted_evaluations": 2,
+    "max_steps": 7,
+    "nvidia_http_attempts": 12,
+    "traces": 1
+  },
+  "criteria": {
+    "C1_trace": "one trace exported (register + flush succeed); confirmed in the UI by a named human",
+    "C2_budget": "NVIDIA attempts <= 12, hosted evaluations <= 2, blockchain requests = 0",
+    "C3_verification": "the final note passes the deterministic verifier, or the case abstains/redacts; no unverified claim in the final note",
+    "C4_dual": "a dual-verification verdict is recorded; a disputed verdict is escalated, never accepted",
+    "C5_human": "the case is pending; only a named analyst decides it"
+  },
+  "experiment": "E024_fresh_traced_investigation",
+  "frozen_at_utc": "2026-12-24T11:20:57.997Z",
+  "hosted": {
+    "context": "the verified claim texts of the final note",
+    "engine": "turing",
+    "eval": "detect_hallucination",
+    "items": [
+      "final note assessment",
+      "model's first draft assessment"
+    ],
+    "model": "turing_flash"
+  },
+  "reporting": "all outcomes are reported, including fallbacks, timeouts and disputes",
+  "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+  "source_db": "E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite",
+  "source_db_sha256": "6ded7fb0b5c02df6b4758318999f86246349a2b7e835b7cd263f72020d4fc282",
+  "stop_rules": [
+    "provider not nvidia, free tier not confirmed, paid inference allowed or LLM_MAX_CALLS != 12",
+    "any HTTP 401/402/403 from the provider: no hosted evaluation is sent",
+    "any hosted error mentioning billing, payment, credit, quota or authorisation"
+  ]
+}
