@@ -62,6 +62,10 @@ RULES
 - If the evidence cannot support a conclusion, set "insufficient_evidence": true and say so rather than guess.
 - recommended_action must be one of: analyst_review, insufficient_evidence, no_action_suggested.
 - You have a limited tool budget. Investigate the 1-3 most relevant items, then finish.
+- Only pass identifiers (txids, addresses, block hashes) that appear in the SIGNAL or in a tool observation.
+  Never invent or pad an identifier. screen_address takes a Bitcoin address, not a block hash or txid.
+- If the signal status is INSUFFICIENT_EVIDENCE or NORMAL, there is no anomaly to explain: read the signal and the
+  block, then finish with "insufficient_evidence": true (INSUFFICIENT_EVIDENCE) or "no_action_suggested" (NORMAL).
 
 PROTOCOL - reply with ONE JSON object per turn:
 {"thought": "...", "action": {"tool": "<tool name>", "args": {...}}}
@@ -306,6 +310,7 @@ class LLMPlanner:
 
     def run(self, signal: dict, tools: ToolRegistry, tracer: Tracer) -> tuple[dict, list[dict]]:
         self.memory = tools.memory
+        tools.require_known_ids = True
         messages = [{"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": "SIGNAL: " + _compact(signal, 3000)
                      + "\nStart with a short plan in 'thought', then call your first tool."}]

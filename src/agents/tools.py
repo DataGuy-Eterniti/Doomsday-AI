@@ -60,6 +60,13 @@ class CaseMemory:
                               "sha256": sha256_bytes(text.encode()), "observation": observation}
         return eid
 
+    def has_evidence(self, tool: str, args: dict) -> bool:
+        return any(e["tool"] == tool and e["args"] == args for e in self.evidence.values())
+
+    def known_text(self) -> str:
+        """Every identifier the agent has legitimately seen: the signal plus all observations."""
+        return json.dumps([self.signal] + [e["observation"] for e in self.evidence.values()], default=str)
+
     def to_dict(self) -> dict:
         return {"case_id": self.case_id, "signal_id": self.signal.get("signal_id"), "plan": self.plan,
                 "steps": self.steps, "evidence": self.evidence, "notes": self.notes,
@@ -75,6 +82,9 @@ class ToolRegistry:
     max_calls: int = 12
     calls: int = 0
     sanctions: Any = None  # src.connectors.ofac.SanctionsList (optional)
+    # Set by the LLM planner: identifiers must come from the signal or an earlier observation (E015: the model
+    # invented txids such as a1b2c3... and the all-zero hash, wasting calls on 404s).
+    require_known_ids: bool = False
 
     def __post_init__(self) -> None:
         self.verifier = ClaimVerifier(self.evidence, self.db, self.sanctions)
@@ -94,6 +104,8 @@ class ToolRegistry:
                 step.update(ok=False, error=f"unknown tool {tool!r}; available: {sorted(self._fns)}")
             elif self.calls >= self.max_calls:
                 step.update(ok=False, error=f"tool budget of {self.max_calls} calls exhausted; finish now")
+            elif (problem := self._argument_problem(tool, args)) is not None:
+                step.update(ok=False, error=problem, rejected_before_call=True)
             else:
                 self.calls += 1
                 try:
@@ -110,6 +122,23 @@ class ToolRegistry:
             span.set_output({k: step.get(k) for k in ("ok", "evidence_id", "error")})
         self.memory.steps.append({k: v for k, v in step.items() if k != "observation"})
         return step
+
+    ID_ARGS = {"fetch_tx": "txid", "screen_address": "address", "fetch_address_history": "address"}
+
+    def _argument_problem(self, tool: str, args: dict) -> str | None:
+        """Reject an argument before spending budget when it cannot be right. Returns guidance or None."""
+        key = self.ID_ARGS.get(tool)
+        value = args.get(key) if key else None
+        if not isinstance(value, str):
+            return None
+        hex64 = len(value) == 64 and all(c in "0123456789abcdefABCDEF" for c in value)
+        if key == "address" and hex64:
+            return (f"{tool} needs a Bitcoin address; {value[:12]}... looks like a block hash or txid "
+                    "(use fetch_block or fetch_tx)")
+        if self.require_known_ids and value not in self.memory.known_text():
+            return (f"{key} {value[:16]}... does not appear in the signal or any observation so far. Use only "
+                    "identifiers returned by tools; never invent one. If none are available, finish.")
+        return None
 
     # ------------------------------------------------------------- tools
     def _get_signals(self, block_hash: str) -> list[dict]:
