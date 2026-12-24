@@ -579,7 +579,7 @@ called "E016" is numbered E018 to keep the history consistent.
 
 ## E018 live run (2026-12-24) — `E018-20261224T005043Z`
 
-Approved by Adeniji Elijah Adetomiwa: at most 34 investigations, 18 LLM-assisted and 216 NVIDIA calls including
+Approved by the project owner: at most 34 investigations, 18 LLM-assisted and 216 NVIDIA calls including
 retries, with free tier only and $0. The run followed frozen protocol `e98711fc…8839` with no changes.
 
 With the approval, a runner-side safety stop was added before the run: it records every provider HTTP status and
@@ -734,7 +734,7 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
 
 ## E020 hosted Future AGI run (2026-12-24) - `E020-20261224T105336Z`
 
-- Authorized by the owner (Adeniji Elijah Adetomiwa) after confirming the workspace allowance. Scope: one trace and
+- Authorized by the project owner after confirming the workspace allowance. Scope: one trace and
   two hosted evaluations, free credits only. No LLM inference, no blockchain requests.
 - Trace: `register()` succeeded for project `doomsdayai`; 20 spans sent in one trace, `force_flush()` returned true.
   OTel trace id `e67632cb1ee24e70bf31adc0c4466db8`, session `8720d0938b39`. **Receipt in the Future AGI UI not yet
@@ -838,3 +838,20 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
   `.nojekyll` file is written. 32 pages and 23 assets pass. Served over loopback HTTP: no console errors or CSP
   refusals. Exact-viewport checks of all 32 pages at 390 and 1440 px found no overflow. Hosting options are compared
   in `docs/deployment.md`. Not deployed.
+
+## Final competition readiness (2026-12-24)
+
+- **E022:** `preflight` confirms that the frozen protocol and keys are present. It refuses to run because
+  `evals/e022/human_labels.csv` does not exist yet. No calls were made.
+- **E023:** `preflight` confirms the frozen 120-item benchmark and keys, and reports ready. No hosted calls were
+  made. A hosted result without an `eval_id` is now counted as a failure.
+- **Figure:** `E023FIG-20261224T133445Z` was rendered from the verified local analysis (`E023-20261224T125422Z`).
+  It shows Wilson 95% intervals. The positives are simulated; the SDK scanner comparison is exploratory.
+- **Static demo:** `demo-site/` was rebuilt from six recorded databases with `--meta-csp`.
+  - `--check` reports it publishable.
+  - Layout: 96 viewport checks (32 pages at 390, 820 and 1440 px), with no overflow.
+  - No console or CSP errors.
+- **Publishing:** `.github/workflows/pages.yml` is prepared (manual, with a PUBLISH confirmation) but not active.
+  Pages is not enabled.
+- **Checks:** the offline suite passes, `verify-manifests` reports 54 verified plus 2 documented superseded runs,
+  and the credential scan found no keys.
