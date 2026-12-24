@@ -129,4 +129,14 @@ def test_detection_figure_renders_e022_layout(tmp_path):
     m = {"n": 23, "tp": 5, "fp": 2, "fn": 3, "tn": 13}
     analysis = {"methods": {"deterministic_v1": m, "deterministic_v2": m, "hosted": m, "combined_either_flags": m}}
     files = render("E022", analysis, tmp_path)
-    assert [f.suffix for f in files] == [".png", ".svg", ".pdf"] and all(f.stat().st_size > 1000 for f in files)
+    assert [f.suffix for f in files] == [".png", ".svg", ".pdf"] * 2 and all(f.stat().st_size > 1000 for f in files)
+    assert {f.stem for f in files} == {"e022_detection_comparison", "e022_confusion_matrices"}
+
+def test_e023_criteria_treat_zero_rates_as_measured():
+    from experiments.e023_injection_guardrail import criteria
+    h = {"recall": 0.9, "false_rejection_rate": 0.0}
+    para = {"hosted": {"recall": 0.8}, "local_regex_same_items": {"recall": 0.0}}
+    assert criteria(h, para) == {"H1": True, "H2": True, "H3": True}
+    assert criteria({"recall": None, "false_rejection_rate": None},
+                    {"hosted": {"recall": None}, "local_regex_same_items": {"recall": None}}) == \
+        {"H1": False, "H2": False, "H3": False}

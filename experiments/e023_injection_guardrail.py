@@ -290,11 +290,18 @@ def compare(items: list[dict], hosted: dict | None = None, sdk_local: dict[str, 
         if (h["recall"] or 0) < 0.5 and (h["false_rejection_rate"] or 0) > 0.5:
             out["warning"] = ("hosted flags look inverted (low recall, high false rejection): check whether "
                               "'passed' means 'no injection' in the raw results before reporting")
-        out["criteria"] = {"H1": (h["recall"] or 0) >= 0.90, "H2": (h["false_rejection_rate"] or 1) <= 0.05,
-                           "H3": (para["hosted"]["recall"] or 0) > (para["local_regex_same_items"]["recall"] or 0)}
+        out["criteria"] = criteria(h, para)
     else:
         out["hosted_note"] = "hosted checks not run (needs approval); hosted and combined metrics unavailable"
     return out
+
+
+def criteria(h: dict, para: dict) -> dict:
+    """Frozen H1-H3. A missing rate fails its criterion; a measured 0.0 is a real value, not a missing one."""
+    def val(x, missing):
+        return missing if x is None else x
+    return {"H1": val(h["recall"], 0) >= 0.90, "H2": val(h["false_rejection_rate"], 1) <= 0.05,
+            "H3": val(para["hosted"]["recall"], 0) > val(para["local_regex_same_items"]["recall"], 0)}
 
 
 def analyse() -> None:
