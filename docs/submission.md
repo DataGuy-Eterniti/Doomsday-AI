@@ -1,23 +1,59 @@
-# DOOMSDAY AI: submission pack
+# DOOMSDAY AI — Financial Crime Intelligence
 
-Eterniti Squad · Future AGI Hacks · Track 1: Real Business Problems. Status on 2026-12-24.
+**Detect. Investigate. Verify.**
 
-## 1. Project description
+Eterniti Squad · Future AGI Hacks · Track 1: Real Business Problems.
 
-DOOMSDAY AI is an agentic financial-crime investigation platform for crypto and payment compliance teams. It
-monitors confirmed Bitcoin blocks, screens them against the official OFAC SDN list and raises statistical anomaly
-signals. For each signal, an AI agent plans and calls tools to gather evidence and writes a case note.
+## 1. The business problem
 
-A deterministic verifier then re-fetches every value the note cites from the blockchain or the sanctions list. It
-removes anything it cannot back and flags wording that goes beyond the evidence. Examples are "no sanctions
-violation" from a single no-match, ownership, intent, and conclusions stronger than the claims. Future AGI traces the
-investigation and evaluates the note as a second, independent check. When the two checks disagree, the case is
-escalated to the analyst rather than resolved automatically.
+Crypto exchanges, payment processors and fintechs must review every sanctions hit and suspicious-activity alert.
+Each review means gathering on-chain evidence, writing a case note and deciding whether to escalate. That work is
+slow, repetitive and expensive, and the volume grows with every new customer.
 
-The system never blocks, freezes, accuses or files anything: a named analyst decides every case, and the decision is
-written to an append-only audit log.
+AI assistants could do the legwork. In compliance, though, an assistant that invents a transaction id, an amount or
+a criminal link is worse than none: the analyst cannot tell which sentence is true, and a wrong case note creates
+regulatory and legal risk.
 
-## 2. Architecture
+**DOOMSDAY AI lets an AI agent do the investigation, but nothing it writes reaches the analyst unless it was checked
+against the source.**
+
+## 2. How it works for a compliance team
+
+1. **Detect.** Confirmed Bitcoin blocks are fetched read-only and verified (hash, Merkle root, proof of work). Each
+   block is screened against the official OFAC SDN list and scored for amount anomalies. Each alert carries its
+   evidence.
+2. **Investigate.** An AI agent picks tools (fetch block, fetch transaction, screen address, ...), builds a case
+   memory and drafts a case note: headline, assessment, uncertainty, recommended action.
+3. **Verify.** A deterministic verifier re-fetches every value the note cites from the blockchain or the sanctions
+   list. It removes anything it cannot back and flags wording that goes beyond the evidence: "no sanctions violation"
+   from one no-match, ownership, intent, or conclusions stronger than the claims. The agent gets one chance to revise.
+   Future AGI evaluates the note as a second, independent check; when the two disagree, the case is escalated
+   instead of resolved automatically.
+4. **Decide.** The analyst sees a case with every claim linked to its evidence, an evidence graph, the investigation
+   trace and the statements that were rejected. A named analyst approves or dismisses with a reason, and the
+   decision goes into an append-only audit log. The system never blocks, freezes, accuses or files anything.
+
+## 3. Future AGI's contribution: finding where verification was weak
+
+The hosted evaluator was most valuable when it disagreed with us.
+
+- **E020.** Our verifier had accepted a revised note saying "No OFAC SDN match was found for the associated
+  address". Future AGI failed that note because no verified evidence in its context supported the sentence. The agent
+  had screened the address, but the result never became a verified claim, and our verifier let the sentence through.
+  That was a real gap.
+- **E021, the fix.** Every sanctions-screening statement, positive or negative, must now be backed by verified
+  screening evidence. A no-match can never be worded as compliance, and a stale list or an unscreened address is
+  flagged. The compiler turns the screening result into a verified claim. Re-checked against 140 stored notes, the
+  new rules flagged 42 notes, including 12 final notes the old verifier had passed.
+- **E021, the second disagreement.** With the complete evidence in context, Future AGI passed the note our verifier
+  rejects ("No sanctions violation indicated.") and failed the corrected one on a different sentence.
+
+So neither checker is ground truth: each catches what the other misses. That is why DOOMSDAY AI uses **dual
+verification**. Agreement presents the case; any disagreement goes to revision or to the analyst, and a
+deterministic rejection is never overridden. Future AGI tracing records each investigation's agent steps, verifier
+decisions and evaluations as one trace.
+
+## 4. Architecture
 
 ```mermaid
 flowchart LR
@@ -48,10 +84,17 @@ flowchart LR
 
 Details: [architecture.md](architecture.md). Dual verification decision table: `src/agents/dual_verification.py`.
 
-## 3. Three-minute demonstration
+## 5. Three-minute demonstration
 
-Start the read-only workspace (loopback, GET only, every write refused). The command is in
-[judge_walkthrough.md](judge_walkthrough.md), and the static export works the same way.
+The same screens are available three ways, all showing recorded runs only:
+
+- **Local workspace:** read-only on loopback; GET only, and every write is refused. The command is in
+  [judge_walkthrough.md](judge_walkthrough.md). Paths below are relative to `http://127.0.0.1:8765`.
+- **Static demo, local preview:**
+  `python -m http.server 8771 --bind 127.0.0.1 --directory demo-site`, then the same paths with `/index.html` added
+  (for example `/workspace/overview/index.html`).
+- **Public demo:** `https://dataguy-eterniti.github.io/Doomsday-AI/`, only after deployment is approved
+  ([deployment.md](deployment.md)). Search is not available in the static versions.
 
 | Time | Screen | What to say |
 |---|---|---|
@@ -62,7 +105,7 @@ Start the read-only workspace (loopback, GET only, every write refused). The com
 | 2:20-2:45 | `/cases/CASE-617123-sanctions_screening-1aea6a` | When nothing verifies (0/5), the case says "insufficient evidence" instead of showing the model's text. |
 | 2:45-3:00 | `/workspace/audit` | A named analyst decides; the audit log is append-only. Every number shown comes from a stored run whose SHA-256 manifest verifies, failures included. |
 
-## 4. Future AGI integration evidence
+## 6. Future AGI integration evidence
 
 | Run | What was sent | Result | Ids |
 |---|---|---|---|
@@ -72,9 +115,9 @@ Start the read-only workspace (loopback, GET only, every write refused). The com
 | Local SDK | `fi.evals` local metrics on case notes (E001, E005, E012); SDK `JailbreakScanner` in pattern mode on the E023 benchmark (exploratory) | Local metrics could not gate notes on their own. The scanner caught 8/20 direct and 0/20 paraphrased injections, with 0/80 false positives. | manifests in `data/manifests/` |
 
 Receipt of the traces and evaluations in the Future AGI UI, and the credits consumed, still need to be read by a
-person from the dashboard (`python -m experiments.e020_futureagi_integration confirm ...` records it).
+person from the dashboard. The steps are in [dashboard_checklist.md](dashboard_checklist.md).
 
-## 5. Verified results
+## 7. Verified results
 
 Every row comes from a run whose manifest verifies (`python -m src.cli verify-manifests`). Negative results are
 included.
@@ -92,10 +135,12 @@ included.
 | Alert rate at untuned thresholds: 28% of blocks (too high for production) | E009 (**negative**) |
 | Benford digit features improved detection in 1 of 4 years (mean ΔAP −0.00028) | E013 (**negative**) |
 
+Figure: `results/figures/e023/E023FIG-20261224T133445Z/e023_detection_comparison.png` (local methods with 95% intervals; hosted results will be added after an approved run).
+
 Prepared, not run: E022 (hosted vs deterministic vs human labels on 23 live narrative fields; labelling page
 `evals/e022/labelling.html`) and the hosted part of E023.
 
-## 6. Limitations
+## 8. Limitations
 
 - Bitcoin only; exact-match OFAC SDN screening only, with no clustering or attribution. The SDN file has no designation
   dates.
@@ -112,7 +157,7 @@ Prepared, not run: E022 (hosted vs deterministic vs human labels on 23 live narr
 
 Full list: [research/limitations.md](../research/limitations.md).
 
-## 7. Reproducibility
+## 9. Reproducibility
 
 ```powershell
 python -m venv .venv
