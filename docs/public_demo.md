@@ -23,7 +23,9 @@ The recommended form is a **static export**, not a hosted copy of the FastAPI ap
 2. `src/ui/export_static.py` crawls the GET pages in-process (no server, no network): the eight workspace sections,
    the queue and its filters, every case page, the case JSON exports and the static assets. It saves them with
    relative links (the folder also works from disk), removes the search form, and labels the pill "Public demo ·
-   read-only". It refuses to export a POST form or any text matching a credential pattern.
+   read-only". It refuses to export a POST form or any text matching a credential pattern. Every page carries a
+   banner ("Static export of recorded investigations ... Nothing on this site runs live"), and the export fails if
+   any relative link points to a page or asset that was not written.
 3. It writes `DEMO.json` (source databases with SHA-256, page list) and a `_headers` file with the security headers.
    Measured on the six demo databases: 32 pages and 23 assets, 2.7 MB, about 10 s.
 4. Publish the folder to a static host. Publishing requires approval.
