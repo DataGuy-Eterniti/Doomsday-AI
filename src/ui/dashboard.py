@@ -63,13 +63,17 @@ PAGE = """{% extends 'base' %}{% block body %}
 {% endif %}
 {% if active=="analytics" %}<section class="card"><div class="sectionhead"><h2>Signal distribution</h2><span class="meta">Alerts and screening hits by signal type, distinct signals across stored runs</span></div>
 {% for s in overview.signals %}<div class="signalrow"><span>{{ s.name }}</span><b>{{ s.count }}</b><span class="track"><i style="width:{{ s.pct }}%"></i></span></div>{% else %}<p class="muted">No alerts recorded.</p>{% endfor %}</section>""" + RESEARCH + """{% endif %}
-{% if active=="evaluations" %}<div class="split"><section class="card"><div class="sectionhead"><h2>Hallucination control</h2><span class="meta">Across stored cases</span></div>
+{% if active=="evaluations" %}<section class="card"><div class="sectionhead"><h2>Hallucination control</h2><span class="meta">Across stored cases</span></div>
 <div class="shield"><div><b>{{ overview.llm_checked }}</b><span>claims written by a live model, re-checked against source</span></div>
 <div class="blocked"><b>{{ overview.llm_blocked }}</b><span>rejected by the verifier</span></div>
 <div class="{{ 'zero' if overview.unverified_in_notes == 0 else 'blocked' }}"><b>{{ overview.unverified_in_notes }}</b><span>unverified claims in a final case</span></div></div>
 <div class="proof"><span><b>{{ overview.verified }}/{{ overview.claims }}</b> case claims verified</span><span><b>{{ overview.evaluated }}</b> cases with local Future AGI SDK checks</span></div></section>
-<section class="card"><div class="sectionhead"><h2>Future AGI hosted tracing</h2><span class="badge {{ 'passed' if hosted.verified else 'pending' }}">{{ hosted.status }}</span></div><p>{{ hosted.detail }}</p>
-{% if hosted.rows %}<div class="tablewrap"><table><tr><th>Item</th><th>Value</th></tr>{% for k, v in hosted.rows %}<tr><td>{{ k }}</td><td class="mono">{{ v }}</td></tr>{% endfor %}</table></div>{% endif %}</section></div>{% endif %}
+<section class="card"><div class="sectionhead"><h2>Future AGI hosted tracing and evaluation</h2><span class="badge {{ 'passed' if hosted.verified else 'pending' }}">{{ hosted.status }}</span></div><p>{{ hosted.detail }}</p>
+{% if hosted.rows %}<div class="tablewrap"><table><tr><th>Item</th><th>Value</th></tr>{% for k, v in hosted.rows %}<tr><td>{{ k }}</td><td class="mono">{{ v }}</td></tr>{% endfor %}</table></div>{% endif %}
+{% if hosted.evals %}<h3 style="margin-top:16px">Hosted evaluation vs deterministic verifier</h3><div class="tablewrap"><table><tr><th>Assessment</th><th>Deterministic verifier</th><th>Hosted {{ hosted.eval_name }}</th><th>Evaluator's reason</th></tr>
+{% for e in hosted.evals %}<tr><td>{{ e.label }}</td><td><span class="badge {{ 'passed' if e.deterministic_passed else 'failed' }}">{{ 'passed' if e.deterministic_passed else 'rejected' }}</span></td>
+<td>{% if e.ok %}<span class="badge {{ 'passed' if e.passed else 'failed' }}">{{ 'pass' if e.passed else 'fail' }}</span><br><span class="mono meta">{{ e.eval_id }}</span>{% else %}<span class="badge failed">error</span> {{ e.error }}{% endif %}</td><td>{{ e.reason }}</td></tr>{% endfor %}</table></div>
+{% if hosted.finding %}<p class="banner warnbanner" style="margin-top:12px">{{ hosted.finding }}</p>{% endif %}{% endif %}</section>{% endif %}
 {% for card in cards %}<section class="card"{% if loop.first and active not in ('monitoring','evaluations') %}{% else %} style="margin-top:20px"{% endif %}><h2>{{ card.title }}</h2>{% if card.note %}<p class="meta">{{ card.note }}</p>{% endif %}
 <div class="tablewrap"><table><tr>{% for col in card.columns %}<th>{{ col }}</th>{% endfor %}</tr>
 {% for row in card.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
@@ -176,16 +180,42 @@ def hosted_status() -> dict:
         s = m.get("summary", {})
         if not s.get("hosted"):
             continue
-        rows = [("Run", m["run_id"]), ("Project", s.get("project", "-")), ("Session id", s.get("session_id", "-")),
+        run = s.get("confirms_run") or m["run_id"]
+        rows = [("Run", run), ("Project", s.get("project", "-")), ("Session id", s.get("session_id", "-")),
                 ("Trace id", s.get("trace_id", "-")), ("Spans sent", s.get("spans_sent", "-")),
                 ("Hosted evaluations", s.get("hosted_evaluations", "-"))]
+        if s.get("ui_confirmed"):
+            rows.append(("Confirmed in Future AGI UI by", f"{s.get('ui_confirmed_by')} at {s.get('ui_confirmed_at_utc')}"))
+        if s.get("credits_used") is not None:
+            rows.append(("AI credits used (read from the account)", s["credits_used"]))
+        evals, details = [], {}
+        raw = REPO_ROOT / "results/e020_futureagi_integration" / run / "hosted_evaluations.json"
+        if raw.exists():
+            details = json.loads(raw.read_text(encoding="utf-8"))
+        deterministic = {"rejected": False, "corrected": True}   # re-checked by E020 before sending
+        for label in ("rejected", "corrected"):
+            e = (s.get("evaluations") or {}).get(label)
+            if e is None:
+                continue
+            evals.append({"label": {"rejected": "Original (rejected by verifier)",
+                                    "corrected": "Revised (accepted by verifier)"}[label],
+                          "deterministic_passed": deterministic[label], "ok": e.get("ok"), "passed": e.get("passed"),
+                          "eval_id": e.get("eval_id") or "-", "error": e.get("error"),
+                          "reason": (details.get(label) or {}).get("reason", "")})
+        finding = ""
+        disagree = [e for e in evals if e["ok"] and bool(e["passed"]) != e["deterministic_passed"]]
+        if disagree:
+            finding = ("The hosted evaluator disagreed with the deterministic verifier on: "
+                       + ", ".join(e["label"].lower() for e in disagree)
+                       + ". Recorded as found; see the E020 entry in research/experiment_log.md.")
         confirmed = bool(s.get("ui_confirmed"))
         return {"verified": confirmed, "status": "Received in Future AGI" if confirmed else "Sent; awaiting UI check",
-                "detail": s.get("detail", ""), "rows": rows}
+                "detail": s.get("detail", ""), "rows": rows, "evals": evals, "finding": finding,
+                "eval_name": "detect_hallucination"}
     return {"verified": False, "status": "Not yet run",
             "detail": "Hosted tracing and hosted evaluation are prepared (experiments.e020_futureagi_integration) and "
                       "run only after explicit authorization. Until a run is recorded and confirmed in the Future AGI "
-                      "UI, every evaluation shown here is local.", "rows": []}
+                      "UI, every evaluation shown here is local.", "rows": [], "evals": []}
 
 
 def register_dashboard(app, paths, env):
