@@ -1,0 +1,75 @@
+{
+  "artefacts": [
+    {
+      "bytes": 26146,
+      "path": "results/e019_final_validation/E019-20261224T092405Z/e018_vs_e015.json",
+      "sha256": "df4920631890c0ae5c11aec1de470c45f13e97a3a943532ebf1155d28a9f515a"
+    },
+    {
+      "bytes": 40992,
+      "path": "results/e019_final_validation/E019-20261224T092405Z/revision_analysis.json",
+      "sha256": "69de964ceee2f2b38f41828204e7d2dc83debce52063a0fe99c8c208ad10ab5b"
+    },
+    {
+      "bytes": 5360,
+      "path": "results/e019_final_validation/E019-20261224T092405Z/timeout_analysis.json",
+      "sha256": "86a2c3bd5e42633aa1c16a66547053663b133faf96cd2f0bddf9b03cc0bd65b4"
+    }
+  ],
+  "config": {
+    "inference": "none",
+    "network": "none",
+    "outcome_definition_applied_post_hoc": "v2",
+    "recorded_evidence_databases_sha256": {
+      "E008-20261219T144218Z.sqlite": "0df9d5177b138386c567f03d3ffd933faf0ddb27d2f8bf6793eae117768e49ca",
+      "E009-20261219T144510Z.sqlite": "6ded7fb0b5c02df6b4758318999f86246349a2b7e835b7cd263f72020d4fc282"
+    },
+    "source_runs": [
+      "E015-20261223T225933Z",
+      "E018-20261224T005043Z"
+    ]
+  },
+  "environment": {
+    "git": {
+      "commit": "59c6d6bdaadd6fbbe2e03385850856eab482fc91",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E019_offline_analysis",
+  "finished_at_utc": "2026-12-24T09:24:06.890Z",
+  "run_id": "E019-20261224T092405Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T09:24:05.081Z",
+  "summary": {
+    "revision": {
+      "failed_first_verification": 8,
+      "feedback_has_all_required_elements": 8,
+      "first_verification_reproduced_offline": 8,
+      "permitted_sentences_failing": [],
+      "recorded_revision_fixed": 2,
+      "recorded_revisions_still_rejected_offline": 3,
+      "simulated_delete_flagged_passes": 8,
+      "simulated_guided_narrative_passes": 8
+    },
+    "revision_causes": {
+      "fixed": 2,
+      "rejected_assertion_retained_and_new_issue_added": 1,
+      "rejected_phrase_removed_but_new_unsupported_numbers_added": 2,
+      "revision_reply_unusable": 3
+    }
+  }
+}
