@@ -56,8 +56,48 @@ INLINE_HANDLER = re.compile(r"\son[a-z]+\s*=", re.I)
 NETWORK_JS = re.compile(r"fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.submit\(")
 
 
+SENSITIVE = [(re.compile(p), what) for p, what in (
+    (r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}", "email address"),
+    (r"[A-Za-z]:[\\/]+Users[\\/]", "local Windows user path"),
+    (r"/home/[a-z_][a-z0-9_-]*/", "local home path"),
+    (r"/Users/[A-Za-z0-9_-]+/", "local macOS user path"),
+    (r"\b(approved_by|decided_by)\"?\s*[:=]", "named approver field"),
+)]
+TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".svg", ".txt", ""}
+
+
 class ExportError(RuntimeError):
     pass
+
+
+def check_site(out: Path) -> list[str]:
+    """Everything a publish step re-checks on the committed folder. Empty list = publishable."""
+    problems = check_links(out) + validate_static(out)
+    demo = out / "DEMO.json"
+    if not demo.is_file():
+        return problems + ["DEMO.json missing"]
+    info = json.loads(demo.read_text(encoding="utf-8"))
+    if "not a live feed" not in info.get("mode", ""):
+        problems.append("DEMO.json does not state that the demo is recorded, not live")
+    listed = info.get("sha256", {})
+    present = {f.relative_to(out).as_posix(): f for f in out.rglob("*") if f.is_file() and f.name != "DEMO.json"}
+    for rel in sorted(set(present) - set(listed)):
+        problems.append(f"{rel}: not in the approved file list (DEMO.json)")
+    for rel in sorted(set(listed) - set(present)):
+        problems.append(f"{rel}: listed in DEMO.json but missing")
+    for rel, f in present.items():
+        if rel in listed and sha256_file(f) != listed[rel]:
+            problems.append(f"{rel}: changed since export (SHA-256 differs from DEMO.json)")
+        if f.suffix in TEXT_SUFFIXES:
+            text = f.read_text(encoding="utf-8", errors="replace")
+            try:
+                check_safe(rel, text)
+            except ExportError as exc:
+                problems.append(str(exc))
+            for rx, what in SENSITIVE:
+                if rx.search(text):
+                    problems.append(f"{rel}: {what}")
+    return problems
 
 
 def validate_static(out: Path) -> list[str]:
@@ -190,7 +230,8 @@ def export(db_paths: list[str], out: Path, client=None, meta_csp: bool = False) 
         raise ExportError(f"export is not inert: {problems[:5]}")
     info = {"generated_at_utc": utc_now_iso(), "mode": "static read-only demo of recorded activity; not a live feed",
             "sources": [{"db": Path(p).name, "sha256": sha256_file(Path(p))} for p in db_paths if Path(p).exists()],
-            "pages": len(pages), "assets": len(assets), "files": sorted(pages + assets)}
+            "pages": len(pages), "assets": len(assets), "files": sorted(pages + assets),
+            "sha256": {f.relative_to(out).as_posix(): sha256_file(f) for f in sorted(out.rglob("*")) if f.is_file()}}
     (out / "DEMO.json").write_text(json.dumps(info, indent=1), encoding="utf-8", newline="\n")
     return info
 
@@ -198,9 +239,18 @@ def export(db_paths: list[str], out: Path, client=None, meta_csp: bool = False) 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="build/demo")
-    ap.add_argument("--db", action="append", required=True)
+    ap.add_argument("--db", action="append")
     ap.add_argument("--meta-csp", action="store_true", help="add a CSP meta tag (hosts without custom headers)")
+    ap.add_argument("--check", metavar="DIR", help="only re-check an existing export (used by the publish workflow)")
     a = ap.parse_args()
+    if a.check:
+        problems = check_site(Path(a.check))
+        for p in problems:
+            print("PROBLEM:", p)
+        print(f"{a.check}: {'publishable' if not problems else f'{len(problems)} problem(s); do not publish'}")
+        raise SystemExit(1 if problems else 0)
+    if not a.db:
+        ap.error("--db is required to export")
     info = export(a.db, Path(a.out), meta_csp=a.meta_csp)
     print(f"exported {info['pages']} pages and {info['assets']} assets to {a.out} (not published)")
 

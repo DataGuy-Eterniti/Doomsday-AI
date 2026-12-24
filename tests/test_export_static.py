@@ -72,3 +72,19 @@ def test_validate_static_rejects_active_content(tmp_path):
     problems = "\n".join(ex.validate_static(out))
     for what in ("form", "inline script", "inline event handler", "data or code file", "network requests"):
         assert what in problems, what
+
+
+def test_check_site_blocks_unapproved_or_sensitive_content(tmp_path):
+    db = str(tmp_path / "c.sqlite")
+    _seed(db)
+    out = tmp_path / "site"
+    ex.export([db], out, meta_csp=True)
+    assert ex.check_site(out) == []
+    (out / "extra.html").write_text("<p data-static-export>x</p>", encoding="utf-8")
+    page = out / "index.html"
+    page.write_text(page.read_text(encoding="utf-8") + "<p>analyst.person@example.com C:\\Users\\someone\\x</p>",
+                    encoding="utf-8")
+    problems = "\n".join(ex.check_site(out))
+    for what in ("extra.html: not in the approved file list", "index.html: changed since export",
+                 "email address", "local Windows user path"):
+        assert what in problems, what
