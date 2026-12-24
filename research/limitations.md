@@ -232,3 +232,30 @@
   citation gap with missing context. Two evaluations are a demonstration, not a measurement of evaluator accuracy.
 - Trace receipt and credit consumption depend on a human reading the Future AGI UI; neither is confirmed yet.
   Developer-plan trace retention is 14 days, so the trace must be checked before about 2027-01-07.
+
+## E021-E024 (2026-12-24)
+
+- The E021 screening rules have about 5 likely false positives in 140 stored notes, for example sentences that
+  mention sanctions only to say a signal is not a sanctions hit. They are deliberately strict and were not re-tuned.
+- 12 final notes that passed the old verifier are now flagged. Earlier pass rates were measured with the weaker rules
+  and are not comparable with any rate measured after E021.
+- The hosted `detect_hallucination` evaluator passed "No sanctions violation indicated." given complete context. It
+  cannot be the only gate for compliance wording.
+- E021's hosted part is two evaluations on one case. It shows a context effect on one sentence; it does not measure
+  evaluator accuracy.
+- The interrupted E024 attempt used an unknown share of its authorized budget (at most 12 NVIDIA calls, 2 hosted
+  evaluations). Any re-run counts against the same authorization unless the owner decides otherwise.
+- E022 has no independent labels until a human fills the label sheet; agreement with the deterministic labels alone
+  is author-coupled. E023 positives are simulated and written by the same author as the regex baseline.
+- The static export banner and link check are tested offline; the exported site has not been deployed or
+  reviewed by a person.
+
+## Manifest integrity: superseded E003 runs (checked 2026-12-24)
+
+- `E003-20261219T131816Z` and `E003-20261219T132053Z` fail re-hashing on 12 figure files each (4 figures x
+  PNG/SVG/PDF). Cause: all three E003 runs wrote figures to the same paths in `results/figures/`, and the third run
+  (`E003-20261219T132228Z`, current) overwrote them after a layout fix. Every other artefact of the two runs still
+  verifies, and their numeric results match the current run. Git never held the earlier figure bytes, so they cannot
+  be restored. The manifests are kept unchanged. `python -m src.cli verify-manifests` lists them as documented
+  superseded runs and fails only on unexplained mismatches. Later experiments write figures under run-specific
+  paths or record them in a single current run.
