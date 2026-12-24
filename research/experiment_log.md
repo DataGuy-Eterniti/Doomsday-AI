@@ -637,3 +637,84 @@ Deterministic baseline (E018): 16/16 correct outcomes (9 verified alerts, 5 abst
 
 n is small (18 LLM runs, one model, recorded windows, one sanctions block). The protocol and criteria were written by
 the same AI tool that wrote the fixes. These are measured results, not a general reliability estimate.
+
+## E019 offline analysis and corrections (2026-12-24) - `E019-20261224T092405Z`
+
+No network and no inference. Inputs: the E015 and E018 live results (both manifests verify) and the recorded E018
+state databases (SHA-256 in the manifest). Outputs in `results/e019_final_validation/E019-20261224T092405Z/`.
+`E019-20261224T092344Z` is superseded (a fault in the per-sentence wording check; see SUPERSEDED.json).
+
+**Full E018 report against E015.** All investigations completed; none was interrupted before a case was opened.
+"Fallback" means the LLM run was interrupted by the provider and the case was completed deterministically. Rates are
+of completed LLM investigations. The v2 column applies the new outcome definition post hoc; the frozen E018 figure is
+unchanged.
+
+| LLM arm | E015 (n=12) | E018 (n=18) | E018 on E015 targets (n=12) | E018 unseen (n=6) |
+|---|---:|---:|---:|---:|
+| First-attempt success | 3 (25.0%) | 9 (50.0%) | 6 (50.0%) | 3 (50.0%) |
+| Revision-assisted success | 2 (16.7%) | 2 (11.1%) | 1 (8.3%) | 1 (16.7%) |
+| Revision fix rate | 2/3 | 2/8 | 1/5 | 1/3 |
+| LLM success, frozen E018 definition | 5 (41.7%) | 13 (72.2%) | 7 (58.3%) | 6 (100%) |
+| LLM success, v2 (verification required) | 5 (41.7%) | 11 (61.1%) | 7 (58.3%) | 4 (66.7%) |
+| Deterministic fallback | 4 (33.3%) | 1 (5.6%) | 1 (8.3%) | 0 |
+| Template narrative | 2 | 0 | 0 | 0 |
+| Controls correct and verified | 0/2 | 5/7 | 2/2 | 3/5 |
+| Controls: correct decision, failed verification | 0 | 2 | 0 | 2 |
+| Missed abstentions | 2 | 0 | 0 | 0 |
+| LLM-authored claims rejected | 19/23 | 47/57 | 31/34 | 16/23 |
+| Narrative flags at first verification | 4 | 9 | 6 | 3 |
+| Unsupported claims admitted in final notes | 0 | 0 | 0 | 0 |
+| Final verification passed | 11 (91.7%) | 12 (66.7%) | 8 (66.7%) | 4 (66.7%) |
+| Latency median / max (s) | 92.2 / 136.7 | 99.8 / 178.2 | 103.6 / 178.2 | 91.7 / 116.0 |
+
+Deterministic arm: E015 8/10 good outcomes (2 missed abstentions, fixed since); E018 16/16, median 4.8 s, max 12.2 s.
+Flagged narrative text is redacted and the case is marked as failed verification; it is never shown as verified.
+
+Provider: E018 used 143 of 216 authorised attempts (138 HTTP 200, 5 attempts without a response, all timeouts),
+0 HTTP errors, 0 billing or auth statuses, 725,363 prompt and 77,696 completion tokens, 216 evidence requests,
+$0. E015 recorded 99 planner requests, not provider attempts or HTTP statuses; 5 of its investigations ended in a
+provider timeout.
+
+**Outcome definition v2** (`src.agents.outcomes.classify_outcome`). Every success, including an abstention, now
+needs passed verification. Outcomes: verified_finding, correct_abstention, no_anomaly, insufficient_evidence,
+missed_abstention, verification_failure, execution_failure. The frozen `outcome()` used by E017/E018 is unchanged,
+and a test re-derives every E018 outcome, path and failure class from the saved cases.
+
+**The eight E018 revision failures, from the recorded traces.**
+- 3: the revision reply was unusable. The model rewrote the whole note, claims included (2,064 to 2,437 completion
+  tokens), and the reply did not parse. Claims are compiled by code, so only the prose was needed.
+- 2: the flagged phrase was removed, but new numbers were added that no verified claim carried: 26 (from
+  "4.27e-26") and 34, and 190. The model never saw which values were verified.
+- 1: "consistent with" was kept, and "No sanctions violations indicated." was added. Crime and violation terms are
+  rejected even when negated.
+- 2: fixed.
+Cause of the first failures: speculative inference 4, negated allegation terms 2, sanctions exposure stated without a
+listed address 1, and numbers derived from a timestamp (2020, 14) 1.
+
+Offline checks on the recorded evidence: the unchanged verifier reproduces all 8 first-verification results and still
+rejects the 3 recorded failed revisions that it can re-check. The new feedback carries all required elements in 8/8
+cases. Two simulated narratives pass the unchanged verifier in 8/8 cases: one built from the permitted wording, one
+made by deleting the rejected sentences. Every permitted sentence passes on its own. No inference was run, so this
+shows that the fix is achievable, not that the model will follow it.
+
+**Revision changes.** `src/agents/revision.py` builds the feedback: each rejected text with its issue, reason and
+fix, the verified claim texts, permitted wording, and an instruction to delete the sentence or abstain. Abstaining is
+offered only on alerts; for other signals the decision is fixed by policy. With compiled claims the revision asks
+only for the five narrative fields, in a short separate conversation instead of the full tool history. There are up
+to two revision requests: a repair of an unusable reply, or a second targeted revision on the new flags. The verifier
+is unchanged, and every revised note must pass it.
+
+**Timeouts.** Across 232 successful replies (94 in E015, 138 in E018): median 4.5 s, p90 25.8 s, p95 33.6 s, p99 44.5 s, max 49.9 s; 0 above 50 s.
+In E015 (one 60 s limit), no reply arrived between 48.2 s and 60 s, and all 5 stalls were still running at 60 s. On
+E018's three stalled completions:
+- the `.env` value of 60 s (50 s per attempt) would have recovered 0, because the retry gets about 8 s;
+- 110 s recovers 2, adding 52 s each;
+- 160 s recovers no more on this data.
+Shortening the attempt timeout to 40 s would cut off 4 successful E018 replies. Recommended: `LLM_TIMEOUT_S=110`,
+50 s per attempt, 2 retries, and a 300 s investigation deadline (the E018 values). The private `.env` was not changed.
+
+**E019 protocol frozen** (`evals/e019/protocol.json`, SHA-256 `d027785a...`). It has 9 regression targets: every
+E018 target whose LLM run failed first verification or fell back, so these informed the fixes. It has 4 held-out
+controls never used by E015/E018. Up to 3 held-out alerts would come from a new E009 backfill made after the freeze,
+because no unused alert remains locally. The plan is 16 LLM investigations, with a cap of 192 attempts
+(12 each) and an expected count of about 135. Criteria B1 to B8 and a decision rule are frozen with it. Not run.
