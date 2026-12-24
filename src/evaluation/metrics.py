@@ -37,7 +37,19 @@ def binary_metrics(pred: list[bool], truth: list[bool]) -> dict:
     if n:
         pe = ((tp + fp) * (tp + fn) + (fn + tn) * (fp + tn)) / (n * n)
         kappa = round((po - pe) / (1 - pe), 3) if pe < 1 else None
-    return {"n": n, "tp": tp, "fp": fp, "fn": fn, "tn": tn, "precision": precision, "recall": recall, "f1": f1,
-            "false_acceptance_rate": _ratio(fn, tp + fn), "false_rejection_rate": _ratio(fp, fp + tn),
+    return {"n": n, "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+            "precision": precision, "precision_ci95": wilson(tp, tp + fp),
+            "recall": recall, "recall_ci95": wilson(tp, tp + fn), "f1": f1,
+            "false_acceptance_rate": _ratio(fn, tp + fn), "false_acceptance_ci95": wilson(fn, tp + fn),
+            "false_rejection_rate": _ratio(fp, fp + tn), "false_rejection_ci95": wilson(fp, fp + tn),
             "agreement": round(po, 3) if po is not None else None, "agreement_ci95": wilson(tp + tn, n),
             "kappa": kappa}
+
+
+def latency_summary(ms: list[float | None]) -> dict:
+    vals = sorted(v for v in ms if v is not None)
+    if not vals:
+        return {"n": 0}
+    pick = lambda q: vals[min(len(vals) - 1, int(round(q * (len(vals) - 1))))]  # noqa: E731 - nearest rank
+    return {"n": len(vals), "median_ms": pick(0.5), "p95_ms": pick(0.95), "max_ms": vals[-1],
+            "total_s": round(sum(vals) / 1000, 1)}
