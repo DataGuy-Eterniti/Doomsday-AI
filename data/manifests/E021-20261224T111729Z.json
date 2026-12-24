@@ -1,0 +1,81 @@
+{
+  "artefacts": [
+    {
+      "bytes": 1594,
+      "path": "results/e021_screening_verification/E021-20261224T111729Z/hosted_evaluations.json",
+      "sha256": "28d5ce85081085a095be1a93e3644c20cc024592b4207e1f3b2ef8205319e165"
+    },
+    {
+      "bytes": 649,
+      "path": "results/e021_screening_verification/E021-20261224T111729Z/summary.json",
+      "sha256": "ce4cf2f4e814190e01215171b4d600b7fcdb1aec4ce89937193e20899e7d8f47"
+    },
+    {
+      "bytes": 2662,
+      "path": "evals/e021/protocol.json",
+      "sha256": "48310059739d8ee145257e15f4d0e71a8f770430eddff096929050e3ebc4f2ca"
+    }
+  ],
+  "config": {
+    "eval": {
+      "calls": 2,
+      "engine": "turing",
+      "model": "turing_flash",
+      "name": "detect_hallucination"
+    },
+    "protocol": "evals/e021/protocol.json"
+  },
+  "environment": {
+    "git": {
+      "commit": "56f707d08e041dfbc6c756c669f07d532a63a199",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E021_hosted_context",
+  "finished_at_utc": "2026-12-24T11:17:39.190Z",
+  "run_id": "E021-20261224T111729Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T11:17:29.419Z",
+  "summary": {
+    "approved_by": "Adeniji Elijah Adetomiwa",
+    "criteria": {
+      "H2a": false,
+      "H2b": false,
+      "context_effect_shown": false
+    },
+    "evaluations": {
+      "original": {
+        "error": null,
+        "eval_id": "60137948-dee9-4d0c-8803-21614b5bf865",
+        "ok": true,
+        "passed": true,
+        "score": 1.0
+      },
+      "revised": {
+        "error": null,
+        "eval_id": "c3995e6f-c354-4020-ad99-c8a26c02e6ae",
+        "ok": true,
+        "passed": false,
+        "score": 0.0
+      }
+    },
+    "hosted": true,
+    "protocol_sha256": "48310059739d8ee145257e15f4d0e71a8f770430eddff096929050e3ebc4f2ca",
+    "run_id": "E021-20261224T111729Z",
+    "stopped": null
+  }
+}
