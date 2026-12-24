@@ -1,7 +1,8 @@
 # Future AGI hosted tracing and evaluation: runbook
 
-Status on 2026-12-24: **prepared, not demonstrated.** No hosted trace or hosted evaluation result exists yet. Do not
-describe either as working until the checks in step 4 are complete.
+Status on 2026-12-24: **E020 sent one trace and two hosted evaluations** (`E020-20261224T105336Z`, trace id
+`e67632cb1ee24e70bf31adc0c4466db8`). Both evaluations returned eval ids and Fail verdicts; see the experiment log.
+Receipt in the Future AGI UI is **awaiting human confirmation**. Plans for E021–E024: [futureagi_plan.md](futureagi_plan.md).
 
 ## E020: smallest end-to-end integration test (preferred first hosted run)
 
