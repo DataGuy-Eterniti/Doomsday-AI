@@ -1,6 +1,7 @@
 # Public read-only demo: architecture (prepared, not deployed)
 
-Status: **design only.** Nothing is deployed. A public deployment needs the project owner's explicit approval. Until
+Status: **exporter implemented, nothing published.** `python -m src.ui.export_static --out build/demo --db ...`
+writes the static site into the git-ignored `build/` folder. Nothing is deployed. A public deployment needs the project owner's explicit approval. Until
 then the workspace runs on loopback only (`--demo` refuses any non-loopback peer or host).
 
 ## Goal
@@ -18,11 +19,13 @@ visitor ──HTTPS GET──▶ static host (CDN) ──▶ pre-rendered HTML +
 
 The recommended form is a **static export**, not a hosted copy of the FastAPI app:
 
-1. Run the workspace locally in `--demo` mode against the chosen recorded databases.
-2. Crawl the GET pages: the eight workspace sections, the queue, every case page, the case JSON exports and the
-   static assets. Save them as files with relative links. A small script is needed, in the same style as
-   `cdp_shots`; it has not been written yet.
-3. Add a `DEMO.json` that lists every source database and manifest SHA-256, so each page traces to a verified run.
+1. Choose the recorded databases. The exporter builds the workspace in `--demo` mode in-process.
+2. `src/ui/export_static.py` crawls the GET pages in-process (no server, no network): the eight workspace sections,
+   the queue and its filters, every case page, the case JSON exports and the static assets. It saves them with
+   relative links (the folder also works from disk), removes the search form, and labels the pill "Public demo ·
+   read-only". It refuses to export a POST form or any text matching a credential pattern.
+3. It writes `DEMO.json` (source databases with SHA-256, page list) and a `_headers` file with the security headers.
+   Measured on the six demo databases: 32 pages and 23 assets, 2.7 MB, about 10 s.
 4. Publish the folder to a static host. Publishing requires approval.
 
 A static export removes whole classes of risk. There is no process to send an LLM request, no `/alerts/investigate`
@@ -32,7 +35,7 @@ endpoint, no decision form handler, no `.env` on the host and no SQLite file to 
 
 | Risk | Control |
 |---|---|
-| Credentials exposed | The export contains only rendered HTML, CSS, SVG and JS. `.env` is never read by the exporter. Before publishing, a check greps the output for `FI_`, `NVIDIA`, `API_KEY` and `SECRET` and fails on any hit. |
+| Credentials exposed | The export contains only rendered HTML, CSS, SVG, JS and the case JSON exports. The exporter never reads `.env`. It refuses to write any page matching a key pattern (`nvapi-`, `sk-`, `gsk_`, `AIza`, or `FI_API_KEY=`-style assignments). Run a credential-value scan once more before publishing. |
 | Paid or third-party calls | There is no server. The local `--demo` mode already returns 403 for `POST /alerts/investigate` and decisions. |
 | Writes or decisions | Decision forms are not rendered in demo mode. The banner reads "Read-only local demo. Analyst decisions require authenticated mode." |
 | Mistaken for live monitoring | Every page carries "Recorded activity from stored runs, not a live feed", and the mode pill reads "read-only". |
