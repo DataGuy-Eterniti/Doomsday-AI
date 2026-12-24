@@ -259,3 +259,14 @@
   be restored. The manifests are kept unchanged. `python -m src.cli verify-manifests` lists them as documented
   superseded runs and fails only on unexplained mismatches. Later experiments write figures under run-specific
   paths or record them in a single current run.
+
+## Final validation (2026-12-24)
+
+- The E023 comparison with the Future AGI SDK local scanner was chosen after the protocol was frozen. It is
+  exploratory, and it is not evidence about Future AGI's hosted guardrails.
+- On GitHub Pages the demo can carry a CSP only as a meta tag. `frame-ancestors` and `X-Frame-Options` cannot be
+  set, so the pages could be framed by another site. They have no forms or actions.
+- The likely E022 labeller is the project owner, who has seen earlier verifier results. The labels are independent of
+  the automated methods' predictions on these items, but not of the project.
+- The E024 ledger counts attempt 1 at its upper bound until it is reconciled from the provider dashboards. If less
+  was spent, the true remaining budget is larger than recorded.
