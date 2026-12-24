@@ -51,6 +51,12 @@ needs your decision.
 
 ## 4. Experiments E021–E024 (designs; none approved)
 
+**Status on 2026-12-24.** E021 is done: offline `E021-20261224T111646Z` and hosted `E021-20261224T111729Z`. The
+hosted result was negative: the original note passed and the revised note failed; see `research/experiment_log.md`.
+E024 was authorized. Its first attempt, `E024-20261224T112121Z`, was interrupted with unknown usage and has not been
+re-run. E022 (`E022-20261224T113608Z`) and E023 (`E023-20261224T113917Z`) are prepared and frozen but not run.
+Their run modes refuse to start without explicit approval.
+
 ### E021: verifier gap from E020, with complete evaluation context
 
 - **Hypothesis H1:** the deterministic narrative check accepts sanctions-status sentences ("no OFAC match", "not
