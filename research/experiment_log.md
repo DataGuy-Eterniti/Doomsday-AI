@@ -750,3 +750,55 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
   `docs/futureagi_plan.md`. Not re-run, because no further hosted calls are authorized.
 - Credits used: not yet read from the account. Expected from public pricing: 2 Turing Flash runs, about $0.002.
 - Manifest verifies. A credential-value scan of the outputs found no hits.
+
+## E021 screening-verification remediation (2026-12-24) - `E021-20261224T111646Z` (offline), `E021-20261224T111729Z` (hosted)
+
+- Offline reproduction (`E021-20261224T111646Z`, no network). Every check came out as expected: the old verifier
+  accepts E020's revised note; the new screening rules (`src/agents/screening_assertions.py`) flag it when no
+  screening claim backs it; they accept it once the compiler adds a verified screening claim ("no exact match among XBT
+  addresses on the OFAC SDN list dated 12/18/2026"); they still reject the original note's "No sanctions violation
+  indicated." (`no_match_is_not_compliance`).
+- New rules: positive and negative screening sentences need verified sanctions evidence; block-wide no-match needs full
+  input coverage; a negative needs a list no older than 31 days; compliance wording is never supported by a no-match.
+- Sweep of 140 stored notes with the new rules: 42 flagged (25 unsupported positive, 84 unsupported negative, 2
+  compliance issues, counted per sentence). 21 final notes flagged, 12 of which passed the old verifier. About 5 flags
+  look like false positives on manual reading (e.g. "the signal type is statistical anomaly, not sanctions hit").
+  The rules were not re-tuned after the sweep.
+- Hosted run (`E021-20261224T111729Z`, authorized, 2 `detect_hallucination` calls on `turing_flash`), frozen protocol
+  `evals/e021/protocol.json` (sha256 `48310059...`), complete context = verified claims + the screening claim:
+  - original note: **Pass**, score 1.0, eval `60137948-dee9-4d0c-8803-21614b5bf865`;
+  - revised note: **Fail**, eval `c3995e6f-c354-4020-ad99-c8a26c02e6ae`, on a sentence about the signal caveat that the
+    context did not contain.
+  - H2a (revised passes) false; H2b (original fails) false; `context_effect_shown` false. **Negative result.**
+- Interpretation: complete context removed the hosted OFAC objection on both notes (context effect on that
+  sentence). The hosted evaluator accepted compliance wording that the deterministic rules reject: it does not model
+  "no match is not compliance". The verifier fix is measured offline; the context effect is measured hosted; they are
+  reported separately on the AI Evaluations page.
+
+## Dual verification (2026-12-24)
+
+- `src/agents/dual_verification.py` reconciles the deterministic verifier with a hosted evaluation. Neither is ground
+  truth. Agreement on pass -> present; agreement on fail -> revise or abstain; disagreement -> revise or escalate to
+  the analyst (a deterministic redaction always stands); no hosted result -> labelled deterministic-only / offline.
+  Case pages show the dual status or the offline label. Unit tests only; no hosted run used it yet.
+
+## E024 fresh traced investigation - interrupted attempt `E024-20261224T112121Z` (2026-12-24)
+
+- Authorized: one fresh investigation, at most 12 NVIDIA free-tier calls, one trace, two hosted evaluations, cached
+  blockchain data. Protocol frozen in `evals/e024/protocol.json`.
+- The run started at 11:21 UTC and the AI session ended before it finished. It created only the state copy
+  `data/state/E024-20261224T112121Z-E018-....sqlite`. No case, results or manifest were written. **The number of
+  NVIDIA calls (0-12) and hosted evaluations (0-2) it used is unknown**; the source state DB checksum is unchanged.
+- Not re-run: a re-run could exceed the authorized budget. The runner now writes an incremental `progress.jsonl`
+  so any later interruption leaves a record of calls made. A re-run needs the owner's decision.
+
+## E022 and E023 prepared, not run (2026-12-24) - `E022-20261224T113608Z`, `E023-20261224T113917Z`
+
+- E022 (hosted vs deterministic vs human agreement): 23 live narrative fields from E016, with the verified claims as
+  context. Deterministic v1 flags 3; v2 (with E021 rules) flags 9. Human reference labels are pending
+  (`evals/e022/human_labels.template.csv`). Budget 23 hosted evaluations (cap 25). Criteria P1/P2/S1 frozen.
+- E023 (prompt-injection screening of tool output): 80 real recorded observations (negatives) and 40 SIMULATED
+  injection payloads inserted into copies of real observations (20 direct, 20 paraphrased). There is no real OP_RETURN
+  text in the cache (163 txs, 0 printable texts). Offline regex baseline: recall 0.90 on direct, 0.00 on paraphrased,
+  false-positive rate 0.00; it is author-coupled with the payloads. Budget 120 hosted checks (cap 200).
+- Both run modes refuse without `--confirm-free-tier --approved-by NAME`. Neither has been executed.
