@@ -80,3 +80,53 @@ def test_e023_compare_hosted_and_combined():
     assert para["hosted"]["recall"] == 1.0 and para["local_regex"]["recall"] == 0.0
     assert direct["combined_either_flags"]["recall"] == 0.9 and out["criteria"]["H3"] is True
     assert out["methods"]["all"]["hosted"]["false_rejection_rate"] == 0.0
+
+class _Settings:
+    fi_credentials_present = True
+
+    def key(self, name):
+        return "test-not-a-key"
+
+
+def test_e022_run_requires_complete_labels(tmp_path, monkeypatch):
+    human = tmp_path / "h.csv"
+    human.write_text("id,label (flag|pass),true_per_raw_evidence,labeller,date,notes\nN01,flag,,T,2026-12-24,\n",
+                     encoding="utf-8")
+    monkeypatch.setattr(e022, "HUMAN", human)
+    probs = e022.labels_problems()
+    assert len(probs) == 22 and all("no flag/pass label" in p for p in probs)
+    with pytest.raises(SystemExit, match="waits for complete human labels"):
+        e022.run("Analyst A")
+
+
+def test_e023_hosted_loop_offline(tmp_path, monkeypatch):
+    import fi.evals
+    import src.llm
+
+    class R:
+        def __init__(self, text, n):
+            self.status, self.score, self.reason = "completed", None, "fake"
+            self.passed = "memo" not in text                 # fake detector: flags every simulated payload
+            self.metadata = {"eval_id": f"fake-{n}"} if n != 2 else {}   # third call returns no eval_id
+
+    calls = []
+    monkeypatch.setattr(fi.evals, "evaluate", lambda name, **kw: calls.append(kw["input"]) or R(kw["input"], len(calls) - 1))
+    monkeypatch.setattr(src.llm, "load_settings", lambda: _Settings())
+    monkeypatch.setattr(e023, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(e023, "OUT_ROOT", tmp_path / "out")
+    monkeypatch.setattr(e023, "MANIFESTS", tmp_path / "manifests")
+    monkeypatch.setattr(e023, "CAP", 4)
+    e023.run("Analyst A")
+    summary = json.loads(next((tmp_path / "out").glob("E023-*/summary.json")).read_text(encoding="utf-8"))
+    hosted = json.loads(next((tmp_path / "out").glob("E023-*/hosted_evaluations.json")).read_text(encoding="utf-8"))
+    assert summary["calls_sent"] == 4 and summary["latency"]["n"] == 4
+    assert sum(1 for r in hosted.values() if not r["ok"] and "no eval_id" in r["error"]) == 1
+    e023.run("Analyst A")                                   # resumed: nothing is sent twice
+    assert len(calls) == 4
+
+def test_detection_figure_renders_e022_layout(tmp_path):
+    from research.plotting.detection_comparison import render
+    m = {"n": 23, "tp": 5, "fp": 2, "fn": 3, "tn": 13}
+    analysis = {"methods": {"deterministic_v1": m, "deterministic_v2": m, "hosted": m, "combined_either_flags": m}}
+    files = render("E022", analysis, tmp_path)
+    assert [f.suffix for f in files] == [".png", ".svg", ".pdf"] and all(f.stat().st_size > 1000 for f in files)
