@@ -76,7 +76,7 @@ flowchart LR
 | Assertion check, before and after | On a frozen set of 57 sentences with paraphrases, detection rose from 6/34 to 34/34, with 0/23 false positives. On the 23 real LLM-written narrative fields: 0 flagged before, 3 after, including "pattern matches known CYBER2 program usage". The set is author-coupled (same tool wrote checker and set); one error found on it was fixed. | E014-20261223T224030Z |
 | Alert rate (negative) | At untuned thresholds, 28% of evaluable blocks raised at least one statistical alert. That is too many for production triage; baselines need a longer window. | E009 |
 | Benford digit features (negative) | On the BitcoinHeist benchmark with temporal folds, adding digit features improved average precision in 1 of 4 eligible years (mean change −0.00028). | E013 |
-| Tests | 499 offline tests pass (497 plus 2 skipped on a fresh clone, which lacks the private state databases); 2 live network tests are opt-in. | `pytest` |
+| Tests | 553 offline tests pass in the full workspace (2 live network tests are opt-in). A few skip on a fresh clone, which lacks the git-ignored state databases. | `pytest` |
 
 Failures are kept. Every live run, including the 403s, fallbacks and failed notes, is logged with its manifest.
 Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
@@ -89,7 +89,7 @@ Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
 | Historical replay | Working: investigations re-run offline from recorded, checksummed evidence (E012, the UI's "investigate" action). |
 | Live LLM inference | Working on the NVIDIA build free tier. Under the frozen E015 protocol it produced a verified LLM-written case in 5 of 12 investigations. Every other case still reached the analyst verified, through the template or the deterministic fallback, and is labelled as such. Paid inference is refused by configuration. |
 | Future AGI evaluation (local) | Working: the SDK's local evaluators run on case notes (E001, E005, E006, E012). Their text metrics could not gate notes on their own, so the deterministic verifier is the gate. |
-| Future AGI tracing and hosted evaluation | Wired: OpenTelemetry export, a `verify-tracing` command and a hosted-evaluation runner (E016) on the 23 real live narratives. **Not yet demonstrated**: it needs `FI_API_KEY` and `FI_SECRET_KEY`. No hosted result is claimed; see [docs/futureagi_runbook.md](docs/futureagi_runbook.md). |
+| Future AGI tracing and hosted evaluation | Sent (E020, E021): one trace of 20 spans and four hosted `detect_hallucination` evaluations, with their ids recorded. The hosted evaluator and the deterministic verifier disagreed in both directions; both runs are kept as negative findings. Receipt in the Future AGI UI is not yet confirmed by a person. Disagreements are escalated to the analyst (dual verification). See [docs/submission.md](docs/submission.md#4-future-agi-integration-evidence). |
 
 ## The analyst workspace
 
@@ -111,7 +111,9 @@ Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
   or template fallback).
 - **Overview:** four answers computed from the stored runs: what is monitored, what needs investigation, what has
   been verified and what needs a human decision. Detailed metrics live in Analytics and AI Evaluations.
-- **Judges:** a six-step tour is in [docs/judge_walkthrough.md](docs/judge_walkthrough.md).
+- **Judges:** a six-step tour is in [docs/judge_walkthrough.md](docs/judge_walkthrough.md). The submission pack
+  (description, architecture, three-minute demo, Future AGI evidence, results, limitations, reproducibility) is
+  [docs/submission.md](docs/submission.md).
 
 ![A live LLM note in which no claim could be verified](docs/screenshots/case_rejected_claims.png)
 *A live run in which every claim the LLM wrote failed verification. The case shows "insufficient evidence" instead of
@@ -133,7 +135,7 @@ Requires Python 3.12. Commands run from the repository root.
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m pytest                       # 499 offline tests (network tests deselected)
+.venv\Scripts\python.exe -m pytest                       # 553 offline tests (network tests deselected)
 
 # Open the analyst workspace on recorded cases, read-only, loopback only
 .venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite --demo   # http://127.0.0.1:8000
@@ -186,7 +188,8 @@ Architecture: [docs/architecture.md](docs/architecture.md). Current state for co
 - The assertion check is rule-based. New phrasings can slip through, and harmless alternative explanations are
   rejected unless they are phrased as limits.
 - E006 and E014 were written with AI assistance and are not independent evaluations.
-- The analyst UI runs locally only; no public deployment exists.
+- The analyst UI runs locally only. A static read-only export is prepared but not deployed
+  ([docs/deployment.md](docs/deployment.md)).
 
 Full list: [research/limitations.md](research/limitations.md).
 
