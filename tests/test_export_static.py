@@ -1,0 +1,43 @@
+"""Offline tests for the static read-only demo exporter."""
+import json
+import re
+
+import pytest
+
+from src.ui import export_static as ex
+from tests.test_ui import _seed
+
+
+def test_target_file_mapping():
+    assert ex.target_file("/") == "index.html"
+    assert ex.target_file("/workspace/overview") == "workspace/overview/index.html"
+    assert ex.target_file("/cases/C1/export.json") == "cases/C1/export.json"
+    assert ex.target_file("/static/brand/favicon.svg") == "static/brand/favicon.svg"
+    assert ex.target_file("/?status=pending") == "q-status-pending/index.html"
+    assert ex.relative("workspace/overview/index.html", "index.html") == "../../index.html"
+
+
+def test_export_is_static_relative_and_safe(tmp_path):
+    db = str(tmp_path / "x.sqlite")
+    _seed(db)
+    out = tmp_path / "site"
+    info = ex.export([db], out)
+    assert info["pages"] >= 9 and (out / "index.html").exists() and (out / "_headers").exists()
+    assert (out / "cases/CASE-UI-1/index.html").exists() and (out / "cases/CASE-UI-1/export.json").exists()
+    demo = json.loads((out / "DEMO.json").read_text())
+    assert demo["sources"][0]["db"] == "x.sqlite" and "not a live feed" in demo["mode"]
+    for f in out.rglob("*.html"):
+        html = f.read_text(encoding="utf-8")
+        assert not re.search(r'(href|src)="/', html), f          # every internal link is relative
+        assert 'class="search"' not in html and 'method="post"' not in html.lower()
+        assert "Public demo · read-only" in html and "Recorded activity" in html
+
+
+def test_export_refuses_credentials_and_post_forms():
+    with pytest.raises(ex.ExportError, match="credential"):
+        ex.check_safe("p", "token nvapi-" + "a" * 30)
+    with pytest.raises(ex.ExportError, match="credential"):
+        ex.check_safe("p", "FI_SECRET_KEY=abcdefghijkl")
+    with pytest.raises(ex.ExportError, match="POST"):
+        ex.check_safe("p", '<form method="post" action="/x">')
+    ex.check_safe("p", "<p>FI_API_KEY is configured</p>")      # naming a variable is fine

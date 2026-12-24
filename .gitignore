@@ -26,3 +26,6 @@ data/state/
 .claude/settings.local.json
 .coverage
 htmlcov/
+
+# static demo export (publish only with approval)
+build/
