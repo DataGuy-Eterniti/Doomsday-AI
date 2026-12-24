@@ -186,3 +186,9 @@ experiments/e001..e010         one module per experiment; each writes data/manif
 - A test run may appear to take hours if the machine sleeps. The real runtime is about 60 s.
 - The verifier binds numbers to nearby field words (fee, height, inputs, outputs, transactions, score…). A claim like
   "fee of N" must cite the `fee` field.
+
+## State on 2026-12-24 (final validation)
+
+- Submission pack: [submission.md](submission.md). Hosting comparison and publish steps: [deployment.md](deployment.md) (not deployed).
+- E024: interrupted attempt and the ledger-based rerun procedure in [e024_recovery.md](e024_recovery.md). Do not rerun without a new owner authorization.
+- E022 waits for human labels (`evals/e022/labelling.html`); E023 hosted checks need approval. `python -m src.cli verify-manifests` checks evidence integrity.

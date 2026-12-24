@@ -51,3 +51,5 @@ endpoint, no decision form handler, no `.env` on the host and no SQLite file to 
 Run the same app behind a reverse proxy, with demo mode extended to accept the proxy's host. Allow GET and HEAD only
 at the proxy, and keep no keys in the process environment. This requires a code change to the loopback check in
 `src/ui/security.py`, a review, and the owner's approval. It is **not** implemented.
+
+Hosting options, the validation results and the publish commands are in [deployment.md](deployment.md).
