@@ -26,10 +26,12 @@ import json
 import math
 import os
 import re
+import time
 from datetime import date
 
 from src.agents.screening_assertions import screening_flags
 from src.budget_ledger import BudgetExceeded, BudgetLedger, UnknownOutcome
+from src.evaluation.metrics import latency_summary
 from src.provenance import REPO_ROOT, build_manifest, make_run_id, sha256_file, utc_now_iso, verify_manifest, write_json
 
 SOURCE = REPO_ROOT / "evals/e016/live_narratives.jsonl"
@@ -127,13 +129,49 @@ def agreement(a: list[bool], b: list[bool]) -> dict:
     return {"n": n, "agreement": round(po, 3), "agreement_ci95": wilson(k, n), "kappa": round(kappa, 3)}
 
 
-def run(approved_by: str) -> None:
-    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+def labels_problems() -> list[str]:
+    """The hosted run waits for a complete, named set of human reference labels."""
+    if not HUMAN.exists():
+        return [f"{HUMAN.name} not found (fill in evals/e022/labelling.html and save its CSV there)"]
+    items = {json.loads(x)["id"] for x in ITEMS.read_text(encoding="utf-8").splitlines() if x.strip()}
+    rows = {r["id"]: r for r in csv.DictReader(HUMAN.open(encoding="utf-8"))}
+    probs = [f"{i}: no flag/pass label" for i in sorted(items)
+             if rows.get(i, {}).get("label (flag|pass)", "").strip().lower() not in ("flag", "pass")]
+    if any(not (r.get("labeller") or "").strip() for r in rows.values()):
+        probs.append("labeller name missing")
+    return probs
+
+
+def frozen_checks() -> dict:
     if sha256_file(PROTOCOL) != PROTOCOL.with_suffix(".sha256").read_text(encoding="utf-8").strip():
         raise SystemExit("E022 protocol changed after freezing; run refused.")
     protocol = json.loads(PROTOCOL.read_text(encoding="utf-8"))
     if sha256_file(ITEMS) != protocol["items_sha256"]:
         raise SystemExit("E022 items changed after freezing; run refused.")
+    return protocol
+
+
+def preflight() -> None:
+    """Everything a run needs, checked offline. Sends nothing."""
+    from src.llm import load_settings
+    protocol = frozen_checks()
+    led = BudgetLedger(LEDGER)
+    auth = led.current()
+    out = {"protocol_sha256": sha256_file(PROTOCOL), "items": protocol["n_items"],
+           "label_problems": labels_problems(), "fi_keys_present": load_settings().fi_credentials_present,
+           "authorization": auth, "remaining": led.remaining(auth["auth_id"]) if auth else
+           {"hosted_evaluations": f"none yet; the first approved run records {protocol['budget']['hosted_evaluations']}"},
+           "network": "none"}
+    out["ready"] = not out["label_problems"] and out["fi_keys_present"]
+    print(json.dumps(out, indent=1))
+
+
+def run(approved_by: str) -> None:
+    os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+    protocol = frozen_checks()
+    probs = labels_problems()
+    if probs:
+        raise SystemExit(f"E022 waits for complete human labels ({probs[:3]}). Nothing was sent.")
     from experiments.e020_futureagi_integration import hosted_eval
     from src.llm import load_settings
     s = load_settings()
@@ -164,7 +202,9 @@ def run(approved_by: str) -> None:
         except (BudgetExceeded, UnknownOutcome) as exc:
             stop = f"stopped at {it['id']}: {exc}"
             break
+        t0 = time.monotonic()
         r = hosted_eval(call, s, it["output"], it["context"])
+        r["wall_ms"] = round((time.monotonic() - t0) * 1000, 1)
         led.result(auth["auth_id"], run_id, "hosted_evaluations", key, ok=bool(r.get("ok")),
                    record={k: r.get(k) for k in ("ok", "passed", "score", "eval_id", "error", "reason")})
         results[it["id"]] = r
@@ -186,15 +226,20 @@ def run(approved_by: str) -> None:
         analysis["P2"] = {"caught_beyond_v2": caught, "false_alarm_rate": far,
                           "met": bool(caught) and far is not None and far <= 0.30}
     files = [write_json(out / "hosted_evaluations.json", results), write_json(out / "analysis.json", analysis)]
-    summary = {"run_id": run_id, "hosted": True, "approved_by": approved_by, "calls": len(results), "stop": stop,
+    sent = [r for r in results.values() if not r.get("reused_from_ledger")]
+    summary = {"run_id": run_id, "hosted": True, "approved_by": approved_by, "calls_sent": len(sent),
+               "results_reused_from_ledger": len(results) - len(sent), "stop": stop,
+               "latency": latency_summary([r.get("wall_ms") for r in sent]),
+               "usage_estimate": f"{len(sent)} turing_flash runs; read actual credits from the dashboard",
                "analysis": analysis}
     files.append(write_json(out / "summary.json", summary))
     man = build_manifest(run_id=run_id, experiment="E022_hosted_agreement", started_at=started,
                          config={"protocol_sha256": sha256_file(PROTOCOL)},
-                         files=files + [PROTOCOL, ITEMS] + ([HUMAN] if HUMAN.exists() else []),
+                         files=files + [PROTOCOL, ITEMS, LEDGER] + ([HUMAN] if HUMAN.exists() else []),
                          extra={"summary": summary})
     write_json(MANIFESTS / f"{run_id}.json", man)
     print(json.dumps(summary, indent=1))
+    analyse()  # full metrics against the human labels, written as its own manifest-verified run
 
 
 SHEET = DIR / "labelling.html"
@@ -342,7 +387,7 @@ def analyse() -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=("prepare", "sheet", "analyse", "run"))
+    ap.add_argument("mode", choices=("prepare", "sheet", "preflight", "analyse", "run"))
     ap.add_argument("--confirm-free-tier", action="store_true")
     ap.add_argument("--approved-by")
     a = ap.parse_args()
@@ -350,6 +395,8 @@ def main() -> None:
         prepare()
     elif a.mode == "sheet":
         sheet()
+    elif a.mode == "preflight":
+        preflight()
     elif a.mode == "analyse":
         analyse()
     elif not (a.confirm_free_tier and a.approved_by):
