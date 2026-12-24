@@ -209,3 +209,17 @@
   verifier flags them. A wrong-signal description that the verifier does not flag would not be caught.
 - Re-running `experiments.e018_corrected_agent replay` now uses the E019 revision code, so it would not reproduce
   the E018 replay manifest exactly. The recorded E018 results are unchanged and remain the reference.
+
+## Product refinement and Future AGI preparation (2026-12-24)
+
+- Hosted Future AGI tracing and evaluation remain **undemonstrated**. E020 is prepared but has not been run. The
+  workspace says so, and every evaluation it shows is local.
+- E020 re-emits a recorded investigation as a replay. Its trace shows real recorded steps, but not a fresh live
+  investigation; span attributes mark it as a replay and carry the original timings.
+- One hosted evaluation pair (rejected vs corrected) is a demonstration of the integration, not a measurement of
+  hosted-evaluator accuracy. Agreement with the deterministic verifier would need the larger E016 set.
+- The workspace search is a substring match over stored cases, blocks, signals and claim references. It is not a
+  full-text index and covers only the databases loaded at start-up.
+- Responsive layout was checked by exact-viewport screenshots (1920, 1440, 1366, 820, 390 px) and a scripted overflow
+  check in headless Edge only. It has not been tested on physical devices, other browsers or with a screen reader.
+- The public read-only demo is a design (`docs/public_demo.md`). The static exporter it describes is not written.
