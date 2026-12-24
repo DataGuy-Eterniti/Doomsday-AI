@@ -1,0 +1,34 @@
+CASE CASE-980781-empirical_digit_profile-b5a2a0  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Signal investigation for block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 - NORMAL status, no OFAC SDN hits found
+
+Block 980781  000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45
+Signal  000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45:empirical_digit_profile
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980781 has status NORMAL over 5293 outputs, score 0.1493 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 000000000000000000005926d4eba43a84a413f4f9e5c36800914ee18dd29a45 at height 980781 contains 2366 transactions and has timestamp 1797675200.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C3] Transaction 40b6f7ee9008e07a89f22a82b096412c29cca19a2e93c11e81193cf05f645562 is confirmed at height 980781 with 10 inputs and 2 outputs totalling 113374124184 sats; fee 1240 sats.
+        cites: tx:40b6f7ee9008e07a...block_height, tx:40b6f7ee9008e07a...n_inputs, tx:40b6f7ee9008e07a...n_outputs, tx:40b6f7ee9008e07a...total_output_sats, tx:40b6f7ee9008e07a...fee
+  [C4] Transaction 150abac7681fb61dfee1598ca962ac218225a3979f3f688d18f57958a76f44f9 is confirmed at height 980781 with 1 inputs and 5 outputs totalling 27781021811 sats; fee 282 sats.
+        cites: tx:150abac7681fb61d...block_height, tx:150abac7681fb61d...n_inputs, tx:150abac7681fb61d...n_outputs, tx:150abac7681fb61d...total_output_sats, tx:150abac7681fb61d...fee
+  [C5] Transaction 5e5b307b4afd9bd0e01b39a72f1606b1ac0007531eea044b01149f1fb044d8a9 is confirmed at height 980781 with 1 inputs and 2 outputs totalling 15814218799 sats; fee 170 sats.
+        cites: tx:5e5b307b4afd9bd0...block_height, tx:5e5b307b4afd9bd0...n_inputs, tx:5e5b307b4afd9bd0...n_outputs, tx:5e5b307b4afd9bd0...total_output_sats, tx:5e5b307b4afd9bd0...fee
+
+ASSESSMENT:
+  The signal raised is an amount_outliers statistical anomaly (ALERT status) with unusually large outputs, but no OFAC SDN exact matches were found among the examined addresses. [removed by verifier] No sanctions screening hits detected.
+
+UNCERTAINTY:
+  Cannot examine all 2366 transactions in the block. The investigation examined 3 of the largest outputs flagged by the signal. There may be other addresses warranting screening, but the limited sample shows no SDN matches.
+
+RECOMMENDED ACTION: no_action_suggested  (no automated blocking, freezing or filing)
+
+REMOVED / FLAGGED BY VERIFIER:
+  (assessment) speculative_inference: The pattern is consistent with legitimate large Bitcoin transactions such as exchange batching, mining payouts, or conso
+
+Verification: 5/5 claims verified; passed=False
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

@@ -1,0 +1,25 @@
+CASE CASE-980775-empirical_digit_profile-4303d2  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Block 980775: No sanctions hit; statistical anomaly signals insufficient
+
+Block 980775  00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7
+Signal  00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:empirical_digit_profile
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980775 has status INSUFFICIENT_EVIDENCE over 5535 outputs.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size
+  [C2] Block 00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7 at height 980775 contains 2126 transactions and has timestamp 1797672380.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+
+ASSESSMENT:
+  No sanctions screening hit detected. All other anomaly signals are INSUFFICIENT_EVIDENCE or INFO.
+
+UNCERTAINTY:
+  Low - signal data clearly indicates NORMAL status for sanctions screening and INSUFFICIENT_EVIDENCE for all other anomaly types.
+
+RECOMMENDED ACTION: insufficient_evidence  (no automated blocking, freezing or filing)
+
+Verification: 2/2 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

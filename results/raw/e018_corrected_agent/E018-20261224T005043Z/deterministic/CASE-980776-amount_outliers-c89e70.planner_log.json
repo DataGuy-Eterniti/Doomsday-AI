@@ -1,0 +1,72 @@
+{
+  "case_id": "CASE-980776-amount_outliers-c89e70",
+  "llm_calls": 0,
+  "plan": [
+    "get_signals({\"block_hash\": \"000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059\"})",
+    "fetch_block({\"block\": \"000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059\"})",
+    "fetch_address_history(first output address)"
+  ],
+  "planner": "deterministic-template (no LLM)",
+  "planner_log": [
+    {
+      "at": "2026-12-24T01:13:55.238Z",
+      "kind": "plan",
+      "planner": "deterministic-template (no LLM)",
+      "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+      "seq": 1,
+      "steps": [
+        "get_signals({\"block_hash\": \"000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059\"})",
+        "fetch_block({\"block\": \"000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059\"})",
+        "fetch_address_history(first output address)"
+      ]
+    },
+    {
+      "at": "2026-12-24T01:13:56.664Z",
+      "claims": 2,
+      "kind": "draft_note",
+      "planner": "deterministic-template (no LLM)",
+      "seq": 2
+    },
+    {
+      "at": "2026-12-24T01:13:57.134Z",
+      "claims_total": 2,
+      "claims_verified": 2,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 3
+    },
+    {
+      "at": "2026-12-24T01:13:57.134Z",
+      "failure_classes": [],
+      "kind": "outcome",
+      "outcome": "correct_abstention",
+      "path": "deterministic",
+      "seq": 4
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059"
+      },
+      "at": "2026-12-24T01:13:55.238Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "deterministic plan step",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059"
+      },
+      "at": "2026-12-24T01:13:55.238Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "deterministic plan step",
+      "tool": "fetch_block"
+    }
+  ]
+}

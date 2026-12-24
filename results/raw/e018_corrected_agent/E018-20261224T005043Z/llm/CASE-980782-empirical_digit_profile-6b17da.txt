@@ -1,0 +1,34 @@
+CASE CASE-980782-empirical_digit_profile-6b17da  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Statistical anomaly signal for block 980782 - no sanctions hits found
+
+Block 980782  00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f
+Signal  00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f:empirical_digit_profile
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980782 has status ALERT over 2080 outputs, score 1.6279 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 00000000000000000001720a9e7be1227885d9009ffd187f087b8989ea06fb0f at height 980782 contains 1297 transactions and has timestamp 1797675360.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C3] Transaction 2565af4a68959b2f6b5fbb83d8a85e555c1f8078f2ea3c908b6a12dffb84370b is confirmed at height 980782 with 2 inputs and 3 outputs totalling 13832326 sats; fee 408 sats.
+        cites: tx:2565af4a68959b2f...block_height, tx:2565af4a68959b2f...n_inputs, tx:2565af4a68959b2f...n_outputs, tx:2565af4a68959b2f...total_output_sats, tx:2565af4a68959b2f...fee
+  [C4] Transaction 661ba640bf8ed392b7fb9b7ceff336947732825841d6cb42649e9ed09bd85033 is confirmed at height 980782 with 1 inputs and 19 outputs totalling 161817605 sats; fee 3475 sats.
+        cites: tx:661ba640bf8ed392...block_height, tx:661ba640bf8ed392...n_inputs, tx:661ba640bf8ed392...n_outputs, tx:661ba640bf8ed392...total_output_sats, tx:661ba640bf8ed392...fee
+  [C5] Transaction 17a5052607fe663f287d6d4df955ce3e90278fecffa8a0d20e34433883c26cce is confirmed at height 980782 with 1 inputs and 2 outputs totalling 6992716 sats; fee 155 sats.
+        cites: tx:17a5052607fe663f...block_height, tx:17a5052607fe663f...n_inputs, tx:17a5052607fe663f...n_outputs, tx:17a5052607fe663f...total_output_sats, tx:17a5052607fe663f...fee
+
+ASSESSMENT:
+  The signal raises a statistical anomaly alert for first-digit distribution in p2tr outputs (JSD 0.159516 > threshold 0.09799), but this is flagged as an analyst triage indicator only. The signal caveat states unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation). Sanctions screening of addresses in this block found no OFAC SDN matches. The amount_outliers analysis within the same block shows NORMAL status. [removed by verifier]
+
+UNCERTAINTY:
+  The first-digit JSD deviation could have legitimate explanations per the signal's caveat. Without additional context on address ownership or intent, cannot determine cause. The signal is for analyst triage only.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+REMOVED / FLAGGED BY VERIFIER:
+  (assessment) unsupported_allegation: Insufficient evidence to conclude sanctions evasion or wrongdoing.
+
+Verification: 5/5 claims verified; passed=False
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

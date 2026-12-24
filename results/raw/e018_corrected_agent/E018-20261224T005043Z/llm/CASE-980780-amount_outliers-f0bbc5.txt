@@ -1,0 +1,41 @@
+CASE CASE-980780-amount_outliers-f0bbc5  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Statistical anomaly signal on block 980780 - 190 extreme outputs detected
+
+Block 980780  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de
+Signal  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:amount_outliers
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal amount_outliers on block height 980780 has status ALERT over 4819 outputs, score 25.3694 against threshold 4.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] 190 outputs exceed 83226726 sats, against 79.238 expected from the reference window.
+        cites: signal:0000000000000000...evidence.extreme_count, signal:0000000000000000...evidence.threshold_sats, signal:0000000000000000...evidence.expected_count
+  [C3] Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C4] Transaction 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c is confirmed at height 980780 with 2 inputs and 3 outputs totalling 128103700767 sats; fee 1314 sats.
+        cites: tx:77795bcdfd9c1f85...block_height, tx:77795bcdfd9c1f85...n_inputs, tx:77795bcdfd9c1f85...n_outputs, tx:77795bcdfd9c1f85...total_output_sats, tx:77795bcdfd9c1f85...fee
+  [C5] Transaction 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915 is confirmed at height 980780 with 1 inputs and 2 outputs totalling 84849721726 sats; fee 244 sats.
+        cites: tx:020d844614d3e154...block_height, tx:020d844614d3e154...n_inputs, tx:020d844614d3e154...n_outputs, tx:020d844614d3e154...total_output_sats, tx:020d844614d3e154...fee
+  [C6] Transaction 8c232108dd99474a9366e9985ce171bc3c298fac06c73c20b79a35982afd1657 is confirmed at height 980780 with 1 inputs and 7 outputs totalling 27782848255 sats; fee 371 sats.
+        cites: tx:8c232108dd99474a...block_height, tx:8c232108dd99474a...n_inputs, tx:8c232108dd99474a...n_outputs, tx:8c232108dd99474a...total_output_sats, tx:8c232108dd99474a...fee
+  [C7] Transaction 0868798a3c776f8c595d168f27f8e1a3b00015551bf9695f416eadac202c72a4 is confirmed at height 980780 with 1 inputs and 6 outputs totalling 15816569759 sats; fee 322 sats.
+        cites: tx:0868798a3c776f8c...block_height, tx:0868798a3c776f8c...n_inputs, tx:0868798a3c776f8c...n_outputs, tx:0868798a3c776f8c...total_output_sats, tx:0868798a3c776f8c...fee
+  [C8] Transaction 34934d04fffe86a3b2934407e052946057fbe1ae745dfe6f478d2f8aa10136f0 is confirmed at height 980780 with 1 inputs and 2 outputs totalling 13526563451 sats; fee 258 sats.
+        cites: tx:34934d04fffe86a3...block_height, tx:34934d04fffe86a3...n_inputs, tx:34934d04fffe86a3...n_outputs, tx:34934d04fffe86a3...total_output_sats, tx:34934d04fffe86a3...fee
+
+ASSESSMENT:
+  The block exhibits a statistical outlier pattern with 190 outputs above the threshold, yielding a z-score >4.0 and Poisson p-value of 4.27e-[removed by verifier]. All [removed by verifier] addresses screened against the OFAC SDN list returned 0 hits. The signal status is ALERT but the sanctions screening produced no matches.
+
+UNCERTAINTY:
+  The statistical anomaly has many legitimate legitimate causes (exchange batching, mining payouts, consolidation) as noted in the signal caveat. No inference about intent or wrongdoing is made.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+REMOVED / FLAGGED BY VERIFIER:
+  (assessment) number_not_in_verified_claims: 26
+  (assessment) number_not_in_verified_claims: 34
+
+Verification: 8/8 claims verified; passed=False
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

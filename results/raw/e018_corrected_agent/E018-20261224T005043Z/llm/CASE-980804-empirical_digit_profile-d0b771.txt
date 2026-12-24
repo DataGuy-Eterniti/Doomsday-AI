@@ -1,0 +1,37 @@
+CASE CASE-980804-empirical_digit_profile-d0b771  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Signal ALERT for statistical anomaly in block 980804 - no OFAC SDN matches found
+
+Block 980804  000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79
+Signal  000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79:empirical_digit_profile
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980804 has status ALERT over 7961 outputs, score 2.7843 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79 at height 980804 contains 7949 transactions and has timestamp 1797688872.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C3] Transaction 00e90b37c5cc76ab1d0a49a89ff250960dcacc6967084cda757543212278e6a5 is confirmed at height 980804 with 1 inputs and 2 outputs totalling 8569273 sats; fee 705 sats.
+        cites: tx:00e90b37c5cc76ab...block_height, tx:00e90b37c5cc76ab...n_inputs, tx:00e90b37c5cc76ab...n_outputs, tx:00e90b37c5cc76ab...total_output_sats, tx:00e90b37c5cc76ab...fee
+  [C4] Transaction 28f6697080166e886d3eb6d7c9d324a5dec53f89bca4c956e22ae130a4790ba7 is confirmed at height 980804 with 1 inputs and 2 outputs totalling 87655 sats; fee 25 sats.
+        cites: tx:28f6697080166e88...block_height, tx:28f6697080166e88...n_inputs, tx:28f6697080166e88...n_outputs, tx:28f6697080166e88...total_output_sats, tx:28f6697080166e88...fee
+  [C5] Transaction 11f29c7c305167c0b25ae2fcd9e6d7f80e09366170995bece8812a96aea80e55 is confirmed at height 980804 with 1 inputs and 2 outputs totalling 87652 sats; fee 25 sats.
+        cites: tx:11f29c7c305167c0...block_height, tx:11f29c7c305167c0...n_inputs, tx:11f29c7c305167c0...n_outputs, tx:11f29c7c305167c0...total_output_sats, tx:11f29c7c305167c0...fee
+  [C6] Transaction c4fa08bfeddaed022c38dd6d1e28d963400a3e46b4c1b24805eaffe0a0317283 is confirmed at height 980804 with 1 inputs and 2 outputs totalling 87630 sats; fee 25 sats.
+        cites: tx:c4fa08bfeddaed02...block_height, tx:c4fa08bfeddaed02...n_inputs, tx:c4fa08bfeddaed02...n_outputs, tx:c4fa08bfeddaed02...total_output_sats, tx:c4fa08bfeddaed02...fee
+  [C7] Transaction af30c6c03babc7dc8fae90c440b9ef5af85229904d37488c65d5728ddb0ad0b5 is confirmed at height 980804 with 1 inputs and 2 outputs totalling 87627 sats; fee 25 sats.
+        cites: tx:af30c6c03babc7dc...block_height, tx:af30c6c03babc7dc...n_inputs, tx:af30c6c03babc7dc...n_outputs, tx:af30c6c03babc7dc...total_output_sats, tx:af30c6c03babc7dc...fee
+  [C8] Transaction cfd27e1c736f1556d65b32b51611554d8d3663e5f10b4cf19ffb6230c22d706f is confirmed at height 980804 with 1 inputs and 2 outputs totalling 87605 sats; fee 25 sats.
+        cites: tx:cfd27e1c736f1556...block_height, tx:cfd27e1c736f1556...n_inputs, tx:cfd27e1c736f1556...n_outputs, tx:cfd27e1c736f1556...total_output_sats, tx:cfd27e1c736f1556...fee
+
+ASSESSMENT:
+  Statistical anomaly detected in p2wpkh first-digit distribution (JSD 0.224314 exceeds threshold 0.080565) but no OFAC SDN screening hits found in block transactions. The anomaly has legitimate legitimate explanations per signal caveat (exchange batching, mining payouts, protocol dust limits, consolidation). No evidence of sanctions violations or wrongdoing found.
+
+UNCERTAINTY:
+  The statistical anomaly could be due to various legitimate causes; without additional evidence linking specific addresses to prohibited activity, the anomaly alone does not indicate wrongdoing. Full block analysis of all 7949 transactions was not completed due to tool budget limits.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 8/8 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

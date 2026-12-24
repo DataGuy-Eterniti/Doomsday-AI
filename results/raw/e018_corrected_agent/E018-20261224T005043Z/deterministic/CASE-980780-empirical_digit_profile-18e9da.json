@@ -1,0 +1,869 @@
+{
+  "case_id": "CASE-980780-empirical_digit_profile-18e9da",
+  "draft_note": {
+    "assessment": "All 2 evaluable cohorts within their empirical thresholds. The signal is within its reference range.",
+    "claims": [
+      {
+        "id": "C1",
+        "refs": [
+          {
+            "field": "status",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": "NORMAL"
+          },
+          {
+            "field": "height",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 980780
+          },
+          {
+            "field": "sample_size",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 4006
+          },
+          {
+            "field": "score",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 0.4238
+          },
+          {
+            "field": "threshold",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 1.0
+          }
+        ],
+        "text": "Signal empirical_digit_profile on block height 980780 has status NORMAL over 4006 outputs, score 0.4238 against threshold 1.0."
+      },
+      {
+        "id": "C2",
+        "refs": [
+          {
+            "field": "height",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "type": "block",
+            "value": 980780
+          },
+          {
+            "field": "tx_count",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "type": "block",
+            "value": 1846
+          },
+          {
+            "field": "timestamp",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "type": "block",
+            "value": 1797674402
+          }
+        ],
+        "text": "Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402."
+      }
+    ],
+    "headline": "Signal empirical_digit_profile is NORMAL (not an alert); no anomaly to assess.",
+    "insufficient_evidence": false,
+    "recommended_action": "no_action_suggested",
+    "uncertainty": "A non-alert status means the test could not separate this block from its baseline. No ownership attribution or off-chain information was used."
+  },
+  "evaluations": {
+    "abstention_consistency": 1.0,
+    "engine": "Future AGI local",
+    "hosted_trace_receipt": false,
+    "limitations": "Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth.",
+    "narrative_flags": [],
+    "numerical_value_checks": [
+      {
+        "claim_id": "C1",
+        "field": "height",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C1",
+        "field": "sample_size",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C1",
+        "field": "score",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C1",
+        "field": "threshold",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C2",
+        "field": "height",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "block"
+      },
+      {
+        "claim_id": "C2",
+        "field": "tx_count",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "block"
+      },
+      {
+        "claim_id": "C2",
+        "field": "timestamp",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "block"
+      }
+    ],
+    "reference_value_checks": [
+      {
+        "claim_id": "C1",
+        "field": "status",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C1",
+        "field": "height",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C1",
+        "field": "sample_size",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C1",
+        "field": "score",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C1",
+        "field": "threshold",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "signal"
+      },
+      {
+        "claim_id": "C2",
+        "field": "height",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "block"
+      },
+      {
+        "claim_id": "C2",
+        "field": "tx_count",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "block"
+      },
+      {
+        "claim_id": "C2",
+        "field": "timestamp",
+        "score": 1.0,
+        "source_outcome": "VERIFIED",
+        "status": "completed",
+        "type": "block"
+      }
+    ],
+    "status": "completed",
+    "unsupported_claims": 0
+  },
+  "final_note": {
+    "assessment": "All 2 evaluable cohorts within their empirical thresholds. The signal is within its reference range.",
+    "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+    "case_id": "CASE-980780-empirical_digit_profile-18e9da",
+    "claims": [
+      {
+        "id": "C1",
+        "refs": [
+          {
+            "field": "status",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": "NORMAL"
+          },
+          {
+            "field": "height",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 980780
+          },
+          {
+            "field": "sample_size",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 4006
+          },
+          {
+            "field": "score",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 0.4238
+          },
+          {
+            "field": "threshold",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "type": "signal",
+            "value": 1.0
+          }
+        ],
+        "text": "Signal empirical_digit_profile on block height 980780 has status NORMAL over 4006 outputs, score 0.4238 against threshold 1.0."
+      },
+      {
+        "id": "C2",
+        "refs": [
+          {
+            "field": "height",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "type": "block",
+            "value": 980780
+          },
+          {
+            "field": "tx_count",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "type": "block",
+            "value": 1846
+          },
+          {
+            "field": "timestamp",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "type": "block",
+            "value": 1797674402
+          }
+        ],
+        "text": "Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402."
+      }
+    ],
+    "disclaimer": "Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.",
+    "evaluations": {
+      "abstention_consistency": 1.0,
+      "engine": "Future AGI local",
+      "hosted_trace_receipt": false,
+      "limitations": "Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth.",
+      "narrative_flags": [],
+      "numerical_value_checks": [
+        {
+          "claim_id": "C1",
+          "field": "height",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C1",
+          "field": "sample_size",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C1",
+          "field": "score",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C1",
+          "field": "threshold",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C2",
+          "field": "height",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "block"
+        },
+        {
+          "claim_id": "C2",
+          "field": "tx_count",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "block"
+        },
+        {
+          "claim_id": "C2",
+          "field": "timestamp",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "block"
+        }
+      ],
+      "reference_value_checks": [
+        {
+          "claim_id": "C1",
+          "field": "status",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C1",
+          "field": "height",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C1",
+          "field": "sample_size",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C1",
+          "field": "score",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C1",
+          "field": "threshold",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "signal"
+        },
+        {
+          "claim_id": "C2",
+          "field": "height",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "block"
+        },
+        {
+          "claim_id": "C2",
+          "field": "tx_count",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "block"
+        },
+        {
+          "claim_id": "C2",
+          "field": "timestamp",
+          "score": 1.0,
+          "source_outcome": "VERIFIED",
+          "status": "completed",
+          "type": "block"
+        }
+      ],
+      "status": "completed",
+      "unsupported_claims": 0
+    },
+    "evidence_index": {
+      "E1": {
+        "args": {
+          "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+        },
+        "fetched_at": "2026-12-24T01:17:38.570Z",
+        "sha256": "be2a8d040b094d049c1e0510800cf37247b90513529ebb1d773613f32ff92ca4",
+        "source": "local:signals",
+        "tool": "get_signals"
+      },
+      "E2": {
+        "args": {
+          "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+        },
+        "fetched_at": "2026-12-24T01:17:38.570Z",
+        "sha256": "6953844f372af20a53c2f2debc5a7f6711c4324cf27dc84b17eefc98ac5deaa3",
+        "source": "esplora:https://blockstream.info/api",
+        "tool": "fetch_block"
+      }
+    },
+    "headline": "Signal empirical_digit_profile is NORMAL (not an alert); no anomaly to assess.",
+    "height": 980780,
+    "insufficient_evidence": false,
+    "planner": "deterministic-template (no LLM)",
+    "recommended_action": "no_action_suggested",
+    "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+    "uncertainty": "A non-alert status means the test could not separate this block from its baseline. No ownership attribution or off-chain information was used."
+  },
+  "llm_calls": 0,
+  "memory": {
+    "case_id": "CASE-980780-empirical_digit_profile-18e9da",
+    "evidence": {
+      "E1": {
+        "args": {
+          "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+        },
+        "fetched_at": "2026-12-24T01:17:38.570Z",
+        "observation": [
+          {
+            "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "evidence": {
+              "expected_count": 79.238,
+              "extreme_count": 190,
+              "outputs": [
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c",
+                  "value_sats": 92455964658,
+                  "vout": 2
+                },
+                {
+                  "script_type": "p2wsh",
+                  "txid": "020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915",
+                  "value_sats": 79849721726,
+                  "vout": 1
+                },
+                {
+                  "script_type": "p2pkh",
+                  "txid": "77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c",
+                  "value_sats": 35647724283,
+                  "vout": 0
+                },
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "8c232108dd99474a9366e9985ce171bc3c298fac06c73c20b79a35982afd1657",
+                  "value_sats": 27781022093,
+                  "vout": 6
+                },
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "0868798a3c776f8c595d168f27f8e1a3b00015551bf9695f416eadac202c72a4",
+                  "value_sats": 15814218969,
+                  "vout": 5
+                }
+              ],
+              "threshold_sats": 83226726
+            },
+            "explanation": "190 outputs above 83,226,726 sats (robust z > 4.0); 79.2 expected from the reference rate; Poisson p = 4.27e-26.",
+            "height": 980780,
+            "name": "amount_outliers",
+            "sample_size": 4819,
+            "score": 25.369434,
+            "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:amount_outliers",
+            "status": "ALERT",
+            "threshold": 4.0
+          },
+          {
+            "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "evidence": {
+              "outputs": []
+            },
+            "explanation": "Reported for context only. Never alerts: raw Bitcoin output values are structurally non-Benford (E003), so the theoretical curve is not a valid alert baseline.",
+            "height": 980780,
+            "name": "benford_theoretical",
+            "sample_size": 4819,
+            "score": 0.020627,
+            "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:benford_theoretical",
+            "status": "INFO",
+            "threshold": null
+          },
+          {
+            "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "evidence": {
+              "outputs": []
+            },
+            "explanation": "All 2 evaluable cohorts within their empirical thresholds.",
+            "height": 980780,
+            "name": "empirical_digit_profile",
+            "sample_size": 4006,
+            "score": 0.4238,
+            "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "status": "NORMAL",
+            "threshold": 1.0
+          },
+          {
+            "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "evidence": {
+              "count": 341,
+              "distinct_txids": 7,
+              "outputs": [
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d",
+                  "value_sats": 6250000,
+                  "vout": 3
+                },
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d",
+                  "value_sats": 6250000,
+                  "vout": 4
+                },
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d",
+                  "value_sats": 6250000,
+                  "vout": 5
+                },
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d",
+                  "value_sats": 6250000,
+                  "vout": 6
+                },
+                {
+                  "script_type": "p2wpkh",
+                  "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d",
+                  "value_sats": 6250000,
+                  "vout": 7
+                }
+              ],
+              "value_sats": 6250000
+            },
+            "explanation": "Most repeated non-dust amount: 6250000 sats x 341 outputs (reference block maxima [19, 50, 60, 66, 145]; robust z = 18.95; same amount repeated >= 25 times in 3/5 reference blocks).",
+            "height": 980780,
+            "name": "repeated_amounts",
+            "sample_size": 4845,
+            "score": 18.95319,
+            "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+            "status": "ALERT",
+            "threshold": 3.5
+          },
+          {
+            "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "evidence": {
+              "outputs": []
+            },
+            "explanation": "No screening hit: 4816 output addresses and inputs of 0/1846 transactions screened against OFAC SDN list published 12/18/2026.",
+            "height": 980780,
+            "name": "sanctions_screening",
+            "sample_size": 4845,
+            "score": 0.0,
+            "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:sanctions_screening",
+            "status": "NORMAL",
+            "threshold": 1.0
+          }
+        ],
+        "sha256": "be2a8d040b094d049c1e0510800cf37247b90513529ebb1d773613f32ff92ca4",
+        "source": "local:signals",
+        "tool": "get_signals"
+      },
+      "E2": {
+        "args": {
+          "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+        },
+        "fetched_at": "2026-12-24T01:17:38.570Z",
+        "observation": {
+          "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+          "height": 980780,
+          "merkle_root": "a12808b390f469b53c849fe0a77925b584f71bc7df1be4d2234f1ba931d7c298",
+          "previous_block_hash": "000000000000000000005315a7b41484e2835cfef2cd38e74656e955db61daf8",
+          "size": 923047,
+          "timestamp": 1797674402,
+          "tx_count": 1846,
+          "weight": 2156530
+        },
+        "sha256": "6953844f372af20a53c2f2debc5a7f6711c4324cf27dc84b17eefc98ac5deaa3",
+        "source": "esplora:https://blockstream.info/api",
+        "tool": "fetch_block"
+      }
+    },
+    "notes": [],
+    "plan": [
+      "get_signals({\"block_hash\": \"0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de\"})",
+      "fetch_block({\"block\": \"0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de\"})",
+      "fetch_address_history(first output address)"
+    ],
+    "planner_log": [
+      {
+        "at": "2026-12-24T01:17:38.570Z",
+        "kind": "plan",
+        "planner": "deterministic-template (no LLM)",
+        "rationale": "Fixed plan: read the block's signals, block metadata, up to 2 transactions named in the signal evidence, then the history of the first output address.",
+        "seq": 1,
+        "steps": [
+          "get_signals({\"block_hash\": \"0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de\"})",
+          "fetch_block({\"block\": \"0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de\"})",
+          "fetch_address_history(first output address)"
+        ]
+      },
+      {
+        "at": "2026-12-24T01:17:38.570Z",
+        "claims": 2,
+        "kind": "draft_note",
+        "planner": "deterministic-template (no LLM)",
+        "seq": 2
+      },
+      {
+        "at": "2026-12-24T01:17:39.742Z",
+        "claims_total": 2,
+        "claims_verified": 2,
+        "flags": [],
+        "kind": "verification",
+        "passed": true,
+        "seq": 3
+      },
+      {
+        "at": "2026-12-24T01:17:39.742Z",
+        "failure_classes": [],
+        "kind": "outcome",
+        "outcome": "no_anomaly",
+        "path": "deterministic",
+        "seq": 4
+      }
+    ],
+    "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+    "steps": [
+      {
+        "args": {
+          "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+        },
+        "at": "2026-12-24T01:17:38.570Z",
+        "evidence_id": "E1",
+        "ok": true,
+        "step": 1,
+        "thought": "deterministic plan step",
+        "tool": "get_signals"
+      },
+      {
+        "args": {
+          "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+        },
+        "at": "2026-12-24T01:17:38.570Z",
+        "evidence_id": "E2",
+        "ok": true,
+        "step": 2,
+        "thought": "deterministic plan step",
+        "tool": "fetch_block"
+      }
+    ]
+  },
+  "planner": "deterministic-template (no LLM)",
+  "revisions": [],
+  "trace": [
+    {
+      "attrs": {
+        "tool.name": "get_signals"
+      },
+      "duration_ms": 0.52,
+      "input": "{\"block_hash\": \"0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de\"}",
+      "kind": "TOOL",
+      "name": "tool.get_signals",
+      "output": "{\"error\": null, \"evidence_id\": \"E1\", \"ok\": true}",
+      "parent_id": "e787db37b4c649a3",
+      "span_id": "178c49382c704634",
+      "start_utc": "2026-12-24T01:17:38.570Z",
+      "status": "ok"
+    },
+    {
+      "attrs": {
+        "tool.name": "fetch_block"
+      },
+      "duration_ms": 0.32,
+      "input": "{\"block\": \"0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de\"}",
+      "kind": "TOOL",
+      "name": "tool.fetch_block",
+      "output": "{\"error\": null, \"evidence_id\": \"E2\", \"ok\": true}",
+      "parent_id": "e787db37b4c649a3",
+      "span_id": "1ec4b871a6ba4f6c",
+      "start_utc": "2026-12-24T01:17:38.570Z",
+      "status": "ok"
+    },
+    {
+      "attrs": {},
+      "duration_ms": 0.03,
+      "input": null,
+      "kind": "CHAIN",
+      "name": "agent.write_note",
+      "parent_id": "e787db37b4c649a3",
+      "span_id": "3e2a4a3e388d4650",
+      "start_utc": "2026-12-24T01:17:38.570Z",
+      "status": "ok"
+    },
+    {
+      "attrs": {},
+      "duration_ms": 1163.23,
+      "input": "{\"claims\": 2}",
+      "kind": "GUARDRAIL",
+      "name": "verify.note",
+      "output": "{\"claims_total\": 2, \"claims_verified\": 2, \"passed\": true}",
+      "parent_id": "e787db37b4c649a3",
+      "span_id": "c2f1ee6b17ab40ae",
+      "start_utc": "2026-12-24T01:17:38.570Z",
+      "status": "ok"
+    },
+    {
+      "attrs": {},
+      "duration_ms": 0.7,
+      "input": null,
+      "kind": "EVALUATOR",
+      "name": "evaluate.investigation",
+      "output": "{\"abstention_consistency\": 1.0, \"engine\": \"Future AGI local\", \"hosted_trace_receipt\": false, \"limitations\": \"Equality complements source verification; matching null values do not establish source support. Abstention is checked against verified-claim availability, not independent ground truth.\", \"narrative_flags\": [], \"numerical_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"block\"}, {\"claim_id\": \"C2\", \"field\": \"tx_count\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"block\"}, {\"claim_id\": \"C2\", \"field\": \"timestamp\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"block\"}], \"reference_value_checks\": [{\"claim_id\": \"C1\", \"field\": \"status\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"sample_size\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"score\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C1\", \"field\": \"threshold\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"signal\"}, {\"claim_id\": \"C2\", \"field\": \"height\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"block\"}, {\"claim_id\": \"C2\", \"field\": \"tx_count\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"block\"}, {\"claim_id\": \"C2\", \"field\": \"timestamp\", \"score\": 1.0, \"source_outcome\": \"VERIFIED\", \"status\": \"completed\", \"type\": \"block\"}], \"status\": \"completed\", \"unsupported_claims\": 0}",
+      "parent_id": "e787db37b4c649a3",
+      "span_id": "07c08ae0773c46aa",
+      "start_utc": "2026-12-24T01:17:39.742Z",
+      "status": "ok"
+    },
+    {
+      "attrs": {
+        "case.id": "CASE-980780-empirical_digit_profile-18e9da",
+        "doomsday.failure_classes": "",
+        "doomsday.outcome": "no_anomaly",
+        "doomsday.path": "deterministic"
+      },
+      "duration_ms": 1165.13,
+      "input": "{\"case_id\": \"CASE-980780-empirical_digit_profile-18e9da\", \"signal_id\": \"0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile\"}",
+      "kind": "AGENT",
+      "name": "agent.investigate",
+      "output": "{\"claims_verified\": 2, \"failure_classes\": [], \"outcome\": \"no_anomaly\", \"passed\": true, \"path\": \"deterministic\"}",
+      "parent_id": null,
+      "span_id": "e787db37b4c649a3",
+      "start_utc": "2026-12-24T01:17:38.570Z",
+      "status": "ok"
+    }
+  ],
+  "tracing_status": {
+    "export_verified": false,
+    "future_agi": "disabled",
+    "reason": "FI_API_KEY/FI_SECRET_KEY not set"
+  },
+  "verification": {
+    "by_outcome": {
+      "CONTRADICTED": 0,
+      "UNSUPPORTED": 0,
+      "UNVERIFIABLE": 0,
+      "VERIFIED": 2
+    },
+    "claims_removed": 0,
+    "claims_total": 2,
+    "claims_verified": 2,
+    "narrative_flags": [],
+    "passed": true,
+    "removed_claims": [],
+    "results": [
+      {
+        "claim_id": "C1",
+        "outcome": "VERIFIED",
+        "reasons": [],
+        "refs": [
+          {
+            "actual": "NORMAL",
+            "claimed": "NORMAL",
+            "field": "status",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "signal"
+          },
+          {
+            "actual": 980780,
+            "claimed": 980780,
+            "field": "height",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "signal"
+          },
+          {
+            "actual": 4006,
+            "claimed": 4006,
+            "field": "sample_size",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "signal"
+          },
+          {
+            "actual": 0.4238,
+            "claimed": 0.4238,
+            "field": "score",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "signal"
+          },
+          {
+            "actual": 1.0,
+            "claimed": 1.0,
+            "field": "threshold",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "signal"
+          }
+        ],
+        "text": "Signal empirical_digit_profile on block height 980780 has status NORMAL over 4006 outputs, score 0.4238 against threshold 1.0."
+      },
+      {
+        "claim_id": "C2",
+        "outcome": "VERIFIED",
+        "reasons": [],
+        "refs": [
+          {
+            "actual": 980780,
+            "claimed": 980780,
+            "field": "height",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "block"
+          },
+          {
+            "actual": 1846,
+            "claimed": 1846,
+            "field": "tx_count",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "block"
+          },
+          {
+            "actual": 1797674402,
+            "claimed": 1797674402,
+            "field": "timestamp",
+            "id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de",
+            "outcome": "VERIFIED",
+            "reason": "",
+            "type": "block"
+          }
+        ],
+        "text": "Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402."
+      }
+    ]
+  }
+}

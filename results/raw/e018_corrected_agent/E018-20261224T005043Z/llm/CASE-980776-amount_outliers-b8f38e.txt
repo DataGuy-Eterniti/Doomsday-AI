@@ -1,0 +1,25 @@
+CASE CASE-980776-amount_outliers-b8f38e  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Block 980776: No sanctions hit; statistical anomaly signals insufficient evidence
+
+Block 980776  000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059
+Signal  000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059:amount_outliers
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal amount_outliers on block height 980776 has status INSUFFICIENT_EVIDENCE over 3866 outputs.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size
+  [C2] Block 000000000000000000003634bee19fa396835a0d468541e8ab63d0d2bd6b5059 at height 980776 contains 1719 transactions and has timestamp 1797672781.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+
+ASSESSMENT:
+  No anomaly requiring action. Statistical signals lack sufficient evidence; sanctions screening found no exact matches.
+
+UNCERTAINTY:
+  Low
+
+RECOMMENDED ACTION: insufficient_evidence  (no automated blocking, freezing or filing)
+
+Verification: 2/2 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

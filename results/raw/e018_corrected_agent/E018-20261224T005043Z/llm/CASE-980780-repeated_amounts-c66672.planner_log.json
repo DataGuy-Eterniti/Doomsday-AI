@@ -1,0 +1,218 @@
+{
+  "case_id": "CASE-980780-repeated_amounts-c66672",
+  "llm_calls": 6,
+  "plan": [
+    "Plan: First, examine the block to confirm height and timestamp, then look at the signal details and the repeated outputs referenced. Next, screen the associated addresses for OFAC SDN matches. Finally, review any sanctions hits and prepare a case note."
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+  "planner_log": [
+    {
+      "at": "2026-12-24T01:07:44.551Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T01:07:48.778Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 133,
+      "kind": "llm_reply",
+      "latency_ms": 4219.000000000051,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2694,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Plan: First, examine the block to confirm height and timestamp, then look at the signal details and the repeated outputs referenced. Next, screen the associated addresses for OFAC SDN matches. Finally, review any sanctions hits and prepare a case note.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T01:07:55.273Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 220,
+      "kind": "llm_reply",
+      "latency_ms": 6484.9999999999,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4320,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Tool returned multiple signals for the same block. The relevant one is a repeated_amounts signal with status ALERT, score 18.95, 341 outputs of 6250000 sats each from the same txid ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d. I need to fetch the block, examine the transaction outputs, and screen the address for OFAC SDN matches.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"
+      },
+      "at": "2026-12-24T01:07:57.742Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 144,
+      "kind": "llm_reply",
+      "latency_ms": 2468.0000000000746,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4820,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block height is 980780, timestamp 1797674402 (2030-01-01). Now I need to examine the transaction that contains the 341 repeated outputs, and screen the associated address for OFAC SDN matches.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3"
+      },
+      "at": "2026-12-24T01:08:02.224Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 133,
+      "kind": "llm_reply",
+      "latency_ms": 3187.9999999998745,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6602,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "The transaction has 51 outputs, with many repeated 6250000 sats to the same address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3. I need to screen this address against the OFAC SDN list to check for a sanctions hit.",
+      "tool": "screen_address"
+    },
+    {
+      "args": null,
+      "at": "2026-12-24T01:08:32.145Z",
+      "call": 5,
+      "case_note_claims": 4,
+      "completion_tokens": 2138,
+      "kind": "llm_reply",
+      "latency_ms": 29922.000000000025,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6839,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "The address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has no OFAC SDN match (listed: false, entries: []). The signal is a statistical anomaly (repeated exact amounts) with no sanctions hit. I have enough data to write the case note: block 980780, repeated 6250000 sat outputs from one address, 341 outputs total, score 18.95, no SDN match. Recommended action is analyst_review due to the ALERT status, but the signal is statistical only with a caveat about legitimate causes.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-24T01:08:33.132Z",
+      "claims_total": 4,
+      "claims_verified": 0,
+      "kind": "llm_claims_checked",
+      "note": "LLM-authored claims are measured, not used in the case note",
+      "passed": false,
+      "seq": 7
+    },
+    {
+      "at": "2026-12-24T01:08:33.133Z",
+      "claims": 4,
+      "evidence_items": 4,
+      "kind": "claims_compiled",
+      "seq": 8,
+      "source": "observations from the LLM's own tool calls"
+    },
+    {
+      "at": "2026-12-24T01:08:34.049Z",
+      "claims_total": 4,
+      "claims_verified": 4,
+      "flags": [
+        "unsupported_allegation"
+      ],
+      "kind": "verification",
+      "passed": false,
+      "seq": 9
+    },
+    {
+      "at": "2026-12-24T01:08:34.049Z",
+      "kind": "verifier_feedback",
+      "problems": [
+        {
+          "field": "assessment",
+          "issue": "unsupported_allegation",
+          "text": "No sanctions violation indicated."
+        }
+      ],
+      "seq": 10
+    },
+    {
+      "args": null,
+      "at": "2026-12-24T01:10:05.649Z",
+      "call": 6,
+      "case_note_claims": 4,
+      "completion_tokens": 1926,
+      "kind": "llm_reply",
+      "latency_ms": 39577.99999999997,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 8925,
+      "raw_excerpt": null,
+      "seq": 11,
+      "thought": "The assessment claim was flagged as unsupported_allegation because it implied no sanctions violation. I need to remove that phrasing and ensure all claims use only observed values. I will revise the case_note to drop the unsupported assessment language and keep only factual claims from the signal, block, transaction, and screening data.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-24T01:10:07.664Z",
+      "claims_verified": 4,
+      "kind": "revision_verified",
+      "passed": true,
+      "seq": 12
+    },
+    {
+      "at": "2026-12-24T01:10:07.664Z",
+      "failure_classes": [
+        "verification_rejected"
+      ],
+      "kind": "outcome",
+      "outcome": "verified_finding",
+      "path": "llm",
+      "seq": 13
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T01:07:48.778Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Plan: First, examine the block to confirm height and timestamp, then look at the signal details and the repeated outputs referenced. Next, screen the associated addresses for OFAC SDN matches. Finally, review any sanctions hits and prepare a case note.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T01:07:55.273Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Tool returned multiple signals for the same block. The relevant one is a repeated_amounts signal with status ALERT, score 18.95, 341 outputs of 6250000 sats each from the same txid ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d. I need to fetch the block, examine the transaction outputs, and screen the address for OFAC SDN matches.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"
+      },
+      "at": "2026-12-24T01:07:57.742Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block height is 980780, timestamp 1797674402 (2030-01-01). Now I need to examine the transaction that contains the 341 repeated outputs, and screen the associated address for OFAC SDN matches.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "address": "bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3"
+      },
+      "at": "2026-12-24T01:08:02.224Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "The transaction has 51 outputs, with many repeated 6250000 sats to the same address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3. I need to screen this address against the OFAC SDN list to check for a sanctions hit.",
+      "tool": "screen_address"
+    }
+  ]
+}

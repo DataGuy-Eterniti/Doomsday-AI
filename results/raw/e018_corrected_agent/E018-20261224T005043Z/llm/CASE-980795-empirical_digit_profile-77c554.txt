@@ -1,0 +1,29 @@
+CASE CASE-980795-empirical_digit_profile-77c554  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Statistical anomaly signal on block 980795 - first-digit JSD exceedance, no SDN hits found
+
+Block 980795  00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40
+Signal  00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980795 has status ALERT over 8634 outputs, score 8.7542 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40 at height 980795 contains 2835 transactions and has timestamp 1797685393.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C3] Transaction 844923504729efb56af40479917a466be0451f1d6d6be22e1bc7568e9d598b6b is confirmed at height 980795 with 1 inputs and 1 outputs totalling 1141431820 sats; fee 133 sats.
+        cites: tx:844923504729efb5...block_height, tx:844923504729efb5...n_inputs, tx:844923504729efb5...n_outputs, tx:844923504729efb5...total_output_sats, tx:844923504729efb5...fee
+  [C4] Transaction 13e927cad24a2434bbd02629322a9a32e661991a0fe2d893a0023b7a7ad26475 is confirmed at height 980795 with 1 inputs and 2 outputs totalling 6699999481 sats; fee 346 sats.
+        cites: tx:13e927cad24a2434...block_height, tx:13e927cad24a2434...n_inputs, tx:13e927cad24a2434...n_outputs, tx:13e927cad24a2434...total_output_sats, tx:13e927cad24a2434...fee
+
+ASSESSMENT:
+  The signal is an ALERT for statistical anomaly in p2pkh first-digit distribution (JSD 0.038353 > threshold 0.004381). This is a digit-frequency pattern anomaly that exceeds the threshold but has many legitimate causes per the signal caveat (exchange batching, mining payouts, protocol dust limits, consolidation). No OFAC SDN screening hits were found among the p2pkh addresses from the signal evidence. The amount_outliers evidence is NORMAL. This case requires analyst triage for the statistical anomaly but has no sanctions implications.
+
+UNCERTAINTY:
+  The digit distribution anomaly could have legitimate explanations per the signal caveat. Further analysis of the specific transactions and addresses would be needed to determine if there's an operational pattern or purely random variation.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 4/4 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

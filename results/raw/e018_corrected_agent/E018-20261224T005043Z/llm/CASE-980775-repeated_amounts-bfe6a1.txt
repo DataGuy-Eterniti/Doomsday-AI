@@ -1,0 +1,25 @@
+CASE CASE-980775-repeated_amounts-bfe6a1  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Signal INSUFFICIENT_EVIDENCE for block 00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7
+
+Block 980775  00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7
+Signal  00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7:repeated_amounts
+Planner llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal repeated_amounts on block height 980775 has status INSUFFICIENT_EVIDENCE over 5535 outputs.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size
+  [C2] Block 00000000000000000001666c4ee0e801005fc92a8cf60052b5edd681322bacb7 at height 980775 contains 2126 transactions and has timestamp 1797672380.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+
+ASSESSMENT:
+  Signal status is INSUFFICIENT_EVIDENCE with no evidence hits. The statistical anomaly indicator for repeated_amounts had reference_heights empty and sample_size 5535 but no concrete evidence of repeated amounts. Block 980775 contains 2126 transactions but the signal provided no specific addresses or amounts to screen against the OFAC SDN list. The caveat notes that unusual amount patterns have many legitimate causes (exchange batching, mining payouts, protocol dust limits, consolidation).
+
+UNCERTAINTY:
+  The signal provided no specific addresses, txids, or output values to support targeted OFAC SDN screening. Standard investigation would require examining block transactions, but the signal status indicates insufficient evidence to proceed with targeted review.
+
+RECOMMENDED ACTION: insufficient_evidence  (no automated blocking, freezing or filing)
+
+Verification: 2/2 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

@@ -1,0 +1,303 @@
+{
+  "case_id": "CASE-980780-amount_outliers-f0bbc5",
+  "llm_calls": 9,
+  "plan": [
+    "Plan: First, read the signal to understand the anomaly type and parameters. Then fetch the block to get height/timestamp and transaction list. Next, check the block's transactions for addresses that may match the OFAC SDN list (sanctions screening). Also examine the large outputs mentioned in the signal evidence. I'll start by calling get_signals with the block hash to confirm signal details, then fetch_block."
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+  "planner_log": [
+    {
+      "at": "2026-12-24T00:55:31.470Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T00:55:35.581Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 166,
+      "kind": "llm_reply",
+      "latency_ms": 4109.000000000037,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2714,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Plan: First, read the signal to understand the anomaly type and parameters. Then fetch the block to get height/timestamp and transaction list. Next, check the block's transactions for addresses that may match the OFAC SDN list (sanctions screening). Also examine the large outputs mentioned in the signal evidence. I'll start by calling get_signals with the block hash to confirm signal details, then fetch_block.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T00:55:41.166Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 168,
+      "kind": "llm_reply",
+      "latency_ms": 5577.9999999999745,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4373,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "The get_signals call returned multiple signals for the block. The primary one is the amount_outliers signal (status ALERT, z>4.0, 190 extreme outputs). There are also benford_theoretical (INFO), empirical_digit_profile (NORMAL) signals. I need to fetch the block metadata and then examine the transactions for potential OFAC SDN matches. Let me fetch the block first.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c"
+      },
+      "at": "2026-12-24T00:55:53.208Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 267,
+      "kind": "llm_reply",
+      "latency_ms": 10875.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4827,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Block fetched: height 980780, timestamp 1797674402, tx_count 1846. Now I need to examine the transactions in this block for potential OFAC SDN matches. The signal evidence lists several large outputs with their txids. I should also screen addresses for OFAC SDN matches. Let me first fetch one of the large output transactions to see the addresses involved. I'll start with the largest output: txid 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c output vout 2 with 92455964658 sats.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915"
+      },
+      "at": "2026-12-24T00:56:00.892Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 365,
+      "kind": "llm_reply",
+      "latency_ms": 7375.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5859,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "Transaction fetched. It has 3 outputs: 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW (p2pkh, 35647724283 sats), 3J7cUjBZxvGRCwFBz3q23zAsnhFfZrDSSU (p2sh, 11826 sats), bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp (p2wpkh, 92455964658 sats). The tx includes a sanctions_screening field showing 4 addresses screened, 0 hits. I need to screen the other output addresses from the signal evidence against OFAC SDN. Let me check the next large output transaction: 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915 vout 1 (79849721726 sats).",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "8c232108dd99474a9366e9985ce171bc3c298fac06c73c20b79a35982afd1657"
+      },
+      "at": "2026-12-24T00:56:11.374Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 391,
+      "kind": "llm_reply",
+      "latency_ms": 10172.000000000025,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6868,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Second large transaction fetched. Outputs: bc1q5lu8px3j8n3u90ydruazkssuyekmrl4uu54vrdtwfzj5aqhnpgxslq20ke (p2wsh, 5B sats) and bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng (p2wsh, 79849721726 sats). Sanctions screening shows 3 addresses screened, 0 hits. Now I need to check the other large outputs from the signal evidence. Let me check the p2pkh output 77795bcd... vout 0 (35647724283 sats) which we already saw has address 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW. Next, check 8c232108dd99474a9366e9985ce171bc3c298fac06c73c20b79a35982afd1657 vout 6 (27781022093 sats).",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "0868798a3c776f8c595d168f27f8e1a3b00015551bf9695f416eadac202c72a4"
+      },
+      "at": "2026-12-24T00:56:17.223Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 257,
+      "kind": "llm_reply",
+      "latency_ms": 5515.999999999963,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 8150,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Third transaction fetched. 7 outputs, last one bc1qwelntg7tpxwgmh7gea0kycclx87mksnvhaadgf with 27781022093 sats (matches the signal evidence). Sanctions screening: 7 addresses screened, 0 hits. Now I need to continue checking the remaining large outputs from the signal evidence. Next is 0868798a3c776f8c595d168f27f8e1a3b00015551bf9695f416eadac202c72a4 vout 5 (15814218969 sats).",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "34934d04fffe86a3b2934407e052946057fbe1ae745dfe6f478d2f8aa10136f0"
+      },
+      "at": "2026-12-24T00:56:23.142Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 241,
+      "kind": "llm_reply",
+      "latency_ms": 5625.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 9236,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "Fourth transaction fetched. 6 outputs, last one bc1q4vxcxw7mpg9dcryqu0kav8awrn7qk5e6wgs3hg with 15814218969 sats (matches signal). Sanctions screening: 6 addresses screened, 0 hits. Next signal output: 34934d04fffe86a3b2934407e052946057fbe1ae745dfe6f478d2f8aa10136f0 vout 0 (13501676997 sats).",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": null,
+      "at": "2026-12-24T00:56:54.707Z",
+      "call": 8,
+      "case_note_claims": 3,
+      "completion_tokens": 1718,
+      "kind": "llm_reply",
+      "latency_ms": 31234.000000000036,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 10083,
+      "raw_excerpt": null,
+      "seq": 9,
+      "thought": "I have investigated the signal and fetched 5 of the large output transactions from the block. All transactions so far have been screened against OFAC SDN with 0 hits. The signal is an amount_outliers alert with 190 outputs above 83,226,726 sats (z>4.0), Poisson p=4.27e-26. This is a statistical anomaly, not a sanctions hit. I have enough information to write the case note.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-24T00:56:55.016Z",
+      "claims_total": 3,
+      "claims_verified": 0,
+      "kind": "llm_claims_checked",
+      "note": "LLM-authored claims are measured, not used in the case note",
+      "passed": false,
+      "seq": 10
+    },
+    {
+      "at": "2026-12-24T00:56:55.016Z",
+      "claims": 8,
+      "evidence_items": 7,
+      "kind": "claims_compiled",
+      "seq": 11,
+      "source": "observations from the LLM's own tool calls"
+    },
+    {
+      "at": "2026-12-24T00:56:58.098Z",
+      "claims_total": 8,
+      "claims_verified": 8,
+      "flags": [
+        "speculative_inference"
+      ],
+      "kind": "verification",
+      "passed": false,
+      "seq": 12
+    },
+    {
+      "at": "2026-12-24T00:56:58.098Z",
+      "kind": "verifier_feedback",
+      "problems": [
+        {
+          "field": "assessment",
+          "issue": "speculative_inference",
+          "reason": "'consistent with' infers behaviour that no verified claim establishes",
+          "text": "The high z-score and extremely low Poisson p-value indicate a legitimate statistical outlier, consistent with exchange batching, mining payouts, or protocol-level consolidation patterns noted in the s"
+        }
+      ],
+      "seq": 13
+    },
+    {
+      "args": null,
+      "at": "2026-12-24T00:57:32.808Z",
+      "call": 9,
+      "case_note_claims": 3,
+      "completion_tokens": 1537,
+      "kind": "llm_reply",
+      "latency_ms": 34703.00000000009,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 10214,
+      "raw_excerpt": null,
+      "seq": 14,
+      "thought": "The verifier flagged my assessment claim as speculative inference because I used 'consistent with' which infers behavior not verified by claims. I need to rewrite the case_note using only factual observations from the tools, without inferring intent or pattern meaning. I'll focus on the raw data: the signal status, the outlier count, the threshold, the block details, and the sanctions screening results (all zero hits). I'll drop any claims about what the pattern 'means' and stick to verifiable facts.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-24T00:57:35.670Z",
+      "claims_verified": 8,
+      "kind": "revision_verified",
+      "passed": false,
+      "seq": 15
+    },
+    {
+      "at": "2026-12-24T00:57:35.670Z",
+      "failure_classes": [
+        "verification_rejected"
+      ],
+      "kind": "outcome",
+      "outcome": "needs_further_investigation",
+      "path": "llm",
+      "seq": 16
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block_hash": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T00:55:35.581Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Plan: First, read the signal to understand the anomaly type and parameters. Then fetch the block to get height/timestamp and transaction list. Next, check the block's transactions for addresses that may match the OFAC SDN list (sanctions screening). Also examine the large outputs mentioned in the signal evidence. I'll start by calling get_signals with the block hash to confirm signal details, then fetch_block.",
+      "tool": "get_signals"
+    },
+    {
+      "args": {
+        "block": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"
+      },
+      "at": "2026-12-24T00:55:41.166Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "The get_signals call returned multiple signals for the block. The primary one is the amount_outliers signal (status ALERT, z>4.0, 190 extreme outputs). There are also benford_theoretical (INFO), empirical_digit_profile (NORMAL) signals. I need to fetch the block metadata and then examine the transactions for potential OFAC SDN matches. Let me fetch the block first.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c"
+      },
+      "at": "2026-12-24T00:55:53.208Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Block fetched: height 980780, timestamp 1797674402, tx_count 1846. Now I need to examine the transactions in this block for potential OFAC SDN matches. The signal evidence lists several large outputs with their txids. I should also screen addresses for OFAC SDN matches. Let me first fetch one of the large output transactions to see the addresses involved. I'll start with the largest output: txid 77795bcdfd9c1f8537537c3bdf7e850cf5b3721d7f819c8b7b1f83688355ac9c output vout 2 with 92455964658 sats.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "020d844614d3e154689890acdd9d48177947807b257f81f829d452b1863de915"
+      },
+      "at": "2026-12-24T00:56:00.892Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "Transaction fetched. It has 3 outputs: 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW (p2pkh, 35647724283 sats), 3J7cUjBZxvGRCwFBz3q23zAsnhFfZrDSSU (p2sh, 11826 sats), bc1qz9wtdsnt40we07dr22yytnpu4xygmvckruxzvp (p2wpkh, 92455964658 sats). The tx includes a sanctions_screening field showing 4 addresses screened, 0 hits. I need to screen the other output addresses from the signal evidence against OFAC SDN. Let me check the next large output transaction: 020d844614d3e154689890acdd9d48177947807b257f81f829d452b1",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "8c232108dd99474a9366e9985ce171bc3c298fac06c73c20b79a35982afd1657"
+      },
+      "at": "2026-12-24T00:56:11.374Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "Second large transaction fetched. Outputs: bc1q5lu8px3j8n3u90ydruazkssuyekmrl4uu54vrdtwfzj5aqhnpgxslq20ke (p2wsh, 5B sats) and bc1qxnj9dtfr8dr990fd5xe4gjtpdgl42whjs4gehm5a6dsw2ag6t5ds78dgng (p2wsh, 79849721726 sats). Sanctions screening shows 3 addresses screened, 0 hits. Now I need to check the other large outputs from the signal evidence. Let me check the p2pkh output 77795bcd... vout 0 (35647724283 sats) which we already saw has address 1LYhaUGjRARNF2nHit3vy9uLKbvxMffzpW. Next, check 8c232108",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "0868798a3c776f8c595d168f27f8e1a3b00015551bf9695f416eadac202c72a4"
+      },
+      "at": "2026-12-24T00:56:17.223Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "Third transaction fetched. 7 outputs, last one bc1qwelntg7tpxwgmh7gea0kycclx87mksnvhaadgf with 27781022093 sats (matches the signal evidence). Sanctions screening: 7 addresses screened, 0 hits. Now I need to continue checking the remaining large outputs from the signal evidence. Next is 0868798a3c776f8c595d168f27f8e1a3b00015551bf9695f416eadac202c72a4 vout 5 (15814218969 sats).",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "34934d04fffe86a3b2934407e052946057fbe1ae745dfe6f478d2f8aa10136f0"
+      },
+      "at": "2026-12-24T00:56:23.142Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "Fourth transaction fetched. 6 outputs, last one bc1q4vxcxw7mpg9dcryqu0kav8awrn7qk5e6wgs3hg with 15814218969 sats (matches signal). Sanctions screening: 6 addresses screened, 0 hits. Next signal output: 34934d04fffe86a3b2934407e052946057fbe1ae745dfe6f478d2f8aa10136f0 vout 0 (13501676997 sats).",
+      "tool": "fetch_tx"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "case_id": "CASE-980804-empirical_digit_profile-d0b771",
+  "llm_calls": 8,
+  "plan": [
+    "Plan: First, retrieve the block details to understand the context, then check the signal for OFAC SDN matches. Given the signal status is ALERT with a statistical anomaly (p2wpkh first-digit JSD), I will also look at the block's transactions to see if any address matches the SDN list. I'll start by fetching the block."
+  ],
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence]",
+  "planner_log": [
+    {
+      "at": "2026-12-24T01:11:31.240Z",
+      "kind": "planner_selected",
+      "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+      "reason": "LLM provider configured",
+      "seq": 1
+    },
+    {
+      "args": {
+        "block": "000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79"
+      },
+      "at": "2026-12-24T01:11:35.358Z",
+      "call": 1,
+      "case_note_claims": null,
+      "completion_tokens": 158,
+      "kind": "llm_reply",
+      "latency_ms": 4109.9999999999,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 2851,
+      "raw_excerpt": null,
+      "seq": 2,
+      "thought": "Plan: First, retrieve the block details to understand the context, then check the signal for OFAC SDN matches. Given the signal status is ALERT with a statistical anomaly (p2wpkh first-digit JSD), I will also look at the block's transactions to see if any address matches the SDN list. I'll start by fetching the block.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "00e90b37c5cc76ab1d0a49a89ff250960dcacc6967084cda757543212278e6a5"
+      },
+      "at": "2026-12-24T01:11:39.225Z",
+      "call": 2,
+      "case_note_claims": null,
+      "completion_tokens": 146,
+      "kind": "llm_reply",
+      "latency_ms": 2530.999999999949,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 3303,
+      "raw_excerpt": null,
+      "seq": 3,
+      "thought": "Block fetched: height 980804, timestamp 1797688872, tx_count 7949. Now I need to examine the transactions in this block to look for OFAC SDN matches. I'll fetch the first few transactions to check addresses.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "28f6697080166e886d3eb6d7c9d324a5dec53f89bca4c956e22ae130a4790ba7"
+      },
+      "at": "2026-12-24T01:11:42.540Z",
+      "call": 3,
+      "case_note_claims": null,
+      "completion_tokens": 169,
+      "kind": "llm_reply",
+      "latency_ms": 3000.0,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4027,
+      "raw_excerpt": null,
+      "seq": 4,
+      "thought": "Transaction 0 fetched: coinbase-related, no sanctions hit. I need to check more transactions in the block. Let me fetch another transaction from the block to look for OFAC SDN matches. The block has 7949 txs, but I'll check a few that might have addresses matching the SDN list. I'll look at one of the p2wpkh output transactions from the signal evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "11f29c7c305167c0b25ae2fcd9e6d7f80e09366170995bece8812a96aea80e55"
+      },
+      "at": "2026-12-24T01:11:45.757Z",
+      "call": 4,
+      "case_note_claims": null,
+      "completion_tokens": 122,
+      "kind": "llm_reply",
+      "latency_ms": 2905.999999999949,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 4730,
+      "raw_excerpt": null,
+      "seq": 5,
+      "thought": "Transaction 2 fetched: no sanctions hit. I need to continue checking transactions. Let me fetch another one that might have addresses. I'll check the third transaction from the signal evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "c4fa08bfeddaed022c38dd6d1e28d963400a3e46b4c1b24805eaffe0a0317283"
+      },
+      "at": "2026-12-24T01:11:48.253Z",
+      "call": 5,
+      "case_note_claims": null,
+      "completion_tokens": 113,
+      "kind": "llm_reply",
+      "latency_ms": 2155.999999999949,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 5384,
+      "raw_excerpt": null,
+      "seq": 6,
+      "thought": "Transaction 3 fetched: no sanctions hit, same address as previous. Let me continue checking more transactions. I'll fetch another one from the signal evidence outputs.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "af30c6c03babc7dc8fae90c440b9ef5af85229904d37488c65d5728ddb0ad0b5"
+      },
+      "at": "2026-12-24T01:11:50.776Z",
+      "call": 6,
+      "case_note_claims": null,
+      "completion_tokens": 112,
+      "kind": "llm_reply",
+      "latency_ms": 2219.000000000051,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6029,
+      "raw_excerpt": null,
+      "seq": 7,
+      "thought": "Transaction 4 fetched: no sanctions hit, same address pattern continuing. I need to check more transactions. Let me continue with another transaction from the evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "cfd27e1c736f1556d65b32b51611554d8d3663e5f10b4cf19ffb6230c22d706f"
+      },
+      "at": "2026-12-24T01:11:54.136Z",
+      "call": 7,
+      "case_note_claims": null,
+      "completion_tokens": 120,
+      "kind": "llm_reply",
+      "latency_ms": 3030.999999999949,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 6674,
+      "raw_excerpt": null,
+      "seq": 8,
+      "thought": "Transaction 5 fetched: no sanctions hit, continuing pattern. I need to check more transactions to find any OFAC SDN matches. Let me fetch another one.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": null,
+      "at": "2026-12-24T01:12:26.215Z",
+      "call": 8,
+      "case_note_claims": 6,
+      "completion_tokens": 2546,
+      "kind": "llm_reply",
+      "latency_ms": 31640.000000000102,
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "prompt_tokens": 7345,
+      "raw_excerpt": null,
+      "seq": 9,
+      "thought": "I have investigated the block and signal. The signal status is ALERT with a statistical anomaly in p2wpkh first-digit distribution (JSD 0.224314 exceeds threshold 0.080565). I have checked multiple transactions from the block (7949 total) and found no OFAC SDN screening hits - all screened addresses had hit_count: 0. The statistical anomaly is unusual but has legitimate causes per the signal caveat (exchange batching, mining payouts, protocol dust limits, consolidation). No sanctions matches were found in the transactions examined. I should finish the case note.",
+      "tool": "finish"
+    },
+    {
+      "at": "2026-12-24T01:12:26.580Z",
+      "claims_total": 6,
+      "claims_verified": 1,
+      "kind": "llm_claims_checked",
+      "note": "LLM-authored claims are measured, not used in the case note",
+      "passed": false,
+      "seq": 10
+    },
+    {
+      "at": "2026-12-24T01:12:26.580Z",
+      "claims": 8,
+      "evidence_items": 7,
+      "kind": "claims_compiled",
+      "seq": 11,
+      "source": "observations from the LLM's own tool calls"
+    },
+    {
+      "at": "2026-12-24T01:12:30.077Z",
+      "claims_total": 8,
+      "claims_verified": 8,
+      "flags": [],
+      "kind": "verification",
+      "passed": true,
+      "seq": 12
+    },
+    {
+      "at": "2026-12-24T01:12:30.081Z",
+      "failure_classes": [],
+      "kind": "outcome",
+      "outcome": "verified_finding",
+      "path": "llm",
+      "seq": 13
+    }
+  ],
+  "tool_calls": [
+    {
+      "args": {
+        "block": "000000000000000000009267d9d98d3e7ba9daa258aad41e0afc9138a8106c79"
+      },
+      "at": "2026-12-24T01:11:35.358Z",
+      "evidence_id": "E1",
+      "ok": true,
+      "step": 1,
+      "thought": "Plan: First, retrieve the block details to understand the context, then check the signal for OFAC SDN matches. Given the signal status is ALERT with a statistical anomaly (p2wpkh first-digit JSD), I will also look at the block's transactions to see if any address matches the SDN list. I'll start by fetching the block.",
+      "tool": "fetch_block"
+    },
+    {
+      "args": {
+        "txid": "00e90b37c5cc76ab1d0a49a89ff250960dcacc6967084cda757543212278e6a5"
+      },
+      "at": "2026-12-24T01:11:39.225Z",
+      "evidence_id": "E2",
+      "ok": true,
+      "step": 2,
+      "thought": "Block fetched: height 980804, timestamp 1797688872, tx_count 7949. Now I need to examine the transactions in this block to look for OFAC SDN matches. I'll fetch the first few transactions to check addresses.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "28f6697080166e886d3eb6d7c9d324a5dec53f89bca4c956e22ae130a4790ba7"
+      },
+      "at": "2026-12-24T01:11:42.540Z",
+      "evidence_id": "E3",
+      "ok": true,
+      "step": 3,
+      "thought": "Transaction 0 fetched: coinbase-related, no sanctions hit. I need to check more transactions in the block. Let me fetch another transaction from the block to look for OFAC SDN matches. The block has 7949 txs, but I'll check a few that might have addresses matching the SDN list. I'll look at one of the p2wpkh output transactions from the signal evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "11f29c7c305167c0b25ae2fcd9e6d7f80e09366170995bece8812a96aea80e55"
+      },
+      "at": "2026-12-24T01:11:45.757Z",
+      "evidence_id": "E4",
+      "ok": true,
+      "step": 4,
+      "thought": "Transaction 2 fetched: no sanctions hit. I need to continue checking transactions. Let me fetch another one that might have addresses. I'll check the third transaction from the signal evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "c4fa08bfeddaed022c38dd6d1e28d963400a3e46b4c1b24805eaffe0a0317283"
+      },
+      "at": "2026-12-24T01:11:48.253Z",
+      "evidence_id": "E5",
+      "ok": true,
+      "step": 5,
+      "thought": "Transaction 3 fetched: no sanctions hit, same address as previous. Let me continue checking more transactions. I'll fetch another one from the signal evidence outputs.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "af30c6c03babc7dc8fae90c440b9ef5af85229904d37488c65d5728ddb0ad0b5"
+      },
+      "at": "2026-12-24T01:11:50.776Z",
+      "evidence_id": "E6",
+      "ok": true,
+      "step": 6,
+      "thought": "Transaction 4 fetched: no sanctions hit, same address pattern continuing. I need to check more transactions. Let me continue with another transaction from the evidence.",
+      "tool": "fetch_tx"
+    },
+    {
+      "args": {
+        "txid": "cfd27e1c736f1556d65b32b51611554d8d3663e5f10b4cf19ffb6230c22d706f"
+      },
+      "at": "2026-12-24T01:11:54.136Z",
+      "evidence_id": "E7",
+      "ok": true,
+      "step": 7,
+      "thought": "Transaction 5 fetched: no sanctions hit, continuing pattern. I need to check more transactions to find any OFAC SDN matches. Let me fetch another one.",
+      "tool": "fetch_tx"
+    }
+  ]
+}

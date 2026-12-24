@@ -1,0 +1,25 @@
+CASE CASE-980780-empirical_digit_profile-18e9da  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Signal empirical_digit_profile is NORMAL (not an alert); no anomaly to assess.
+
+Block 980780  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de
+Signal  0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:empirical_digit_profile
+Planner deterministic-template (no LLM)
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980780 has status NORMAL over 4006 outputs, score 0.4238 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+
+ASSESSMENT:
+  All 2 evaluable cohorts within their empirical thresholds. The signal is within its reference range.
+
+UNCERTAINTY:
+  A non-alert status means the test could not separate this block from its baseline. No ownership attribution or off-chain information was used.
+
+RECOMMENDED ACTION: no_action_suggested  (no automated blocking, freezing or filing)
+
+Verification: 2/2 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.

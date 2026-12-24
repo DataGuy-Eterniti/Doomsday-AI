@@ -1,0 +1,31 @@
+CASE CASE-980795-empirical_digit_profile-b87ecc  |  status: PENDING ANALYST REVIEW
+==============================================================================
+Anomaly signal empirical_digit_profile requires analyst review.
+
+Block 980795  00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40
+Signal  00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40:empirical_digit_profile
+Planner deterministic-template (no LLM)
+
+VERIFIED FINDINGS (each re-fetched from source):
+  [C1] Signal empirical_digit_profile on block height 980795 has status ALERT over 8634 outputs, score 8.7542 against threshold 1.0.
+        cites: signal:0000000000000000...status, signal:0000000000000000...height, signal:0000000000000000...sample_size, signal:0000000000000000...score, signal:0000000000000000...threshold
+  [C2] Block 00000000000000000001b3670e420cf7d412f635bcd917e55469e652b08edb40 at height 980795 contains 2835 transactions and has timestamp 1797685393.
+        cites: block:0000000000000000...height, block:0000000000000000...tx_count, block:0000000000000000...timestamp
+  [C3] Transaction 844923504729efb56af40479917a466be0451f1d6d6be22e1bc7568e9d598b6b is confirmed at height 980795 with 1 inputs and 1 outputs totalling 1141431820 sats; fee 133 sats.
+        cites: tx:844923504729efb5...block_height, tx:844923504729efb5...n_inputs, tx:844923504729efb5...n_outputs, tx:844923504729efb5...total_output_sats, tx:844923504729efb5...fee
+  [C4] Transaction 13e927cad24a2434bbd02629322a9a32e661991a0fe2d893a0023b7a7ad26475 is confirmed at height 980795 with 1 inputs and 2 outputs totalling 6699999481 sats; fee 346 sats.
+        cites: tx:13e927cad24a2434...block_height, tx:13e927cad24a2434...n_inputs, tx:13e927cad24a2434...n_outputs, tx:13e927cad24a2434...total_output_sats, tx:13e927cad24a2434...fee
+  [C5] Address 1D4ZxHvorCpEXPaN5Yjh8YdQghzjHdG511 has 6747 confirmed transactions and has received 4825269618682 sats in total.
+        cites: address:1D4ZxHvorCpEXPaN...tx_count, address:1D4ZxHvorCpEXPaN...funded_txo_sum
+
+ASSESSMENT:
+  p2pkh outputs: first-digit JSD 0.038353 exceeds threshold 0.004381 (max leave-one-out 0.004381, bootstrap 99.9%). Digit 1 share 0.5079 vs reference 0.2978. The cited transactions are listed for review. Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts.
+
+UNCERTAINTY:
+  This is a statistical indicator against a short rolling baseline of recent blocks. No ownership attribution or off-chain information was used.
+
+RECOMMENDED ACTION: analyst_review  (no automated blocking, freezing or filing)
+
+Verification: 5/5 claims verified; passed=True
+
+Automated triage note for analyst review. Statistical signals are anomaly indicators; this note is not an accusation and is not evidence of wrongdoing.
