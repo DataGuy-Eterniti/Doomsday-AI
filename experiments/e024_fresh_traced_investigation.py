@@ -102,7 +102,7 @@ def ledger() -> BudgetLedger:
     """The E024 ledger, seeded with the original authorization and attempt 1 at its upper bound."""
     led = BudgetLedger(LEDGER)
     if not led.records():
-        a = led.authorize("Adeniji Elijah Adetomiwa", {NV: MAX_NVIDIA_CALLS, HOSTED: MAX_HOSTED_EVALS, TRACES: 1},
+        a = led.authorize("project owner", {NV: MAX_NVIDIA_CALLS, HOSTED: MAX_HOSTED_EVALS, TRACES: 1},
                           note="original E024 authorization, 2026-12-24 (recorded retrospectively)")
         led.unreconciled(a["auth_id"], ATTEMPT_1, {NV: MAX_NVIDIA_CALLS, HOSTED: MAX_HOSTED_EVALS, TRACES: 1},
                          note="started 11:21:15Z; state copy written 11:21:22Z; session ended before a result; "
