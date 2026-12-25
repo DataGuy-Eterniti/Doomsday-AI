@@ -44,6 +44,7 @@ SECTIONS = {
 # Earlier section URLs stay valid: they redirect to the section that now holds their content.
 LEGACY = {"monitor": "/workspace/monitoring", "alerts": "/workspace/monitoring#alerts",
           "sanctions": "/workspace/screening", "statistics": "/workspace/analytics"}
+from src.ui.terminology import card_view, case_title
 ALERT_STATUSES = ("ALERT", "SCREENING_HIT")
 
 PAGE = """{% extends 'base' %}{% block body %}
@@ -58,7 +59,7 @@ PAGE = """{% extends 'base' %}{% block body %}
 {% for s in overview.signals %}<div class="signalrow"><span>{{ s.name }}</span><b>{{ s.count }}</b><span class="track"><i style="width:{{ s.pct }}%"></i></span></div>{% else %}<p class="muted">No alerts recorded.</p>{% endfor %}</section></div>
 <section class="card" id="alerts" style="margin-top:20px"><div class="sectionhead"><h2>Alerts and screening hits</h2><span class="meta">{{ alert_rows|length }} distinct signals · each is a starting point for review, not a finding</span></div>
 <div class="tablewrap"><table><tr><th>Block</th><th>Signal</th><th>Status</th><th>Score</th><th>Case</th></tr>
-{% for a in alert_rows %}<tr><td>{{ a.height }}</td><td style="text-transform:capitalize">{{ a.name|replace('_',' ') }}</td><td><span class="badge {{ 'failed' if a.status=='SCREENING_HIT' else 'pending' }}">{{ a.status|replace('_',' ')|lower }}</span></td><td>{{ a.score if a.score is not none else '–' }}</td>
+{% for a in alert_rows %}<tr><td>{{ a.height }}</td><td>{{ a.title }}<br><span class="meta mono">{{ a.name }}</span></td><td><span class="tone tone-warn">{{ 'screening match · review' if a.status=='SCREENING_HIT' else 'alert · review' }}</span></td><td>{{ a.score if a.score is not none else '–' }}</td>
 <td>{% if a.case %}<a class="textlink" href="/cases/{{ a.case }}">Open case</a>{% else %}<span class="muted">Not investigated</span>{% endif %}</td></tr>{% else %}<tr><td colspan="5">No alerts recorded.</td></tr>{% endfor %}</table></div></section>
 {% endif %}
 {% if active=="analytics" %}<section class="card"><div class="sectionhead"><h2>Signal distribution</h2><span class="meta">Alerts and screening hits by signal type, distinct signals across stored runs</span></div>
@@ -87,7 +88,7 @@ PAGE = """{% extends 'base' %}{% block body %}
 <p>Uses the deterministic planner and locally recorded evidence. Missing evidence causes abstention. No model or network use.</p>
 {% for a in alerts %}<form method="post" action="/alerts/investigate">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="database" value="{{ a.database }}">
-<input type="hidden" name="signal_id" value="{{ a.signal_id }}"><button>{{ a.height }} · {{ a.name }} · Investigate historical record</button></form>{% endfor %}</div>{% endif %}{% endif %}
+<input type="hidden" name="signal_id" value="{{ a.signal_id }}"><button>{{ a.height }} · {{ a.title }} · Investigate historical record</button></form>{% endfor %}</div>{% endif %}{% endif %}
 {% if active=="screening" %}<div class="banner" style="margin-top:20px">An exact address match with the OFAC SDN list requires qualified interpretation. The listing may postdate the transaction, addresses can be shared, and a match is never a determination that anyone acted unlawfully.</div>{% endif %}
 {% if caveat %}<div class="banner" style="margin-top:20px">{{ caveat }}</div>{% endif %}
 {% endblock %}"""
@@ -294,7 +295,8 @@ def register_dashboard(app, paths, env):
                         headline=note.get("headline", ""),
                         tools=len((c["memory"] or {}).get("steps") or []),
                         evaluated=(note.get("evaluations") or {}).get("status") == "completed",
-                        created=c["created_at"], **_llm_claim_stats(c))
+                        created=c["created_at"], title=case_title(sig),
+                        card=card_view(c, sig, f"/cases/{c['case_id']}"), **_llm_claim_stats(c))
                 sources.append([source_label(path, index), len(db.heights()), len(store.list("pending")),
                                 db.one("SELECT COUNT(*) AS n FROM signals WHERE status='ALERT'")["n"],
                                 db.one("SELECT COUNT(*) AS n FROM signals WHERE status='SCREENING_HIT'")["n"]])
@@ -308,7 +310,7 @@ def register_dashboard(app, paths, env):
         max_tx = max((b["tx_count"] for b in series), default=0)
         for b in series:
             b["pct"] = round(b["tx_count"] / max(max_tx, 1) * 100, 2)
-        counts = Counter(s["name"].replace("_", " ") for s in alerts.values())
+        counts = Counter(case_title(s) for s in alerts.values())
         heights = [b["height"] for b in blocks.values()]
         pending = [c for c in cases if c["status"] == "pending"]
         return dict(
@@ -341,7 +343,8 @@ def register_dashboard(app, paths, env):
         overview = summarise(data)
         if section == "monitoring":
             case_of = {c["signal_id"]: c["id"] for c in data["cases"].values()}
-            alert_rows = sorted(({**s, "case": case_of.get(s["signal_id"])} for s in data["signals"].values()
+            alert_rows = sorted(({**s, "case": case_of.get(s["signal_id"]), "title": case_title(s)}
+                                 for s in data["signals"].values()
                                  if s["status"] in ALERT_STATUSES), key=lambda s: (-s["height"], s["name"]))
             alerts = [s for s in alert_rows if not s["case"]][:50]
         for index, path in enumerate(paths):
