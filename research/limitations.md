@@ -285,3 +285,27 @@
 - **E024 attempt 2:** the fresh live note failed both verifiers. One fresh run is not a reliability measurement.
 - **GitHub Pages:** cannot send anti-framing headers; `.nojekyll` is not uploaded by upload-pages-artifact v5
   (no effect on an Actions deployment).
+
+## Added 2026-12-24 (interactive product upgrade)
+
+- **Evidence-bound narratives (E025):**
+  - Validated offline on deterministic notes only. No fresh LLM narrative has been tested under the bound
+    rules yet.
+  - The compiled fallback guarantees a bound note, but it is not an LLM narrative success, and it is reported
+    separately.
+  - Binding is lexical: it checks citations, numbers and identifiers, not meaning.
+- **Runtime injection guard:**
+  - In this build it is local-regex-only. E023 measured 18/20 direct and 0/20 paraphrased recall for this
+    screen, so paraphrased injections pass it.
+  - The hosted Future AGI check is implemented behind a ledger but has not been run at runtime.
+  - The guard screens free text only. Structured fields go to the model unscreened; they carry no instructions
+    but could still be wrong data.
+- **Bounded live mode:**
+  - Tested offline with a scripted provider only.
+  - The E010 sanctions case cannot be run on recorded evidence (3 of its screened transactions were cached),
+    so the only live target is the E024 signal.
+  - On free hosts with ephemeral disks, the budget ledger would reset at restart.
+- **Hosting:** the Hugging Face docs say Docker Spaces need a paid plan to create. Render free has 512 MB RAM
+  (memory not measured for this app) and may restart at any time.
+- **Replay UI:** it shows recorded steps with their recorded timing gaps compressed to 0.6–2.4 s. It is a replay,
+  not a live run.
