@@ -38,7 +38,10 @@ class AccessConfig:
             "UI_ANALYST_USERNAME", "UI_ANALYST_PASSWORD", "UI_VIEWER_USERNAME", "UI_VIEWER_PASSWORD")))
 
 
-def install_security(app, config: AccessConfig, *, demo_mode: bool = False):
+def install_security(app, config: AccessConfig, *, demo_mode: bool = False, public: bool = False,
+                     live_post: bool = False):
+    """``public``: read-only demo reachable beyond loopback (approved hosting only). ``live_post``: also accept
+    the single bounded-live POST route in demo mode, with same-origin, size and CSRF checks."""
     csrf = secrets.token_urlsafe(32)
     buckets, lock = OrderedDict(), threading.Lock()
     app.state.access = config
@@ -65,15 +68,30 @@ def install_security(app, config: AccessConfig, *, demo_mode: bool = False):
                                 "No public investigation, inference, case decision or administrative access.</p>")
         if demo_mode:
             # Opt-in password-free viewing is restricted to direct loopback requests.
-            if peer not in {"127.0.0.1", "::1"} or request.url.hostname not in {"127.0.0.1", "::1", "localhost"}:
+            if not public and (peer not in {"127.0.0.1", "::1"}
+                               or request.url.hostname not in {"127.0.0.1", "::1", "localhost"}):
                 return JSONResponse({"detail": "Local demo requires loopback"}, 403)
-            if request.method not in ("GET", "HEAD"):
+            live_action = live_post and request.method == "POST" and request.url.path == "/live/run"
+            if request.method not in ("GET", "HEAD") and not live_action:
                 return JSONResponse({"detail": "Read-only demo; analyst authentication required for actions"}, 403)
+            if live_action:
+                if request.headers.get("sec-fetch-site") == "cross-site":
+                    return JSONResponse({"detail": "Cross-site action refused"}, 403)
+                origin = request.headers.get("origin")
+                if origin and origin != str(request.base_url).rstrip("/"):
+                    return JSONResponse({"detail": "Origin mismatch"}, 403)
+                try:
+                    length = int(request.headers.get("content-length", "0"))
+                except ValueError:
+                    return JSONResponse({"detail": "Invalid content length"}, 400)
+                if length > 2048 or "transfer-encoding" in request.headers:
+                    return JSONResponse({"detail": "Action body too large"}, 413)
             request.state.actor, request.state.role = "local-demo", "viewer"
             response = await call_next(request)
             response.headers.update({"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
                                      "Referrer-Policy": "no-referrer", "X-Frame-Options": "DENY",
-                                     "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'"})
+                                     "Content-Security-Policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; "
+                                                                "form-action " + ("'self'" if live_post else "'none'")})
             return response
         if not config.analyst:
             return JSONResponse({"detail": "Analyst access is disabled until UI credentials are configured."}, 503)
