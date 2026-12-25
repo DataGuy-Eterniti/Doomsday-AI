@@ -51,8 +51,17 @@ def _short(v, n: int = 160) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
-def observation_summary(obs) -> list[tuple[str, str]]:
-    """A few scalar facts of a recorded tool observation, in recorded order; lists are counted, not expanded."""
+WITHHELD = "[withheld from the model by the injection guard; raw text is in the case evidence for the analyst]"
+
+
+def _sha(s: str) -> str:
+    import hashlib
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+
+def observation_summary(obs, withheld: set[str] | None = None) -> list[tuple[str, str]]:
+    """A few scalar facts of a recorded tool observation, in recorded order; lists are counted, not expanded.
+    Strings the injection guard withheld from the model (by SHA-256) are not reproduced in the replay."""
     if not isinstance(obs, dict):
         return [("result", _short(obs, 120))]
     out = []
@@ -61,6 +70,8 @@ def observation_summary(obs) -> list[tuple[str, str]]:
             out.append((k, f"{len(v)} items"))
         elif isinstance(v, dict):
             out.append((k, f"{len(v)} fields"))
+        elif isinstance(v, str) and withheld and _sha(v) in withheld:
+            out.append((k, WITHHELD))
         else:
             out.append((k, _short(v, 90)))
         if len(out) == 8:
@@ -82,6 +93,8 @@ def replay_events(case: dict) -> list[dict]:
 
     step_iter = iter(steps)
     used_steps = set()
+    withheld = {c["sha256"] for e in log if e.get("kind") == "injection_guard"
+                for c in e.get("checks") or [] if c.get("quarantined") and c.get("sha256")}
     if log:
         for e in log:
             k = e.get("kind")
@@ -97,7 +110,7 @@ def replay_events(case: dict) -> list[dict]:
                         ev = evidence.get(st.get("evidence_id") or "") or {}
                         add("tool", f"Tool call: {st.get('tool')}", st.get("at"), args=st.get("args"),
                             ok=st.get("ok"), error=st.get("error"), evidence_id=st.get("evidence_id"),
-                            facts=observation_summary(ev.get("observation")) if ev else [])
+                            facts=observation_summary(ev.get("observation"), withheld) if ev else [])
                 else:
                     claims = e.get("case_note_claims")
                     add("draft", "Agent drafts the case note", e.get("at"), text=e.get("thought"),
@@ -147,7 +160,7 @@ def replay_events(case: dict) -> list[dict]:
         ev = evidence.get(st.get("evidence_id") or "") or {}
         add("tool", f"Tool call: {st.get('tool')}", st.get("at"), args=st.get("args"), ok=st.get("ok"),
             error=st.get("error"), evidence_id=st.get("evidence_id"), text=st.get("thought"),
-            facts=observation_summary(ev.get("observation")) if ev else [])
+            facts=observation_summary(ev.get("observation"), withheld) if ev else [])
     ver = case.get("verification") or {}
     add("check", "Final verification of the case note", case.get("created_at"), ok=ver.get("passed"),
         text=f"{ver.get('claims_verified')}/{ver.get('claims_total')} claims verified · "
