@@ -226,8 +226,54 @@ def cmd_ui(a) -> int:
 
     if a.host not in {"127.0.0.1", "localhost", "::1"}:
         raise ValueError("UI binding is restricted to loopback; remote deployment requires a reviewed TLS setup")
-    print(f"DOOMSDAYAI analyst UI on http://{a.host}:{a.port} ({'local read-only demo' if a.demo else 'authenticated analyst access'})")
-    uvicorn.run(create_app(a.db, demo_mode=a.demo), host=a.host, port=a.port, log_level="warning", proxy_headers=False)
+    live = None
+    if a.live:
+        if not a.demo:
+            raise ValueError("--live runs only with --demo (read-only, no decisions)")
+        live = _live_service()
+    print(f"DOOMSDAYAI analyst UI on http://{a.host}:{a.port} ({'local read-only demo' if a.demo else 'authenticated analyst access'}"
+          f"{'; bounded live runs at /live' if live else ''})")
+    uvicorn.run(create_app(a.db, demo_mode=a.demo, live=live), host=a.host, port=a.port, log_level="warning",
+                proxy_headers=False)
+    return 0
+
+
+LIVE_LEDGER = "data/state/live/ledger.jsonl"
+LIVE_MAX_AUTH = 36  # three full runs per authorization; a person re-authorizes for more
+
+
+def _live_service():
+    from src.budget_ledger import BudgetLedger
+    from src.live_mode import LiveLimits, LiveService
+    from src.provenance import REPO_ROOT
+    return LiveService(BudgetLedger(REPO_ROOT / LIVE_LEDGER), limits=LiveLimits.from_env())
+
+
+def cmd_live_authorize(a) -> int:
+    from src.budget_ledger import BudgetLedger
+    from src.provenance import REPO_ROOT
+    if not a.by or not 1 <= a.nvidia <= LIVE_MAX_AUTH:
+        raise SystemExit(f"live-authorize needs --by NAME and 1 <= --nvidia <= {LIVE_MAX_AUTH}")
+    print(json.dumps(BudgetLedger(REPO_ROOT / LIVE_LEDGER).authorize(
+        a.by, {"nvidia_http_attempts": a.nvidia}, note=a.note or "bounded live mode"), indent=1))
+    return 0
+
+
+def cmd_serve_public(a) -> int:
+    """Read-only curated demo for an approved hosted deployment (container). Refuses without explicit approval."""
+    import os
+
+    import uvicorn
+
+    from src.ui.app import create_app
+    if os.environ.get("DOOMSDAY_PUBLIC_DEPLOY_APPROVED") != "yes":
+        raise SystemExit("serve-public refused: set DOOMSDAY_PUBLIC_DEPLOY_APPROVED=yes only after a person approves "
+                         "the deployment. Nothing was started.")
+    from src.ui.replay import CURATED_DBS
+    dbs = a.db or [f"data/state/{d}" for d in CURATED_DBS]
+    live = _live_service() if a.live else None
+    uvicorn.run(create_app(dbs, demo_mode=True, public=True, live=live), host=a.host, port=a.port,
+                log_level="warning", proxy_headers=False)
     return 0
 
 
@@ -284,7 +330,21 @@ def main(argv: list[str] | None = None) -> int:
     u.add_argument("--host", default="127.0.0.1")
     u.add_argument("--port", type=int, default=8000)
     u.add_argument("--demo", action="store_true", help="password-free loopback read-only demonstration")
+    u.add_argument("--live", action="store_true", help="with --demo: bounded live runs of curated cases at /live")
     u.set_defaults(fn=cmd_ui)
+
+    la = sub.add_parser("live-authorize", help="named-person budget for bounded live mode (LLM HTTP attempts)")
+    la.add_argument("--by", required=True)
+    la.add_argument("--nvidia", type=int, required=True)
+    la.add_argument("--note", default="")
+    la.set_defaults(fn=cmd_live_authorize)
+
+    sp = sub.add_parser("serve-public", help="read-only curated demo for an APPROVED hosted deployment")
+    sp.add_argument("--db", action="append", default=None)
+    sp.add_argument("--host", default="0.0.0.0")
+    sp.add_argument("--port", type=int, default=7860)
+    sp.add_argument("--live", action="store_true")
+    sp.set_defaults(fn=cmd_serve_public)
 
     a = ap.parse_args(argv)
     return a.fn(a)
