@@ -1,43 +1,51 @@
 # DOOMSDAY AI: Financial Crime Intelligence
 
-**Detect. Investigate. Verify.** DOOMSDAY AI investigates suspicious blockchain activity and verifies its own
-findings before a compliance analyst sees them.
+**An agent that checks where a Bitcoin withdrawal is going, and cannot make things up.**
 
-It is an agentic financial crime investigation platform for fintechs, payment processors and crypto businesses.
-It watches confirmed Bitcoin blocks, screens them against the official OFAC sanctions list, raises statistical
-anomaly signals and sends an AI agent to investigate each one. Every statement in a case is re-checked against the
-blockchain or the sanctions list before it reaches the analyst. Statements that cannot be backed are removed and
-shown as removed. A named human makes every decision: the system never blocks, freezes, accuses or files.
+A customer asks a crypto exchange to send Bitcoin to an address. A compliance officer has to decide whether to release
+it. Paste the address: the agent follows its transactions, screens every address it meets against the US Treasury (OFAC)
+sanctions list, and writes a case note with the evidence. The officer releases, holds or escalates.
 
-Eterniti Squad · Future AGI Hacks · Track: Real Business Problems
+Eterniti Squad · Future AGI Hacks · Track 1: Real business problems
 
-**Live demo (read-only):** https://dataguy-eterniti.github.io/Doomsday-AI/ is a static export of recorded,
-checksummed investigations on GitHub Pages. Nothing on it runs live: there is no monitoring, no AI calls, no analyst
-decisions and no backend.
+![Withdrawal check on sample data](docs/screenshots/withdrawal_check.png)
+*Sample data. The red line is a chain of transactions from the destination to an address on the sample sanctions list.*
 
-Start at [Start investigation](https://dataguy-eterniti.github.io/Doomsday-AI/investigate/). Pick one of four real
-cases and replay it step by step. The replay shows:
-- each agent decision and tool call, with the evidence it returned;
-- the verifier's accepted and rejected statements;
-- the Future AGI evaluation, where one was run;
-- why an analyst must decide.
+## Run it
 
-Case cards use plain titles such as "Suspicious Transaction Pattern" or "Sanctions Exposure Alert". Each card shows
-evidence verification, narrative verification and analyst review separately. Original identifiers (signal, case,
-block, transactions) are under "Evidence details".
+You need Python 3.12.
 
-| Built and tested offline, **not deployed** | Status |
+```powershell
+git clone https://github.com/DataGuy-Eterniti/Doomsday-AI; cd Doomsday-AI
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m src.withdrawal --sample     # synthetic data, no keys: http://127.0.0.1:8080
+.venv\Scripts\python.exe -m src.withdrawal              # real Bitcoin data and the real sanctions list
+```
+
+For the AI planner and Future AGI, copy `.env.example` to `.env` and add your keys. Without a model key, fixed rules plan
+the check and the note says so. On macOS or Linux, use `.venv/bin/python`.
+
+## How it avoids hallucinating
+
+| The model does | Ordinary code does |
 |---|---|
-| Evidence-bound narratives (E025): every statement cites a verified claim; the uncertainty statement is required | One live run (E025-20261225T134141Z): 5/5 claims verified, but the model's narrative failed the citation check three times, so the note used the compiled fallback |
-| Runtime injection guard: untrusted tool text is screened before the model sees it | Local patterns by default. Hosted mode was tested in isolation (E026) and caught 0/6 simulated paraphrases |
-| Bounded live mode (`ui --demo --live`): curated case, named-person budget, 12 model requests per run | Local only; no live backend is deployed |
+| Chooses which linked address to open next | Screens every address in every transaction it reads |
+| Submits typed findings, such as "path N0, N3, N7" | Checks each finding, fetches linking transactions again, and blocks what does not match |
+| Suggests release, hold or escalate | Never allows advice less cautious than the evidence, and treats a failed lookup as "hold" |
+| Explains itself in a sentence or two | Shows that text only if Future AGI's `detect_hallucination` check supports it |
 
-![Case page: evidence graph from a real OFAC sanctions screening case](docs/screenshots/case_evidence_graph.png)
-*A real case (block 617123). Five outputs and inputs match addresses published on the OFAC SDN list under one entry,
-HYDRA MARKET. The graph is drawn only from references the verifier re-fetched. A screening match is for analyst
-review; it is not a finding of wrongdoing.*
+The model never writes a number, address or finding that reaches the note. Code adds any sanctions match the model left
+out. Blocked findings are shown to the officer. A named person decides, once, in an append-only log.
+
+Details, limits and monitoring (Prometheus and Grafana): [docs/withdrawal_check.md](docs/withdrawal_check.md).
 
 ---
+
+# Block monitoring: the earlier research system
+
+The withdrawal check reuses this system's blockchain client, sanctions list and tracing. The rest of this page describes
+it. [Recorded demo](https://dataguy-eterniti.github.io/Doomsday-AI/) (nothing on it runs live).
 
 ## The problem
 
@@ -164,7 +172,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m pytest                       # offline suite (network tests deselected)
 
-# Open the analyst workspace on recorded cases, read-only, loopback only
+# Open the analyst workspace. It is empty on a fresh clone: run the sanctions pipeline below first
 .venv\Scripts\python.exe -m src.cli ui --db data/state/E008-20261219T144218Z.sqlite --demo   # http://127.0.0.1:8000
 ```
 

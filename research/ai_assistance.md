@@ -180,3 +180,9 @@ An AI coding assistant (Claude Code) did the following under the team's directio
 
 The approvals, the free-tier decision and the commits are the team's. The AI wrote no E022 labels, and no GitHub Pages
 deployment was made.
+
+## Withdrawal check (2026-12-25)
+
+An AI assistant (Claude) wrote the first version of `src/withdrawal/`, its interface, tests, monitoring files (`ops/`),
+CI workflow and documentation under the team's direction. It was tested offline on synthetic data only. No live
+blockchain, model or Future AGI requests were made while writing it.
