@@ -1,0 +1,217 @@
+"""Withdrawal check: gate, required findings, cautious floor, fallback, decision log and web app (offline)."""
+from __future__ import annotations
+
+import sqlite3
+import time
+
+import pytest
+from fastapi.testclient import TestClient
+
+from src.llm.providers import ScriptedProvider
+from src.observability.tracing import Tracer
+from src.withdrawal.addresses import check_address
+from src.withdrawal.agent import Investigation
+from src.withdrawal.sources import OFAC_EXTRACT, SAMPLES, SampleSource, _addr, live_sanctions, sample_sanctions
+from src.withdrawal.store import CheckStore, DecisionError
+from src.withdrawal.web import create_app
+
+A = {s["key"]: s["address"] for s in SAMPLES}
+
+
+def run(address, replies=None, source=None, reviewer=None, events=None):
+    prov = ScriptedProvider(responses=list(replies), max_calls=12) if replies is not None else None
+    emit = (lambda kind, **d: events.append((kind, d))) if events is not None else None
+    inv = Investigation(address, source or SampleSource(), sample_sanctions(), prov, emit=emit, reviewer=reviewer)
+    return inv, inv.run()
+
+
+def node_of(name):
+    """The id an address gets once N0 of the 'indirect' sample has been opened."""
+    inv, _ = run(A["indirect"])
+    return next(n["id"] for n in inv.graph.nodes if n["address"] == _addr(name))
+
+
+def test_checksum_catches_a_mistyped_address():
+    good = A["clean"]
+    assert check_address(good) == good
+    bad = good[:-1] + ("2" if good[-1] != "2" else "3")
+    with pytest.raises(ValueError, match="checksum"):
+        check_address(bad)
+    assert check_address("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4")  # BIP-173 vector
+    with pytest.raises(ValueError):
+        check_address("bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5")
+
+
+def test_every_address_on_the_real_list_passes_the_checksum():
+    assert OFAC_EXTRACT.is_file()
+    addrs = list(live_sanctions().entries)
+    assert len(addrs) > 500 and all(check_address(a) == a for a in addrs)
+
+
+def test_rules_only_results_for_each_sample():
+    for key, advice in (("clean", "release"), ("indirect", "hold"), ("listed", "escalate")):
+        _, r = run(A[key])
+        assert (r["advice"], r["planner"], r["blocked"]) == (advice, "rules", [])
+        assert r["explanation"] is None and r["model"] is None
+
+
+def test_model_chooses_the_path_and_code_writes_the_note():
+    relay = node_of("relay")
+    _, r = run(A["indirect"], [{"action": "open", "node": "N0", "why": "start"},
+                               {"action": "open", "node": relay, "why": "largest funder"},
+                               {"action": "finish", "advice": "hold", "why": "x", "findings": []}])
+    assert r["planner"] == "model" and r["advice"] == "hold" and r["model_steps"] == 3
+    path = next(f for f in r["findings"] if f["finding"]["type"] == "path")
+    assert path["origin"] == "code"  # the model left it out; code did not
+    assert "SAMPLE LISTED ENTITY" in path["text"] and len(path["cites"]) == 2
+
+
+def test_false_findings_are_blocked_and_never_reach_the_note():
+    _, r = run(A["clean"], [{"action": "open", "node": "N0"}, {"action": "finish", "advice": "release", "findings": [
+        {"type": "listed", "node": "N0"}, {"type": "path", "nodes": ["N0", "N99"]},
+        {"type": "activity", "node": "N0", "tx_count": 999}, {"type": "owner", "text": "Owned by a gang"}, "junk"]}])
+    assert len(r["blocked"]) == 5
+    assert "gang" not in " ".join(f["text"] for f in r["findings"]) and "999" not in str(r["findings"])
+
+
+def test_code_overrides_an_unsafe_release():
+    _, r = run(A["listed"], [{"action": "finish", "advice": "release", "why": "fine", "findings": [
+        {"type": "not_listed", "node": "N0"}]}])
+    assert r["advice"] == "escalate" and r["advice_overridden"] and len(r["blocked"]) == 1
+
+
+def test_model_may_be_more_cautious_than_the_rules():
+    _, r = run(A["clean"], [{"action": "open", "node": "N0"}, {"action": "finish", "advice": "hold"}])
+    assert r["advice"] == "hold" and not r["advice_overridden"]
+
+
+def test_missing_evidence_is_never_a_release():
+    _, r = run(A["clean"], source=SampleSource(fail_on={A["clean"]}))
+    assert r["advice"] == "hold" and "incomplete" in r["advice_reason"]
+    assert not any(f["finding"]["type"] == "activity" for f in r["findings"])
+
+
+def test_unusable_or_missing_model_replies_fall_back_and_say_so():
+    ev = []
+    _, r = run(A["indirect"], ["not json", {"action": "open", "node": "N77"}, {"action": "finish"}], events=ev)
+    assert r["planner"] == "rules" and r["advice"] == "hold" and r["fallback_reason"]
+    assert any(k == "fallback" for k, _ in ev)
+    _, r = run(A["indirect"], [{"action": "open", "node": "N0"}])  # provider dies mid-check
+    assert r["planner"] == "model+rules" and "stopped answering" in r["fallback_reason"]
+
+
+def test_open_budget_and_depth_are_enforced():
+    inv, r = run(A["indirect"], [{"action": "open", "node": "N0"}, {"action": "open", "node": "N0"},
+                                 {"action": "finish", "advice": "release"}])
+    assert sum(s["name"] == "tool.open_address" for s in inv.tracer.spans) == 1
+    assert all(n["depth"] <= 2 for n in inv.graph.nodes)
+
+
+@pytest.mark.parametrize("status,shown", [("passed", True), ("failed", False), ("unavailable", False)])
+def test_model_wording_needs_the_hosted_check(status, shown):
+    seen = []
+
+    def reviewer(text, evidence):
+        seen.append(evidence)
+        return {"status": status, "eval_id": "ev-1"}
+    _, r = run(A["clean"], [{"action": "open", "node": "N0"}, {"action": "finish", "advice": "release", "why": "WORDS"}],
+               reviewer=reviewer)
+    assert (r["explanation"]["status"] == "shown") is shown and ("WORDS" in str(r["explanation"])) is shown
+    assert "does not match any address" in seen[0]
+
+
+def test_decisions_are_named_final_and_append_only(tmp_path):
+    st = CheckStore(tmp_path / "c.sqlite")
+    st.save("a", run(A["clean"])[1])
+    for args in (("", "release", "looks fine"), ("Ada", "release", "ok"), ("Ada", "burn", "looks fine"),
+                 ("system:agent", "release", "looks fine")):
+        with pytest.raises(DecisionError):
+            st.decide("a", *args)
+    assert st.decide("a", "Ada Obi", "release", "Known customer")["decision"]["officer"] == "Ada Obi"
+    with pytest.raises(DecisionError, match="already"):
+        st.decide("a", "Ada Obi", "hold", "Changed my mind")
+    for sql in ("UPDATE decisions SET officer='x'", "DELETE FROM decisions", "DELETE FROM checks"):
+        with pytest.raises(sqlite3.IntegrityError):
+            st.db.execute(sql)
+
+
+def test_web_flow_end_to_end():
+    app = create_app(make=lambda: {"source": SampleSource(), "sanctions": sample_sanctions(), "provider": None,
+                                   "tracer": Tracer(), "reviewer": None},
+                     store=CheckStore(":memory:"), sample=True, planner="fixed rules", tracing="disabled",
+                     hosted_eval=False)
+    c = TestClient(app, base_url="http://127.0.0.1")
+    page = c.get("/")
+    tok = {"x-doomsday-token": page.text.split('name="token" content="')[1].split('"')[0]}
+    assert "script-src 'self'" in page.headers["content-security-policy"]
+    assert c.post("/api/checks", json={"address": A["indirect"]}).status_code == 403
+    assert c.post("/api/checks", json={"address": "1abc"}, headers=tok).status_code == 422
+    assert c.get("/static/../web.py").status_code == 404
+    assert TestClient(app, base_url="http://evil.example").get("/").status_code == 400
+    cid = c.post("/api/checks", json={"address": A["indirect"]}, headers=tok).json()["id"]
+    for _ in range(100):
+        d = c.get(f"/api/checks/{cid}").json()
+        if d["saved"]:
+            break
+        time.sleep(0.02)
+    assert d["saved"]["result"]["advice"] == "hold" and d["events"][0]["kind"] == "screened"
+    r = c.post(f"/api/checks/{cid}/decision", headers=tok,
+               json={"officer": "Ada Obi", "decision": "hold", "reason": "Linked to a listed address"})
+    assert r.json()["decision"]["decision"] == "hold"
+    text = c.get("/metrics").text
+    assert 'doomsday_decisions_total{decision="hold",followed_advice="true"}' in text
+    assert 'doomsday_findings_total{origin="model",outcome="blocked"}' in text
+
+
+def test_dashboard_and_alerts_only_use_metrics_that_exist():
+    import json
+    import re
+
+    from prometheus_client import generate_latest
+
+    from src.provenance import REPO_ROOT
+    known = set(re.findall(r"^# TYPE (\S+)", generate_latest().decode(), re.MULTILINE))
+    text = (REPO_ROOT / "ops/grafana/dashboards/agent.json").read_text(encoding="utf-8")
+    json.loads(text)
+    text += (REPO_ROOT / "ops/prometheus/alerts.yml").read_text(encoding="utf-8")
+    used = {re.sub(r"_(bucket|sum|count)$", "", m) for m in re.findall(r"doomsday_\w+", text)}
+    assert used and used <= known, used - known
+
+
+class _Resp:
+    def __init__(self, status, body):
+        self.status_code, self._b, self.headers = status, body, {}
+
+    def iter_content(self, chunk_size):
+        yield self._b
+
+    def close(self):
+        pass
+
+
+class _Session:
+    """Serves the sample ledger through the real Esplora URL layout."""
+
+    def __init__(self, down=False):
+        self.headers, self.s, self.down, self.urls = {}, SampleSource(), down, []
+
+    def get(self, url, **_):
+        import json
+        self.urls.append(url)
+        if self.down:
+            return _Resp(404, b"no")
+        kind, key, *rest = url.split("/api/")[1].split("/")
+        body = self.s.tx(key) if kind == "tx" else self.s.address_txs(key) if rest else self.s.address(key)
+        return _Resp(200, json.dumps(body).encode())
+
+
+@pytest.mark.parametrize("down,advice", [(False, "hold"), (True, "hold")])
+def test_live_source_uses_the_public_api_and_fails_safe(down, advice):
+    from src.connectors.bitcoin import EsploraClient, EsploraConfig
+    from src.withdrawal.sources import LiveSource
+    ses = _Session(down)
+    src = LiveSource(client=EsploraClient(EsploraConfig(min_interval_s=0, max_retries=0), session=ses))
+    _, r = run(A["indirect"], source=src)
+    assert r["advice"] == advice and r["source"] == "live" and r["requests"] == len(ses.urls)
+    assert ("incomplete" in r["advice_reason"]) is down
+    assert all(u.startswith("https://blockstream.info/api/") for u in ses.urls)
