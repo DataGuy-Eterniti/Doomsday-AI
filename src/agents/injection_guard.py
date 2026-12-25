@@ -174,3 +174,30 @@ def futureagi_hosted_check(settings, ledger, auth_id: str, run_id: str,
         return res
 
     return check
+
+
+HOSTED_KIND = "hosted_evaluations"
+
+
+def build_guard(settings=None, ledger=None, auth_id=None, run_id: str = "", *, want_hosted: bool = False,
+                require_hosted: bool = True, max_hosted_checks: int = 4, evaluate: Callable | None = None):
+    """Return (guard, status). The hosted check is used only when asked for, both Future AGI keys are present and a
+    ledger authorization has hosted budget left; otherwise the guard is local-regex-only and ``status`` says why.
+    It never claims hosted protection it does not have."""
+    reason = None
+    if not want_hosted:
+        reason = "hosted check not requested"
+    elif settings is None or not getattr(settings, "fi_credentials_present", False):
+        reason = "Future AGI keys not configured"
+    elif ledger is None or auth_id is None:
+        reason = "no budget ledger authorization"
+    elif ledger.remaining(auth_id).get(HOSTED_KIND, 0) < 1:
+        reason = "hosted evaluation budget exhausted"
+    if reason:
+        return InjectionGuard(), {"mode": "local_regex_only", "hosted": False, "reason": reason,
+                                  "known_limits": "E023: local screen caught 18/20 direct and 0/20 paraphrased "
+                                                  "simulated injections"}
+    guard = InjectionGuard(hosted=futureagi_hosted_check(settings, ledger, auth_id, run_id, evaluate=evaluate),
+                           require_hosted=require_hosted, max_hosted_checks=max_hosted_checks)
+    return guard, {"mode": guard.mode, "hosted": True, "reason": None, "max_hosted_checks": max_hosted_checks}
+
