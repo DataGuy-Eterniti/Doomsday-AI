@@ -29,3 +29,6 @@ htmlcov/
 
 # static demo export (publish only with approval)
 build/
+
+# staged databases for an approved container build (never committed)
+deploy/state/
