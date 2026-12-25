@@ -152,7 +152,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <main id="content"><p class="banner" role="note" data-static-export>Recorded investigations, exported 2026-12-25 13:57 UTC. Nothing on this page runs live. Each figure comes from a stored, checksummed run.</p>
 <div class="pagehead"><div><p class="eyebrow">Recorded cases · Replay</p><h1>Sanctions Exposure Alert</h1>
 <p><b>Live AI agent investigation.</b> A live model plans the investigation, screens addresses against the OFAC SDN list and drafts the note; every claim is re-checked against source evidence before an analyst sees it.</p></div><a class="action ghost" href="../../investigate/index.html">← All cases</a></div>
-<p class="banner replaymode" role="note"><b>Replay mode.</b> Every step below (agent reasoning, tool calls, evidence, verifier decisions, evaluations) is taken from the stored case record of run <span class="mono">E010-20261223T212806Z</span>. Nothing is re-run: no live model call, no blockchain request, no decision.</p>
+<p class="banner replaymode" role="note"><b>Replay mode.</b> Every step below (agent reasoning, tool calls, evidence, verifier decisions, evaluations) is taken from the stored case record of run <span class="mono"><span class="code" title="E010-20261223T212806Z">E010</span></span>. Nothing is re-run: no live model call, no blockchain request, no decision.</p>
 <div class="replay" data-replay>
 <div class="rcontrols" role="group" aria-label="Replay controls" hidden data-controls>
 <button type="button" data-act="play">▶ Start replay</button><button type="button" class="ghost" data-act="step">Next step</button>
@@ -186,9 +186,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: get_signals</b><span class="rtime">+4.0 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">block_hash = 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</p>
+<p class="mono rargs">block_hash = <span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></p>
 
-<div class="rfacts"><span class="tev">E1 evidence</span><dl><dt>result</dt><dd class="mono">[{&#34;block_hash&#34;: &#34;00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be&#34;, &#34;evidence&#34;: {&#34;outputs&#34;: [{&#34;script_t…</dd></dl></div>
+<div class="rfacts"><span class="tev">E1 evidence</span><dl><dt>result</dt><dd class="mono">[{&#34;block_hash&#34;: &#34;<span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span>&#34;, &#34;evidence&#34;: {&#34;outputs&#34;: [{&#34;script_t…</dd></dl></div>
 
 
 
@@ -208,9 +208,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_block</b><span class="rtime">+7.4 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">block = 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</p>
+<p class="mono rargs">block = <span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></p>
 
-<div class="rfacts"><span class="tev">E2 evidence</span><dl><dt>block_hash</dt><dd class="mono">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</dd><dt>height</dt><dd class="mono">617123</dd><dt>merkle_root</dt><dd class="mono">9d97616e2985eef3d19932a2c16f7c1a6035f78c7280deb170948c6bd387adc6</dd><dt>previous_block_hash</dt><dd class="mono">0000000000000000000447c1a34ef12a6d9e53c996c9561068089c593c3a38eb</dd><dt>size</dt><dd class="mono">1168099</dd><dt>timestamp</dt><dd class="mono">1581545664</dd><dt>tx_count</dt><dd class="mono">2693</dd><dt>weight</dt><dd class="mono">3993202</dd></dl></div>
+<div class="rfacts"><span class="tev">E2 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></dd><dt>height</dt><dd class="mono">617123</dd><dt>merkle_root</dt><dd class="mono"><span class="code" title="9d97616e2985eef3d19932a2c16f7c1a6035f78c7280deb170948c6bd387adc6">9d97616e…87adc6</span></dd><dt>previous_block_hash</dt><dd class="mono"><span class="code" title="0000000000000000000447c1a34ef12a6d9e53c996c9561068089c593c3a38eb">00000000…3a38eb</span></dd><dt>size</dt><dd class="mono">1168099</dd><dt>timestamp</dt><dd class="mono">1581545664</dd><dt>tx_count</dt><dd class="mono">2693</dd><dt>weight</dt><dd class="mono">3993202</dd></dl></div>
 
 
 
@@ -218,7 +218,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">6</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+10.9 s</span></div>
 <p class="meta">model call 3 · 3.4 s</p>
-<p class="thought">Block 617123 confirmed with 2693 transactions. Now I need to examine the flagged transactions from the signal evidence. The hits reference txids: e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0, 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f, 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e, c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f. I&#39;ll fetch the first transaction to see the inputs/outputs and addresses.</p>
+<p class="thought">Block 617123 confirmed with 2693 transactions. Now I need to examine the flagged transactions from the signal evidence. The hits reference txids: <span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span>, <span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span>, <span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span>, <span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span>. I&#39;ll fetch the first transaction to see the inputs/outputs and addresses.</p>
 
 
 
@@ -230,9 +230,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_tx</b><span class="rtime">+10.9 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">txid = e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</p>
+<p class="mono rargs">txid = <span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></p>
 
-<div class="rfacts"><span class="tev">E3 evidence</span><dl><dt>block_hash</dt><dd class="mono">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">137685</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
+<div class="rfacts"><span class="tev">E3 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">137685</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
 
 
 
@@ -240,7 +240,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">8</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+14.6 s</span></div>
 <p class="meta">model call 4 · 3.7 s</p>
-<p class="thought">Transaction e84eed72... confirmed in block 617123. It has 2 outputs: 2700000000 sats to 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX (flagged as SDN hit) and 1049537 sats to 3P7XRLawnGWrw3Cuyr5rr4RYu4Z41Puh1t. The transaction also has 100 inputs. Now I need to check the other flagged addresses from the signal. Let me fetch the transaction with the output to 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E (txid 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f).</p>
+<p class="thought">Transaction e84eed72... confirmed in block 617123. It has 2 outputs: 2700000000 sats to <span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span> (flagged as SDN hit) and 1049537 sats to <span class="code" title="3P7XRLawnGWrw3Cuyr5rr4RYu4Z41Puh1t">3P7XRLaw…1Puh1t</span>. The transaction also has 100 inputs. Now I need to check the other flagged addresses from the signal. Let me fetch the transaction with the output to <span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span> (txid <span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span>).</p>
 
 
 
@@ -252,9 +252,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_tx</b><span class="rtime">+14.6 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">txid = 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</p>
+<p class="mono rargs">txid = <span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></p>
 
-<div class="rfacts"><span class="tev">E4 evidence</span><dl><dt>block_hash</dt><dd class="mono">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">145185</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
+<div class="rfacts"><span class="tev">E4 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">145185</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
 
 
 
@@ -262,7 +262,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">10</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+17.5 s</span></div>
 <p class="meta">model call 5 · 2.9 s</p>
-<p class="thought">Transaction 07b664e4... has 6 outputs including 488942856 sats to 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW (flagged as SDN hit). Now I need to check the other transactions with CYBER2 program addresses. Let me fetch transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e.</p>
+<p class="thought">Transaction 07b664e4... has 6 outputs including 488942856 sats to <span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span> (flagged as SDN hit). Now I need to check the other transactions with CYBER2 program addresses. Let me fetch transaction <span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span>.</p>
 
 
 
@@ -274,9 +274,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_tx</b><span class="rtime">+17.5 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">txid = 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</p>
+<p class="mono rargs">txid = <span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></p>
 
-<div class="rfacts"><span class="tev">E5 evidence</span><dl><dt>block_hash</dt><dd class="mono">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">14257</dd><dt>inputs</dt><dd class="mono">2 items</dd><dt>inputs_truncated</dt><dd class="mono">false</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
+<div class="rfacts"><span class="tev">E5 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">14257</dd><dt>inputs</dt><dd class="mono">2 items</dd><dt>inputs_truncated</dt><dd class="mono">false</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
 
 
 
@@ -284,7 +284,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">12</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+20.8 s</span></div>
 <p class="meta">model call 6 · 3.2 s</p>
-<p class="thought">Transaction 3083900f... shows 3 SDN hits for address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM (2 inputs and 1 output all flagged). Now let me check the last transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f which has 28653324 sats output to 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.</p>
+<p class="thought">Transaction 3083900f... shows 3 SDN hits for address <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span> (2 inputs and 1 output all flagged). Now let me check the last transaction <span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span> which has 28653324 sats output to <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span>.</p>
 
 
 
@@ -296,9 +296,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_tx</b><span class="rtime">+20.8 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">txid = c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</p>
+<p class="mono rargs">txid = <span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></p>
 
-<div class="rfacts"><span class="tev">E6 evidence</span><dl><dt>block_hash</dt><dd class="mono">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">29110</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
+<div class="rfacts"><span class="tev">E6 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></dd><dt>block_height</dt><dd class="mono">617123</dd><dt>block_time</dt><dd class="mono">1581545664</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">29110</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
 
 
 
@@ -306,7 +306,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">14</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+28.7 s</span></div>
 <p class="meta">model call 7 · 6.1 s</p>
-<p class="thought">Now I have identified all 5 SDN hits from the signal. Let me summarize what I found and then verify the addresses against the SDN list to confirm exact matches. The hits are: 1) 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E in input of tx e84eed72..., 2) 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW in output of tx 07b664e4..., 3) 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM in tx 3083900f... (3 hits - 2 inputs + 1 output), 4) 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM in tx c422986a... (1 output). All are linked to HYDRA MARKET (sdn_uid 36216). Now I should verify one claim to ensure data integrity, then prepare the case note.</p>
+<p class="thought">Now I have identified all 5 SDN hits from the signal. Let me summarize what I found and then verify the addresses against the SDN list to confirm exact matches. The hits are: 1) <span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span> in input of tx e84eed72..., 2) <span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span> in output of tx 07b664e4..., 3) <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span> in tx 3083900f... (3 hits - 2 inputs + 1 output), 4) <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span> in tx c422986a... (1 output). All are linked to HYDRA MARKET (sdn_uid 36216). Now I should verify one claim to ensure data integrity, then prepare the case note.</p>
 
 
 
@@ -318,7 +318,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: verify_claim</b><span class="rtime">+28.7 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">claim = {&#39;id&#39;: &#39;C1&#39;, &#39;refs&#39;: [{&#39;field&#39;: &#39;outputs[1].value_sats&#39;, &#39;id&#39;: &#39;3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e&#39;, &#39;type&#39;: &#39;tx&#39;, &#39;value&#39;: 83595942}, {&#39;field&#39;: &#39;inputs[0].value_sats&#39;, &#39;id&#39;: &#39;3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e&#39;, &#39;type&#39;: &#39;tx&#39;, &#39;value&#39;: 61956875}], &#39;text&#39;: &#39;Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM appears as both input and output in transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e with value_sats 61956875 and 28653324 respectively&#39;}</p>
+<p class="mono rargs">claim = {&#39;id&#39;: &#39;C1&#39;, &#39;refs&#39;: [{&#39;field&#39;: &#39;outputs[1].value_sats&#39;, &#39;id&#39;: &#39;<span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span>&#39;, &#39;type&#39;: &#39;tx&#39;, &#39;value&#39;: 83595942}, {&#39;field&#39;: &#39;inputs[0].value_sats&#39;, &#39;id&#39;: &#39;<span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span>&#39;, &#39;type&#39;: &#39;tx&#39;, &#39;value&#39;: 61956875}], &#39;text&#39;: &#39;Address <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span> appears as both input and output in transaction <span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span> with value_sats 61956875 and 28653324 respectively&#39;}</p>
 
 
 
@@ -404,7 +404,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 </div></li></ol>
 <aside class="rside"><div class="card"><p class="eyebrow">Case</p><h3>Sanctions Exposure Alert</h3>
 <dl class="sfacts"><dt>Chain · block</dt><dd>Bitcoin · 617123</dd><dt>Screening</dt><dd><span class="tone tone-warn">Screening match · needs review</span></dd><dt>Planner</dt><dd>Live LLM · nvidia/nemotron-3.5-lightning-30b-a3b · claims compiled from evidence</dd><dt>Evidence</dt><dd><span class="tone tone-ok">15/15 claims verified</span></dd><dt>Narrative</dt><dd><span class="tone tone-ok">verified</span></dd><dt>Analyst review</dt><dd>awaiting analyst</dd></dl>
-<details class="ic-ids"><summary>Evidence details</summary><dl><dt>Case ID</dt><dd class="mono">CASE-617123-sanctions_screening-ed3411</dd><dt>Signal</dt><dd class="mono">sanctions_screening · SCREENING_HIT</dd><dt>Signal ID</dt><dd class="mono">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening</dd><dt>Block hash</dt><dd class="mono">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</dd></dl></details>
+<details class="ic-ids"><summary>Evidence details</summary><dl><dt>Case ID</dt><dd class="mono"><span class="code" title="CASE-617123-sanctions_screening-ed3411">Case 617123-ed3411</span></dd><dt>Signal</dt><dd class="mono">sanctions_screening · SCREENING_HIT</dd><dt>Signal ID</dt><dd class="mono"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span>:sanctions_screening</dd><dt>Block hash</dt><dd class="mono"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></dd></dl></details>
 <a class="textlink" href="../../cases/CASE-617123-sanctions_screening-ed3411/index.html">Open the full case record →</a></div></aside></div>
 <div class="rafter" data-after>
 <section class="card"><div class="sectionhead"><h2>Evidence graph</h2>
@@ -485,181 +485,181 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 · <code>score</code>: <code>5.0</code> → <code>5.0</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> signal ·
 <span class="mono" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be:sanctions_screening">0000000000…be:sanctions_screening</span>
-· <code>threshold</code>: <code>1.0</code> → <code>1.0</code></div></td></tr><tr id="claim-C2" data-claim="C2"><td>Input 82 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 spends 600390000 sats from address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E.<br><span class="muted">C2</span>
+· <code>threshold</code>: <code>1.0</code> → <code>1.0</code></div></td></tr><tr id="claim-C2" data-claim="C2"><td>Input 82 of transaction <span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span> spends 600390000 sats from address <span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span>.<br><span class="muted">C2</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
-· <code>inputs[82].address</code>: <code>3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E</code> → <code>3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E</code></div><div>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
+· <code>inputs[82].address</code>: <code><span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span></code> → <code><span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span></code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
-· <code>inputs[82].value_sats</code>: <code>600390000</code> → <code>600390000</code></div></td></tr><tr id="claim-C3" data-claim="C3"><td>Address 3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C3</span>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
+· <code>inputs[82].value_sats</code>: <code>600390000</code> → <code>600390000</code></div></td></tr><tr id="claim-C3" data-claim="C3"><td>Address <span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span> exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C3</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E</a>
+<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"><span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span></a>
 · <code>listed</code>: <code>True</code> → <code>True</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E</a>
+<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"><span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span></a>
 · <code>sdn_uid</code>: <code>36216</code> → <code>36216</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E</a>
+<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"><span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span></a>
 · <code>sdn_name</code>: <code>HYDRA MARKET</code> → <code>HYDRA MARKET</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E</a>
-· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C4" data-claim="C4"><td>Output 1 of transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f pays 488942856 sats to address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW.<br><span class="muted">C4</span>
+<a class="mono" href="https://blockstream.info/address/3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E" rel="noopener" target="_blank" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E"><span class="code" title="3ES6pqCueDPCnC4hCqhhYuey6gyiRJZw6E">3ES6pqCu…RJZw6E</span></a>
+· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C4" data-claim="C4"><td>Output 1 of transaction <span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span> pays 488942856 sats to address <span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span>.<br><span class="muted">C4</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</a>
-· <code>outputs[1].address</code>: <code>1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW</code> → <code>1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW</code></div><div>
+<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"><span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></a>
+· <code>outputs[1].address</code>: <code><span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span></code> → <code><span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span></code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</a>
-· <code>outputs[1].value_sats</code>: <code>488942856</code> → <code>488942856</code></div></td></tr><tr id="claim-C5" data-claim="C5"><td>Address 1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C5</span>
+<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"><span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></a>
+· <code>outputs[1].value_sats</code>: <code>488942856</code> → <code>488942856</code></div></td></tr><tr id="claim-C5" data-claim="C5"><td>Address <span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span> exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C5</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW</a>
+<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"><span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span></a>
 · <code>listed</code>: <code>True</code> → <code>True</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW</a>
+<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"><span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span></a>
 · <code>sdn_uid</code>: <code>36216</code> → <code>36216</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW</a>
+<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"><span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span></a>
 · <code>sdn_name</code>: <code>HYDRA MARKET</code> → <code>HYDRA MARKET</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW</a>
-· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C6" data-claim="C6"><td>Output 1 of transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e pays 83595942 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.<br><span class="muted">C6</span>
+<a class="mono" href="https://blockstream.info/address/1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW" rel="noopener" target="_blank" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW"><span class="code" title="1Hhe61Bwxs8Hd2WxzWY9FQyZicBiZGeSNW">1Hhe61Bw…ZGeSNW</span></a>
+· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C6" data-claim="C6"><td>Output 1 of transaction <span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span> pays 83595942 sats to address <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span>.<br><span class="muted">C6</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</a>
-· <code>outputs[1].address</code>: <code>1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</code> → <code>1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</code></div><div>
+<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"><span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></a>
+· <code>outputs[1].address</code>: <code><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></code> → <code><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</a>
-· <code>outputs[1].value_sats</code>: <code>83595942</code> → <code>83595942</code></div></td></tr><tr id="claim-C7" data-claim="C7"><td>Address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C7</span>
+<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"><span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></a>
+· <code>outputs[1].value_sats</code>: <code>83595942</code> → <code>83595942</code></div></td></tr><tr id="claim-C7" data-claim="C7"><td>Address <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span> exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C7</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</a>
+<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></a>
 · <code>listed</code>: <code>True</code> → <code>True</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</a>
+<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></a>
 · <code>sdn_uid</code>: <code>36216</code> → <code>36216</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</a>
+<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></a>
 · <code>sdn_name</code>: <code>HYDRA MARKET</code> → <code>HYDRA MARKET</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</a>
-· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C8" data-claim="C8"><td>Output 1 of transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f pays 28653324 sats to address 1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM.<br><span class="muted">C8</span>
+<a class="mono" href="https://blockstream.info/address/1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM" rel="noopener" target="_blank" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM"><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></a>
+· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C8" data-claim="C8"><td>Output 1 of transaction <span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span> pays 28653324 sats to address <span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span>.<br><span class="muted">C8</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</a>
-· <code>outputs[1].address</code>: <code>1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</code> → <code>1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM</code></div><div>
+<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"><span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></a>
+· <code>outputs[1].address</code>: <code><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></code> → <code><span class="code" title="1H8sDTTgJPBKw83EBZDLhXvetCbxZUMMZM">1H8sDTTg…ZUMMZM</span></code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</a>
-· <code>outputs[1].value_sats</code>: <code>28653324</code> → <code>28653324</code></div></td></tr><tr id="claim-C9" data-claim="C9"><td>Output 0 of transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 pays 2700000000 sats to address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX.<br><span class="muted">C9</span>
+<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"><span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></a>
+· <code>outputs[1].value_sats</code>: <code>28653324</code> → <code>28653324</code></div></td></tr><tr id="claim-C9" data-claim="C9"><td>Output 0 of transaction <span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span> pays 2700000000 sats to address <span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span>.<br><span class="muted">C9</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
-· <code>outputs[0].address</code>: <code>123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX</code> → <code>123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX</code></div><div>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
+· <code>outputs[0].address</code>: <code><span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span></code> → <code><span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span></code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
-· <code>outputs[0].value_sats</code>: <code>2700000000</code> → <code>2700000000</code></div></td></tr><tr id="claim-C10" data-claim="C10"><td>Address 123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C10</span>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
+· <code>outputs[0].value_sats</code>: <code>2700000000</code> → <code>2700000000</code></div></td></tr><tr id="claim-C10" data-claim="C10"><td>Address <span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span> exactly matches an XBT address published on the OFAC SDN list dated 12/18/2026 (SDN entry uid 36216, listed name: HYDRA MARKET).<br><span class="muted">C10</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX</a>
+<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"><span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span></a>
 · <code>listed</code>: <code>True</code> → <code>True</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX</a>
+<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"><span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span></a>
 · <code>sdn_uid</code>: <code>36216</code> → <code>36216</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX</a>
+<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"><span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span></a>
 · <code>sdn_name</code>: <code>HYDRA MARKET</code> → <code>HYDRA MARKET</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX</a>
-· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C11" data-claim="C11"><td>Block 00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be at height 617123 contains 2693 transactions and has timestamp 1581545664.<br><span class="muted">C11</span>
+<a class="mono" href="https://blockstream.info/address/123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX" rel="noopener" target="_blank" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"><span class="code" title="123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX">123WBUDm…KrJ4KX</span></a>
+· <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr><tr id="claim-C11" data-claim="C11"><td>Block <span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span> at height 617123 contains 2693 transactions and has timestamp 1581545664.<br><span class="muted">C11</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> block ·
-<a class="mono" href="https://blockstream.info/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be" rel="noopener" target="_blank" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</a>
+<a class="mono" href="https://blockstream.info/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be" rel="noopener" target="_blank" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></a>
 · <code>height</code>: <code>617123</code> → <code>617123</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> block ·
-<a class="mono" href="https://blockstream.info/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be" rel="noopener" target="_blank" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</a>
+<a class="mono" href="https://blockstream.info/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be" rel="noopener" target="_blank" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></a>
 · <code>tx_count</code>: <code>2693</code> → <code>2693</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> block ·
-<a class="mono" href="https://blockstream.info/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be" rel="noopener" target="_blank" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be</a>
-· <code>timestamp</code>: <code>1581545664</code> → <code>1581545664</code></div></td></tr><tr id="claim-C12" data-claim="C12"><td>Transaction e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0 is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.<br><span class="muted">C12</span>
+<a class="mono" href="https://blockstream.info/block/00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be" rel="noopener" target="_blank" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be"><span class="code" title="00000000000000000000479cb0c08a7397458257868f0149587ff905d4cb59be">00000000…cb59be</span></a>
+· <code>timestamp</code>: <code>1581545664</code> → <code>1581545664</code></div></td></tr><tr id="claim-C12" data-claim="C12"><td>Transaction <span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span> is confirmed at height 617123 with 100 inputs and 2 outputs totalling 2701049537 sats; fee 137685 sats.<br><span class="muted">C12</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
 · <code>block_height</code>: <code>617123</code> → <code>617123</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
 · <code>n_inputs</code>: <code>100</code> → <code>100</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
 · <code>n_outputs</code>: <code>2</code> → <code>2</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
 · <code>total_output_sats</code>: <code>2701049537</code> → <code>2701049537</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0</a>
-· <code>fee</code>: <code>137685</code> → <code>137685</code></div></td></tr><tr id="claim-C13" data-claim="C13"><td>Transaction 07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.<br><span class="muted">C13</span>
+<a class="mono" href="https://blockstream.info/tx/e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0" rel="noopener" target="_blank" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0"><span class="code" title="e84eed72ad475ade56ddc5dfd7ec76b644588acb78a6fd02ee4db020fe82c1c0">e84eed72…82c1c0</span></a>
+· <code>fee</code>: <code>137685</code> → <code>137685</code></div></td></tr><tr id="claim-C13" data-claim="C13"><td>Transaction <span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span> is confirmed at height 617123 with 104 inputs and 6 outputs totalling 553946869 sats; fee 145185 sats.<br><span class="muted">C13</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</a>
+<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"><span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></a>
 · <code>block_height</code>: <code>617123</code> → <code>617123</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</a>
+<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"><span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></a>
 · <code>n_inputs</code>: <code>104</code> → <code>104</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</a>
+<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"><span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></a>
 · <code>n_outputs</code>: <code>6</code> → <code>6</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</a>
+<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"><span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></a>
 · <code>total_output_sats</code>: <code>553946869</code> → <code>553946869</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f</a>
-· <code>fee</code>: <code>145185</code> → <code>145185</code></div></td></tr><tr id="claim-C14" data-claim="C14"><td>Transaction 3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats.<br><span class="muted">C14</span>
+<a class="mono" href="https://blockstream.info/tx/07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f" rel="noopener" target="_blank" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f"><span class="code" title="07b664e40fae7154fb96a860f68c414108604f608d2354fa5b4120be77e0998f">07b664e4…e0998f</span></a>
+· <code>fee</code>: <code>145185</code> → <code>145185</code></div></td></tr><tr id="claim-C14" data-claim="C14"><td>Transaction <span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span> is confirmed at height 617123 with 2 inputs and 2 outputs totalling 90595942 sats; fee 14257 sats.<br><span class="muted">C14</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</a>
+<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"><span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></a>
 · <code>block_height</code>: <code>617123</code> → <code>617123</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</a>
+<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"><span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></a>
 · <code>n_inputs</code>: <code>2</code> → <code>2</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</a>
+<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"><span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></a>
 · <code>n_outputs</code>: <code>2</code> → <code>2</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</a>
+<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"><span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></a>
 · <code>total_output_sats</code>: <code>90595942</code> → <code>90595942</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e</a>
-· <code>fee</code>: <code>14257</code> → <code>14257</code></div></td></tr><tr id="claim-C15" data-claim="C15"><td>Transaction c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f is confirmed at height 617123 with 30 inputs and 5 outputs totalling 36721182 sats; fee 29110 sats.<br><span class="muted">C15</span>
+<a class="mono" href="https://blockstream.info/tx/3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e" rel="noopener" target="_blank" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e"><span class="code" title="3083900fa639853ebc0061fc919b231c087953714eaa93b10ca43944bca3e41e">3083900f…a3e41e</span></a>
+· <code>fee</code>: <code>14257</code> → <code>14257</code></div></td></tr><tr id="claim-C15" data-claim="C15"><td>Transaction <span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span> is confirmed at height 617123 with 30 inputs and 5 outputs totalling 36721182 sats; fee 29110 sats.<br><span class="muted">C15</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</a>
+<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"><span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></a>
 · <code>block_height</code>: <code>617123</code> → <code>617123</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</a>
+<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"><span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></a>
 · <code>n_inputs</code>: <code>30</code> → <code>30</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</a>
+<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"><span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></a>
 · <code>n_outputs</code>: <code>5</code> → <code>5</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</a>
+<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"><span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></a>
 · <code>total_output_sats</code>: <code>36721182</code> → <code>36721182</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f</a>
+<a class="mono" href="https://blockstream.info/tx/c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f" rel="noopener" target="_blank" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f"><span class="code" title="c422986aebc91c1a5b4ae23a9089f17553d0ccd40cac12ed83b5d7cb95734d8f">c422986a…734d8f</span></a>
 · <code>fee</code>: <code>29110</code> → <code>29110</code></div></td></tr></table></div>
 </div>
 <section class="card"><h2>Future AGI evaluation</h2><p>No hosted Future AGI evaluation was stored with this case; it was checked by the deterministic verifier only. Hosted results from other runs are on <a class="textlink" href="../../workspace/evaluations/index.html">AI Evaluations</a>.</p></section>

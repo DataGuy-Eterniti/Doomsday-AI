@@ -152,7 +152,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <main id="content"><p class="banner" role="note" data-static-export>Recorded investigations, exported 2026-12-25 13:57 UTC. Nothing on this page runs live. Each figure comes from a stored, checksummed run.</p>
 <div class="pagehead"><div><p class="eyebrow">Recorded cases · Replay</p><h1>Suspicious Transaction Pattern</h1>
 <p><b>Fresh traced run with Future AGI evaluation.</b> A fresh live investigation traced in Future AGI. The deterministic verifier and the hosted evaluator both failed the note, so the system abstained and left the decision to an analyst.</p></div><a class="action ghost" href="../../investigate/index.html">← All cases</a></div>
-<p class="banner replaymode" role="note"><b>Replay mode.</b> Every step below (agent reasoning, tool calls, evidence, verifier decisions, evaluations) is taken from the stored case record of run <span class="mono">E024-20261224T203309Z</span>. Nothing is re-run: no live model call, no blockchain request, no decision.</p>
+<p class="banner replaymode" role="note"><b>Replay mode.</b> Every step below (agent reasoning, tool calls, evidence, verifier decisions, evaluations) is taken from the stored case record of run <span class="mono"><span class="code" title="E024-20261224T203309Z">E024</span></span>. Nothing is re-run: no live model call, no blockchain request, no decision.</p>
 <div class="replay" data-replay>
 <div class="rcontrols" role="group" aria-label="Replay controls" hidden data-controls>
 <button type="button" data-act="play">▶ Start replay</button><button type="button" class="ghost" data-act="step">Next step</button>
@@ -174,7 +174,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">2</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+6.5 s</span></div>
 <p class="meta">model call 1 · 6.5 s</p>
-<p class="thought">Investigate the signal on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de. First, fetch block metadata and then screen any relevant addresses for OFAC SDN matches. The signal indicates a statistical anomaly (repeated 6250000 sats output), but I must check for sanctions hits.</p>
+<p class="thought">Investigate the signal on block <span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span>. First, fetch block metadata and then screen any relevant addresses for OFAC SDN matches. The signal indicates a statistical anomaly (repeated 6250000 sats output), but I must check for sanctions hits.</p>
 
 
 
@@ -186,9 +186,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_block</b><span class="rtime">+6.5 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">block = 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</p>
+<p class="mono rargs">block = <span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></p>
 
-<div class="rfacts"><span class="tev">E1 evidence</span><dl><dt>block_hash</dt><dd class="mono">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</dd><dt>height</dt><dd class="mono">980780</dd><dt>merkle_root</dt><dd class="mono">a12808b390f469b53c849fe0a77925b584f71bc7df1be4d2234f1ba931d7c298</dd><dt>previous_block_hash</dt><dd class="mono">000000000000000000005315a7b41484e2835cfef2cd38e74656e955db61daf8</dd><dt>size</dt><dd class="mono">923047</dd><dt>timestamp</dt><dd class="mono">1797674402</dd><dt>tx_count</dt><dd class="mono">1846</dd><dt>weight</dt><dd class="mono">2156530</dd></dl></div>
+<div class="rfacts"><span class="tev">E1 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></dd><dt>height</dt><dd class="mono">980780</dd><dt>merkle_root</dt><dd class="mono"><span class="code" title="a12808b390f469b53c849fe0a77925b584f71bc7df1be4d2234f1ba931d7c298">a12808b3…d7c298</span></dd><dt>previous_block_hash</dt><dd class="mono"><span class="code" title="000000000000000000005315a7b41484e2835cfef2cd38e74656e955db61daf8">00000000…61daf8</span></dd><dt>size</dt><dd class="mono">923047</dd><dt>timestamp</dt><dd class="mono">1797674402</dd><dt>tx_count</dt><dd class="mono">1846</dd><dt>weight</dt><dd class="mono">2156530</dd></dl></div>
 
 
 
@@ -208,9 +208,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_tx</b><span class="rtime">+9.5 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">txid = ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d</p>
+<p class="mono rargs">txid = <span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span></p>
 
-<div class="rfacts"><span class="tev">E2 evidence</span><dl><dt>block_hash</dt><dd class="mono">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</dd><dt>block_height</dt><dd class="mono">980780</dd><dt>block_time</dt><dd class="mono">1797674402</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">21901</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
+<div class="rfacts"><span class="tev">E2 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></dd><dt>block_height</dt><dd class="mono">980780</dd><dt>block_time</dt><dd class="mono">1797674402</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">21901</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
 
 
 
@@ -218,7 +218,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">6</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+12.7 s</span></div>
 <p class="meta">model call 3 · 3.0 s</p>
-<p class="thought">Transaction fetched. It shows the address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 receiving multiple 6250000 sats outputs (vout 3-12). The signal mentions 341 outputs with this value. I need to check if there are OFAC SDN matches for this address or other addresses in the block. Let me screen this address against the SDN list.</p>
+<p class="thought">Transaction fetched. It shows the address <span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span> receiving multiple 6250000 sats outputs (vout 3-12). The signal mentions 341 outputs with this value. I need to check if there are OFAC SDN matches for this address or other addresses in the block. Let me screen this address against the SDN list.</p>
 
 
 
@@ -230,9 +230,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: screen_address</b><span class="rtime">+12.7 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">address = bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3</p>
+<p class="mono rargs">address = <span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span></p>
 
-<div class="rfacts"><span class="tev">E3 evidence</span><dl><dt>address</dt><dd class="mono">bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3</dd><dt>entries</dt><dd class="mono">0 items</dd><dt>list_publish_date</dt><dd class="mono">12/18/2026</dd><dt>listed</dt><dd class="mono">false</dd></dl></div>
+<div class="rfacts"><span class="tev">E3 evidence</span><dl><dt>address</dt><dd class="mono"><span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span></dd><dt>entries</dt><dd class="mono">0 items</dd><dt>list_publish_date</dt><dd class="mono">12/18/2026</dd><dt>listed</dt><dd class="mono">false</dd></dl></div>
 
 
 
@@ -252,9 +252,9 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: fetch_tx</b><span class="rtime">+21.3 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">txid = ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d</p>
+<p class="mono rargs">txid = <span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span></p>
 
-<div class="rfacts"><span class="tev">E4 evidence</span><dl><dt>block_hash</dt><dd class="mono">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</dd><dt>block_height</dt><dd class="mono">980780</dd><dt>block_time</dt><dd class="mono">1797674402</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">21901</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
+<div class="rfacts"><span class="tev">E4 evidence</span><dl><dt>block_hash</dt><dd class="mono"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></dd><dt>block_height</dt><dd class="mono">980780</dd><dt>block_time</dt><dd class="mono">1797674402</dd><dt>confirmed</dt><dd class="mono">true</dd><dt>fee</dt><dd class="mono">21901</dd><dt>inputs</dt><dd class="mono">10 items</dd><dt>inputs_truncated</dt><dd class="mono">true</dd><dt>is_coinbase</dt><dd class="mono">false</dd></dl></div>
 
 
 
@@ -262,7 +262,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">10</span><div class="rbody">
 <div class="rhead"><b>Agent decides the next step</b><span class="rtime">+31.7 s</span></div>
 <p class="meta">model call 5 · 10.2 s</p>
-<p class="thought">The transaction data shows the same address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 with multiple 6250000 sats outputs. This appears to be a single address accumulating many identical outputs, likely from exchange batching or mining payouts. The address has been screened with no SDN match. I should now check if there are any other distinct addresses in the block that might have SDN matches, but given the signal is a statistical anomaly (not a sanctions hit), and the address is not sanctioned, this is likely a false anomaly. Let me verify the signal details and then conclude.</p>
+<p class="thought">The transaction data shows the same address <span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span> with multiple 6250000 sats outputs. This appears to be a single address accumulating many identical outputs, likely from exchange batching or mining payouts. The address has been screened with no SDN match. I should now check if there are any other distinct addresses in the block that might have SDN matches, but given the signal is a statistical anomaly (not a sanctions hit), and the address is not sanctioned, this is likely a false anomaly. Let me verify the signal details and then conclude.</p>
 
 
 
@@ -274,7 +274,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <div class="rhead"><b>Tool call: verify_claim</b><span class="rtime">+31.7 s</span><span class="badge passed">ok</span></div>
 
 
-<p class="mono rargs">claim = {&#39;id&#39;: &#39;C1&#39;, &#39;refs&#39;: [{&#39;field&#39;: &#39;evidence.count&#39;, &#39;id&#39;: &#39;0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts&#39;, &#39;type&#39;: &#39;signal&#39;, &#39;value&#39;: 341}, {&#39;field&#39;: &#39;evidence.hits[0].value_sats&#39;, &#39;id&#39;: &#39;0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts&#39;, &#39;type&#39;: &#39;signal&#39;, &#39;value&#39;: 6250000}, {&#39;field&#39;: &#39;height&#39;, &#39;id&#39;: &#39;0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de&#39;, &#39;type&#39;: &#39;block&#39;, &#39;value&#39;: 980780}], &#39;text&#39;: &#39;Signal repeated_amounts on block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de has 341 outputs with 6250000 sats&#39;}</p>
+<p class="mono rargs">claim = {&#39;id&#39;: &#39;C1&#39;, &#39;refs&#39;: [{&#39;field&#39;: &#39;evidence.count&#39;, &#39;id&#39;: &#39;<span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span>:repeated_amounts&#39;, &#39;type&#39;: &#39;signal&#39;, &#39;value&#39;: 341}, {&#39;field&#39;: &#39;evidence.hits[0].value_sats&#39;, &#39;id&#39;: &#39;<span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span>:repeated_amounts&#39;, &#39;type&#39;: &#39;signal&#39;, &#39;value&#39;: 6250000}, {&#39;field&#39;: &#39;height&#39;, &#39;id&#39;: &#39;<span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span>&#39;, &#39;type&#39;: &#39;block&#39;, &#39;value&#39;: 980780}], &#39;text&#39;: &#39;Signal repeated_amounts on block <span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span> has 341 outputs with 6250000 sats&#39;}</p>
 
 
 
@@ -295,7 +295,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 <span class="rdot" aria-hidden="true">13</span><div class="rbody">
 <div class="rhead"><b>Agent drafts the case note</b><span class="rtime">+72.5 s</span></div>
 <p class="meta">model call 7 · 22.8 s · 3 model-written claims</p>
-<p class="thought">The verification confirms the signal&#39;s count (341) and block height (980780) are correct. The value 6250000 sats is supported by the signal evidence description and the transaction data showing many outputs with that value. The address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has been screened with no SDN match. The signal is a statistical anomaly (repeated amounts pattern), not a sanctions hit. Given the address is not sanctioned and the pattern has legitimate explanations (exchange batching, mining payouts), and there&#39;s no SDN match, this should be treated as insufficient evidence for enforcement action.</p>
+<p class="thought">The verification confirms the signal&#39;s count (341) and block height (980780) are correct. The value 6250000 sats is supported by the signal evidence description and the transaction data showing many outputs with that value. The address <span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span> has been screened with no SDN match. The signal is a statistical anomaly (repeated amounts pattern), not a sanctions hit. Given the address is not sanctioned and the pattern has legitimate explanations (exchange batching, mining payouts), and there&#39;s no SDN match, this should be treated as insufficient evidence for enforcement action.</p>
 
 
 
@@ -443,7 +443,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 
 
 
-<p class="meta">Eval id <span class="mono">4933315b-1408-4e92-b874-284bd72819d3</span> · trace <span class="mono">ef0ce8261ef443f8aa766f992ff12c16</span></p>
+<p class="meta">Eval id <span class="mono"><span class="code" title="4933315b-1408-4e92-b874-284bd72819d3">4933315b…2819d3</span></span> · trace <span class="mono"><span class="code" title="ef0ce8261ef443f8aa766f992ff12c16">ef0ce826…f12c16</span></span></p>
 
 </div></li><li class="rstep k-dual fail" data-offset="">
 <span class="rdot" aria-hidden="true">27</span><div class="rbody">
@@ -470,7 +470,7 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 </div></li></ol>
 <aside class="rside"><div class="card"><p class="eyebrow">Case</p><h3>Suspicious Transaction Pattern</h3>
 <dl class="sfacts"><dt>Chain · block</dt><dd>Bitcoin · 980780</dd><dt>Screening</dt><dd><span class="tone tone-warn">Alert · needs review</span></dd><dt>Planner</dt><dd>Live LLM · nvidia/nemotron-3.5-lightning-30b-a3b · claims compiled from evidence</dd><dt>Evidence</dt><dd><span class="tone tone-ok">5/5 claims verified</span></dd><dt>Narrative</dt><dd><span class="tone tone-bad">not verified</span></dd><dt>Analyst review</dt><dd>awaiting analyst</dd></dl>
-<details class="ic-ids"><summary>Evidence details</summary><dl><dt>Case ID</dt><dd class="mono">CASE-980780-repeated_amounts-f8d5f4</dd><dt>Signal</dt><dd class="mono">repeated_amounts · ALERT</dd><dt>Signal ID</dt><dd class="mono">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts</dd><dt>Block hash</dt><dd class="mono">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</dd></dl></details>
+<details class="ic-ids"><summary>Evidence details</summary><dl><dt>Case ID</dt><dd class="mono"><span class="code" title="CASE-980780-repeated_amounts-f8d5f4">Case 980780-f8d5f4</span></dd><dt>Signal</dt><dd class="mono">repeated_amounts · ALERT</dd><dt>Signal ID</dt><dd class="mono"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span>:repeated_amounts</dd><dt>Block hash</dt><dd class="mono"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></dd></dl></details>
 <a class="textlink" href="../../cases/CASE-980780-repeated_amounts-f8d5f4/index.html">Open the full case record →</a></div></aside></div>
 <div class="rafter" data-after>
 <section class="card"><div class="sectionhead"><h2>Evidence graph</h2>
@@ -526,48 +526,48 @@ section.card,div.card,[id]{scroll-margin-top:78px}
 · <code>evidence.value_sats</code>: <code>6250000</code> → <code>6250000</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> signal ·
 <span class="mono" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts">0000000000…725de:repeated_amounts</span>
-· <code>evidence.count</code>: <code>341</code> → <code>341</code></div></td></tr><tr id="claim-C3" data-claim="C3"><td>Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402.<br><span class="muted">C3</span>
+· <code>evidence.count</code>: <code>341</code> → <code>341</code></div></td></tr><tr id="claim-C3" data-claim="C3"><td>Block <span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span> at height 980780 contains 1846 transactions and has timestamp 1797674402.<br><span class="muted">C3</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> block ·
-<a class="mono" href="https://blockstream.info/block/0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de" rel="noopener" target="_blank" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</a>
+<a class="mono" href="https://blockstream.info/block/0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de" rel="noopener" target="_blank" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></a>
 · <code>height</code>: <code>980780</code> → <code>980780</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> block ·
-<a class="mono" href="https://blockstream.info/block/0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de" rel="noopener" target="_blank" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</a>
+<a class="mono" href="https://blockstream.info/block/0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de" rel="noopener" target="_blank" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></a>
 · <code>tx_count</code>: <code>1846</code> → <code>1846</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> block ·
-<a class="mono" href="https://blockstream.info/block/0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de" rel="noopener" target="_blank" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de</a>
-· <code>timestamp</code>: <code>1797674402</code> → <code>1797674402</code></div></td></tr><tr id="claim-C4" data-claim="C4"><td>Transaction ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d is confirmed at height 980780 with 130 inputs and 51 outputs totalling 1201330168 sats; fee 21901 sats.<br><span class="muted">C4</span>
+<a class="mono" href="https://blockstream.info/block/0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de" rel="noopener" target="_blank" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de"><span class="code" title="0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de">00000000…1725de</span></a>
+· <code>timestamp</code>: <code>1797674402</code> → <code>1797674402</code></div></td></tr><tr id="claim-C4" data-claim="C4"><td>Transaction <span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span> is confirmed at height 980780 with 130 inputs and 51 outputs totalling 1201330168 sats; fee 21901 sats.<br><span class="muted">C4</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d</a>
+<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"><span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span></a>
 · <code>block_height</code>: <code>980780</code> → <code>980780</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d</a>
+<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"><span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span></a>
 · <code>n_inputs</code>: <code>130</code> → <code>130</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d</a>
+<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"><span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span></a>
 · <code>n_outputs</code>: <code>51</code> → <code>51</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d</a>
+<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"><span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span></a>
 · <code>total_output_sats</code>: <code>1201330168</code> → <code>1201330168</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> tx ·
-<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d</a>
-· <code>fee</code>: <code>21901</code> → <code>21901</code></div></td></tr><tr id="claim-C5" data-claim="C5"><td>Address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has no exact match among XBT addresses on the OFAC SDN list dated 12/18/2026.<br><span class="muted">C5</span>
+<a class="mono" href="https://blockstream.info/tx/ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d" rel="noopener" target="_blank" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d"><span class="code" title="ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d">ebfa863f…d38d1d</span></a>
+· <code>fee</code>: <code>21901</code> → <code>21901</code></div></td></tr><tr id="claim-C5" data-claim="C5"><td>Address <span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span> has no exact match among XBT addresses on the OFAC SDN list dated 12/18/2026.<br><span class="muted">C5</span>
 </td>
 <td class="nowrap"><span class="badge VERIFIED">VERIFIED</span></td><td><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3" rel="noopener" target="_blank" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3</a>
+<a class="mono" href="https://blockstream.info/address/bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3" rel="noopener" target="_blank" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3"><span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span></a>
 · <code>listed</code>: <code>False</code> → <code>False</code></div><div>
 <span class="badge VERIFIED" title="VERIFIED">✓</span> sanctions ·
-<a class="mono" href="https://blockstream.info/address/bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3" rel="noopener" target="_blank" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3</a>
+<a class="mono" href="https://blockstream.info/address/bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3" rel="noopener" target="_blank" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3"><span class="code" title="bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3">bc1qr35h…r3zpw3</span></a>
 · <code>list_publish_date</code>: <code>12/18/2026</code> → <code>12/18/2026</code></div></td></tr></table></div>
 <h2 style="margin-top:14px">Narrative flags</h2><ul><li><b>missing_uncertainty_statement</b> in uncertainty: </li></ul></div>
 <section class="card"><h2>Future AGI evaluation</h2>
 <p>Hosted <code>detect_hallucination</code> (turing_flash) on the final note: <span class="badge failed">fail</span> · deterministic verifier: <span class="badge failed">fail</span></p>
 <p><b>Dual verification: agreed fail</b> · action: abstain. Both verifiers failed this note.</p><ul class="flaglist"><li>deterministic: missing_uncertainty_statement: </li><li>hosted: The output includes explanatory text regarding a &#39;short rolling baseline&#39; and &#39;common legitimate explanations&#39; such as exchange or pool batch payouts, which are not mentioned or supported by the provided context. While the technical data points regarding the block height and signal scores are accura</li></ul>
-<p class="meta">Eval id <span class="mono">4933315b-1408-4e92-b874-284bd72819d3</span> · trace <span class="mono">ef0ce8261ef443f8aa766f992ff12c16</span>. Receipt in the Future AGI dashboard is confirmed by a person, not by this page.</p>
+<p class="meta">Eval id <span class="mono"><span class="code" title="4933315b-1408-4e92-b874-284bd72819d3">4933315b…2819d3</span></span> · trace <span class="mono"><span class="code" title="ef0ce8261ef443f8aa766f992ff12c16">ef0ce826…f12c16</span></span>. Receipt in the Future AGI dashboard is confirmed by a person, not by this page.</p>
 </section>
 <section class="card review-why"><h2>Why an analyst must review this case</h2><ul class="flaglist"><li>A statistical alert is an anomaly indicator against a reference baseline, not evidence of wrongdoing.</li><li>The note failed deterministic verification (missing uncertainty statement), so its narrative is shown for audit, not as findings.</li><li>Dual verification: agreed fail. Neither verifier is treated as ground truth.</li><li>No decision is recorded. The system never blocks, freezes, files or accuses; approve or dismiss requires a named analyst and a reason, written to an append-only audit log.</li></ul>
 <p class="meta">Decisions are made in the authenticated analyst workspace; this replay cannot make one.</p></section>
