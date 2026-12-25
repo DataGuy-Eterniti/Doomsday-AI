@@ -26,7 +26,10 @@ from src.withdrawal.store import CheckStore, DecisionError
 
 STATIC = Path(__file__).parent / "static"
 LIBRARY = REPO_ROOT / "demo-site"
-FILES = {"app.js": "application/javascript", "app.css": "text/css", "geist.woff2": "font/woff2",
+INNER = ("/investigate", "/workspace", "/cases", "/q-status-all", "/q-status-pending", "/q-status-approved",
+         "/q-status-dismissed")
+FILES = {"app.js": "application/javascript", "live.js": "application/javascript", "theme.css": "text/css",
+         "shell.js": "application/javascript", "graph.js": "application/javascript", "replay.js": "application/javascript", "app.css": "text/css", "geist.woff2": "font/woff2",
          "geist-mono.woff2": "font/woff2", "scene.js": "application/javascript", "logo.svg": "image/svg+xml",
          "favicon.svg": "image/svg+xml", "robot-agent.webp": "image/webp", "robot-gate.webp": "image/webp",
          "robot-futureagi.webp": "image/webp"}
@@ -60,7 +63,7 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
     @app.middleware("http")
     async def headers(request: Request, call_next):
         r = await call_next(request)
-        if not request.url.path.startswith("/library"):  # those pages carry their own policy
+        if not request.url.path.startswith(INNER):  # the recorded pages carry their own policy
             r.headers["Content-Security-Policy"] = CSP
         r.headers.update({"X-Content-Type-Options": "nosniff",
                           "Referrer-Policy": "no-referrer", "Cache-Control": "no-store"})
@@ -79,6 +82,7 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
         try:
             parts = make(address in SAMPLE_ADDRESSES)
             result = Investigation(address, emit=emit, **parts).run()
+            result["events"] = run["events"]  # so an old check can be replayed step by step
             store.save(check_id, result)
             parts["tracer"].flush()
             run["state"] = "done"
@@ -88,21 +92,34 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
         finally:
             metrics.RUNNING.dec()
 
+    @app.get("/index.html")  # the inner pages link back to the front page by file name
     @app.get("/")
     def index():
         return Response((STATIC / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", token),
                         media_type="text/html")
 
+    for folder in INNER if LIBRARY.is_dir() else ():  # recorded cases, at the same addresses as on the public site
+        app.mount(folder, StaticFiles(directory=LIBRARY / folder.strip("/"), html=True, check_dir=False))
+
     @app.get("/static/{name}")
     def static(name: str):
         if name not in FILES:
             raise HTTPException(404)
-        return Response((STATIC / name).read_bytes(), media_type=FILES[name])
+        path = STATIC / name if (STATIC / name).is_file() else LIBRARY / "static" / name
+        if not path.is_file():
+            raise HTTPException(404)
+        return Response(path.read_bytes(), media_type=FILES[name])
+
+    @app.get("/static/brand/{name}")
+    def brand(name: str):
+        if name != "favicon.svg":
+            raise HTTPException(404)
+        return static(name)
 
     @app.get("/api/status")
     def status():
         return {"sample": sample, "planner": planner, "tracing": tracing, "hosted_eval": hosted_eval,
-                "samples": SAMPLES, "library": LIBRARY.is_dir(), "recent": store.recent()}
+                "samples": SAMPLES, "library": LIBRARY.is_dir(), "recorded": False, "recent": store.recent()}
 
     @app.post("/api/checks")
     def start(body: CheckIn, request: Request):
@@ -142,9 +159,6 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
             raise HTTPException(422, str(exc)) from exc
         metrics.DECISIONS.labels(body.decision, str(body.decision == c["result"]["advice"]).lower()).inc()
         return c
-
-    if LIBRARY.is_dir():  # the recorded case workspace, inside the same app
-        app.mount("/library", StaticFiles(directory=LIBRARY, html=True))
 
     @app.get("/metrics")
     def prom():

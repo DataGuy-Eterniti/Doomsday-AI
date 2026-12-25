@@ -1,0 +1,48 @@
+/* The recorded-case pages in the same look as the front page. Loaded after their own styles. */
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(geist-mono.woff2) format("woff2");font-weight:100 900}
+:root{color-scheme:dark;--obsidian:#0b1312;--forest:#7ff0c3;--emerald:#4dae88;--ivory:#f1f6f4;--bg:#070b0c;--surface:#0e1716;--sand:#142120;--sand2:#1b2b29;
+--line:#20302d;--line2:#33483f;--ink:#f1f6f4;--ink2:#cbd8d4;--muted:#a3b3ae;--faint:#7f918c;--clay:#7ff0c3;--clay2:#7ff0c3;
+--ok:#6fe0b4;--okbg:#12302a;--warn:#fbbf24;--warnbg:#2b220d;--bad:#fb7185;--badbg:#321720;
+--rose:linear-gradient(135deg,#2c1822,#141517);--peach:linear-gradient(135deg,#2a2210,#141715);--mint:linear-gradient(135deg,#14302a,#0e1716);--lilac:linear-gradient(135deg,#1c1a33,#111619);--sky:linear-gradient(135deg,#122a30,#0e1716);
+--serif:Geist,system-ui,sans-serif;--sans:Geist,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--shadow:none}
+h1,h2,h3,.brand b{letter-spacing:-.025em}
+a:hover{color:var(--forest)}
+.sidebar{border-right:1px solid var(--line)}
+.eyebrow,.kindtag,th,.gcol,.navcap,.crumbs span,.brand small,.answer .q,.hero-o .tag,.narrative h3{letter-spacing:.02em;text-transform:none;font-size:13px}
+.brand small{color:var(--muted);font-weight:500;font-size:12px}
+.navlink.new{margin:4px 0 0;background:var(--emerald);color:#04120c;font-weight:600}.navlink.new:hover{background:#63c79f;color:#04120c}
+.appbar{background:#070b0ce6}
+.hero-o{background:linear-gradient(120deg,#11241f,#15142b);border:1px solid var(--line)}
+button,.action{background:var(--sand2);border-color:var(--line2);color:var(--ink)}button:hover,.action:hover{background:#26403a;color:#fff}
+.action.cta{background:var(--emerald);border-color:var(--emerald);color:#04120c}
+.action.ghost:hover{border-color:var(--forest);color:var(--forest)}
+button.dismiss{border-color:#6b2c3a}
+.tabs a.on{background:var(--emerald);border-color:var(--emerald);color:#04120c}.tabs a.on b{color:#04120c}
+tr:hover td,tbody tr:hover td{background:#12201e}
+tr.hl td,tr:target td{background:#14302a!important}
+.banner,.warnbanner{background:#15142b;border-color:#322f5c;color:#d5cff5}
+.err{border-color:#6b2c3a}
+.chip.llm{background:#12302a;border-color:#275247;color:var(--ok)}.chip.warnchip{border-color:#5a4615}
+.tone-ok{border-color:#275247}.tone-warn{border-color:#5a4615}.tone-bad{border-color:#6b2c3a}
+.track i{background:var(--emerald)}.researchrow .baseline{background:var(--faint)}
+.column:hover i{background:var(--forest)}
+.cc-head .kindtag{background:#ffffff14}
+.scorebox,.casecard:hover,.pick:hover{box-shadow:none}
+.cc-body{background:var(--surface)}
+.tdot,.rdot{background:var(--sand2);color:var(--ink)}.tstep.verify .tdot,.rstep.k-check.ok .rdot,.rstep.k-dual.ok .rdot{background:#1f7a5c;color:#fff}
+.tstep.fail .tdot,.rstep.fail .rdot{background:#a02c45;color:#fff}.rstep.k-think .rdot,.rstep.k-draft .rdot{background:#1f5c4a;color:#fff}
+.rstep.k-tool .rdot{background:#29527f;color:#fff}.rstep.k-hosted .rdot{background:#6d4fd0;color:#fff}.rstep.k-guard.ok .rdot{background:#6f5715;color:#fff}
+.tev{background:var(--okbg);color:var(--ok)}
+.graphwrap{background:radial-gradient(circle at 1px 1px,#1d2b28 1px,transparent 0) 0 0/22px 22px,#0a1110}
+.gedge text{stroke:#0a1110}.gedge.contains path{stroke:#5f726c}.gedge.output path{stroke:#4dae88}.gedge.input path{stroke:#a78bfa}.gedge.listed path,.gedge:not(.s-VERIFIED) path{stroke:#fb7185}
+.m-contains{fill:#5f726c}.m-output{fill:#4dae88}.m-input{fill:#a78bfa}.m-listed,.m-bad{fill:#fb7185}
+.gnode rect,.gnode.block rect{fill:#13201e}.gnode.address.s-VERIFIED rect{stroke:#2f6a57}.gnode.entity rect{fill:#321720;stroke:#fb7185}.gnode.entity .glabel{fill:#ffc2cb}.gnode:not(.s-VERIFIED) rect{fill:#2a151b;stroke:#fb7185}
+.lg.VERIFIED{background:#13201e;border-color:#2f6a57}
+.gpanel{box-shadow:0 18px 44px #0009}
+.narrative.unverified>div{background:repeating-linear-gradient(135deg,#1a1812 0 10px,#211d13 10px 20px)}
+.answer.review,.review-why{background:var(--peach);border-color:#5a4615}
+.rcontrols{background:#0e1716f5}
+.rstep.rcurrent .rbody{box-shadow:0 0 0 3px #7ff0c32e}
+.ic-status{background:#0a1110}.ic-status dt{color:var(--muted);letter-spacing:.02em;text-transform:none;font-size:13px}
+.tstep.pending{background:none}

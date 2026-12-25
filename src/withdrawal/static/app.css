@@ -35,6 +35,8 @@ button:disabled{background:#1d2b28;color:#a3b3ae;cursor:default}
 .samples p{margin:10px 0 9px;color:var(--soft);font-size:14px}
 .samples div{display:flex;flex-wrap:wrap;gap:8px}
 .samples button,.quiet{background:#ffffff0f;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14px;padding:8px 13px}
+.samples small{display:block;color:var(--soft);font-weight:400;text-align:left}
+.recorded{color:var(--soft);margin:0 0 6px}.recorded+.samples #or{display:none}.recorded[hidden]+.samples #or{display:block}
 .samples button:hover,.quiet:hover{background:#ffffff1f}
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0 20px 18px;list-style:none;font-size:13px;color:var(--soft)}
 .key li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#7f918c}

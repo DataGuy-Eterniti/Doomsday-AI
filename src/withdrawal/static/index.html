@@ -10,7 +10,7 @@
 <body>
 <header class="bar">
   <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="34" height="34"><span>DOOMSDAY AI</span></a>
-  <nav><a href="#check">Check</a><a id="nav-recent" href="#recent" hidden>Recent checks</a><a id="nav-library" href="/library/investigate/index.html" hidden>Case library</a></nav>
+  <nav><a href="#check">Check</a><a id="nav-recent" href="#recent" hidden>Recent checks</a><a data-library href="/investigate/index.html" hidden>Recorded cases</a><a data-library href="/workspace/evaluations/index.html" hidden>Test results</a></nav>
 </header>
 
 <main>
@@ -18,12 +18,13 @@
   <div class="lead">
     <h1>Know where it goes. <span>Before it leaves.</span></h1>
     <p>Paste the withdrawal address. An agent follows its transactions, code checks every finding, and you decide.</p>
-    <form id="form" novalidate>
+    <div id="ask">
       <label for="address">Bitcoin address</label>
-      <div class="field"><input id="address" name="address" autocomplete="off" spellcheck="false" maxlength="120"><button id="go" type="submit">Check address</button></div>
-      <p id="problem" class="problem" role="alert"></p>
-    </form>
-    <div class="samples"><p>Or try one with made-up data:</p><div id="samples"></div></div>
+      <div class="field"><input id="address" autocomplete="off" spellcheck="false" maxlength="120"><button id="go" type="button">Check address</button></div>
+    </div>
+    <p id="problem" class="problem" role="alert"></p>
+    <p id="recorded" class="recorded" hidden>Pick a recorded check and watch it replay. To check any address live, run the app from the <a href="https://github.com/DataGuy-Eterniti/Doomsday-AI">repository</a>.</p>
+    <div class="samples"><p id="or">Or try one with made-up data:</p><div id="samples"></div></div>
   </div>
   <canvas id="earth" aria-hidden="true"></canvas>
 </section>
@@ -51,6 +52,7 @@
 </section>
 </main>
 <footer><span>Built for Future AGI Hacks · Geek Room × Future AGI</span><span id="setup"></span></footer>
+<script src="/static/live.js"></script>
 <script src="/static/app.js"></script>
 <script src="/static/scene.js" defer></script>
 </body>

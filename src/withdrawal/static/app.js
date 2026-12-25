@@ -1,7 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const TOKEN = document.querySelector("meta[name=token]").content;
 const short = a => a.slice(0, 8) + "…" + a.slice(-6);
 const btc = s => (s / 1e8).toLocaleString("en", { maximumFractionDigits: 8 }) + " BTC";
 let STATUS = { samples: [] }, current = null, follow = true;
@@ -12,12 +11,7 @@ for (const e of ["wheel", "touchmove"]) addEventListener(e, () => { follow = fal
 addEventListener("keydown", e => { if (["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) follow = false; });
 const goTo = (node, block = "start") => { if (follow) node.scrollIntoView({ behavior: calm ? "auto" : "smooth", block }); };
 
-async function api(path, body) {
-  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json", "X-Doomsday-Token": TOKEN }, body: JSON.stringify(body) } : {});
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "The request failed. Try again.");
-  return d;
-}
+const api = window.DOOMSDAY;
 
 /* ---- map: rings are steps from the destination ---- */
 const map = (() => {
@@ -131,10 +125,10 @@ function cites(list, sample) {
   return s;
 }
 function note(c) {
-  const r = c.result, n = $("note"); n.replaceChildren(); n.hidden = false; map.place(r.graph); stage(c.decision ? "" : "you", !r.explanation?.eval_id); if (c.decision) for (const li of $("crew").children) li.className = li.dataset.s === "futureagi" && !r.explanation?.eval_id ? "off" : "was";
+  const r = c.result, n = $("note"); let x_judge = ""; n.replaceChildren(); n.hidden = false; map.place(r.graph); stage(c.decision ? "" : "you", !r.explanation?.eval_id); if (c.decision) for (const li of $("crew").children) li.className = li.dataset.s === "futureagi" && !r.explanation?.eval_id ? "off" : "was";
   n.append(el("h2", "", "Case note"));
   const v = el("div", "verdict " + r.advice); v.append(el("b", "", WORDS[r.advice]));
-  v.append(el("p", "", r.advice_reason || (r.model_advice === r.advice && r.advice !== "release" ? "The agent asked for more caution than the rules require." : "Nothing on the sanctions list was found within the addresses checked.")));
+  v.append(el("p", "", r.advice_reason || (r.model_advice === r.advice && r.advice !== "release" ? (r.explanation?.status === "shown" ? "The agent advised more caution than the rules require. Its reason is below." : `The agent advised “${r.model_advice}” but gave no finding that supports it. The code found no link to a listed address.`) : "Nothing on the sanctions list was found within the addresses checked.")));
   if (r.advice_overridden) v.append(el("p", "", `The model advised “${r.model_advice}”. Code raised it.`));
   v.append(el("p", "addr", r.address)); if (r.source === "sample") v.append(el("p", "made-up", "Made-up data. This address belongs to nobody.")); n.append(v);
 
@@ -148,10 +142,11 @@ function note(c) {
     for (const x of r.blocked) { const li = el("li"); li.append(el("code", "", JSON.stringify(x.finding))); li.append(el("div", "", x.reason)); b.append(li); }
     n.append(b);
   }
-  if (r.explanation) { n.append(el("h3", "", "The model’s explanation")); n.append(el("p", "said", r.explanation.status === "shown" ? r.explanation.text : "Withheld. " + r.explanation.reason)); }
+  if (r.explanation?.judge) x_judge = r.explanation.judge;
+  if (r.explanation) { n.append(el("h3", "", "The model’s explanation")); n.append(el("p", "said", r.explanation.status === "shown" ? r.explanation.text : "Withheld. " + r.explanation.reason)); if (x_judge) n.append(el("p", "run", "Future AGI’s reason: " + x_judge)); }
   n.append(el("h3", "", "What this check cannot tell you"));
   const u = el("ul", "plain"); r.limits.forEach(t => u.append(el("li", "", t))); n.append(u);
-  n.append(c.decision ? decided(c.decision) : decide(c));
+  n.append(c.decision ? decided(c.decision) : STATUS.recorded ? el("p", "decide said", "Recorded check. In the live app, a named officer releases, holds or escalates here.") : decide(c));
   const p = el("p", "run", `${r.model ? "Planned by " + r.model + (r.planner === "model+rules" ? ", finished by fixed rules" : "") : "Planned by fixed rules, with no AI model"}. ${r.seconds} s, data requests: ${r.requests}, addresses screened: ${r.graph.addresses_screened}. Sanctions list: ${r.list_date || "date unknown"}. `);
   if (r.trace_id) { p.append("Future AGI trace "); p.append(el("code", "", r.trace_id)); }
   n.append(p);
@@ -175,14 +170,18 @@ async function recent() {
   STATUS = await api("/api/status"); $("recent").hidden = $("nav-recent").hidden = !STATUS.recent.length; $("rows").replaceChildren();
   for (const r of STATUS.recent) {
     const tr = el("tr"), t = el("td"), b = el("button", "", short(r.address)); b.type = "button";
-    b.onclick = async () => { current = r.id; follow = true; begin(); const d = await api("/api/checks/" + r.id); d.events.forEach(step); if (!d.events.length) $("steps").append(el("li", "", "The steps of older checks are in the Future AGI trace.")); note(d.saved); goTo($("note")); done(); };
+    b.onclick = async () => { current = r.id; follow = true; begin(); const d = await api("/api/checks/" + r.id); const ev = d.saved.result.events || d.events; ev.forEach(step); if (!ev.length) $("steps").append(el("li", "", "This check was saved before steps were recorded.")); note(d.saved); goTo($("note")); done(); };
     t.append(b); tr.append(t, el("td", r.source === "sample" ? "made-up" : "", r.source === "sample" ? "Made-up" : "Real"), el("td", "", WORDS[r.advice]), el("td", "", r.decision ? `${WORDS[r.decision]}, ${r.officer}` : "Waiting"), el("td", "", new Date(r.at).toLocaleString())); $("rows").append(tr);
   }
 }
-$("form").addEventListener("submit", e => { e.preventDefault(); const a = $("address").value.trim(); if (!a) { $("problem").textContent = "Paste a Bitcoin address first."; return; } check(a); });
+function submit(e) { e.preventDefault(); if ($("go").disabled) return; const a = $("address").value.trim(); if (!a) { $("problem").textContent = "Paste a Bitcoin address first."; return; } check(a); }
+$("go").addEventListener("click", submit);
+$("address").addEventListener("keydown", e => { if (e.key === "Enter") submit(e); });
 recent().then(() => {
-  $("nav-library").hidden = !STATUS.library;
+  for (const a of document.querySelectorAll("[data-library]")) a.hidden = !STATUS.library;
   if (!STATUS.hosted_eval) $("fagi").textContent = "Not connected on this computer";
-  $("setup").textContent = (STATUS.sample ? "Offline: sample addresses only. " : "") + `Planner: ${STATUS.planner}. Future AGI tracing: ${STATUS.tracing === "configured" ? "on" : "off"}.`;
-  for (const k of STATUS.samples) { const b = el("button", "", k.title); b.type = "button"; b.onclick = () => { if ($("go").disabled) return; $("address").value = k.address; check(k.address); }; $("samples").append(b); }
+  if (STATUS.recorded) { $("recorded").hidden = false; $("ask").hidden = true; $("setup").textContent = "Recorded checks. Nothing on this site runs live."; }
+  else $("setup").textContent = (STATUS.sample ? "Offline: sample addresses only. " : "") + `Planner: ${STATUS.planner}. Future AGI tracing: ${STATUS.tracing === "configured" ? "on" : "off"}.`;
+  for (const k of STATUS.samples) { const b = el("button", "", k.title); b.type = "button"; if (STATUS.recorded) b.append(el("small", k.source === "sample" ? "made-up" : "", k.source === "sample" ? "Made-up data" : "Real address"));
+    b.onclick = () => { if ($("go").disabled) return; $("address").value = k.address; check(k.address); }; $("samples").append(b); }
 }).catch(() => { $("problem").textContent = "The app did not answer. Reload the page."; });
