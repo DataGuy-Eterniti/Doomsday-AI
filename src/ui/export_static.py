@@ -23,7 +23,7 @@ from urllib.parse import urldefrag, urlsplit
 
 from src.provenance import sha256_file, utc_now_iso
 
-SEEDS = ["/workspace/overview", "/workspace/monitoring", "/", "/workspace/screening", "/workspace/analytics",
+SEEDS = ["/investigate", "/workspace/overview", "/workspace/monitoring", "/", "/workspace/screening", "/workspace/analytics",
          "/workspace/evaluations", "/workspace/audit", "/workspace/settings"]
 SKIP_PREFIXES = ("/search", "/alerts/", "/favicon.ico")
 LINK = re.compile(r'(href|src|action)="(/[^"]*)"')
