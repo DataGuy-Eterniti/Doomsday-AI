@@ -8,6 +8,7 @@ from src.ui.console import NAV_GROUPS
 from tests.test_ui import _seed
 
 PAGES = {
+    "investigate": "/investigate",
     "overview": "/workspace/overview",
     "monitoring": "/workspace/monitoring",
     "investigations": "/",
@@ -29,7 +30,7 @@ def _client(tmp_path):
 def test_nav_groups_match_information_architecture():
     groups = {name: [item[0] for item in items] for name, items in NAV_GROUPS}
     assert groups == {
-        "Operations": ["overview", "monitoring", "investigations", "screening"],
+        "Operations": ["investigate", "overview", "monitoring", "investigations", "screening"],
         "Intelligence": ["analytics", "evaluations"],
         "Administration": ["audit", "settings"],
     }
@@ -74,7 +75,8 @@ def test_shell_positioning_and_no_live_or_partner_claims(tmp_path):
             html = c.get(url).text
             assert "DOOMSDAY AI" in html and "Financial Crime Intelligence" in html, url
             assert "Recorded activity" in html, url
-            assert "not endorsed" in html, url
+            assert "Built for Future AGI Hacks · Geek Room × Future AGI" in html, url
+            assert re.search(r"endorsed by|official partner|in partnership with|certified by", html, re.I) is None, url
             assert re.search(r"\blive feed\b", html.replace("not a live feed", "")) is None, url
             assert "<script>" not in html, url  # CSP forbids inline scripts
 
