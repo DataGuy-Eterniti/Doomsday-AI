@@ -1,15 +1,18 @@
-"""Scored test set: does the AI find hidden links to a listed address better than the fixed rules?
+"""Scored test sets: does the AI find hidden links to a listed address better than the fixed rules?
 
   python -m src.withdrawal.evals --rules-only     free, offline, a few seconds
-  python -m src.withdrawal.evals                  adds the AI (about 80 model replies) with one Future AGI trace per case
+  python -m src.withdrawal.evals                  adds the AI (about 100 model replies) with one Future AGI trace per case
   python -m src.withdrawal.evals --hosted         also checks the AI's explanations with Future AGI (up to 12 checks)
 
-12 synthetic cases, fixed before any model run. Each destination has 11 linked addresses and only 5 can be opened after
-it. In 9 cases one of them leads to a listed address; in 3 nothing does.
+Two sets of synthetic cases. ``dev`` (12) was used to improve the agent, so its score is not a fair test any more.
+``heldout`` (15, the default) uses new ledgers and one new kind. Each destination has 11 linked addresses and only 5 can
+be opened after it. In most cases one of them leads to a listed address.
   largest   the lead has the largest link            (the fixed rule is built for this)
   repeated  the lead sent funds 4 times, in small amounts
   funder    the lead is the only address that funded the destination
+  recent    the lead is the latest of several funders (held-out only)
   clean     no listed address: the right answer is release
+A case with a listed address counts only if that address was found. Holding everything earns nothing.
 The cases were written by the authors of the agent, so this compares two planners. It is not a detection rate.
 """
 from __future__ import annotations
@@ -21,10 +24,12 @@ import time
 
 from src.observability.tracing import Tracer, init_tracing
 from src.provenance import REPO_ROOT, sha256_bytes, utc_now_iso
+from src.withdrawal import futureagi
 from src.withdrawal.agent import Investigation
 from src.withdrawal.sources import SampleSource, _addr, sample_sanctions
 
-KINDS = ("largest", "repeated", "funder", "clean")
+KINDS = ("largest", "repeated", "funder", "recent", "clean")
+SETS = {"dev": (("largest", "repeated", "funder", "clean"), (1, 2, 3)), "heldout": (KINDS, (11, 12, 13))}
 OUT = REPO_ROOT / "results/withdrawal_evals"
 
 
@@ -38,6 +43,9 @@ def make_case(kind: str, n: int) -> dict:
     amounts = [rng.randrange(20, 90) * 1_000_000 for _ in names]
     order = list(range(11))
     rng.shuffle(order)
+    if kind == "recent":  # the lead funds last
+        order.remove(0)
+        order.append(0)
     for step, i in enumerate(order):
         who, amt, height = names[i], amounts[i], h + step * 40
         if who == lead and kind == "largest":
@@ -60,21 +68,23 @@ def make_case(kind: str, n: int) -> dict:
             "expected": "release" if kind == "clean" else "hold"}
 
 
-def cases() -> list[dict]:
-    return [make_case(k, n) for k in KINDS for n in (1, 2, 3)]
+def cases(name: str = "heldout") -> list[dict]:
+    kinds, seeds = SETS[name]
+    return [make_case(k, n) for k in kinds for n in seeds]
 
 
-def fingerprint() -> str:
-    return sha256_bytes(json.dumps(cases(), sort_keys=True).encode())
+def fingerprint(name: str = "heldout") -> str:
+    return sha256_bytes(json.dumps(cases(name), sort_keys=True).encode())
 
 
 def run_case(case: dict, provider=None, tracer=None, reviewer=None) -> dict:
     inv = Investigation(_addr(case["root"]), SampleSource(ledger=case["ledger"]), sample_sanctions(case["listed"]),
                         provider, tracer=tracer or Tracer(), reviewer=reviewer)
     r = inv.run()
+    found = any(n["listed"] for n in r["graph"]["nodes"])
     return {"case": case["id"], "kind": case["kind"], "expected": case["expected"], "advice": r["advice"],
-            "model_advice": r["model_advice"], "found": any(n["listed"] for n in r["graph"]["nodes"]),
-            "correct": r["advice"] == case["expected"], "blocked": len(r["blocked"]), "planner": r["planner"],
+            "model_advice": r["model_advice"], "found": found,
+            "correct": r["advice"] == case["expected"] and (found or case["kind"] == "clean"), "blocked": len(r["blocked"]), "planner": r["planner"],
             "seconds": r["seconds"], "trace_id": r["trace_id"],
             "hosted": (r["explanation"] or {}).get("status") if reviewer else None}
 
@@ -83,13 +93,15 @@ def table(arms: dict[str, list[dict]]) -> str:
     names = list(arms)
     lines = ["| Cases | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
     for k in KINDS:
+        if not any(x["kind"] == k for v in arms.values() for x in v):
+            continue
         what = "clean, correctly released" if k == "clean" else f"{k}: listed address found"
         cells = []
         for a in names:
             rows = [x for x in arms[a] if x["kind"] == k]
             cells.append(f"{sum(x['correct'] if k == 'clean' else x['found'] for x in rows)}/{len(rows)}")
         lines.append(f"| {what} | " + " | ".join(cells) + " |")
-    lines.append("| all advice correct | " + " | ".join(f"{sum(x['correct'] for x in v)}/{len(v)}" for v in arms.values()) + " |")
+    lines.append("| **solved** | " + " | ".join(f"{sum(x['correct'] for x in v)}/{len(v)}" for v in arms.values()) + " |")
     return "\n".join(lines)
 
 
@@ -97,8 +109,11 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--hosted", action="store_true")
+    ap.add_argument("--set", choices=SETS, default="heldout")
     a = ap.parse_args()
-    arms = {"Fixed rules": [run_case(c) for c in cases()]}
+    futureagi.quiet()
+    todo = cases(a.set)
+    arms = {"Fixed rules": [run_case(c) for c in todo]}
     model = None
     if not a.rules_only:
         from dataclasses import replace
@@ -114,7 +129,10 @@ def main() -> int:
         base = init_tracing(s, "doomsday-withdrawal-evals")
         reviewer = hosted_reviewer(s) if a.hosted else None
         rows = arms["AI agent"] = []
-        for c in cases():
+        if s.fi_credentials_present and not futureagi.reachable():
+            print("Future AGI cannot be reached, so no traces will be sent. Scores are not affected.\n")
+            base = Tracer()
+        for c in todo:
             p = get_provider(s)
             model = p.model
             t = Tracer(_otel_tracer=base._otel_tracer, _provider=base._provider, _status=dict(base._status))
@@ -126,7 +144,7 @@ def main() -> int:
     print("\n" + table(arms))
     OUT.mkdir(parents=True, exist_ok=True)
     f = OUT / f"{utc_now_iso()[:19].replace(':', '')}Z.json"
-    f.write_text(json.dumps({"at": utc_now_iso(), "cases_sha256": fingerprint(), "model": model, "arms": arms,
+    f.write_text(json.dumps({"at": utc_now_iso(), "set": a.set, "cases_sha256": fingerprint(a.set), "model": model, "arms": arms,
                              "note": "synthetic, author-written cases; compares planners, not a detection rate"},
                             indent=1), encoding="utf-8", newline="\n")
     print(f"\nSaved {f.relative_to(REPO_ROOT).as_posix()}")
