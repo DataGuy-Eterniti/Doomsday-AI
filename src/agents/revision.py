@@ -101,11 +101,32 @@ def verified_evidence(report: dict, limit: int = 12) -> list[str]:
     return texts[:limit]
 
 
-def build_feedback(report: dict, note: dict, signal: dict) -> dict:
-    """Structured feedback for one revision request (logged, and rendered into the prompt)."""
+BOUND_GUIDANCE = {
+    "uncited_statement": ("The sentence cites no verified claim.",
+                          "End it with the claim it uses, e.g. [C1], or delete it if no claim states it."),
+    "citation_not_verified": ("It cites a claim that did not verify.", "Cite only VERIFIED CLAIMS."),
+    "value_not_in_cited_claim": ("A number or identifier is not in the cited claims.",
+                                 "Copy values exactly from the claims you cite."),
+    "unbound_uncertainty": ("The uncertainty field may contain only limitation statements.",
+                            "Replace it with LIMITATION STATEMENTS copied verbatim."),
+}
+BOUND_UNCERTAINTY_FIX = ("Replace this sentence with LIMITATION STATEMENTS copied verbatim. Never leave the "
+                         "uncertainty field empty.")
+
+
+def build_feedback(report: dict, note: dict, signal: dict, bound: bool = False) -> dict:
+    """Structured feedback for one revision request (logged, and rendered into the prompt).
+
+    ``bound``: evidence-bound mode (after E024). A flagged uncertainty sentence is replaced, never deleted (E024's
+    "Delete it." emptied the field), and no background wording is offered as permitted text.
+    """
+    from src.agents.evidence_binding import limitation_statements
     problems = []
     for f in report.get("narrative_flags") or []:
-        reason, fix = ISSUE_GUIDANCE.get(f.get("issue"), DEFAULT_GUIDANCE)
+        reason, fix = (BOUND_GUIDANCE.get(f.get("issue")) if bound else None) or \
+            ISSUE_GUIDANCE.get(f.get("issue"), DEFAULT_GUIDANCE)
+        if bound and f.get("field") == "uncertainty":
+            fix = BOUND_UNCERTAINTY_FIX
         problems.append({"field": f.get("field"), "rejected": str(f.get("text", ""))[:300],
                          "issue": f.get("issue"), "reason": f.get("reason") or reason, "fix": fix})
     for r in report.get("removed_claims") or []:
@@ -116,7 +137,7 @@ def build_feedback(report: dict, note: dict, signal: dict) -> dict:
     return {
         "problems": problems,
         "verified_evidence": verified_evidence(report),
-        "permitted_sentences": permitted_sentences(signal),
+        "permitted_sentences": limitation_statements(signal) if bound else permitted_sentences(signal),
         "previous_narrative": {k: str(note.get(k, ""))[:1200] for k in ("headline", "assessment", "uncertainty")},
         "abstain_instruction": (
             "If the assessment cannot be written without the rejected content, keep only permitted or verified "
