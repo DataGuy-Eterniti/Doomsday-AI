@@ -80,9 +80,9 @@ def test_code_overrides_an_unsafe_release():
     assert r["advice"] == "escalate" and r["advice_overridden"] and len(r["blocked"]) == 1
 
 
-def test_model_may_be_more_cautious_than_the_rules():
+def test_unsupported_caution_is_reported_but_does_not_change_the_advice():
     _, r = run(A["clean"], [{"action": "open", "node": "N0"}, {"action": "finish", "advice": "hold"}])
-    assert r["advice"] == "hold" and not r["advice_overridden"]
+    assert r["advice"] == "release" and r["model_more_cautious"] and not r["advice_overridden"]
 
 
 def test_missing_evidence_is_never_a_release():
@@ -272,6 +272,7 @@ def test_failed_hosted_check_shows_its_cause_without_keys(monkeypatch):
     class S:
         def key(self, _):
             return "secret-key-123"
+    monkeypatch.setattr("src.withdrawal.futureagi.reachable", lambda *_: True)
     bad = types.SimpleNamespace(passed=None, status="completed", metadata={}, reason="quota used for secret-key-123")
     monkeypatch.setitem(sys.modules, "fi.evals", types.SimpleNamespace(evaluate=lambda *a, **k: bad))
     v = hosted_reviewer(S())("a", "b")
@@ -285,15 +286,72 @@ def test_failed_hosted_check_shows_its_cause_without_keys(monkeypatch):
 
 def test_eval_set_is_fixed_and_every_case_can_be_solved():
     from src.withdrawal import evals
-    assert evals.fingerprint() == evals.fingerprint() and len(evals.cases()) == 12
-    for c in evals.cases():
-        plan = [{"action": "open", "node": "N0"}]
-        inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]),
-                            ScriptedProvider(responses=plan + [{"action": "finish", "advice": "release"}], max_calls=12))
-        inv.run()
+    assert (len(evals.cases("dev")), len(evals.cases("heldout"))) == (12, 15)
+    assert not {c["root"] for c in evals.cases("dev")} & {c["root"] for c in evals.cases("heldout")}
+    for c in evals.cases("dev") + evals.cases("heldout"):
+        lead = next(o[2][0][0] for o in c["ledger"] if o[1][0][0] == c["listed"]) if c["kind"] != "clean" else None
+        inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))
+        inv._open(inv.graph.nodes[0], "", "test")
         assert len(inv.graph.nodes) == 12
-    rules = [evals.run_case(c) for c in evals.cases()]
+        if lead:  # the lead is always on offer, one step away
+            inv._open(next(n for n in inv.graph.nodes if n["address"] == _addr(lead)), "", "test")
+            assert any(n["listed"] for n in inv.graph.nodes)
+    rules = [evals.run_case(c) for c in evals.cases("dev")]
     assert all(r["correct"] for r in rules if r["kind"] in ("largest", "clean"))
+
+
+def test_holding_everything_scores_nothing_on_missed_links():
+    from src.withdrawal import evals
+    c = next(c for c in evals.cases("dev") if c["kind"] == "funder")
+    prov = ScriptedProvider(responses=[{"action": "open", "node": "N0"}, {"action": "finish", "advice": "hold"}], max_calls=12)
+    r = evals.run_case(c, prov)
+    assert not r["found"] and not r["correct"]
+
+
+def test_model_view_sums_up_repeated_links():
+    from src.withdrawal import evals
+    from src.withdrawal.agent import _view
+    c = next(c for c in evals.cases("dev") if c["kind"] == "repeated")
+    inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))
+    inv._open(inv.graph.nodes[0], "", "test")
+    assert "sent funds TO N0 in 4 transactions" in _view(inv.graph, 5)
+
+
+def test_unreachable_future_agi_never_claims_a_trace(monkeypatch):
+    from src.withdrawal import futureagi
+    monkeypatch.setattr(futureagi, "handshake", lambda *a, **k: "the secure connection was cut off")
+    futureagi._cache.clear()
+
+    class T(Tracer):
+        def flush(self):
+            raise AssertionError("must not wait for a dead server")
+
+    def make(_):
+        t = T()
+        return {"source": SampleSource(), "sanctions": sample_sanctions(), "provider": None, "tracer": t, "reviewer": None}
+    monkeypatch.setattr(Investigation, "run", (lambda run: lambda self: run(self) | {"trace_id": "a" * 32})(Investigation.run))
+    app = create_app(make=make, store=CheckStore(":memory:"), sample=True, planner="x", tracing="configured", hosted_eval=False)
+    c = TestClient(app, base_url="http://127.0.0.1")
+    tok = {"x-doomsday-token": c.get("/").text.split('name="token" content="')[1].split('"')[0]}
+    cid = c.post("/api/checks", json={"address": A["clean"]}, headers=tok).json()["id"]
+    for _ in range(100):
+        d = c.get(f"/api/checks/{cid}").json()
+        if d["saved"]:
+            break
+        time.sleep(0.02)
+    assert d["saved"]["result"]["trace_sent"] is False and c.get("/api/status").json()["reachable"] is False
+    futureagi._cache.clear()
+
+
+def test_recorded_pages_lead_with_pictures_and_hide_long_codes():
+    import re
+
+    from src.provenance import REPO_ROOT
+    for name in ("analytics", "screening", "audit", "monitoring", "evaluations", "overview"):
+        t = (REPO_ROOT / f"demo-site/workspace/{name}/index.html").read_text(encoding="utf-8")
+        assert t.count("<!--visuals-->") == 1, name
+        seen = re.sub(r"<svg.*?</svg>|<[^>]+>", " ", t.split("<body", 1)[1], flags=re.S)
+        assert not re.search(r"\b[0-9a-f]{32,}\b", seen), name
 
 
 def test_joined_site_is_inert_and_carries_no_decisions(tmp_path):
