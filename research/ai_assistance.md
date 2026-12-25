@@ -158,3 +158,13 @@ investigation card with separate evidence, narrative and analyst-review statuses
 available under "Evidence details". It also rebuilt `demo-site/` locally and hardened the Pages workflow against
 stale artifacts. The detection engine, verifier thresholds and stored results are unchanged. Nothing was committed
 or deployed.
+
+## Phase 7: final agent validation and runtime integration (2026-12-25)
+
+An AI coding assistant (Claude Code) did the following under the team's direction:
+- drafted the E025 live runner and its offline rehearsal test;
+- wired the injection guard into the planner as a traced guardrail;
+- wrote `build_guard`, the replay withholding, E026 (including its 12 simulated injection texts, labelled
+  simulated), E027 and its business-value write-up, and the E022 completion instructions.
+
+The AI wrote no E022 labels. No hosted, LLM or blockchain requests were made in this phase. Commits and runs that need approval are left to the team.

@@ -932,3 +932,31 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
 - **Protocol for a fresh live run:** `evals/e025/protocol.json` (plus `.sha256`). It uses the same signal as E024,
   a budget of 12 NVIDIA / 2 hosted / 1 trace, and criteria C1–C4. A pass through the compiled fallback is
   reported as a fallback. **Not run; needs approval.**
+
+## Phase 7: final agent validation and runtime guard (2026-12-25)
+
+- **E025 live runner prepared, not run.** `experiments/e025_live.py` (`check | status | authorize | run`).
+  - The offline `check` reports one blocker: no recorded authorization.
+  - The budget is capped at 12 NVIDIA / 2 hosted / 1 trace by the frozen protocol and the ledger.
+  - A run through the compiled fallback is reported as fallback (`llm_narrative_success=false`), never as an LLM success.
+  - The offline rehearsal with fakes is in `tests/test_e025_live.py`. It writes no manifest.
+- **Runtime injection guard wired into the planner.**
+  - `LLMPlanner._screen` records a `guardrail.prompt_injection` GUARDRAIL span with the verdict and per-field
+    hashes. The span carries no text.
+  - `build_guard` chooses hosted or local mode and says why.
+  - The replay hides withheld strings.
+- **E026 runtime guard validation.** The protocol is frozen in `evals/e026/`.
+  - Items: 52 benign fields, real recorded free text and OFAC SDN Entity names, plus 12 **simulated** injections
+    (6 direct, 6 paraphrased).
+  - Offline local arm `E026-20261225T124359Z`:
+    - simulated direct withheld 6/6; simulated paraphrase withheld **0/6**;
+    - benign external free text falsely withheld 0/14; benign local-origin text withheld 0/32;
+    - raw evidence unchanged; a guardrail span on every item; 0 hosted calls.
+  - The hosted arm would need 20 hosted evaluations. **Not run; needs approval.**
+- **E027 workflow metrics** `E027-20261225T124525Z`. These are observable quantities from the 21 committed case exports:
+  - median recorded agent span 81.8 s (2.1–178.2);
+  - 119 tool calls; 104 evidence items;
+  - 123 claims, 118 verified, 5 removed;
+  - 14/21 cases passed verification; 21/21 pending a human decision.
+  - No analyst timings, savings or accuracy were measured. See `docs/business_value.md`.
+- **E022.** Completion instructions are in `evals/e022/INSTRUCTIONS.md`. Human labels are still absent, so E022 is pending.

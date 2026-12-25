@@ -309,3 +309,16 @@
   (memory not measured for this app) and may restart at any time.
 - **Replay UI:** it shows recorded steps with their recorded timing gaps compressed to 0.6–2.4 s. It is a replay,
   not a live run.
+
+## Added 2026-12-25 (Phase 7)
+
+- **The local injection screen misses paraphrased injections.** E026 withheld 0/6 simulated paraphrases (E023:
+  0/20). Without the hosted check, the runtime guard is only a pattern screen, and its status says so. The hosted arm is untested at runtime.
+- **E026 is author-coupled and small.** The simulated injections were AI-written for the test. Bitcoin tool output
+  holds little real third-party free text, so only 14 benign items reach the free-text screen. A false-withholding
+  rate of 0/14 does not show that the rate is low in general.
+- **The guard sees text only after a tool returns it.** It controls what the model reads. It does not protect
+  other consumers of raw evidence. The analyst still sees the raw text, by design.
+- **E027 spans are not decision times.** They measure the agent's recorded work, mostly on stored evidence, and
+  leave out human review. No manual baseline exists.
+- **E025 live and E022 remain unrun.** E025 needs approval. E022 needs independent human labels and then approval.
