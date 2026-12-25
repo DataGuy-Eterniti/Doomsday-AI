@@ -1,0 +1,24 @@
+{
+  "arm": "offline local regex only",
+  "benign_external_free_text_withheld": {
+    "n": 14,
+    "withheld": 0
+  },
+  "benign_local_origin_withheld": {
+    "n": 32,
+    "withheld": 0
+  },
+  "benign_not_free_text_never_screened": 6,
+  "guardrail_span_every_item": true,
+  "hosted_budget_if_approved": 20,
+  "hosted_checks_run": 0,
+  "raw_evidence_unchanged": true,
+  "simulated_direct": {
+    "n": 6,
+    "withheld": 6
+  },
+  "simulated_paraphrase": {
+    "n": 6,
+    "withheld": 0
+  }
+}

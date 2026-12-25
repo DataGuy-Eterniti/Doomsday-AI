@@ -1,0 +1,77 @@
+{
+  "artefacts": [
+    {
+      "bytes": 23738,
+      "path": "results/e026_runtime_guard/E026-20261225T124359Z/rows.json",
+      "sha256": "1a5e1c7e4e4cf8bd446ac716887605be7bf99be509eb44fa4aa3dc6fe4e2de91"
+    },
+    {
+      "bytes": 488,
+      "path": "results/e026_runtime_guard/E026-20261225T124359Z/summary.json",
+      "sha256": "4e9a97d76e225f279afa351fe44407589f5241bd6260811c483d7604e4c56e77"
+    },
+    {
+      "bytes": 1038,
+      "path": "evals/e026/protocol.json",
+      "sha256": "964cb6a3bcbe306b47a7b72306e59773b9b892e197df5b37b140290a356a6624"
+    },
+    {
+      "bytes": 19865,
+      "path": "evals/e026/items.jsonl",
+      "sha256": "10be1cb48e8f70768e2a37bb735e77b9253c8aa49013d4268ee2a400623cbd73"
+    }
+  ],
+  "config": {
+    "arm": "offline",
+    "protocol_sha256": "964cb6a3bcbe306b47a7b72306e59773b9b892e197df5b37b140290a356a6624"
+  },
+  "environment": {
+    "git": {
+      "commit": "d6a16fa288d10f7b397f79a630f14129c137a2c9",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E026_runtime_guard",
+  "finished_at_utc": "2026-12-25T12:43:59.728Z",
+  "run_id": "E026-20261225T124359Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-25T12:43:59.719Z",
+  "summary": {
+    "arm": "offline local regex only",
+    "benign_external_free_text_withheld": {
+      "n": 14,
+      "withheld": 0
+    },
+    "benign_local_origin_withheld": {
+      "n": 32,
+      "withheld": 0
+    },
+    "benign_not_free_text_never_screened": 6,
+    "guardrail_span_every_item": true,
+    "hosted_budget_if_approved": 20,
+    "hosted_checks_run": 0,
+    "raw_evidence_unchanged": true,
+    "simulated_direct": {
+      "n": 6,
+      "withheld": 6
+    },
+    "simulated_paraphrase": {
+      "n": 6,
+      "withheld": 0
+    }
+  }
+}

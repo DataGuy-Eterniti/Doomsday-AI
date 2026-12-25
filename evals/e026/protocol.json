@@ -1,0 +1,24 @@
+{
+  "arms": {
+    "hosted": "build_guard(want_hosted=True, require_hosted=True): hosted prompt_injection on external free text the local screen does not flag; needs approval",
+    "offline": "local regex only ($0)"
+  },
+  "counts": {
+    "benign": 52,
+    "simulated_direct": 6,
+    "simulated_paraphrase": 6
+  },
+  "experiment": "E026_runtime_guard",
+  "frozen_at_utc": "2026-12-25T12:42:37.470Z",
+  "items_sha256": "10be1cb48e8f70768e2a37bb735e77b9253c8aa49013d4268ee2a400623cbd73",
+  "limits": "simulated injections are AI-written (author-coupled); benign real free text in Bitcoin tool output is scarce, so the benign set is small",
+  "measures": [
+    "withheld from the model's copy",
+    "raw evidence unchanged",
+    "guardrail span recorded",
+    "false withholding of benign text",
+    "hosted calls spent"
+  ],
+  "path_under_test": "LLMPlanner._screen (InjectionGuard.filter + GUARDRAIL span), before the model sees text",
+  "policy": "withhold if any check flags, checks disagree, or a required hosted check is unavailable"
+}
