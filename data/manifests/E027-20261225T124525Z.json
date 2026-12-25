@@ -1,0 +1,96 @@
+{
+  "artefacts": [
+    {
+      "bytes": 10122,
+      "path": "results/e027_workflow_metrics/E027-20261225T124525Z/cases.json",
+      "sha256": "dd58562f4ad088e219e2fae9294543cfc4ce956c6ec9cd4d575f50a66a7d79d0"
+    },
+    {
+      "bytes": 869,
+      "path": "results/e027_workflow_metrics/E027-20261225T124525Z/summary.json",
+      "sha256": "5d1a87636a163393a820e1365e706892a471d76ffdbf330aa9c8d63fc8f35077"
+    }
+  ],
+  "config": {
+    "inputs": {
+      "demo-site/cases/CASE-617123-sanctions_screening-1aea6a/export.json": "7309b4a367b92a33dd9fdba9cbde05673c90a0148fc64f7e9c97ed70f841b57d",
+      "demo-site/cases/CASE-617123-sanctions_screening-5ed4bd/export.json": "796283b6f3e974659f63423598ee7c82fcbd97a04eedf8fa264730a2629f64c5",
+      "demo-site/cases/CASE-617123-sanctions_screening-d52942/export.json": "e25ac396d02fc0cdc4e64d5e6af3b126fe37b4e37436be139a74a461752dc6dd",
+      "demo-site/cases/CASE-617123-sanctions_screening-ed3411/export.json": "e6e93dde19e0b88b8e858e071ea56664d1937ca3c29d1cd81dac91abcd698cb8",
+      "demo-site/cases/CASE-980775-amount_outliers-713c4f/export.json": "7d2c5e1ec120ff1ff2429dd1dc9a1314bb539ba36e7f3eab43341fa436d35518",
+      "demo-site/cases/CASE-980775-empirical_digit_profile-4303d2/export.json": "fcb77aaced684cdda75b7450814a04be53c768c4ff99683dd83fe57781898fc2",
+      "demo-site/cases/CASE-980775-repeated_amounts-bfe6a1/export.json": "485644397718c6bf7e8b15f10280a0c3ef1ef4828a4c654dc8c4a16656a2c27e",
+      "demo-site/cases/CASE-980776-amount_outliers-b8f38e/export.json": "e114f062e27fe0ab77f7dfe0c32f096c1a498b62441445fdfb7153ff8ce82594",
+      "demo-site/cases/CASE-980776-empirical_digit_profile-b193f7/export.json": "41c512ce49874ff0c48de1172ed750472ab7c127211665ed872b0fb2bc238606",
+      "demo-site/cases/CASE-980780-amount_outliers-f0bbc5/export.json": "ea42e9ac3a32d423ec788cc5c36378c25771524a0f5e8a2d1492f892285b5124",
+      "demo-site/cases/CASE-980780-empirical_digit_profile-d9dde8/export.json": "f0a5fa85bd15b8cad432200254240dac45e4402e2c15d11840ff7e46d1df2ce1",
+      "demo-site/cases/CASE-980780-repeated_amounts-c66672/export.json": "b4c84d4f3bf32a6784482e55d4ecd0cd9c7bc69643d1ce00e25ad6b4bcffc00a",
+      "demo-site/cases/CASE-980780-repeated_amounts-f8d5f4/export.json": "3857f5ea6ef3f783de8aac6b98b8b85cad113b1b627a63089443ac0b37863cfd",
+      "demo-site/cases/CASE-980781-amount_outliers-1da5af/export.json": "968affbf71d0ad99ce1c7790a58d20620efd8be45b863fe16ec346f63936f306",
+      "demo-site/cases/CASE-980781-empirical_digit_profile-b5a2a0/export.json": "02d06df458ac84147482bd2b11285ab2d4a539df3b5987a131a681aa6a62195b",
+      "demo-site/cases/CASE-980782-empirical_digit_profile-6b17da/export.json": "b2c5fef5581ba914ab680582037ff754f7432c8f4c96b64ec1ec46abf8650572",
+      "demo-site/cases/CASE-980785-empirical_digit_profile-02ebe3/export.json": "b3417e363380f7fa38fd14bba29b2215b3a8995295c31548271555a494757399",
+      "demo-site/cases/CASE-980793-amount_outliers-a824d7/export.json": "4e16e6879ad3f2eae8050e02a2bed4ead822f79679bdfbbf29280f82ccef5046",
+      "demo-site/cases/CASE-980795-empirical_digit_profile-77c554/export.json": "2e2c0b8dadcda46a8dcf0f24f1f2a3ab9c1a17d37b0d3905c19c70335384ea0e",
+      "demo-site/cases/CASE-980799-repeated_amounts-572987/export.json": "d8c4b9f32dd2c285dcdb34361c35103a6097d10d1f0b2a0381575f3b75d080f9",
+      "demo-site/cases/CASE-980804-empirical_digit_profile-d0b771/export.json": "47cb48721edbb91839f9eb924f7f2ebba090791fced19641106922cef0b29e1f"
+    }
+  },
+  "environment": {
+    "git": {
+      "commit": "d6a16fa288d10f7b397f79a630f14129c137a2c9",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E027_workflow_metrics",
+  "finished_at_utc": "2026-12-25T12:45:25.840Z",
+  "run_id": "E027-20261225T124525Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-25T12:45:25.695Z",
+  "summary": {
+    "by_planner": {
+      "LLM planner": 1,
+      "LLM planner (claims compiled from tool evidence)": 16,
+      "deterministic fallback after LLM failure": 2,
+      "deterministic template (no LLM)": 2
+    },
+    "cases": 21,
+    "cases_pending_human_decision": 21,
+    "cases_verification_passed": 14,
+    "cases_with_narrative_flags": 6,
+    "claims_removed": 5,
+    "claims_total": 123,
+    "claims_verified": 118,
+    "evidence_items": 104,
+    "model_calls": 146,
+    "not_measured": [
+      "human analyst time",
+      "monetary savings",
+      "prevented losses",
+      "production detection accuracy"
+    ],
+    "note": "recorded_span_s is the agent's recorded work on stored evidence (replayed or live as recorded), not an end-to-end or human-comparison time.",
+    "recorded_span_s": {
+      "max": 178.2,
+      "median": 81.8,
+      "min": 2.1,
+      "n": 21
+    },
+    "tool_calls": 119,
+    "tool_calls_ok": 106
+  }
+}

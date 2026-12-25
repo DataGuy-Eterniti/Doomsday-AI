@@ -1,0 +1,32 @@
+{
+  "by_planner": {
+    "LLM planner": 1,
+    "LLM planner (claims compiled from tool evidence)": 16,
+    "deterministic fallback after LLM failure": 2,
+    "deterministic template (no LLM)": 2
+  },
+  "cases": 21,
+  "cases_pending_human_decision": 21,
+  "cases_verification_passed": 14,
+  "cases_with_narrative_flags": 6,
+  "claims_removed": 5,
+  "claims_total": 123,
+  "claims_verified": 118,
+  "evidence_items": 104,
+  "model_calls": 146,
+  "not_measured": [
+    "human analyst time",
+    "monetary savings",
+    "prevented losses",
+    "production detection accuracy"
+  ],
+  "note": "recorded_span_s is the agent's recorded work on stored evidence (replayed or live as recorded), not an end-to-end or human-comparison time.",
+  "recorded_span_s": {
+    "max": 178.2,
+    "median": 81.8,
+    "min": 2.1,
+    "n": 21
+  },
+  "tool_calls": 119,
+  "tool_calls_ok": 106
+}
