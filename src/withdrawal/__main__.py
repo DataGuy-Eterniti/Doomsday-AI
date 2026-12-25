@@ -22,18 +22,51 @@ def hosted_reviewer(settings):
     """One Future AGI ``detect_hallucination`` call: is the model's explanation supported by the accepted findings?"""
     from fi.evals import evaluate
 
-    def review(text: str, evidence: str) -> dict:
+    secrets = [k for k in (settings.key("FI_API_KEY"), settings.key("FI_SECRET_KEY")) if k]
+
+    def clean(msg) -> str:
+        msg = " ".join(str(msg or "no reason given").split())
+        for k in secrets:
+            msg = msg.replace(k, "[key]")
+        return msg[:300]
+
+    def once(text: str, evidence: str) -> dict:
         try:
             r = evaluate("detect_hallucination", engine="turing", model="turing_flash", output=text, context=evidence,
                          input="Explain to a compliance officer what this address check found, using only the evidence.",
                          fi_api_key=settings.key("FI_API_KEY"), fi_secret_key=settings.key("FI_SECRET_KEY"))
             passed, eval_id = getattr(r, "passed", None), (getattr(r, "metadata", None) or {}).get("eval_id")
+            reason = clean(getattr(r, "reason", None) or getattr(r, "error", None))
             if getattr(r, "status", None) == "failed" or passed is None or not eval_id:
-                return {"status": "unavailable", "eval_id": eval_id}
-            return {"status": "passed" if passed else "failed", "eval_id": eval_id}
+                # The SDK reports refusals, timeouts and quota errors as a result without a verdict.
+                return {"status": "unavailable", "eval_id": eval_id, "error": reason}
+            return {"status": "passed" if passed else "failed", "eval_id": eval_id, "reason": reason}
         except Exception as exc:  # noqa: BLE001 - an unavailable check withholds the text
-            return {"status": "unavailable", "eval_id": None, "error": type(exc).__name__}
+            return {"status": "unavailable", "eval_id": None, "error": clean(f"{type(exc).__name__}: {exc}")}
+
+    def review(text: str, evidence: str) -> dict:
+        v = once(text, evidence)
+        if v["status"] == "unavailable" and any(w in v["error"].lower() for w in ("timed out", "timeout", "502", "503", "504")):
+            v = once(text, evidence)
+        return v
     return review
+
+
+def check_futureagi() -> int:
+    """Send one supported and one invented sentence to Future AGI, and print exactly what comes back."""
+    settings = load_settings()
+    if not settings.fi_credentials_present:
+        print("FI_API_KEY and FI_SECRET_KEY are not both set in .env.")
+        return 1
+    review, ok = hosted_reviewer(settings), True
+    evidence = "The destination has 3 confirmed transactions. The destination does not match any address on the sanctions list."
+    for want, text in (("passed", "The destination has 3 confirmed transactions."),
+                       ("failed", "The destination belongs to a ransomware group.")):
+        v = review(text, evidence)
+        ok &= v["status"] == want
+        print(f"\n{text}\n  expected {want}, got {v['status']}\n  {v.get('reason') or v.get('error')}\n  eval id: {v['eval_id']}")
+    print("\nFuture AGI checks are working." if ok else "\nNot working as expected. The lines above say why.")
+    return 0 if ok else 1
 
 
 def build(args):
@@ -68,10 +101,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--sample", action="store_true", help="offline; only the built-in sample addresses work")
     ap.add_argument("--no-model", action="store_true", help="plan with fixed rules even if a model key is set")
     ap.add_argument("--no-hosted-eval", action="store_true", help="skip the Future AGI check (one call per check)")
+    ap.add_argument("--check-futureagi", action="store_true", help="test the Future AGI connection (2 checks) and exit")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--db", default=None)
     args = ap.parse_args(argv)
+    if args.check_futureagi:
+        return check_futureagi()
     import uvicorn
 
     app = build(args)

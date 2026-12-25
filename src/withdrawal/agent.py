@@ -7,6 +7,7 @@ The model decides where to look next and what to report. Code decides what is tr
 from __future__ import annotations
 
 import json
+import re
 import time
 from typing import Any, Callable
 
@@ -49,7 +50,8 @@ def _view(graph: Graph, opens_left: int) -> str:
         state = "LISTED" if n["listed"] else "opened" if n["opened"] else "lookup failed" if n["failed"] else \
             "can open" if n["id"] in openable else "too far to open"
         rows.append(f"{n['id']} step {n['depth']} [{state}]" + (f" {n['tx_count']} txs" if n["opened"] else ""))
-    links = [f"{k['src']} -> {k['dst']} {btc(k['value_sats'])} block {k['block_height']}" for k in graph.links]
+    links = [f"{k['src']} -> {k['dst']} {btc(k['value_sats'])} block {k['block_height']}"
+             + (f", {k['txs']} transactions" if k["txs"] > 1 else "") for k in graph.links]
     todo = "Open one address marked [can open], or finish." if openable and opens_left else \
         'Nothing more can be opened. Reply with "action": "finish" now.'
     return f"{todo}\nOpens left: {opens_left}\nADDRESSES\n" + "\n".join(rows) + "\nLINKS (input -> output)\n" + \
@@ -185,7 +187,7 @@ class Investigation:
                 metrics.LLM_CALLS.labels("used").inc()
                 self.model_steps += 1
                 opens, problem = opens + 1, ""
-                self._open(node, str(reply.get("why") or "")[:200], "model")
+                self._open(node, self._plain(str(reply.get("why") or ""))[:200], "model")
                 continue
             metrics.LLM_CALLS.labels("rejected").inc()
             bad += 1
@@ -205,6 +207,13 @@ class Investigation:
             self.rule_steps += 1
             self._open(node, "Largest unopened link." if node["depth"] else "Start with the destination.", "rules")
         return None
+
+    def _plain(self, text: str) -> str:
+        """Replace the short ids used in the prompt with addresses a person can find on screen."""
+        def name(m: re.Match) -> str:
+            n = self.graph.node(m.group(0).upper())
+            return m.group(0) if n is None else "the destination" if n["id"] == "N0" else short(n["address"])
+        return re.sub(r"\bN\d+\b", name, text)
 
     # -------------------------------------------------------- result
     def run(self) -> dict:
@@ -269,7 +278,7 @@ class Investigation:
 
     def _explain(self, reply: dict | None, accepted: list[dict]) -> dict | None:
         """The model's own words. Shown only if the hosted Future AGI check supports them; otherwise withheld."""
-        text = str((reply or {}).get("why") or "").strip()[:600]
+        text = self._plain(str((reply or {}).get("why") or "")).strip()[:600]
         if not text:
             return None
         if self.reviewer is None:
@@ -280,12 +289,13 @@ class Investigation:
         metrics.HOSTED.labels(v["status"]).inc()
         self.emit("hosted_eval", text={"passed": "Future AGI found the model's explanation supported by the evidence.",
                                        "failed": "Future AGI flagged the model's explanation, so it was withheld."}.get(
-            v["status"], "The Future AGI check did not answer, so the model's explanation was withheld."))
+            v["status"], "The Future AGI check failed, so the model's explanation was withheld."),
+                  why=None, said=v.get("error"))
         if v["status"] == "passed":
-            return {"status": "shown", "text": text, "eval_id": v.get("eval_id")}
-        return {"status": "withheld", "eval_id": v.get("eval_id"),
+            return {"status": "shown", "text": text, "eval_id": v.get("eval_id"), "judge": v.get("reason")}
+        return {"status": "withheld", "eval_id": v.get("eval_id"), "judge": v.get("reason"),
                 "reason": "Future AGI flagged it as unsupported." if v["status"] == "failed"
-                else "The Future AGI check did not answer."}
+                else "The Future AGI check failed, so the wording is unverified."}
 
     def _limits(self) -> list[str]:
         opened = [n for n in self.graph.nodes if n["opened"]]

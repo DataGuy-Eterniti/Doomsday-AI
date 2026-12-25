@@ -78,10 +78,15 @@ class Graph:
                 continue
             self._add(other, node["depth"] + 1)
             a, b = self._by_addr[x["src"]]["id"], self._by_addr[x["dst"]]["id"]
-            if not any(k["src"] == a and k["dst"] == b for k in self.links):
+            same = next((k for k in self.links if k["src"] == a and k["dst"] == b), None)
+            if same:
+                same["txs"] += x["tx"]["txid"] not in same["_seen"]
+                same["_seen"].add(x["tx"]["txid"])
+            else:
                 self.links.append({"src": a, "dst": b, "txid": x["tx"]["txid"], "value_sats": x["value_sats"],
                                    "block_height": x["tx"]["status"].get("block_height"),
-                                   "block_time": x["tx"]["status"].get("block_time")})
+                                   "block_time": x["tx"]["status"].get("block_time"), "txs": 1,
+                                   "_seen": {x["tx"]["txid"]}})
         return self.nodes[before:]
 
     def _listed(self, x: dict, me: str) -> bool:
@@ -107,4 +112,4 @@ class Graph:
         return []
 
     def to_dict(self) -> dict:
-        return {"nodes": [dict(n) for n in self.nodes], "links": [dict(k) for k in self.links], "addresses_screened": len(self.screened)}
+        return {"nodes": [dict(n) for n in self.nodes], "links": [{a: b for a, b in k.items() if a != "_seen"} for k in self.links], "addresses_screened": len(self.screened)}

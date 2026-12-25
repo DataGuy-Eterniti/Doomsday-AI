@@ -88,10 +88,11 @@ class SampleSource:
     label: str = "sample"
     requests: int = 0
     fail_on: set[str] = field(default_factory=set)  # tests: addresses whose lookups fail
+    ledger: list = field(default_factory=lambda: _LEDGER)
 
     def __post_init__(self) -> None:
         self._txs = {}
-        for name, ins, outs, height in _LEDGER:
+        for name, ins, outs, height in self.ledger:
             self._txs[_txid(name)] = {
                 "txid": _txid(name), "status": {"confirmed": True, "block_height": height,
                                                 "block_time": 1_790_000_000 + (height - 900_000) * 600},
@@ -128,8 +129,8 @@ class SampleSource:
         return self._txs[txid]
 
 
-def sample_sanctions() -> SanctionsList:
+def sample_sanctions(label: str = "listed") -> SanctionsList:
     return SanctionsList.from_records(
-        [{"address": _addr("listed"), "sdn_uid": "SAMPLE-1", "sdn_name": "SAMPLE LISTED ENTITY", "sdn_type": "Entity",
+        [{"address": _addr(label), "sdn_uid": "SAMPLE-1", "sdn_name": "SAMPLE LISTED ENTITY", "sdn_type": "Entity",
           "programs": ["SAMPLE"], "id_uid": "SAMPLE-1"}],
         {"publish_info": {"Publish_Date": "sample list"}})
