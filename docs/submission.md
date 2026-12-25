@@ -95,6 +95,11 @@ The same screens are available three ways, all showing recorded runs only:
   (for example `/workspace/overview/index.html`).
 - **Public demo (live link):** https://dataguy-eterniti.github.io/Doomsday-AI/ (GitHub Pages; static, recorded
   runs only; see [deployment.md](deployment.md)). Search is not available in the static versions.
+  - The quickest way in is **Start investigation**
+    (https://dataguy-eterniti.github.io/Doomsday-AI/investigate/): four curated recorded cases with an interactive
+    step-by-step replay, labelled "Replay mode".
+  - Case cards use plain titles. Evidence, narrative and analyst review each have their own status. Identifiers
+    are under "Evidence details".
 
 | Time | Screen | What to say |
 |---|---|---|
@@ -135,6 +140,7 @@ included.
 | Hosted vs deterministic: disagreement in both directions (E020, E021); hosted evaluator accepts "no violation" wording | E020, E021 (**negative**) |
 | Injection benchmark (E023, 40 simulated attacks, 80 real tool outputs). Local patterns: 18/20 direct, **0/20 paraphrased**. SDK local scanner: 8/20, **0/20**. Future AGI hosted: 20/20 (95% CI 84-100%), 16/20 (58-92%). Combined (either flags) = hosted: everything local caught, hosted also caught. All methods 0/80 false positives (CI 0-4.6%). Pre-registered H1-H3 met | E023-20261224T203916Z (hosted), E023-20261224T205037Z (analysis) |
 | Fresh traced investigation (E024 attempt 2): 5/5 claims verified but the note failed both verifiers; system abstained | E024-20261224T203309Z |
+| E024 diagnosis and evidence-bound fix (offline, not yet tested with a fresh live run). The failure had two causes: revision guidance emptied the uncertainty field, and template background sentences were uncited. Compiled bound note for E024: 5/5 verified, no flags. Regression on 13 E019 cases: verifier 13/13 in both arms, citation binding 0/13 → 13/13, 0 decision changes | E025-20261224T214314Z |
 | Alert rate at untuned thresholds: 28% of blocks (too high for production) | E009 (**negative**) |
 | Benford digit features improved detection in 1 of 4 years (mean ΔAP −0.00028) | E013 (**negative**) |
 
@@ -162,6 +168,11 @@ Prepared, not run: E022 (hosted vs deterministic vs human labels on 23 live narr
   wide intervals.
 - The UI has been tested in headless Edge only. The public demo is static and recorded, not live. GitHub Pages
   cannot send anti-framing headers.
+- The replay compresses the recorded gaps between steps to 0.6–2.4 s. It replays stored steps and re-runs nothing.
+- Runtime injection protection uses the local pattern screen only (E023: 0/20 paraphrased attacks caught). The
+  hosted check measured in E023 is built but not active at runtime.
+- Bounded live mode and evidence-bound narratives are tested offline only. Free hosts have ephemeral disks, so a
+  hosted live backend could not keep its budget record across restarts (see `deploy/README.md`).
 
 Full list: [research/limitations.md](../research/limitations.md).
 
