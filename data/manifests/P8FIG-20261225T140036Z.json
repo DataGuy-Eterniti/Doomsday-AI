@@ -1,0 +1,154 @@
+{
+  "artefacts": [
+    {
+      "bytes": 113307,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_investigation_performance.png",
+      "sha256": "b898a562bcf8cf123a3f075c5dceb4743715d9aeb95de97e836d8b389208eba9"
+    },
+    {
+      "bytes": 98060,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_investigation_performance.svg",
+      "sha256": "5eb1b8a0f03b9cb233548a01a526db4a9d19a98c1e165fe1a40e8da9fe1ac80f"
+    },
+    {
+      "bytes": 21716,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_investigation_performance.pdf",
+      "sha256": "61d177d72f7c41389724e1fbead31ff173a901beb9a5f88c96dccae8863d7302"
+    },
+    {
+      "bytes": 126418,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_injection_detection.png",
+      "sha256": "fdd0305833aff77f33a784b5b7f3eb0a6353100cf2f57c568284e64d9a4f71ed"
+    },
+    {
+      "bytes": 108169,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_injection_detection.svg",
+      "sha256": "11099565e1d468190649e32f13f35e85f6d0fa283bdcdee0aa4cad24e0163d54"
+    },
+    {
+      "bytes": 24352,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_injection_detection.pdf",
+      "sha256": "4f757a028174e1627b375fc424ff52067b82e237e459b2db4f6278829dfc9a98"
+    },
+    {
+      "bytes": 211394,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_claim_verification.png",
+      "sha256": "901bc5931f916e19eda722bc5a0f7dbf1de1aa67918134b51fbe897da1aa6e42"
+    },
+    {
+      "bytes": 136993,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_claim_verification.svg",
+      "sha256": "cce3481a16223255f2e073c0b72d953af21678a549cd6785d24bffbf4961ef26"
+    },
+    {
+      "bytes": 22351,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_claim_verification.pdf",
+      "sha256": "cff4f4e9f1da031cf9ff7c3f3ccd1c84551a72c34ef59e6ebb12325bb6148653"
+    },
+    {
+      "bytes": 133615,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_latency.png",
+      "sha256": "068aeec324d5cc2399d2af227970aaa730d7bfd38c7368e9e7f4bcfcdb25bedf"
+    },
+    {
+      "bytes": 115783,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_latency.svg",
+      "sha256": "1874fdd3caeb9d35253851156eef625130917109dbc011d90409c07c6bc064d5"
+    },
+    {
+      "bytes": 24507,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_latency.pdf",
+      "sha256": "e375d65a71e4f6393191c9378fd43ce4f3c1ef02cff2728f86698ee96a9b45c6"
+    },
+    {
+      "bytes": 161548,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_architecture.png",
+      "sha256": "bde13e11effe1922d2d0942744b7a8cab0903ba5078e452bebaed3356cdd8882"
+    },
+    {
+      "bytes": 116423,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_architecture.svg",
+      "sha256": "f2e9898f52c88de1e8d8cebd7812a3076311caa8ed6b4dd1c89ccf7a64104d6a"
+    },
+    {
+      "bytes": 36518,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/fig_p8_architecture.pdf",
+      "sha256": "69d5606f23568bb6e09942eaba57ba61f2b7c0b637ceb483bc690946ce83c6ce"
+    },
+    {
+      "bytes": 5957,
+      "path": "results/figures/phase8/P8FIG-20261225T140036Z/FIGURES.json",
+      "sha256": "4820b04cd05fefaf2d3b73dabc09d20a11c6ab779505c3232afdfbff5020d9ed"
+    }
+  ],
+  "config": {
+    "source_runs": {
+      "E015": "E015-20261223T225933Z",
+      "E018": "E018-20261224T005043Z",
+      "E023": "E023-20261224T203916Z",
+      "E025": "E025-20261225T134141Z",
+      "E026": "E026-20261225T134727Z",
+      "E027": "E027-20261225T124525Z"
+    }
+  },
+  "environment": {
+    "git": {
+      "commit": "4e80af7bf3b4858b07fc889db1af736ca1bc8d89",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "phase8_figures",
+  "finished_at_utc": "2026-12-25T14:01:30.896Z",
+  "performance": {
+    "E015": {
+      "llm": [
+        5,
+        12
+      ],
+      "pass": [
+        11,
+        12
+      ],
+      "unsupported": 0
+    },
+    "E018": {
+      "llm": [
+        11,
+        18
+      ],
+      "pass": [
+        12,
+        18
+      ],
+      "unsupported": 0
+    },
+    "E025": {
+      "llm": [
+        0,
+        1
+      ],
+      "pass": [
+        1,
+        1
+      ],
+      "unsupported": 0
+    }
+  },
+  "run_id": "P8FIG-20261225T140036Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-25T14:00:36.083Z"
+}
