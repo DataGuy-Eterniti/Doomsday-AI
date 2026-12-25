@@ -261,3 +261,62 @@ def test_each_step_keeps_its_own_picture_of_the_map():
     run(A["indirect"], events=ev)
     sizes = [len(d["graph"]["nodes"]) for _, d in ev if "graph" in d]
     assert sizes[0] == 1 and sizes == sorted(sizes) and sizes[-1] > sizes[1]
+
+
+def test_failed_hosted_check_shows_its_cause_without_keys(monkeypatch):
+    import sys
+    import types
+
+    from src.withdrawal.__main__ import hosted_reviewer
+
+    class S:
+        def key(self, _):
+            return "secret-key-123"
+    bad = types.SimpleNamespace(passed=None, status="completed", metadata={}, reason="quota used for secret-key-123")
+    monkeypatch.setitem(sys.modules, "fi.evals", types.SimpleNamespace(evaluate=lambda *a, **k: bad))
+    v = hosted_reviewer(S())("a", "b")
+    assert v == {"status": "unavailable", "eval_id": None, "error": "quota used for [key]"}
+    ev = []
+    run(A["clean"], [{"action": "open", "node": "N0", "why": "N0 first"}, {"action": "finish", "advice": "hold", "why": "x"}],
+        reviewer=lambda *_: v, events=ev)
+    assert next(d for k, d in ev if k == "hosted_eval")["said"] == "quota used for [key]"
+    assert next(d for k, d in ev if k == "opened")["why"] == "the destination first"
+
+
+def test_eval_set_is_fixed_and_every_case_can_be_solved():
+    from src.withdrawal import evals
+    assert evals.fingerprint() == evals.fingerprint() and len(evals.cases()) == 12
+    for c in evals.cases():
+        plan = [{"action": "open", "node": "N0"}]
+        inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]),
+                            ScriptedProvider(responses=plan + [{"action": "finish", "advice": "release"}], max_calls=12))
+        inv.run()
+        assert len(inv.graph.nodes) == 12
+    rules = [evals.run_case(c) for c in evals.cases()]
+    assert all(r["correct"] for r in rules if r["kind"] in ("largest", "clean"))
+
+
+def test_joined_site_is_inert_and_carries_no_decisions(tmp_path):
+    import shutil
+
+    from src.provenance import REPO_ROOT
+    from src.withdrawal import site
+    out, db = tmp_path / "site", tmp_path / "w.sqlite"
+    shutil.copytree(REPO_ROOT / "demo-site", out)
+    st, ev = CheckStore(db), []
+    _, r = run(A["indirect"], events=ev)
+    st.save("abc", r | {"source": "live", "events": [{"n": i, "kind": k, **d} for i, (k, d) in enumerate(ev)]})
+    st.decide("abc", "Private Officer", "hold", "Private reason")
+    assert site.build(out, db) == []
+    js = (out / "static/recorded.js").read_text(encoding="utf-8")
+    assert '"abc"' in js and "Private" not in js and "fetch(" not in js
+    assert 'href="../index.html"' in (out / "investigate/index.html").read_text(encoding="utf-8")
+
+
+def test_front_page_and_recorded_pages_share_one_address_space():
+    app = create_app(make=lambda s: {}, store=CheckStore(":memory:"), sample=True, planner="x", tracing="off", hosted_eval=False)
+    c = TestClient(app, base_url="http://127.0.0.1")
+    for path in ("/", "/index.html", "/investigate/index.html", "/workspace/overview/index.html", "/q-status-all/index.html",
+                 "/static/theme.css", "/static/shell.js", "/static/replay.js", "/static/brand/favicon.svg"):
+        assert c.get(path).status_code == 200, path
+    assert "Check address" in c.get("/index.html").text
