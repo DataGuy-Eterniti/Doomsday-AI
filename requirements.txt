@@ -16,3 +16,4 @@ Jinja2            # UI templates with autoescaping
 python-multipart  # HTML form posts (approve / dismiss)
 httpx             # FastAPI TestClient in tests
 fi-instrumentation-otel  # Future AGI tracing (optional at runtime; no-op without FI keys)
+prometheus_client  # agent metrics at /metrics (src/withdrawal/metrics.py)
