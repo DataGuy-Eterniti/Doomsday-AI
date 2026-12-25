@@ -95,6 +95,26 @@ account. Vercel adds nothing for a static folder.
   - 96 exact-viewport checks at 390, 820 and 1440 px on the public URL found no overflow.
 - **Later update:** the demo was rebuilt to add the fresh E024 case and republished with the same workflow.
 
+## Deployment record (2026-12-25): interactive replay and case cards
+
+- **Run 51782900082 succeeded.** This was a fresh run of commit `551331a`, not a re-run.
+- **Workflow changes:** each run now uploads and deploys an artifact named after that run and attempt, and re-run
+  attempts are refused. A stale `github-pages` artifact can therefore no longer cause a duplicate-artifact failure.
+- **Public file check:** 64 of the 65 files in `DEMO.json` are byte-identical to the SHA-256 list. That covers all
+  38 pages, and every page carries the recorded-data banner. `.nojekyll` is the exception: it is still not
+  uploaded.
+- **Probes:** `data/state/`, `api/cases`, `index.sqlite`, `live`, `live/run` and `.env` return 404.
+- **Browser check:** run in a fresh, signed-out headless Edge profile. No JavaScript errors were reported.
+
+  | Area | Result |
+  |---|---|
+  | Picker | 4 case cards; "Evidence details" shows the original case ID |
+  | Investigations | 21 cards; no routine result is styled as an alert |
+  | Replay | Controls appear; play revealed 7 of 28 steps in 4.5 s; "Show all" revealed 28/28 |
+  | E024 case | Title "Suspicious Transaction Pattern"; 5/5 evidence in green; "Narrative rejected" in red; block hash under evidence details |
+  | Mobile (390 px) | The navigation drawer opens |
+  | Brand | 52 px logo; title not clipped; subtitle on two lines; footer ends "Built for Future AGI Hacks · Geek Room × Future AGI" |
+
 ## Deployment instructions (for updates)
 
 1. Rebuild and check, only if the recorded data changed (otherwise skip):
