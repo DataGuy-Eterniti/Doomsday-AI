@@ -136,7 +136,7 @@ def test_decisions_are_named_final_and_append_only(tmp_path):
 
 
 def test_web_flow_end_to_end():
-    app = create_app(make=lambda: {"source": SampleSource(), "sanctions": sample_sanctions(), "provider": None,
+    app = create_app(make=lambda is_sample: {"source": SampleSource(), "sanctions": sample_sanctions(), "provider": None,
                                    "tracer": Tracer(), "reviewer": None},
                      store=CheckStore(":memory:"), sample=True, planner="fixed rules", tracing="disabled",
                      hosted_eval=False)
@@ -146,6 +146,8 @@ def test_web_flow_end_to_end():
     assert "script-src 'self'" in page.headers["content-security-policy"]
     assert c.post("/api/checks", json={"address": A["indirect"]}).status_code == 403
     assert c.post("/api/checks", json={"address": "1abc"}, headers=tok).status_code == 422
+    real = c.post("/api/checks", json={"address": "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"}, headers=tok)
+    assert real.status_code == 422 and "cannot check a real address" in real.json()["detail"]
     assert c.get("/static/../web.py").status_code == 404
     assert TestClient(app, base_url="http://evil.example").get("/").status_code == 400
     cid = c.post("/api/checks", json={"address": A["indirect"]}, headers=tok).json()["id"]
@@ -215,3 +217,40 @@ def test_live_source_uses_the_public_api_and_fails_safe(down, advice):
     assert r["advice"] == advice and r["source"] == "live" and r["requests"] == len(ses.urls)
     assert ("incomplete" in r["advice_reason"]) is down
     assert all(u.startswith("https://blockstream.info/api/") for u in ses.urls)
+
+
+def test_a_real_listed_address_is_never_judged_with_sample_data():
+    """Regression, 25 Dec 2026: sample mode said "release" for an address on the real OFAC list."""
+    from src.withdrawal.sources import SAMPLE_ADDRESSES
+    listed = "123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX"
+    seen = []
+
+    def make(is_sample):
+        seen.append(is_sample)
+        return {"source": SampleSource(), "sanctions": sample_sanctions() if is_sample else live_sanctions(),
+                "provider": None, "tracer": Tracer(), "reviewer": None}
+    app = create_app(make=make, store=CheckStore(":memory:"), sample=False, planner="x", tracing="off", hosted_eval=False)
+    c = TestClient(app, base_url="http://127.0.0.1")
+    tok = {"x-doomsday-token": c.get("/").text.split('name="token" content="')[1].split('"')[0]}
+    cid = c.post("/api/checks", json={"address": listed}, headers=tok).json()["id"]
+    for _ in range(100):
+        d = c.get(f"/api/checks/{cid}").json()
+        if d["saved"]:
+            break
+        time.sleep(0.02)
+    assert seen == [False] and d["saved"]["result"]["advice"] == "escalate"
+    assert not SAMPLE_ADDRESSES & set(live_sanctions().entries)
+
+
+def test_model_is_told_to_finish_when_nothing_can_be_opened():
+    unused = check_address("1BoatSLRHtKNngkdXEeobR76b53LETtpyT")
+    prov = ScriptedProvider(responses=[{"action": "open", "node": "N0"}, {"action": "finish", "advice": "release"}],
+                            max_calls=12)
+    r = Investigation(unused, SampleSource(), sample_sanctions(), prov).run()
+    assert "Nothing more can be opened" in prov.prompts[1][1]["content"]
+    assert r["planner"] == "model" and "never been used" in r["advice_reason"]
+
+
+def test_nested_action_replies_are_understood():
+    _, r = run(A["clean"], [{"action": {"type": "open", "node": "n0"}}, {"action": {"tool": "finish"}, "advice": "release"}])
+    assert r["planner"] == "model" and r["model_steps"] == 2

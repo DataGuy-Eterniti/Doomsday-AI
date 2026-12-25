@@ -50,8 +50,30 @@ def _view(graph: Graph, opens_left: int) -> str:
             "can open" if n["id"] in openable else "too far to open"
         rows.append(f"{n['id']} step {n['depth']} [{state}]" + (f" {n['tx_count']} txs" if n["opened"] else ""))
     links = [f"{k['src']} -> {k['dst']} {btc(k['value_sats'])} block {k['block_height']}" for k in graph.links]
-    return f"Opens left: {opens_left}\nADDRESSES\n" + "\n".join(rows) + "\nLINKS (input -> output)\n" + \
+    todo = "Open one address marked [can open], or finish." if openable and opens_left else \
+        'Nothing more can be opened. Reply with "action": "finish" now.'
+    return f"{todo}\nOpens left: {opens_left}\nADDRESSES\n" + "\n".join(rows) + "\nLINKS (input -> output)\n" + \
         ("\n".join(links) or "none yet")
+
+
+def _normal(reply) -> dict:
+    """Accept the shapes small models use for the same answer, such as {"action": {"type": "open", "node": "N1"}}."""
+    if not isinstance(reply, dict):
+        return {}
+    inner = reply.get("action")
+    if isinstance(inner, dict):
+        reply = {**reply, **inner, "action": inner.get("action") or inner.get("type") or inner.get("tool")
+                 or inner.get("name")}
+    if isinstance(reply.get("args"), dict):
+        reply = {**reply["args"], **{k: v for k, v in reply.items() if k != "args"}}
+    act = str(reply.get("action") or "").strip().lower()
+    if act in ("open", "open_address", "finish", "final", "done"):
+        reply = {**reply, "action": "open" if act.startswith("open") else "finish"}
+    elif not act and "advice" in reply:
+        reply = {**reply, "action": "finish"}
+    if isinstance(reply.get("node"), str):
+        reply["node"] = reply["node"].strip().upper()
+    return reply
 
 
 def required_findings(graph: Graph) -> list[dict]:
@@ -74,6 +96,8 @@ def advice_floor(graph: Graph) -> tuple[str, str]:
         return "hold", "A chain of transactions links the destination to a listed address."
     if any(n["failed"] for n in graph.nodes):
         return "hold", "Some lookups failed, so the evidence is incomplete."
+    if graph.nodes[0]["opened"] and not graph.nodes[0]["tx_count"]:
+        return "release", "This address has never been used. Only the sanctions list could be checked."
     return "release", ""
 
 
@@ -99,6 +123,7 @@ class Investigation:
         self.reviewer = reviewer  # hosted check of the model's own explanation
         self.model_steps = self.rule_steps = 0
         self.fallback_reason: str | None = None
+        self.last_reply = ""
 
     # -------------------------------------------------------- steps
     def _open(self, node: dict, why: str, by: str) -> None:
@@ -135,10 +160,8 @@ class Investigation:
                 sp.set_attr("llm.token_count.completion", r.completion_tokens or 0)
                 metrics.LLM_TOKENS.labels("prompt").inc(r.prompt_tokens)
                 metrics.LLM_TOKENS.labels("completion").inc(r.completion_tokens or 0)
-        reply = r.json()
-        if not isinstance(reply, dict):
-            raise ValueError("reply was not a JSON object")
-        return reply
+        self.last_reply = r.text.strip()[:240]
+        return _normal(r.json())
 
     def _investigate(self) -> dict | None:
         """Model-led loop. Returns the model's finish reply, or None when rules had to finish."""
@@ -167,9 +190,10 @@ class Investigation:
             metrics.LLM_CALLS.labels("rejected").inc()
             bad += 1
             problem = ("open N0 before finishing." if reply.get("action") == "finish" else
-                       "no opens are left, so finish." if opens >= MAX_OPENS else
+                       "nothing more can be opened, so finish." if opens >= MAX_OPENS
+                       or not self.graph.frontier(MAX_DEPTH) else
                        "choose an id marked 'can open', or finish, as one JSON object.")
-            self.emit("reply_rejected", text=f"The model's reply was not usable: {problem}")
+            self.emit("reply_rejected", text=f"The model's reply was not usable: {problem}", said=self.last_reply)
             if bad > MAX_BAD_REPLIES:
                 self.fallback_reason = "the model's replies were not usable"
                 break

@@ -1,7 +1,8 @@
 """Start the withdrawal check.
 
-  python -m src.withdrawal --sample     synthetic ledger; no network and no keys needed
-  python -m src.withdrawal              live Bitcoin data and the OFAC list; uses the model and Future AGI keys in .env
+  python -m src.withdrawal              real Bitcoin data and the OFAC list; uses the model and Future AGI keys in .env.
+                                        The three built-in sample addresses use made-up data and say so.
+  python -m src.withdrawal --sample     offline: only the sample addresses work; no network needed
 """
 from __future__ import annotations
 
@@ -48,10 +49,11 @@ def build(args):
     base = init_tracing(settings, "doomsday-withdrawal-check")
     hosted = settings.fi_credentials_present and not args.no_hosted_eval and provider is not None
     reviewer = hosted_reviewer(settings) if hosted else None
-    sanctions = sample_sanctions() if args.sample else live_sanctions()
+    real_list, sample_list = live_sanctions(), sample_sanctions()
 
-    def make() -> dict:
-        return {"source": SampleSource() if args.sample else LiveSource(), "sanctions": sanctions,
+    def make(is_sample: bool) -> dict:
+        return {"source": SampleSource() if is_sample else LiveSource(),
+                "sanctions": sample_list if is_sample else real_list,
                 "provider": None if args.no_model else get_provider(settings), "reviewer": reviewer,
                 "tracer": Tracer(_otel_tracer=base._otel_tracer, _provider=base._provider, _status=dict(base._status))}
     store = CheckStore(args.db or REPO_ROOT / "data/state" / ("withdrawal-sample.sqlite" if args.sample
@@ -63,7 +65,7 @@ def build(args):
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m src.withdrawal", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--sample", action="store_true", help="synthetic data; no network")
+    ap.add_argument("--sample", action="store_true", help="offline; only the built-in sample addresses work")
     ap.add_argument("--no-model", action="store_true", help="plan with fixed rules even if a model key is set")
     ap.add_argument("--no-hosted-eval", action="store_true", help="skip the Future AGI check (one call per check)")
     ap.add_argument("--host", default="127.0.0.1")
@@ -74,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
 
     app = build(args)
     print(f"DOOMSDAY AI withdrawal check: http://{'127.0.0.1' if args.host == '0.0.0.0' else args.host}:{args.port}"
-          f"  ({'sample data' if args.sample else 'live data'})")
+          f"  ({'offline, sample data only' if args.sample else 'live data'})")
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
     return 0
 

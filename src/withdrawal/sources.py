@@ -75,6 +75,7 @@ _LEDGER = [
     ("hop-source", [("listed", 70_000_000)], [("relay", 62_000_000), ("listed-change", 7_990_000)], 900_990),
     ("listed-in", [("payer", 12_000_000)], [("listed", 11_990_000)], 900_700),
 ]
+SAMPLE_ADDRESSES = frozenset(_addr(a) for _, ins, outs, _h in _LEDGER for a, _v in ins + outs)
 SAMPLES = [
     {"key": "clean", "title": "Everyday address", "address": _addr("clean")},
     {"key": "indirect", "title": "Two steps from a listed address", "address": _addr("indirect")},

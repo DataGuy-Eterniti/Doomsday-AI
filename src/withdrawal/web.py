@@ -13,18 +13,23 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
+from starlette.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src.provenance import utc_now_iso
 from src.withdrawal import metrics
 from src.withdrawal.addresses import check_address
 from src.withdrawal.agent import Investigation
-from src.withdrawal.sources import SAMPLES
+from src.provenance import REPO_ROOT
+from src.withdrawal.sources import SAMPLE_ADDRESSES, SAMPLES
 from src.withdrawal.store import CheckStore, DecisionError
 
 STATIC = Path(__file__).parent / "static"
+LIBRARY = REPO_ROOT / "demo-site"
 FILES = {"app.js": "application/javascript", "app.css": "text/css", "geist.woff2": "font/woff2",
-         "geist-mono.woff2": "font/woff2"}
+         "geist-mono.woff2": "font/woff2", "scene.js": "application/javascript", "logo.svg": "image/svg+xml",
+         "favicon.svg": "image/svg+xml", "robot-agent.webp": "image/webp", "robot-gate.webp": "image/webp",
+         "robot-futureagi.webp": "image/webp"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
        "connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
 
@@ -39,9 +44,12 @@ class DecisionIn(BaseModel):
     reason: str = Field(max_length=500)
 
 
-def create_app(*, make: Callable[[], dict], store: CheckStore, sample: bool, planner: str, tracing: str,
+def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool, planner: str, tracing: str,
                hosted_eval: bool, max_running: int = 2) -> FastAPI:
-    """``make`` returns fresh per-check parts: source, sanctions, provider, tracer, reviewer."""
+    """``make(is_sample)`` returns fresh per-check parts: source, sanctions, provider, tracer, reviewer.
+
+    Built-in sample addresses always use the synthetic ledger and list; every other address uses real data. A real
+    address can therefore never be judged against sample data. ``sample`` means offline: real addresses are refused."""
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     hosts = [h.strip() for h in os.environ.get("DOOMSDAY_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
@@ -52,7 +60,9 @@ def create_app(*, make: Callable[[], dict], store: CheckStore, sample: bool, pla
     @app.middleware("http")
     async def headers(request: Request, call_next):
         r = await call_next(request)
-        r.headers.update({"Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff",
+        if not request.url.path.startswith("/library"):  # those pages carry their own policy
+            r.headers["Content-Security-Policy"] = CSP
+        r.headers.update({"X-Content-Type-Options": "nosniff",
                           "Referrer-Policy": "no-referrer", "Cache-Control": "no-store"})
         return r
 
@@ -67,7 +77,7 @@ def create_app(*, make: Callable[[], dict], store: CheckStore, sample: bool, pla
             run["events"].append({"n": len(run["events"]), "at": utc_now_iso(), "kind": kind, **data})
         metrics.RUNNING.inc()
         try:
-            parts = make()
+            parts = make(address in SAMPLE_ADDRESSES)
             result = Investigation(address, emit=emit, **parts).run()
             store.save(check_id, result)
             parts["tracer"].flush()
@@ -92,7 +102,7 @@ def create_app(*, make: Callable[[], dict], store: CheckStore, sample: bool, pla
     @app.get("/api/status")
     def status():
         return {"sample": sample, "planner": planner, "tracing": tracing, "hosted_eval": hosted_eval,
-                "samples": SAMPLES if sample else [], "recent": store.recent()}
+                "samples": SAMPLES, "library": LIBRARY.is_dir(), "recent": store.recent()}
 
     @app.post("/api/checks")
     def start(body: CheckIn, request: Request):
@@ -102,6 +112,9 @@ def create_app(*, make: Callable[[], dict], store: CheckStore, sample: bool, pla
         except ValueError as exc:
             msg = str(exc)
             raise HTTPException(422, msg[0].upper() + msg[1:] + ".") from exc
+        if sample and address not in SAMPLE_ADDRESSES:
+            raise HTTPException(422, "The app is running offline with sample data, so it cannot check a real address. "
+                                     "Restart it without --sample.")
         with lock:
             if sum(r["state"] == "running" for r in runs.values()) >= max_running:
                 raise HTTPException(429, "Two checks are already running. Try again when one finishes.")
@@ -129,6 +142,9 @@ def create_app(*, make: Callable[[], dict], store: CheckStore, sample: bool, pla
             raise HTTPException(422, str(exc)) from exc
         metrics.DECISIONS.labels(body.decision, str(body.decision == c["result"]["advice"]).lower()).inc()
         return c
+
+    if LIBRARY.is_dir():  # the recorded case workspace, inside the same app
+        app.mount("/library", StaticFiles(directory=LIBRARY, html=True))
 
     @app.get("/metrics")
     def prom():
