@@ -48,9 +48,22 @@ your real checks as replays. Officer names and decisions are never copied, and n
 
 `python -m src.withdrawal --check-futureagi` sends one supported and one invented sentence and prints the answers.
 
-`python -m src.withdrawal.evals --hosted` compares the AI with the fixed rules on 12 synthetic cases. The rules alone find
-the listed address in 3 of 9 cases and release all 3 clean ones. **The AI has not been scored yet.** The cases were
-written by the authors of the agent, so they compare two planners. They are not a detection rate.
+`python -m src.withdrawal.evals` compares the AI with the fixed rules on synthetic cases, one trace per case.
+
+| Set | Fixed rules | AI |
+|---|---|---|
+| Development, 12 cases, first run (25 Dec 2026) | 6 solved | **3 solved** |
+| Held-out, 15 cases | 7 solved | not run yet |
+
+**What the first run showed, and what changed.** The AI found the listed address in 3 of 9 cases, no better than the rules,
+and advised "hold" on all 3 clean addresses without a supporting finding. So:
+- the AI now sees one summary line per address (direction, number of transactions, total, last block), not a list of links;
+- it is asked to cover different kinds of lead instead of the largest amounts;
+- advice now follows verified findings only. An unsupported "hold" is shown to the officer, but does not become the advice;
+- a missed link no longer counts as solved because the AI said "hold".
+
+The development set shaped these changes, so only the held-out set is a fair test of them. The cases were written by the
+authors of the agent. They compare two planners and are not a detection rate.
 
 ## Monitoring
 
