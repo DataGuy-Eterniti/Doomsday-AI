@@ -18,7 +18,7 @@ flowchart LR
 
 An address can have dozens of linked addresses, each with dozens more. A check can open only 6 of them. Choosing which
 six is the model's job. Everything that must be right every time is code. Whether the model chooses better than the fixed
-rules (largest link first) has **not been measured yet**: `--no-model` runs the rules on the same address for comparison.
+rules (largest link first) is what the test set below measures.
 
 ## Limits
 
@@ -34,7 +34,23 @@ rules (largest link first) has **not been measured yet**: `--no-model` runs the 
 
 The hero scene is built from `src/withdrawal/scene/` with three.js (MIT) and Natural Earth coastlines (public domain).
 The build command is at the top of `scene.js`. It pauses off screen and holds still when the system asks for less motion.
-The recorded case workspace (`demo-site/`) opens under **Case library**.
+The recorded pages (`demo-site/`) are the inner pages of the same site, at the same addresses in the app and on GitHub
+Pages. `python -m src.withdrawal.site` joins them to the front page. Add `--db data/state/withdrawal.sqlite` to include
+your real checks as replays. Officer names and decisions are never copied, and nothing is published.
+
+## Future AGI
+
+| Use | Where |
+|---|---|
+| One trace per check: each model reply, each address opened, the evidence gate, the hosted check | project `doomsday-withdrawal-check` |
+| `detect_hallucination` decides whether the officer sees the model's own explanation | every AI check |
+| Scored test set, one trace per case | project `doomsday-withdrawal-evals` |
+
+`python -m src.withdrawal --check-futureagi` sends one supported and one invented sentence and prints the answers.
+
+`python -m src.withdrawal.evals --hosted` compares the AI with the fixed rules on 12 synthetic cases. The rules alone find
+the listed address in 3 of 9 cases and release all 3 clean ones. **The AI has not been scored yet.** The cases were
+written by the authors of the agent, so they compare two planners. They are not a detection rate.
 
 ## Monitoring
 
