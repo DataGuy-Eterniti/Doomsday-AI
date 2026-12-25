@@ -101,7 +101,7 @@ async function check(address) {
   $("go").disabled = true; $("go").textContent = "Checking…"; $("problem").textContent = ""; let id;
   try { id = (await api("/api/checks", { address })).id; }
   catch (e) { $("problem").textContent = e.message; return done(); }
-  document.activeElement.blur(); follow = true; begin(); goTo($("work"));
+  document.activeElement.blur(); follow = true; begin(); goTo($("work")); const began = performance.now();
   current = id; let after = 0, misses = 0;
   const wait = el("li", "wait"); wait.append(el("div", "", "Working…")); $("steps").append(wait);
   while (current === id) {
@@ -110,7 +110,7 @@ async function check(address) {
     catch (e) { if (++misses > 5) { wait.remove(); $("problem").textContent = "Lost contact with the app. Check that it is still running."; break; } await nap(1000); continue; }
     after += d.events.length;
     /* Real events, shown one at a time so a fast check can still be followed. */
-    for (const ev of d.events) { if (current !== id) return; wait.remove(); const li = step(ev); goTo(li, "nearest"); $("steps").append(wait); if (!calm) await nap(550); }
+    for (const ev of d.events) { if (current !== id) return; wait.remove(); const li = step(ev); if (performance.now() - began > 1200 && li.getBoundingClientRect().bottom > innerHeight - 40) goTo(li, "end"); $("steps").append(wait); if (!calm) await nap(550); }
     if (d.state === "error") { wait.remove(); const li = el("li", "hit"); li.append(el("div", "", d.error)); $("steps").append(li); break; }
     if (d.saved) { if (current !== id) return; wait.remove(); note(d.saved); recent(); goTo($("note")); break; }
     await nap(350);
