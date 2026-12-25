@@ -15,6 +15,7 @@ from pathlib import Path
 
 from src.provenance import REPO_ROOT, sha256_file, utc_now_iso
 from src.ui.export_static import META_CSP, check_site
+from src.withdrawal import visuals
 from src.withdrawal.agent import Investigation
 from src.withdrawal.sources import SAMPLES, SampleSource, sample_sanctions
 from src.withdrawal.store import CheckStore
@@ -84,10 +85,14 @@ def inner(html: str, depth: int) -> str:
 
 
 def build(out: Path, db: Path | None = None) -> list[str]:
+    data = visuals.collect(out)
     for page in out.rglob("*.html"):
         if page != out / "index.html":
             t = page.read_text(encoding="utf-8")
-            page.write_text(inner(t, len(page.relative_to(out).parts) - 1), encoding="utf-8", newline="\n")
+            t = inner(t, len(page.relative_to(out).parts) - 1)
+            if page.parent.parent == out / "workspace":
+                t = visuals.apply(page.parent.name, t, data)
+            page.write_text(visuals.shorten(t), encoding="utf-8", newline="\n")
     (out / "static").mkdir(exist_ok=True)
     for name in ASSETS:
         (out / "static" / name).write_bytes((STATIC / name).read_bytes())

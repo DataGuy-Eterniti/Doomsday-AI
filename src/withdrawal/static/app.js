@@ -128,8 +128,9 @@ function note(c) {
   const r = c.result, n = $("note"); let x_judge = ""; n.replaceChildren(); n.hidden = false; map.place(r.graph); stage(c.decision ? "" : "you", !r.explanation?.eval_id); if (c.decision) for (const li of $("crew").children) li.className = li.dataset.s === "futureagi" && !r.explanation?.eval_id ? "off" : "was";
   n.append(el("h2", "", "Case note"));
   const v = el("div", "verdict " + r.advice); v.append(el("b", "", WORDS[r.advice]));
-  v.append(el("p", "", r.advice_reason || (r.model_advice === r.advice && r.advice !== "release" ? (r.explanation?.status === "shown" ? "The agent advised more caution than the rules require. Its reason is below." : `The agent advised “${r.model_advice}” but gave no finding that supports it. The code found no link to a listed address.`) : "Nothing on the sanctions list was found within the addresses checked.")));
+  v.append(el("p", "", r.advice_reason || "Nothing on the sanctions list was found within the addresses checked."));
   if (r.advice_overridden) v.append(el("p", "", `The model advised “${r.model_advice}”. Code raised it.`));
+  if (r.model_more_cautious) v.append(el("p", "", `The model advised “${r.model_advice}” but gave no finding that supports it. Read its explanation before you decide.`));
   v.append(el("p", "addr", r.address)); if (r.source === "sample") v.append(el("p", "made-up", "Made-up data. This address belongs to nobody.")); n.append(v);
 
   n.append(el("h3", "", `Findings checked against the evidence (${r.findings.length})`));
@@ -148,7 +149,7 @@ function note(c) {
   const u = el("ul", "plain"); r.limits.forEach(t => u.append(el("li", "", t))); n.append(u);
   n.append(c.decision ? decided(c.decision) : STATUS.recorded ? el("p", "decide said", "Recorded check. In the live app, a named officer releases, holds or escalates here.") : decide(c));
   const p = el("p", "run", `${r.model ? "Planned by " + r.model + (r.planner === "model+rules" ? ", finished by fixed rules" : "") : "Planned by fixed rules, with no AI model"}. ${r.seconds} s, data requests: ${r.requests}, addresses screened: ${r.graph.addresses_screened}. Sanctions list: ${r.list_date || "date unknown"}. `);
-  if (r.trace_id) { p.append("Future AGI trace "); p.append(el("code", "", r.trace_id)); }
+  if (r.trace_sent) { p.append("Future AGI trace "); p.append(el("code", "", r.trace_id)); } else if (r.trace_sent === false) p.append("Future AGI could not be reached, so no trace was sent.");
   n.append(p);
 }
 function decided(d) { const b = el("div", "decide"); b.append(el("h3", "", `${d.officer} ${PAST[d.decision]} this withdrawal`)); b.append(el("p", "said", d.reason)); b.append(el("p", "run", new Date(d.at).toLocaleString())); return b; }
@@ -181,7 +182,7 @@ recent().then(() => {
   for (const a of document.querySelectorAll("[data-library]")) a.hidden = !STATUS.library;
   if (!STATUS.hosted_eval) $("fagi").textContent = "Not connected on this computer";
   if (STATUS.recorded) { $("recorded").hidden = false; $("ask").hidden = true; $("setup").textContent = "Recorded checks. Nothing on this site runs live."; }
-  else $("setup").textContent = (STATUS.sample ? "Offline: sample addresses only. " : "") + `Planner: ${STATUS.planner}. Future AGI tracing: ${STATUS.tracing === "configured" ? "on" : "off"}.`;
+  else $("setup").textContent = (STATUS.sample ? "Offline: sample addresses only. " : "") + `Planner: ${STATUS.planner}. Future AGI: ${STATUS.tracing === "configured" ? (STATUS.reachable ? "connected" : "keys set, but the server cannot be reached") : "off"}.`;
   for (const k of STATUS.samples) { const b = el("button", "", k.title); b.type = "button"; if (STATUS.recorded) b.append(el("small", k.source === "sample" ? "made-up" : "", k.source === "sample" ? "Made-up data" : "Real address"));
     b.onclick = () => { if ($("go").disabled) return; $("address").value = k.address; check(k.address); }; $("samples").append(b); }
 }).catch(() => { $("problem").textContent = "The app did not answer. Reload the page."; });
