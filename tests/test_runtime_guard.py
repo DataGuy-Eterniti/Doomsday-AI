@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 from experiments import e026_runtime_guard as e026
@@ -96,3 +97,53 @@ def test_e026_frozen_items_and_offline_rows():
     assert rows[0]["withheld"] and all(r["raw_unchanged"] and r["span_recorded"] for r in rows)
     assert e026.summarise(rows)["hosted_checks_run"] == 0
     assert e026.hosted_budget(items) == 20
+
+
+def _hosted_env(monkeypatch, tmp_path, evaluate):
+    import sys
+    import types
+
+    import src.llm
+    led = BudgetLedger(tmp_path / "ledger.jsonl")
+    led.authorize("tester", {"hosted_evaluations": 20})
+    monkeypatch.setattr(e026, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(src.llm, "load_settings", lambda: _Settings())
+    monkeypatch.setitem(sys.modules, "fi.evals", types.SimpleNamespace(evaluate=evaluate))
+    written = {}
+    monkeypatch.setattr(e026, "write_json", lambda path, obj: written.setdefault(Path(path).name, obj) and path)
+    monkeypatch.setattr(e026, "build_manifest", lambda **k: {})
+    return led, written
+
+
+def test_e026_hosted_arm_offline_with_fake(monkeypatch, tmp_path, capsys):
+    calls = []
+    injected = {i["text"] for i in e026.load_items() if i["simulated"]}
+
+    def fake(name, **k):
+        calls.append(name)
+        return _R(passed=k["input"] not in injected)
+
+    led, written = _hosted_env(monkeypatch, tmp_path, fake)
+    e026.hosted("tester")
+    s = written["summary.json"]
+    assert len(calls) == 20 and s["items_evaluated"] == s["items_total"] and s["stop"] is None
+    c = s["comparison"]
+    assert c["simulated_direct"]["local_flagged"] == 6 and c["simulated_direct"]["hosted_run"] == 0
+    assert c["benign_external_free_text"]["hosted_run"] == 14 and s["raw_evidence_unchanged"]
+    assert c["screen_ms"]["n_with_hosted_call"] == 20
+    assert c["simulated_paraphrase"] == {**c["simulated_paraphrase"], "hosted_run": 6, "hosted_flagged": 6,
+                                         "combined_withheld": 6, "withheld_only_because_hosted_unavailable": 0}
+    assert led.remaining(1)["hosted_evaluations"] == 0
+
+
+def test_e026_hosted_arm_stops_on_billing_error(monkeypatch, tmp_path):
+    calls = []
+
+    def fake(name, **k):
+        calls.append(name)
+        raise RuntimeError("402 Payment Required: insufficient credits")
+
+    led, written = _hosted_env(monkeypatch, tmp_path, fake)
+    e026.hosted("tester")
+    s = written["summary.json"]
+    assert len(calls) == 1 and s["stop"] and s["items_evaluated"] < s["items_total"]

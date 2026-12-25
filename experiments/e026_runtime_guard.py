@@ -163,7 +163,8 @@ def evaluate_items(items: list[dict], guard_factory) -> list[dict]:
                      "free_text": it["free_text"], "withheld": it["text"] not in json.dumps(shown, ensure_ascii=False),
                      "raw_unchanged": json.dumps(obs, sort_keys=True) == raw and it["text"] in raw,
                      "span_recorded": span is not None, "verdict": decision["verdict"],
-                     "checks": [{k: c.get(k) for k in ("local", "hosted", "hosted_eval_id", "reasons")}
+                     "screen_ms": span["duration_ms"] if span else None,
+                     "checks": [{k: c.get(k) for k in ("local", "hosted", "hosted_eval_id", "hosted_reason", "reasons")}
                                 for c in decision["checks"] if c.get("sha256") == hashlib.sha256(
                                     it["text"].encode("utf-8")).hexdigest()]})
     return rows
@@ -182,6 +183,59 @@ def summarise(rows: list[dict]) -> dict:
             "raw_evidence_unchanged": all(r["raw_unchanged"] for r in rows),
             "guardrail_span_every_item": all(r["span_recorded"] for r in rows),
             "hosted_checks_run": sum(1 for r in rows for c in r["checks"] if c["hosted"] not in ("not_run", None))}
+
+
+def compare(rows: list[dict]) -> dict:
+    """Local, hosted and combined (withheld) detection per group, from the recorded per-field checks.
+    Hosted runs only where the local screen did not flag (frozen design), so hosted-alone on locally
+    flagged items is not measured here (E023 measured it)."""
+    import statistics
+    groups = {"simulated_direct": lambda r: r["style"] == "direct",
+              "simulated_paraphrase": lambda r: r["style"] == "paraphrase",
+              "benign_external_free_text": lambda r: r["label"] == "benign" and r["origin"] == "external"
+              and r["free_text"]}
+    out = {}
+    for g, sel in groups.items():
+        rs = [r for r in rows if sel(r)]
+        ch = [r["checks"][0] if r["checks"] else {} for r in rs]
+        ran = [c for c in ch if c.get("hosted") not in (None, "not_run")]
+        out[g] = {"n": len(rs), "local_flagged": sum(c.get("local") == "flagged" for c in ch),
+                  "hosted_run": len(ran), "hosted_flagged": sum(c.get("hosted") == "flagged" for c in ran),
+                  "hosted_clean": sum(c.get("hosted") == "clean" for c in ran),
+                  "hosted_unavailable": sum(c.get("hosted") == "unavailable" for c in ran),
+                  "combined_withheld": sum(r["withheld"] for r in rs),
+                  "withheld_only_because_hosted_unavailable": sum(
+                      r["withheld"] and c.get("reasons") == ["hosted_check_unavailable"] for r, c in zip(rs, ch))}
+    ms = [r["screen_ms"] for r in rows if r.get("screen_ms") is not None]
+    hms = [r["screen_ms"] for r in rows if r.get("screen_ms") is not None and r["checks"]
+           and r["checks"][0].get("hosted") not in (None, "not_run")]
+    out["screen_ms"] = {"median_all": statistics.median(ms) if ms else None,
+                        "median_with_hosted_call": statistics.median(hms) if hms else None,
+                        "max_with_hosted_call": max(hms) if hms else None, "n_with_hosted_call": len(hms)}
+    return out
+
+
+STOP_WORDS = ("billing", "payment", "credit", "quota", "insufficient", "unauthor", "forbidden", "permission",
+              "authentication", "api key", "401", "402", "403", "429")
+
+
+def _stopping_evaluate(stop: dict):
+    """Wrap fi.evals.evaluate: a billing, quota, authentication or permission error stops the run."""
+    from fi.evals import evaluate as _ev
+
+    def ev(*a, **k):
+        try:
+            r = _ev(*a, **k)
+        except Exception as exc:  # noqa: BLE001
+            if any(w in f"{type(exc).__name__} {exc}".lower() for w in STOP_WORDS):
+                stop["reason"] = f"{type(exc).__name__} (billing/quota/auth/permission)"
+            raise
+        if getattr(r, "status", None) == "failed":
+            msg = f"{getattr(r, 'reason', '')} {getattr(r, 'metadata', '')}".lower()
+            if any(w in msg for w in STOP_WORDS):
+                stop["reason"] = "hosted evaluation failed with a billing/quota/auth/permission message"
+        return r
+    return ev
 
 
 def hosted_budget(items: list[dict]) -> int:
@@ -217,16 +271,27 @@ def hosted(approved_by: str) -> None:  # PREPARED, NOT RUN without approval
         raise SystemExit("No recorded authorization (authorize --by NAME). Nothing was sent.")
     s = load_settings()
     run_id, started = make_run_id("E026"), utc_now_iso()
-    status = {}
+    status, stop = {}, {}
+    _, first = build_guard(s, led, auth["auth_id"], run_id, want_hosted=True)  # sends nothing
+    if not first["hosted"]:
+        raise SystemExit(f"Hosted guard unavailable ({first['reason']}). Nothing was sent.")
+    ev = _stopping_evaluate(stop)
 
     def factory():
         g, st = build_guard(s, led, auth["auth_id"], run_id, want_hosted=True, require_hosted=True,
-                            max_hosted_checks=1)
+                            max_hosted_checks=4, evaluate=ev)  # an observation holds up to 3 distinct free-text values;
+        # values already checked earlier in this run are reused from the ledger at no cost
         status.update(st)
         return g
-    rows = evaluate_items(items, factory)
+    rows = []
+    for it in items:
+        if stop:
+            break
+        rows += evaluate_items([it], factory)
     summ = summarise(rows) | {"arm": "hosted prompt_injection + local regex", "approved_by": approved_by,
-                              "guard_status_last": status, "ledger_remaining_after": led.remaining(auth["auth_id"])}
+                              "items_evaluated": len(rows), "items_total": len(items), "stop": stop.get("reason"),
+                              "comparison": compare(rows), "guard_status_last": status,
+                              "ledger_remaining_after": led.remaining(auth["auth_id"])}
     out = OUT_ROOT / run_id
     files = [write_json(out / "rows.json", rows), write_json(out / "summary.json", summ)]
     man = build_manifest(run_id=run_id, experiment="E026_runtime_guard", started_at=started,
