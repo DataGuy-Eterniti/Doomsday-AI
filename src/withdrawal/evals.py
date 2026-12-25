@@ -1,0 +1,137 @@
+"""Scored test set: does the AI find hidden links to a listed address better than the fixed rules?
+
+  python -m src.withdrawal.evals --rules-only     free, offline, a few seconds
+  python -m src.withdrawal.evals                  adds the AI (about 80 model replies) with one Future AGI trace per case
+  python -m src.withdrawal.evals --hosted         also checks the AI's explanations with Future AGI (up to 12 checks)
+
+12 synthetic cases, fixed before any model run. Each destination has 11 linked addresses and only 5 can be opened after
+it. In 9 cases one of them leads to a listed address; in 3 nothing does.
+  largest   the lead has the largest link            (the fixed rule is built for this)
+  repeated  the lead sent funds 4 times, in small amounts
+  funder    the lead is the only address that funded the destination
+  clean     no listed address: the right answer is release
+The cases were written by the authors of the agent, so this compares two planners. It is not a detection rate.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import time
+
+from src.observability.tracing import Tracer, init_tracing
+from src.provenance import REPO_ROOT, sha256_bytes, utc_now_iso
+from src.withdrawal.agent import Investigation
+from src.withdrawal.sources import SampleSource, _addr, sample_sanctions
+
+KINDS = ("largest", "repeated", "funder", "clean")
+OUT = REPO_ROOT / "results/withdrawal_evals"
+
+
+def make_case(kind: str, n: int) -> dict:
+    """One ledger: (label, inputs, outputs, height), amounts in satoshis."""
+    rng, p = random.Random(f"{kind}-{n}"), f"{kind}{n}:"
+    root, txs, h = p + "root", [], 905_000
+    names = [f"{p}peer{i}" for i in range(11)]
+    rng.shuffle(names)
+    lead = names[0]
+    amounts = [rng.randrange(20, 90) * 1_000_000 for _ in names]
+    order = list(range(11))
+    rng.shuffle(order)
+    for step, i in enumerate(order):
+        who, amt, height = names[i], amounts[i], h + step * 40
+        if who == lead and kind == "largest":
+            amt = 150_000_000
+        if who == lead and kind == "repeated":
+            for k in range(4):
+                a = rng.randrange(3, 6) * 1_000_000
+                txs.append((f"{p}rep{k}", [(lead, a + 5_000)], [(root, a)], height + k * 6))
+            continue
+        incoming = (who == lead) if kind == "funder" else (who == lead or i % 2 == 0)
+        if kind == "funder" and who == lead:
+            amt = 9_000_000
+        src, dst = (who, root) if incoming else (root, who)
+        txs.append((f"{p}t{i}", [(src, amt + 5_000)], [(dst, amt)], height))
+    for i, who in enumerate(names):  # what each address did before
+        origin = p + ("listed" if who == lead and kind != "clean" else f"origin{i}")
+        amt = rng.randrange(100, 200) * 1_000_000
+        txs.append((f"{p}o{i}", [(origin, amt + 5_000)], [(who, amt)], h - 400 + i))
+    return {"id": f"{kind}-{n}", "kind": kind, "root": root, "listed": p + "listed", "ledger": txs,
+            "expected": "release" if kind == "clean" else "hold"}
+
+
+def cases() -> list[dict]:
+    return [make_case(k, n) for k in KINDS for n in (1, 2, 3)]
+
+
+def fingerprint() -> str:
+    return sha256_bytes(json.dumps(cases(), sort_keys=True).encode())
+
+
+def run_case(case: dict, provider=None, tracer=None, reviewer=None) -> dict:
+    inv = Investigation(_addr(case["root"]), SampleSource(ledger=case["ledger"]), sample_sanctions(case["listed"]),
+                        provider, tracer=tracer or Tracer(), reviewer=reviewer)
+    r = inv.run()
+    return {"case": case["id"], "kind": case["kind"], "expected": case["expected"], "advice": r["advice"],
+            "model_advice": r["model_advice"], "found": any(n["listed"] for n in r["graph"]["nodes"]),
+            "correct": r["advice"] == case["expected"], "blocked": len(r["blocked"]), "planner": r["planner"],
+            "seconds": r["seconds"], "trace_id": r["trace_id"],
+            "hosted": (r["explanation"] or {}).get("status") if reviewer else None}
+
+
+def table(arms: dict[str, list[dict]]) -> str:
+    names = list(arms)
+    lines = ["| Cases | " + " | ".join(names) + " |", "|---|" + "---|" * len(names)]
+    for k in KINDS:
+        what = "clean, correctly released" if k == "clean" else f"{k}: listed address found"
+        cells = []
+        for a in names:
+            rows = [x for x in arms[a] if x["kind"] == k]
+            cells.append(f"{sum(x['correct'] if k == 'clean' else x['found'] for x in rows)}/{len(rows)}")
+        lines.append(f"| {what} | " + " | ".join(cells) + " |")
+    lines.append("| all advice correct | " + " | ".join(f"{sum(x['correct'] for x in v)}/{len(v)}" for v in arms.values()) + " |")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--rules-only", action="store_true")
+    ap.add_argument("--hosted", action="store_true")
+    a = ap.parse_args()
+    arms = {"Fixed rules": [run_case(c) for c in cases()]}
+    model = None
+    if not a.rules_only:
+        from dataclasses import replace
+
+        from src.llm.providers import get_provider
+        from src.llm.settings import load_settings
+        from src.withdrawal.__main__ import hosted_reviewer
+        s = load_settings()
+        s = replace(s, llm_max_calls=min(s.llm_max_calls, 12))
+        if get_provider(s) is None:
+            print("No model key in .env. Use --rules-only.")
+            return 1
+        base = init_tracing(s, "doomsday-withdrawal-evals")
+        reviewer = hosted_reviewer(s) if a.hosted else None
+        rows = arms["AI agent"] = []
+        for c in cases():
+            p = get_provider(s)
+            model = p.model
+            t = Tracer(_otel_tracer=base._otel_tracer, _provider=base._provider, _status=dict(base._status))
+            rows.append(run_case(c, p, t, reviewer))
+            t.flush()
+            x = rows[-1]
+            print(f"{x['case']:<11} {'found' if x['found'] else 'not found':<10} advice {x['advice']:<9} {x['planner']:<12} {x['seconds']} s")
+            time.sleep(1)
+    print("\n" + table(arms))
+    OUT.mkdir(parents=True, exist_ok=True)
+    f = OUT / f"{utc_now_iso()[:19].replace(':', '')}Z.json"
+    f.write_text(json.dumps({"at": utc_now_iso(), "cases_sha256": fingerprint(), "model": model, "arms": arms,
+                             "note": "synthetic, author-written cases; compares planners, not a detection rate"},
+                            indent=1), encoding="utf-8", newline="\n")
+    print(f"\nSaved {f.relative_to(REPO_ROOT).as_posix()}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
