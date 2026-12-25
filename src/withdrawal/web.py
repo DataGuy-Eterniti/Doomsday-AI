@@ -1,0 +1,141 @@
+"""One-page app: paste an address, watch the agent work, read the cited note, record a human decision."""
+from __future__ import annotations
+
+import os
+import secrets
+import threading
+import uuid
+from collections import OrderedDict
+from pathlib import Path
+from typing import Callable
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
+from pydantic import BaseModel, Field
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from src.provenance import utc_now_iso
+from src.withdrawal import metrics
+from src.withdrawal.addresses import check_address
+from src.withdrawal.agent import Investigation
+from src.withdrawal.sources import SAMPLES
+from src.withdrawal.store import CheckStore, DecisionError
+
+STATIC = Path(__file__).parent / "static"
+FILES = {"app.js": "application/javascript", "app.css": "text/css", "geist.woff2": "font/woff2",
+         "geist-mono.woff2": "font/woff2"}
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
+       "connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
+
+
+class CheckIn(BaseModel):
+    address: str = Field(max_length=120)
+
+
+class DecisionIn(BaseModel):
+    officer: str = Field(max_length=80)
+    decision: str = Field(max_length=20)
+    reason: str = Field(max_length=500)
+
+
+def create_app(*, make: Callable[[], dict], store: CheckStore, sample: bool, planner: str, tracing: str,
+               hosted_eval: bool, max_running: int = 2) -> FastAPI:
+    """``make`` returns fresh per-check parts: source, sanctions, provider, tracer, reviewer."""
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    hosts = [h.strip() for h in os.environ.get("DOOMSDAY_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",") if h.strip()]
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+    token = secrets.token_urlsafe(24)
+    runs: OrderedDict[str, dict] = OrderedDict()
+    lock = threading.Lock()
+
+    @app.middleware("http")
+    async def headers(request: Request, call_next):
+        r = await call_next(request)
+        r.headers.update({"Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff",
+                          "Referrer-Policy": "no-referrer", "Cache-Control": "no-store"})
+        return r
+
+    def guard(request: Request) -> None:
+        if not secrets.compare_digest(request.headers.get("x-doomsday-token", ""), token):
+            raise HTTPException(403, "Reload the page and try again.")
+
+    def work(check_id: str, address: str) -> None:
+        run = runs[check_id]
+
+        def emit(kind: str, **data) -> None:
+            run["events"].append({"n": len(run["events"]), "at": utc_now_iso(), "kind": kind, **data})
+        metrics.RUNNING.inc()
+        try:
+            parts = make()
+            result = Investigation(address, emit=emit, **parts).run()
+            store.save(check_id, result)
+            parts["tracer"].flush()
+            run["state"] = "done"
+        except Exception as exc:  # noqa: BLE001 - shown as a failed check, never as a clear result
+            metrics.CHECK_ERRORS.inc()
+            run.update(state="error", error=f"The check stopped before a result ({type(exc).__name__}). Nothing was cleared.")
+        finally:
+            metrics.RUNNING.dec()
+
+    @app.get("/")
+    def index():
+        return Response((STATIC / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", token),
+                        media_type="text/html")
+
+    @app.get("/static/{name}")
+    def static(name: str):
+        if name not in FILES:
+            raise HTTPException(404)
+        return Response((STATIC / name).read_bytes(), media_type=FILES[name])
+
+    @app.get("/api/status")
+    def status():
+        return {"sample": sample, "planner": planner, "tracing": tracing, "hosted_eval": hosted_eval,
+                "samples": SAMPLES if sample else [], "recent": store.recent()}
+
+    @app.post("/api/checks")
+    def start(body: CheckIn, request: Request):
+        guard(request)
+        try:
+            address = check_address(body.address)
+        except ValueError as exc:
+            msg = str(exc)
+            raise HTTPException(422, msg[0].upper() + msg[1:] + ".") from exc
+        with lock:
+            if sum(r["state"] == "running" for r in runs.values()) >= max_running:
+                raise HTTPException(429, "Two checks are already running. Try again when one finishes.")
+            check_id = uuid.uuid4().hex[:12]
+            runs[check_id] = {"state": "running", "events": [], "error": None}
+            while len(runs) > 50:
+                runs.popitem(last=False)
+        threading.Thread(target=work, args=(check_id, address), daemon=True).start()
+        return {"id": check_id}
+
+    @app.get("/api/checks/{check_id}")
+    def read(check_id: str, after: int = 0):
+        run, saved = runs.get(check_id), store.get(check_id)
+        if run is None and saved is None:
+            raise HTTPException(404, "Check not found.")
+        return {"id": check_id, "state": run["state"] if run else "done", "error": run["error"] if run else None,
+                "events": run["events"][max(after, 0):] if run else [], "saved": saved}
+
+    @app.post("/api/checks/{check_id}/decision")
+    def decide(check_id: str, body: DecisionIn, request: Request):
+        guard(request)
+        try:
+            c = store.decide(check_id, body.officer, body.decision, body.reason)
+        except DecisionError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        metrics.DECISIONS.labels(body.decision, str(body.decision == c["result"]["advice"]).lower()).inc()
+        return c
+
+    @app.get("/metrics")
+    def prom():
+        return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+    @app.get("/healthz")
+    def healthz():
+        return JSONResponse({"ok": True})
+
+    return app
