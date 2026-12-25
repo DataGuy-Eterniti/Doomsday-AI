@@ -11,9 +11,26 @@ shown as removed. A named human makes every decision: the system never blocks, f
 
 Eterniti Squad · Future AGI Hacks · Track: Real Business Problems
 
-**Live demo (read-only):** https://dataguy-eterniti.github.io/Doomsday-AI/ shows a static export of recorded,
-checksummed investigations on GitHub Pages. Nothing on it runs live: no monitoring, no AI calls, no analyst
-decisions, no backend. Start at [Overview](https://dataguy-eterniti.github.io/Doomsday-AI/workspace/overview/).
+**Live demo (read-only):** https://dataguy-eterniti.github.io/Doomsday-AI/ is a static export of recorded,
+checksummed investigations on GitHub Pages. Nothing on it runs live: there is no monitoring, no AI calls, no analyst
+decisions and no backend.
+
+Start at [Start investigation](https://dataguy-eterniti.github.io/Doomsday-AI/investigate/). Pick one of four real
+cases and replay it step by step. The replay shows:
+- each agent decision and tool call, with the evidence it returned;
+- the verifier's accepted and rejected statements;
+- the Future AGI evaluation, where one was run;
+- why an analyst must decide.
+
+Case cards use plain titles such as "Suspicious Transaction Pattern" or "Sanctions Exposure Alert". Each card shows
+evidence verification, narrative verification and analyst review separately. Original identifiers (signal, case,
+block, transactions) are under "Evidence details".
+
+| Built and tested offline, **not deployed** | Status |
+|---|---|
+| Evidence-bound narratives (E025): every statement cites a verified claim; the uncertainty statement is required | Offline regression only; the fresh live run awaits approval |
+| Runtime injection guard: untrusted tool text is screened before the model sees it | Local pattern screen only; the hosted Future AGI check is not active at runtime |
+| Bounded live mode (`ui --demo --live`): curated case, named-person budget, 12 model requests per run | Local only; no live backend is deployed |
 
 ![Case page: evidence graph from a real OFAC sanctions screening case](docs/screenshots/case_evidence_graph.png)
 *A real case (block 617123). Five outputs and inputs match addresses published on the OFAC SDN list under one entry,
