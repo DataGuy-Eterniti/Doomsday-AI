@@ -1,0 +1,161 @@
+{
+  "artefacts": [
+    {
+      "bytes": 2381,
+      "path": "results/raw/e025_live/E025-20261225T134141Z/summary.json",
+      "sha256": "88f465595e783c7471a5e21ca6a74cae3d3c29cb793f3bc135e1566782567b55"
+    },
+    {
+      "bytes": 49082,
+      "path": "results/raw/e025_live/E025-20261225T134141Z/spans.json",
+      "sha256": "e3610b618cf132082a653cd4fca0cc30217fe3b786fd979587a2e47c6ef0f119"
+    },
+    {
+      "bytes": 160015,
+      "path": "results/raw/e025_live/E025-20261225T134141Z/CASE-980780-repeated_amounts-e06783.json",
+      "sha256": "e512a4b1aa87959949acfa5b0e154c10ff2da37dd37f07a123055d08558c2a12"
+    },
+    {
+      "bytes": 1522,
+      "path": "results/raw/e025_live/E025-20261225T134141Z/hosted_evaluations.json",
+      "sha256": "bd71ba3ccead409db63614c96639d045ea0b89fedf40c871ef148d8470789d8c"
+    },
+    {
+      "bytes": 159533,
+      "path": "results/raw/e025_live/E025-20261225T134141Z/investigation.json",
+      "sha256": "59dacd5060e238da51ccd0e373eceafb3f5ef6c953f03fcc4bbb2dfd7760defa"
+    },
+    {
+      "bytes": 3213,
+      "path": "results/raw/e025_live/E025-20261225T134141Z/CASE-980780-repeated_amounts-e06783.txt",
+      "sha256": "8acddf1a4b76e6f35effb14a4987423707ba30b8bf15c3d2637f3b01944a460f"
+    },
+    {
+      "bytes": 917,
+      "path": "results/raw/e025_live/E025-20261225T134141Z/progress.jsonl",
+      "sha256": "ba8830e75508a1777cf4f9f416da9777be7505fa28ebf49f0e65595b89e47282"
+    },
+    {
+      "bytes": 1603,
+      "path": "evals/e025/protocol.json",
+      "sha256": "db9073f7b6c608e03ab1dc28f990287ca56e97d72562dd8b12af791c78080c9b"
+    },
+    {
+      "bytes": 5255,
+      "path": "results/e025_evidence_bound/ledger.jsonl",
+      "sha256": "fd8cf992576d31905c36b72269002ff0aa9561da38df39d3cbae6af3b12a49d7"
+    }
+  ],
+  "config": {
+    "protocol": "evals/e025/protocol.json",
+    "source_db": "E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite"
+  },
+  "environment": {
+    "git": {
+      "commit": "4e80af7bf3b4858b07fc889db1af736ca1bc8d89",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E025_live_evidence_bound",
+  "finished_at_utc": "2026-12-25T13:43:26.090Z",
+  "run_id": "E025-20261225T134141Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-25T13:41:41.694Z",
+  "summary": {
+    "approved_by": "project owner (Phase 8 approval, 2026-12-25)",
+    "auth_id": 1,
+    "blockchain_requests": 0,
+    "case_id": "CASE-980780-repeated_amounts-e06783",
+    "case_status": "pending",
+    "criteria": {
+      "C1_no_unsupported_claims": true,
+      "C2_verifier_and_binding_pass": true,
+      "C3_hosted_passes_final": true,
+      "C4_narrative_source": "compiled fallback",
+      "binding_flags": [],
+      "llm_narrative_success": false
+    },
+    "dual_verification": {
+      "action": "present",
+      "deterministic_passed": true,
+      "hosted_eval_id": "083ae92b-8fce-49b2-af0f-374a4ee1009d",
+      "hosted_passed": true,
+      "label": "Both verifiers passed this note",
+      "reasons": [],
+      "status": "agreed_pass"
+    },
+    "evidence_items": 4,
+    "hosted_evaluations": {
+      "draft": {
+        "error": null,
+        "eval_id": "c1c73068-4a62-44cb-a9ac-971f75744142",
+        "ok": true,
+        "passed": false,
+        "score": 0.0
+      },
+      "final": {
+        "error": null,
+        "eval_id": "083ae92b-8fce-49b2-af0f-374a4ee1009d",
+        "ok": true,
+        "passed": true,
+        "score": 1.0
+      }
+    },
+    "injection_guard": {
+      "hosted": false,
+      "known_limits": "E023: local screen caught 18/20 direct and 0/20 paraphrased simulated injections",
+      "mode": "local_regex_only",
+      "quarantined_fields": 0,
+      "reason": "hosted check not requested",
+      "screen_events": 2
+    },
+    "ledger_remaining_after": {
+      "hosted_evaluations": 0,
+      "nvidia_http_attempts": 5,
+      "traces": 0
+    },
+    "nvidia_http_attempts": 7,
+    "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence] [narrative compiled from verified claims]",
+    "protocol_sha256": "db9073f7b6c608e03ab1dc28f990287ca56e97d72562dd8b12af791c78080c9b",
+    "provider_http_statuses": {
+      "200": 7
+    },
+    "rehearsal": false,
+    "run_id": "E025-20261225T134141Z",
+    "signal": {
+      "height": 980780,
+      "name": "repeated_amounts",
+      "score": 18.95319,
+      "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+      "status": "ALERT"
+    },
+    "spans": 27,
+    "stop": null,
+    "tool_calls": 4,
+    "trace_flushed": true,
+    "trace_id": "a849a661d5544550a1a1a480da18867f",
+    "ui_confirmed": false,
+    "uncertainty_present": true,
+    "verification": {
+      "claims_removed": 0,
+      "claims_total": 5,
+      "claims_verified": 5,
+      "passed": true
+    },
+    "wall_s": 99.83
+  }
+}

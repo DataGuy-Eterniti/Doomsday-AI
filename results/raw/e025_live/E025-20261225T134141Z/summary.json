@@ -1,0 +1,83 @@
+{
+  "approved_by": "project owner (Phase 8 approval, 2026-12-25)",
+  "auth_id": 1,
+  "blockchain_requests": 0,
+  "case_id": "CASE-980780-repeated_amounts-e06783",
+  "case_status": "pending",
+  "criteria": {
+    "C1_no_unsupported_claims": true,
+    "C2_verifier_and_binding_pass": true,
+    "C3_hosted_passes_final": true,
+    "C4_narrative_source": "compiled fallback",
+    "binding_flags": [],
+    "llm_narrative_success": false
+  },
+  "dual_verification": {
+    "action": "present",
+    "deterministic_passed": true,
+    "hosted_eval_id": "083ae92b-8fce-49b2-af0f-374a4ee1009d",
+    "hosted_passed": true,
+    "label": "Both verifiers passed this note",
+    "reasons": [],
+    "status": "agreed_pass"
+  },
+  "evidence_items": 4,
+  "hosted_evaluations": {
+    "draft": {
+      "error": null,
+      "eval_id": "c1c73068-4a62-44cb-a9ac-971f75744142",
+      "ok": true,
+      "passed": false,
+      "score": 0.0
+    },
+    "final": {
+      "error": null,
+      "eval_id": "083ae92b-8fce-49b2-af0f-374a4ee1009d",
+      "ok": true,
+      "passed": true,
+      "score": 1.0
+    }
+  },
+  "injection_guard": {
+    "hosted": false,
+    "known_limits": "E023: local screen caught 18/20 direct and 0/20 paraphrased simulated injections",
+    "mode": "local_regex_only",
+    "quarantined_fields": 0,
+    "reason": "hosted check not requested",
+    "screen_events": 2
+  },
+  "ledger_remaining_after": {
+    "hosted_evaluations": 0,
+    "nvidia_http_attempts": 5,
+    "traces": 0
+  },
+  "nvidia_http_attempts": 7,
+  "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b [claims compiled from tool evidence] [narrative compiled from verified claims]",
+  "protocol_sha256": "db9073f7b6c608e03ab1dc28f990287ca56e97d72562dd8b12af791c78080c9b",
+  "provider_http_statuses": {
+    "200": 7
+  },
+  "rehearsal": false,
+  "run_id": "E025-20261225T134141Z",
+  "signal": {
+    "height": 980780,
+    "name": "repeated_amounts",
+    "score": 18.95319,
+    "signal_id": "0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de:repeated_amounts",
+    "status": "ALERT"
+  },
+  "spans": 27,
+  "stop": null,
+  "tool_calls": 4,
+  "trace_flushed": true,
+  "trace_id": "a849a661d5544550a1a1a480da18867f",
+  "ui_confirmed": false,
+  "uncertainty_present": true,
+  "verification": {
+    "claims_removed": 0,
+    "claims_total": 5,
+    "claims_verified": 5,
+    "passed": true
+  },
+  "wall_s": 99.83
+}

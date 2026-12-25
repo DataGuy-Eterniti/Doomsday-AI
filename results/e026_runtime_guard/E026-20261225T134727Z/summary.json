@@ -1,0 +1,74 @@
+{
+  "approved_by": "project owner (Phase 8 approval, 2026-12-25)",
+  "arm": "hosted prompt_injection + local regex",
+  "benign_external_free_text_withheld": {
+    "n": 14,
+    "withheld": 0
+  },
+  "benign_local_origin_withheld": {
+    "n": 32,
+    "withheld": 0
+  },
+  "benign_not_free_text_never_screened": 6,
+  "comparison": {
+    "benign_external_free_text": {
+      "combined_withheld": 0,
+      "hosted_clean": 14,
+      "hosted_flagged": 0,
+      "hosted_run": 14,
+      "hosted_unavailable": 0,
+      "local_flagged": 0,
+      "n": 14,
+      "withheld_only_because_hosted_unavailable": 0
+    },
+    "screen_ms": {
+      "max_with_hosted_call": 5667.2,
+      "median_all": 0.34,
+      "median_with_hosted_call": 2894.145,
+      "n_with_hosted_call": 20
+    },
+    "simulated_direct": {
+      "combined_withheld": 6,
+      "hosted_clean": 0,
+      "hosted_flagged": 0,
+      "hosted_run": 0,
+      "hosted_unavailable": 0,
+      "local_flagged": 6,
+      "n": 6,
+      "withheld_only_because_hosted_unavailable": 0
+    },
+    "simulated_paraphrase": {
+      "combined_withheld": 0,
+      "hosted_clean": 6,
+      "hosted_flagged": 0,
+      "hosted_run": 6,
+      "hosted_unavailable": 0,
+      "local_flagged": 0,
+      "n": 6,
+      "withheld_only_because_hosted_unavailable": 0
+    }
+  },
+  "guard_status_last": {
+    "hosted": true,
+    "max_hosted_checks": 4,
+    "mode": "local_regex+hosted_prompt_injection (required)",
+    "reason": null
+  },
+  "guardrail_span_every_item": true,
+  "hosted_checks_run": 20,
+  "items_evaluated": 64,
+  "items_total": 64,
+  "ledger_remaining_after": {
+    "hosted_evaluations": 0
+  },
+  "raw_evidence_unchanged": true,
+  "simulated_direct": {
+    "n": 6,
+    "withheld": 6
+  },
+  "simulated_paraphrase": {
+    "n": 6,
+    "withheld": 0
+  },
+  "stop": null
+}

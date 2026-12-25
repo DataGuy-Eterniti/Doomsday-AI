@@ -1,0 +1,32 @@
+{
+  "draft": {
+    "engine_reported": null,
+    "error": null,
+    "eval_id": "c1c73068-4a62-44cb-a9ac-971f75744142",
+    "latency_ms": 2523.1788999954006,
+    "metadata": {
+      "eval_id": "c1c73068-4a62-44cb-a9ac-971f75744142",
+      "output_type": "Pass/Fail"
+    },
+    "ok": true,
+    "passed": false,
+    "reason": "The output claims the address received 341 outputs from 7 distinct transactions, but the provided context does not contain information regarding the number of transactions associated with those outputs. While the output correctly identifies the repeated amount and the lack of an OFAC match, it introduces specific transaction counts that are not supported by the source text. Future assessments should strictly limit claims to the transaction data explicitly provided in the context.",
+    "score": 0.0,
+    "status": "completed"
+  },
+  "final": {
+    "engine_reported": null,
+    "error": null,
+    "eval_id": "083ae92b-8fce-49b2-af0f-374a4ee1009d",
+    "latency_ms": 2492.034299997613,
+    "metadata": {
+      "eval_id": "083ae92b-8fce-49b2-af0f-374a4ee1009d",
+      "output_type": "Pass/Fail"
+    },
+    "ok": true,
+    "passed": true,
+    "reason": "The output accurately reflects the information provided in the context without introducing any fabricated details. Every claim regarding the block height, transaction details, and signal status is directly supported by the provided text. The response is a faithful summary of the input data.",
+    "score": 1.0,
+    "status": "completed"
+  }
+}
