@@ -14,6 +14,7 @@ from src.llm.providers import LLMError, get_provider
 from src.llm.settings import load_settings
 from src.observability.tracing import Tracer, init_tracing
 from src.provenance import REPO_ROOT
+from src.withdrawal import futureagi
 from src.withdrawal.sources import LiveSource, SampleSource, live_sanctions, sample_sanctions
 from src.withdrawal.store import CheckStore
 
@@ -31,6 +32,8 @@ def hosted_reviewer(settings):
         return msg[:300]
 
     def once(text: str, evidence: str) -> dict:
+        if not futureagi.reachable():
+            return {"status": "unavailable", "eval_id": None, "error": "Future AGI's server could not be reached."}
         try:
             r = evaluate("detect_hallucination", engine="turing", model="turing_flash", output=text, context=evidence,
                          input="Explain to a compliance officer what this address check found, using only the evidence.",
@@ -57,6 +60,8 @@ def check_futureagi() -> int:
     settings = load_settings()
     if not settings.fi_credentials_present:
         print("FI_API_KEY and FI_SECRET_KEY are not both set in .env.")
+        return 1
+    if futureagi.diagnose():
         return 1
     review, ok = hosted_reviewer(settings), True
     evidence = "The destination has 3 confirmed transactions. The destination does not match any address on the sanctions list."
@@ -106,6 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--db", default=None)
     args = ap.parse_args(argv)
+    futureagi.quiet()
     if args.check_futureagi:
         return check_futureagi()
     import uvicorn

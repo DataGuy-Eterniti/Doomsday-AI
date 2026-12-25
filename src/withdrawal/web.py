@@ -17,7 +17,7 @@ from starlette.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from src.provenance import utc_now_iso
-from src.withdrawal import metrics
+from src.withdrawal import futureagi, metrics
 from src.withdrawal.addresses import check_address
 from src.withdrawal.agent import Investigation
 from src.provenance import REPO_ROOT
@@ -83,8 +83,11 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
             parts = make(address in SAMPLE_ADDRESSES)
             result = Investigation(address, emit=emit, **parts).run()
             result["events"] = run["events"]  # so an old check can be replayed step by step
+            if result["trace_id"]:
+                result["trace_sent"] = futureagi.reachable()
             store.save(check_id, result)
-            parts["tracer"].flush()
+            if result.get("trace_sent"):
+                parts["tracer"].flush()
             run["state"] = "done"
         except Exception as exc:  # noqa: BLE001 - shown as a failed check, never as a clear result
             metrics.CHECK_ERRORS.inc()
@@ -119,7 +122,8 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
     @app.get("/api/status")
     def status():
         return {"sample": sample, "planner": planner, "tracing": tracing, "hosted_eval": hosted_eval,
-                "samples": SAMPLES, "library": LIBRARY.is_dir(), "recorded": False, "recent": store.recent()}
+                "samples": SAMPLES, "library": LIBRARY.is_dir(), "recorded": False,
+                "reachable": tracing != "configured" or futureagi.reachable(), "recent": store.recent()}
 
     @app.post("/api/checks")
     def start(body: CheckIn, request: Request):
