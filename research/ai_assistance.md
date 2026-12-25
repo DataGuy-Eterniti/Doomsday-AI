@@ -135,3 +135,26 @@ With the owner's approval, the AI coding tool did the following:
 - updated the README, the submission document and the logs.
 
 E022 human labels were not created, and the AI tool did not substitute AI-generated labels for them.
+
+## Interactive product and final UX upgrade (2026-12-24)
+
+The AI coding tool did the following:
+
+- reworked the sidebar brand and footer;
+- built the "Start investigation" picker and the replay pages from stored case records;
+- diagnosed the E024 narrative failure;
+- implemented evidence-bound narratives (E025 offline analysis and the live-run protocol);
+- built a runtime injection guard and a bounded live mode, both off by default and tested offline;
+- prepared the deployment files and the hosting comparison;
+- rebuilt `demo-site/` locally.
+
+No commit, push, deployment, hosted evaluation or live inference was made. Human review of these changes is
+pending.
+
+## Financial intelligence UX refinement (2026-12-24)
+
+The AI coding tool added display-only, accessible case titles (`src/ui/terminology.py`) and a standard
+investigation card with separate evidence, narrative and analyst-review statuses. Original identifiers stay
+available under "Evidence details". It also rebuilt `demo-site/` locally and hardened the Pages workflow against
+stale artifacts. The detection engine, verifier thresholds and stored results are unchanged. Nothing was committed
+or deployed.
