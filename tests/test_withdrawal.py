@@ -254,3 +254,10 @@ def test_model_is_told_to_finish_when_nothing_can_be_opened():
 def test_nested_action_replies_are_understood():
     _, r = run(A["clean"], [{"action": {"type": "open", "node": "n0"}}, {"action": {"tool": "finish"}, "advice": "release"}])
     assert r["planner"] == "model" and r["model_steps"] == 2
+
+
+def test_each_step_keeps_its_own_picture_of_the_map():
+    ev = []
+    run(A["indirect"], events=ev)
+    sizes = [len(d["graph"]["nodes"]) for _, d in ev if "graph" in d]
+    assert sizes[0] == 1 and sizes == sorted(sizes) and sizes[-1] > sizes[1]

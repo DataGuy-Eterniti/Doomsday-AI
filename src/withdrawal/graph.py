@@ -107,4 +107,4 @@ class Graph:
         return []
 
     def to_dict(self) -> dict:
-        return {"nodes": self.nodes, "links": self.links, "addresses_screened": len(self.screened)}
+        return {"nodes": [dict(n) for n in self.nodes], "links": [dict(k) for k in self.links], "addresses_screened": len(self.screened)}
