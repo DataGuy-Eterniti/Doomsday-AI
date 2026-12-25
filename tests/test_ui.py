@@ -81,5 +81,6 @@ def test_output_is_escaped(tmp_path):
     _seed(p, headline="<script>alert(1)</script>")
     c = _client(p)
     for url in ("/", "/cases/CASE-UI-1"):
-        t = c.get(url).text
-        assert "<script>alert(1)</script>" not in t and "&lt;script&gt;" in t
+        assert "<script>alert(1)</script>" not in c.get(url).text
+    # the queue card shows the accessible title; the model headline is rendered (escaped) on the case page
+    assert "&lt;script&gt;" in c.get("/cases/CASE-UI-1").text
