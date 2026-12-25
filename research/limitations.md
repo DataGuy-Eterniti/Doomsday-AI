@@ -322,3 +322,18 @@
 - **E027 spans are not decision times.** They measure the agent's recorded work, mostly on stored evidence, and
   leave out human review. No manual baseline exists.
 - **E025 live and E022 remain unrun.** E025 needs approval. E022 needs independent human labels and then approval.
+
+## Added 2026-12-25 (Phase 8)
+
+- **The evidence-bound LLM narrative has not passed live.** In the one E025 run, the draft and 2 revisions failed
+  citation binding; the final narrative is the compiled fallback. One run is not a reliability estimate.
+- **The runtime guard misses paraphrased injections even in hosted mode.** E026: 0/6 caught by local and hosted
+  together; E023's 16/20 hosted result did not transfer to single-field runtime screening.
+  - Each hosted check adds about 3 s per free-text field.
+  - Hosted mode is not active by default.
+  - E026 is small and its paraphrases are AI-written.
+- **No live investigation was run with the hosted guard.** Runtime protection inside a working investigation was
+  shown only for the local screen.
+- **Mobile layout was checked at 520 px.** Headless Edge clamps narrower windows, so 390 px was not verified.
+- **Remaining credit balances were not read.** Neither the Future AGI nor the NVIDIA balance is visible to the code,
+  and the Future AGI dashboard has not been checked by a person.

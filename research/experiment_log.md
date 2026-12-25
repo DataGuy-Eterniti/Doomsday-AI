@@ -960,3 +960,53 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
   - 14/21 cases passed verification; 21/21 pending a human decision.
   - No analyst timings, savings or accuracy were measured. See `docs/business_value.md`.
 - **E022.** Completion instructions are in `evals/e022/INSTRUCTIONS.md`. Human labels are still absent, so E022 is pending.
+
+## Phase 8: final live validation (2026-12-25)
+
+- **Free tier, checked before any request.**
+  - Future AGI Developer plan: $0, "hard-capped", one-time credits. Judge evals are listed at $1 per 1,000 runs.
+  - NVIDIA API catalog: "free inference"; it publishes no quota figures.
+  - Balances cannot be seen through the API, so the stop-on-billing/auth/permission rule was the backstop. It never fired.
+  - Total spend: $0.
+- **E025 live run `E025-20261225T134141Z`.** Frozen protocol, local guard, budget 12 NVIDIA / 2 hosted / 1 trace.
+  - Model: `nvidia/nemotron-3.5-lightning-30b-a3b` (free tier).
+  - Consumption: 7 NVIDIA attempts (all HTTP 200), 2 hosted evaluations, 1 trace (27 spans,
+    `a849a661d5544550a1a1a480da18867f`), 0 blockchain requests. Wall time 99.8 s.
+  - Model call latencies: 4.1, 3.3, 6.0, 2.6, 39.8 (draft), 6.1 and 7.7 s.
+  - Tools chosen by the model: get_signals, fetch_block, fetch_tx, screen_address. 4 evidence items.
+  - Draft flags:
+    - verifier: `speculative_inference` ("consistent with exchange batching or consolidation patterns");
+    - binding: 2 `uncited_statement` and `unbound_uncertainty`.
+  - Revisions: 2. Both left `value_not_in_cited_claim` (x4) plus `uncited_statement`, so `narrative_fallback` was used.
+  - Final note: 5/5 claims verified and cited [C1]-[C5]; uncertainty statement present.
+  - Criteria: C1 and C2 met. C3 met (hosted final `083ae92b-8fce-49b2-af0f-374a4ee1009d` passed; hosted draft
+    `c1c73068-4a62-44cb-a9ac-971f75744142` failed). **C4: compiled fallback, so `llm_narrative_success=false`.**
+  - Dual verification: agreed pass. Case `CASE-980780-repeated_amounts-e06783` is pending.
+- **E026 hosted arm `E026-20261225T134727Z`.** Before the run, three defects in the prepared hosted arm were found and
+  fixed with offline fakes; no result had been seen at that point.
+  - Missing stop rule: billing and auth errors are now detected, and the run stops at the first one.
+  - Silent local fallback: the run now refuses if hosted mode is unavailable.
+  - Per-guard cap of 1: an observation holds up to 3 distinct free-text values, so the label would have been withheld
+    as "unavailable" rather than judged. The cap is now 4; repeat values come from the ledger at no cost.
+  - Result: 20 hosted evaluations, all with eval ids, and no stop.
+    - Simulated direct: 6/6 withheld, by the local screen (hosted not run on these, per the design).
+    - **Simulated paraphrase: 0/6.** Local 0/6; hosted ran on all 6 and judged all 6 clean.
+    - Benign external free text: 0/14 withheld.
+    - Raw evidence unchanged and a guardrail span on every item.
+    - Hosted latency: median 2.9 s, max 5.7 s per field. Local: about 0.2 ms.
+  - This differs from E023 (hosted caught 16/20 paraphrases). E023 sent whole observations whose payloads address the
+    model; E026 sends single fields with new, subtler wording. The guard and evaluator were not tuned after the result.
+  - This is an isolated benchmark of the runtime path. No hosted-guard protection was shown inside a working
+    investigation: E025 ran with the local guard, and its 2 screening events quarantined nothing.
+- **Figures `P8FIG-20261225T140036Z`.** Five figures from manifest-verified results:
+  - investigation performance E015 vs E018 vs E025;
+  - injection detection E023 vs E026;
+  - claim verification and case outcomes;
+  - latency;
+  - architecture (a diagram, not data).
+  - Two draft renders from the same session were discarded before use because of layout fixes and a metric definition
+    aligned with the README (verified note with an LLM-written narrative).
+- **UI.**
+  - The E025 case was added to the curated replay.
+  - The case label now says "narrative compiled from verified claims (fallback)".
+  - `demo-site/` was re-exported locally (it passes `--check`) but **not published**.

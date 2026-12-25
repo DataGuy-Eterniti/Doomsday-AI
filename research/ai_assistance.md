@@ -168,3 +168,15 @@ An AI coding assistant (Claude Code) did the following under the team's directio
   simulated), E027 and its business-value write-up, and the E022 completion instructions.
 
 The AI wrote no E022 labels. No hosted, LLM or blockchain requests were made in this phase. Commits and runs that need approval are left to the team.
+
+## Phase 8: final live validation (2026-12-25)
+
+An AI coding assistant (Claude Code) did the following under the team's direction:
+- ran the approved E025 and E026 runs through the existing runners, within the recorded budgets;
+- fixed three defects in the E026 hosted arm before it ran, with offline tests;
+- wrote the Phase 8 figure script;
+- added the E025 case to the curated replay, and made the planner label show a narrative fallback explicitly;
+- drafted these documentation updates.
+
+The approvals, the free-tier decision and the commits are the team's. The AI wrote no E022 labels, and no GitHub Pages
+deployment was made.
