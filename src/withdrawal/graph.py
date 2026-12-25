@@ -80,12 +80,16 @@ class Graph:
             a, b = self._by_addr[x["src"]]["id"], self._by_addr[x["dst"]]["id"]
             same = next((k for k in self.links if k["src"] == a and k["dst"] == b), None)
             if same:
-                same["txs"] += x["tx"]["txid"] not in same["_seen"]
+                if x["tx"]["txid"] not in same["_seen"]:
+                    same["txs"] += 1
+                    same["total_sats"] += x["value_sats"]
+                    same["last_block"] = max(same["last_block"] or 0, x["tx"]["status"].get("block_height") or 0)
                 same["_seen"].add(x["tx"]["txid"])
             else:
                 self.links.append({"src": a, "dst": b, "txid": x["tx"]["txid"], "value_sats": x["value_sats"],
                                    "block_height": x["tx"]["status"].get("block_height"),
                                    "block_time": x["tx"]["status"].get("block_time"), "txs": 1,
+                                   "total_sats": x["value_sats"], "last_block": x["tx"]["status"].get("block_height"),
                                    "_seen": {x["tx"]["txid"]}})
         return self.nodes[before:]
 
