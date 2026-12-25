@@ -21,13 +21,19 @@ CURATED = [
     {"case_id": "CASE-980780-repeated_amounts-f8d5f4", "title": "Fresh traced run with Future AGI evaluation",
      "focus": "A fresh live investigation traced in Future AGI. The deterministic verifier and the hosted "
               "evaluator both failed the note, so the system abstained and left the decision to an analyst."},
+    {"case_id": "CASE-980780-repeated_amounts-e06783", "title": "Model narrative replaced by verified claims",
+     "focus": "Recorded live run (E025). The model chose four tool calls and drafted the note, but its draft and two "
+              "revisions cited values their claims did not support. The narrative shown was compiled from the five "
+              "verified claims: a fallback, not a model success. Future AGI flagged the draft and passed the final "
+              "note."},
     {"case_id": "CASE-617123-sanctions_screening-1aea6a", "title": "Nothing could be verified",
      "focus": "The model's own claims did not match the evidence. None verified, so the case states insufficient "
               "evidence instead of showing the model's conclusions as findings."},
 ]
 # Databases holding the curated cases (the only ones a public read-only deployment would serve).
 CURATED_DBS = ("E010-20261223T205312Z-E008.sqlite", "E010-20261223T212806Z-E008.sqlite",
-               "E024-20261224T203309Z-E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite")
+               "E024-20261224T203309Z-E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite",
+               "E025-20261225T134141Z-E018-20261224T005043Z-llm-E009-20261219T144510Z.sqlite")
 CURATED_IDS = [c["case_id"] for c in CURATED]
 
 KIND_TITLES = {
@@ -36,6 +42,7 @@ KIND_TITLES = {
     "verifier_feedback": "Verifier feedback to the model", "revision_verified": "Revision re-checked",
     "revision_outcome": "Revision outcome", "revision_unusable": "Revision unusable",
     "revision_failed": "Revision failed", "outcome": "Investigation outcome", "fallback": "Fallback",
+    "narrative_fallback": "Narrative compiled from verified claims", "evidence_binding": "Citation check",
 }
 
 

@@ -45,7 +45,16 @@ def test_curated_descriptions_match_the_records():
     f8 = c["CASE-980780-repeated_amounts-f8d5f4"]["note"]["dual_verification"]
     assert f8["status"] == "agreed_fail" and f8["action"] == "abstain" and not f8["hosted_passed"]
     assert c["CASE-617123-sanctions_screening-1aea6a"]["verification"]["claims_verified"] == 0
-    assert len(CURATED) == 4
+    e25 = c["CASE-980780-repeated_amounts-e06783"]
+    log = e25["memory"]["planner_log"]
+    assert len(e25["memory"]["steps"]) == 4 and e25["planner"].startswith("llm:")
+    assert sum(e["kind"] == "revision_verified" for e in log) == 2 and any(e["kind"] == "narrative_fallback" for e in log)
+    assert e25["verification"]["passed"] and e25["verification"]["claims_verified"] == 5
+    assert "verified claims" in e25["note"]["narrative_source"]
+    run = ROOT / "results/raw/e025_live/E025-20261225T134141Z/hosted_evaluations.json"
+    hosted = json.loads(run.read_text(encoding="utf-8"))
+    assert hosted["final"]["passed"] is True and hosted["draft"]["passed"] is False
+    assert len(CURATED) == 5
 
 
 def test_review_reasons_are_read_from_the_record():

@@ -174,6 +174,8 @@ def planner_label(planner: str) -> str:
     model = planner.split("[")[0].strip().split(":")[-1]
     if "narrative from template" in planner:
         return f"LLM {model} did not finish · template note"
+    if "narrative compiled from verified claims" in planner:  # evidence-bound fallback (E025): not a model success
+        return f"Live LLM {model} planned the tools · narrative compiled from verified claims (fallback)"
     return f"Live LLM · {model}" + (" · claims compiled from evidence" if "compiled" in planner else "")
 
 

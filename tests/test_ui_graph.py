@@ -124,6 +124,8 @@ def test_planner_labels():
     assert planner_label("llm:nvidia:nvidia/nemotron-x [claims compiled from tool evidence]") == \
         "Live LLM · nvidia/nemotron-x · claims compiled from evidence"
     assert "did not finish" in planner_label("llm:nvidia:m [claims and narrative from template: LLM did not finish its note]")
+    e025 = planner_label("llm:nvidia:m [claims compiled from tool evidence] [narrative compiled from verified claims]")
+    assert "(fallback)" in e025 and "narrative compiled from verified claims" in e025
 
 
 def test_queue_lists_a_case_copied_into_two_databases_once(tmp_path):
