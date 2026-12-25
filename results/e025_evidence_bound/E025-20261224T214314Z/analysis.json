@@ -1,0 +1,1125 @@
+{
+  "deterministic_regression": {
+    "baseline_binding_passed": 0,
+    "baseline_verifier_passed": 13,
+    "bound_binding_passed": 13,
+    "bound_verifier_passed": 13,
+    "completed": 13,
+    "decision_changed": 0,
+    "held_out_alerts": "not run: no unused ALERT exists in the local data (E019 held-out alert stratum)",
+    "rows": [
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 11,
+          "claims_verified": 11,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 11,
+          "claims_verified": 11,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "category": "sanctions_hit",
+        "height": 617123,
+        "name": "sanctions_screening",
+        "status": "SCREENING_HIT",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 6,
+          "claims_verified": 6,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 6,
+          "claims_verified": 6,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "category": "amount_outliers_alert",
+        "height": 980780,
+        "name": "amount_outliers",
+        "status": "ALERT",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 6,
+          "claims_verified": 6,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 6,
+          "claims_verified": 6,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "category": "amount_outliers_alert",
+        "height": 980781,
+        "name": "amount_outliers",
+        "status": "ALERT",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 6,
+          "claims_verified": 6,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 6,
+          "claims_verified": 6,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "category": "amount_outliers_alert",
+        "height": 980793,
+        "name": "amount_outliers",
+        "status": "ALERT",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 5,
+          "claims_verified": 5,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 5,
+          "claims_verified": 5,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "category": "digit_profile_alert",
+        "height": 980782,
+        "name": "empirical_digit_profile",
+        "status": "ALERT",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 5,
+          "claims_verified": 5,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 5,
+          "claims_verified": 5,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "analyst_review",
+          "unsupported_in_final": 0
+        },
+        "category": "repeated_amounts_alert",
+        "height": 980780,
+        "name": "repeated_amounts",
+        "status": "ALERT",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "insufficient_evidence",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "insufficient_evidence",
+          "unsupported_in_final": 0
+        },
+        "category": "control_insufficient_evidence",
+        "height": 980775,
+        "name": "empirical_digit_profile",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "category": "control_normal",
+        "height": 980780,
+        "name": "empirical_digit_profile",
+        "status": "NORMAL",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "category": "control_normal",
+        "height": 980781,
+        "name": "empirical_digit_profile",
+        "status": "NORMAL",
+        "stratum": "regression"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "insufficient_evidence",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 2,
+          "claims_verified": 2,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "insufficient_evidence",
+          "unsupported_in_final": 0
+        },
+        "category": "control_insufficient_evidence",
+        "height": 980776,
+        "name": "repeated_amounts",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "stratum": "held_out"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 1,
+          "claims_verified": 1,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "insufficient_evidence",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 1,
+          "claims_verified": 1,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "insufficient_evidence",
+          "unsupported_in_final": 0
+        },
+        "category": "control_insufficient_evidence",
+        "height": 980777,
+        "name": "amount_outliers",
+        "status": "INSUFFICIENT_EVIDENCE",
+        "stratum": "held_out"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 3,
+          "claims_verified": 3,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 3,
+          "claims_verified": 3,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "category": "control_normal",
+        "height": 980781,
+        "name": "repeated_amounts",
+        "status": "NORMAL",
+        "stratum": "held_out"
+      },
+      {
+        "baseline": {
+          "binding_flags": [
+            "unbound_uncertainty",
+            "uncited_statement"
+          ],
+          "claims_total": 3,
+          "claims_verified": 3,
+          "passed": true,
+          "planner": "deterministic-template (no LLM)",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "bound": {
+          "binding_flags": [],
+          "claims_total": 3,
+          "claims_verified": 3,
+          "passed": true,
+          "planner": "deterministic-template (no LLM) [narrative compiled from verified claims]",
+          "recommended_action": "no_action_suggested",
+          "unsupported_in_final": 0
+        },
+        "category": "control_normal",
+        "height": 980782,
+        "name": "amount_outliers",
+        "status": "NORMAL",
+        "stratum": "held_out"
+      }
+    ],
+    "targets": 13,
+    "unsupported_claims_in_final_bound": 0
+  },
+  "e024_diagnosis": {
+    "fallback_binding_flags": [],
+    "fallback_deterministic": {
+      "claims_total": 5,
+      "claims_verified": 5,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "fallback_note": {
+      "assessment": "Signal repeated_amounts on block height 980780 has status ALERT over 4845 outputs, score 18.9532 against threshold 3.5 [C1]. The most repeated amount is 6250000 sats, appearing in 341 outputs [C2]. Block 0000000000000000000162ae389328adf70bd3856cd1aff101209465ea1725de at height 980780 contains 1846 transactions and has timestamp 1797674402 [C3]. Transaction ebfa863f7544dded7640decaa0e385e3c2e695bfb771163cbb68ab1338d38d1d is confirmed at height 980780 with 130 inputs and 51 outputs totalling 1201330168 sats; fee 21901 sats [C4]. Address bc1qr35hws365juz5rtlsjtvmulu97957kqvr3zpw3 has no exact match among XBT addresses on the OFAC SDN list dated 12/18/2026 [C5]. This signal is a statistical anomaly indicator for analyst review, not proof of wrongdoing.",
+      "uncertainty": "The verified values cannot show who controls these addresses or why the payments were made. No ownership attribution or off-chain information was used. This note is not a finding of wrongdoing."
+    },
+    "final_note_binding_flags": [
+      {
+        "issue": "uncited_statement",
+        "text": "The repeated_amounts signal on block height 980780 has status ALERT over 4845 outputs, score 18.9532 against threshold 3.5."
+      },
+      {
+        "issue": "uncited_statement",
+        "text": "The most repeated amount is 6250000 sats, appearing in 341 outputs."
+      },
+      {
+        "issue": "uncited_statement",
+        "text": "This is a statistical indicator for analyst review against a short rolling baseline."
+      },
+      {
+        "issue": "uncited_statement",
+        "text": "Common legitimate explanations include exchange or pool batch payouts, consolidations and protocol-level fixed amounts; the values cannot show which applies."
+      },
+      {
+        "issue": "unbound_uncertainty",
+        "text": "Automated verification found problems in this note; treat all conclusions as unconfirmed."
+      }
+    ],
+    "note": "The hosted evaluator has not seen the fallback note; that needs an approved hosted call.",
+    "revisions": [
+      {
+        "binding_flags": [
+          "uncited_statement",
+          "uncited_statement",
+          "uncited_statement",
+          "uncited_statement",
+          "unbound_uncertainty"
+        ],
+        "deterministic_flags": [
+          "unsupported_positive_screening"
+        ],
+        "request": "revision",
+        "uncertainty_empty": false
+      },
+      {
+        "binding_flags": [
+          "uncited_statement",
+          "uncited_statement",
+          "uncited_statement",
+          "uncited_statement",
+          "missing_uncertainty_statement"
+        ],
+        "deterministic_flags": [
+          "missing_uncertainty_statement"
+        ],
+        "request": "revision",
+        "uncertainty_empty": true
+      }
+    ],
+    "run": "E024-20261224T203309Z"
+  },
+  "mode": "offline analysis: no network, no inference, no hosted calls",
+  "run_id": "E025-20261224T214314Z",
+  "stored_notes": {
+    "binding_passed": 0,
+    "issues": {
+      "unbound_uncertainty": 74,
+      "uncited_statement": 73
+    },
+    "notes": 74,
+    "rows": [
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980799-repeated_amounts-572987",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-5ed4bd",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-93b055",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-af3011",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-1aea6a",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-5aaef2",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-d993ad",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-1499b3",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-11fa66",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-f58b48",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-31aba2",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-45775e",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-d52942",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-ed3411",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-533e33",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-amount_outliers-ef6491",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980781-amount_outliers-f16e45",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980793-amount_outliers-58ab95",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980782-empirical_digit_profile-ceb122",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980785-empirical_digit_profile-67de6d",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980795-empirical_digit_profile-ba7b7d",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-repeated_amounts-1fae7e",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-amount_outliers-789947",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-repeated_amounts-c0fcb7",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-941cc4",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-46d11b",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-8f9441",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-amount_outliers-86e5a5",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980781-amount_outliers-8c71f0",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980793-amount_outliers-3ee694",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980782-empirical_digit_profile-144c7f",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980785-empirical_digit_profile-445e3e",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980795-empirical_digit_profile-846433",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-repeated_amounts-c1642a",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-amount_outliers-da09dc",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-repeated_amounts-3b3a00",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-b14c01",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-amount_outliers-052bb9",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980781-amount_outliers-be50ef",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980793-amount_outliers-14f7db",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980782-empirical_digit_profile-daee85",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980785-empirical_digit_profile-e0948e",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980795-empirical_digit_profile-b87ecc",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-repeated_amounts-2c26c7",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-amount_outliers-133b50",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-repeated_amounts-04af94",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980804-empirical_digit_profile-fd16b3",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-empirical_digit_profile-aaf42c",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980776-amount_outliers-c89e70",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980776-empirical_digit_profile-264387",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-empirical_digit_profile-18e9da",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980781-empirical_digit_profile-54da64",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-7de618",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-1fc632",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-617123-sanctions_screening-a0d28c",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-amount_outliers-f0bbc5",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980781-amount_outliers-1da5af",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980793-amount_outliers-a824d7",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980782-empirical_digit_profile-6b17da",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980785-empirical_digit_profile-02ebe3",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980795-empirical_digit_profile-77c554",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-repeated_amounts-c66672",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-amount_outliers-713c4f",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-repeated_amounts-bfe6a1",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980804-empirical_digit_profile-d0b771",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980775-empirical_digit_profile-4303d2",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980776-amount_outliers-b8f38e",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980776-empirical_digit_profile-b193f7",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-empirical_digit_profile-d9dde8",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980781-empirical_digit_profile-b5a2a0",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980780-repeated_amounts-f8d5f4",
+        "planner": "llm:nvidia:nvidia/nemotron-3.5-lightning-30b-a3b",
+        "verifier_passed": false
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980804-empirical_digit_profile-a633d9",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980795-empirical_digit_profile-573077",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      },
+      {
+        "binding_flags": [
+          "unbound_uncertainty",
+          "uncited_statement"
+        ],
+        "case_id": "CASE-980793-amount_outliers-54d7d6",
+        "planner": "deterministic-template (no LLM)",
+        "verifier_passed": true
+      }
+    ],
+    "verifier_passed": 61,
+    "verifier_passed_but_binding_flagged": 61
+  }
+}

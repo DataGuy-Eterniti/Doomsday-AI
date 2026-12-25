@@ -1,0 +1,77 @@
+{
+  "artefacts": [
+    {
+      "bytes": 35661,
+      "path": "results/e025_evidence_bound/E025-20261224T214314Z/analysis.json",
+      "sha256": "03a3c1bb75bd5aeb67cf0ed2063ebcd0d1d09cca1e41a632f9b507cdb6e3a94f"
+    },
+    {
+      "bytes": 163771,
+      "path": "results/raw/e024_fresh_traced_investigation/E024-20261224T203309Z/investigation.json",
+      "sha256": "03a6364d339379e522e2c8e4d157e4c1d64cf2eb2babe46211badc02cfcf6ccb"
+    },
+    {
+      "bytes": 9842,
+      "path": "evals/e019/protocol.json",
+      "sha256": "d027785abc4bb4c647f44b6c629988d4dbb3df83fba380f7cad1db73c0914e6e"
+    }
+  ],
+  "config": {
+    "e019_protocol_sha256": "d027785abc4bb4c647f44b6c629988d4dbb3df83fba380f7cad1db73c0914e6e",
+    "network": "none"
+  },
+  "environment": {
+    "git": {
+      "commit": "2faf51df8915cc4c814d12b8955d7e5151ce3af5",
+      "dirty": true
+    },
+    "implementation": "CPython",
+    "machine": "AMD64",
+    "packages": {
+      "PyYAML": "6.0.5",
+      "agent-learning-kit": "0.3.8",
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "experiment": "E025_evidence_bound_analysis",
+  "finished_at_utc": "2026-12-24T21:44:23.133Z",
+  "run_id": "E025-20261224T214314Z",
+  "schema": "doomsdayai.run-manifest/1",
+  "started_at_utc": "2026-12-24T21:43:14.912Z",
+  "summary": {
+    "deterministic_regression": {
+      "baseline_binding_passed": 0,
+      "baseline_verifier_passed": 13,
+      "bound_binding_passed": 13,
+      "bound_verifier_passed": 13,
+      "completed": 13,
+      "decision_changed": 0,
+      "held_out_alerts": "not run: no unused ALERT exists in the local data (E019 held-out alert stratum)",
+      "targets": 13,
+      "unsupported_claims_in_final_bound": 0
+    },
+    "e024_fallback": {
+      "claims_total": 5,
+      "claims_verified": 5,
+      "narrative_flags": [],
+      "passed": true
+    },
+    "stored_notes": {
+      "binding_passed": 0,
+      "issues": {
+        "unbound_uncertainty": 74,
+        "uncited_statement": 73
+      },
+      "notes": 74,
+      "verifier_passed": 61,
+      "verifier_passed_but_binding_flagged": 61
+    }
+  }
+}
