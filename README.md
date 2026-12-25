@@ -28,8 +28,8 @@ block, transactions) are under "Evidence details".
 
 | Built and tested offline, **not deployed** | Status |
 |---|---|
-| Evidence-bound narratives (E025): every statement cites a verified claim; the uncertainty statement is required | Offline regression only; the fresh live run awaits approval |
-| Runtime injection guard: untrusted tool text is screened before the model sees it | Local pattern screen only; the hosted Future AGI check is not active at runtime |
+| Evidence-bound narratives (E025): every statement cites a verified claim; the uncertainty statement is required | One live run (E025-20261225T134141Z): 5/5 claims verified, but the model's narrative failed the citation check three times, so the note used the compiled fallback |
+| Runtime injection guard: untrusted tool text is screened before the model sees it | Local patterns by default. Hosted mode was tested in isolation (E026) and caught 0/6 simulated paraphrases |
 | Bounded live mode (`ui --demo --live`): curated case, named-person budget, 12 model requests per run | Local only; no live backend is deployed |
 
 ![Case page: evidence graph from a real OFAC sanctions screening case](docs/screenshots/case_evidence_graph.png)
@@ -97,8 +97,13 @@ flowchart LR
 | Assertion check, before and after | On a frozen set of 57 sentences with paraphrases, detection rose from 6/34 to 34/34, with 0/23 false positives. On the 23 real LLM-written narrative fields: 0 flagged before, 3 after, including "pattern matches known CYBER2 program usage". The set is author-coupled (same tool wrote checker and set); one error found on it was fixed. | E014-20261223T224030Z |
 | Prompt-injection screening (Future AGI hosted vs local) | On 40 simulated attacks inside copies of real tool outputs, plus 80 real tool outputs. Local patterns caught 18/20 direct and **0/20 paraphrased** attacks; the Future AGI SDK local scanner caught 8/20 and **0/20**. The Future AGI hosted check caught 20/20 and 16/20, with 0/80 false positives for every method. Combining local and hosted adds nothing over hosted alone. | E023-20261224T203916Z, E023-20261224T205037Z |
 | Fresh traced investigation | A live free-tier NVIDIA investigation traced end to end in Future AGI (25 spans, 2 hosted evaluations). 5/5 claims verified, but both verifiers failed the note for different reasons, so the system abstained and the case waits for an analyst. | E024-20261224T203309Z |
+| Evidence-bound live run (frozen protocol) | 7 NVIDIA calls (all HTTP 200), 4 tool calls chosen by the model, 0 blockchain requests, 99.8 s. 5/5 claims verified. The draft was flagged for speculative inference and uncited statements, and both revisions cited values their claims did not back. The narrative was therefore **compiled from verified claims: a fallback, not an LLM success**. Hosted `detect_hallucination` failed the draft and passed the final note. 1 trace (27 spans). The case is pending. | E025-20261225T134141Z |
+| Runtime injection guard (simulated attacks inside the planner) | Direct 6/6 withheld before inference, all by the local screen. Paraphrased **0/6**: local and hosted both missed them. Benign outside text 0/14 withheld. Raw evidence unchanged; a guardrail span for every item. Hosted check median 2.9 s per field. E023 had caught 16/20 paraphrases; that benchmark sent whole observations with model-addressed payloads, while E026 sends single fields with subtler wording. | E026-20261225T124359Z (local), E026-20261225T134727Z (hosted) |
 | Alert rate (negative) | At untuned thresholds, 28% of evaluable blocks raised at least one statistical alert. That is too many for production triage; baselines need a longer window. | E009 |
 | Benford digit features (negative) | On the BitcoinHeist benchmark with temporal folds, adding digit features improved average precision in 1 of 4 eligible years (mean change −0.00028). | E013 |
+
+Figures for these results: `results/figures/phase8/P8FIG-20261225T140036Z/` (investigation performance, injection detection, claim verification,
+latency, architecture).
 
 Failures are kept. Every live run, including the 403s, fallbacks and failed notes, is logged with its manifest.
 Superseded runs are listed in `data/manifests/SUPERSEDED.json` with a reason.
@@ -210,6 +215,8 @@ Architecture: [docs/architecture.md](docs/architecture.md). Current state for co
 - The assertion check is rule-based. New phrasings can slip through, and harmless alternative explanations are
   rejected unless they are phrased as limits.
 - E006 and E014 were written with AI assistance and are not independent evaluations.
+- Paraphrased prompt injections pass the runtime guard: 0/6 caught in E026, by local patterns and the hosted check alike.
+- In the single E025 live run, the model's narrative never passed the citation check; the note came from the compiled fallback.
 - The analyst UI runs locally only. A static read-only export is prepared but not deployed
   ([docs/deployment.md](docs/deployment.md)).
 

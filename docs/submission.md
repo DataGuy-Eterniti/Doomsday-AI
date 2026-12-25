@@ -103,11 +103,11 @@ The same screens are available three ways, all showing recorded runs only:
 
 | Time | Screen | What to say |
 |---|---|---|
-| 0:00-0:20 | `/workspace/overview` | The problem: analysts must clear every alert, and an AI that invents a txid or a criminal link creates legal risk. Here: 31 verified blocks, 9 alerts, 118 of 123 case claims verified, 21 cases waiting for a human. |
+| 0:00-0:20 | `/workspace/overview` | The problem: analysts must clear every alert, and an AI that invents a txid or a criminal link creates legal risk. Here: 31 verified blocks, 9 alerts, 123 of 128 case claims verified, 22 cases waiting for a human. |
 | 0:20-0:50 | `/workspace/monitoring`, then `/cases/CASE-617123-sanctions_screening-d52942` | A real hit: block 617123, five addresses on the OFAC SDN list under one entry. The agent's trace (tool by tool) and the evidence graph, drawn only from values the verifier re-fetched. 16/16 claims verified. "For analyst review, not a finding." |
 | 0:50-1:30 | `/cases/CASE-980780-repeated_amounts-c66672` | The live model wrote "No sanctions violation indicated." The verifier struck it: one no-match is not compliance. The model revised, and the revision passed 4/4. The rejected sentence never reached the analyst. |
 | 1:30-2:20 | `/workspace/evaluations` | Future AGI as the second check. E020 sent the trace and two hosted evaluations. The hosted evaluator failed the *corrected* note because its context lacked the screening result. E021 fixed both sides: the verifier now requires verified screening evidence, and the context now includes it. Then it disagreed the other way: it passed the compliance wording our verifier rejects. That is why disagreements are escalated, never auto-resolved. Then E023: the hosted prompt-injection check caught 16/20 paraphrased attacks that both local scanners missed (0/20), with 0/80 false positives. |
-| 2:20-2:45 | `/cases/CASE-980780-repeated_amounts-f8d5f4` | The fresh traced run (E024). Both verifiers failed the note, for different reasons, so the system abstained: the text is shown for audit, not as findings, and the case waits for an analyst. The trace and eval ids are on the page. |
+| 2:20-2:45 | `/cases/CASE-980780-repeated_amounts-f8d5f4` | The fresh traced run (E024). Both verifiers failed the note, for different reasons, so the system abstained: the text is shown for audit, not as findings, and the case waits for an analyst. The trace and eval ids are on the page. Optional: `/investigate/CASE-980780-repeated_amounts-e06783` (E025) shows the model's narrative failing the citation check and being replaced by the compiled fallback, which the page labels as such. |
 | 2:45-3:00 | `/workspace/audit` | A named analyst decides; the audit log is append-only. Every number shown comes from a stored run whose SHA-256 manifest verifies, failures included. |
 
 ## 6. Future AGI integration evidence
@@ -118,6 +118,8 @@ The same screens are available three ways, all showing recorded runs only:
 | E021-20261224T111729Z | 2 evaluations with complete context, frozen protocol | Original **Pass** (accepted compliance wording); revised **Fail** (on a different sentence). Pre-registered criteria not met. | evals `60137948-dee9-4d0c-8803-21614b5bf865`, `c3995e6f-c354-4020-ad99-c8a26c02e6ae` |
 | E024-20261224T112121Z (attempt 1) | Interrupted; spend unknown | No result; still unreconciled, counted at its upper bound (12 NVIDIA / 2 hosted / 1 trace) | see [e024_recovery.md](e024_recovery.md) |
 | E024-20261224T203309Z (attempt 2) | One fresh live investigation: 9 NVIDIA free-tier calls, 1 trace (25 spans), 2 `detect_hallucination` evaluations | Deterministic **Fail** (missing uncertainty statement); hosted **Fail** on final note and first draft (unsupported background explanation). Dual verification: agreed fail, abstain; case pending | trace `ef0ce8261ef443f8aa766f992ff12c16`; evals `4933315b-1408-4e92-b874-284bd72819d3`, `ac4456cf-3a95-43ff-8f57-b69ea2b0e3a5` |
+| E025-20261225T134141Z | One evidence-bound live investigation: 7 NVIDIA free-tier calls, 1 trace (27 spans), 2 `detect_hallucination` evaluations | Deterministic **Pass** (5/5) on the final note. Its narrative was compiled from verified claims after the draft and 2 revisions failed citation binding (fallback, not an LLM success). Hosted **Fail** on the draft, **Pass** on the final note. Dual verification: agreed pass; case pending | trace `a849a661d5544550a1a1a480da18867f`; evals `083ae92b-8fce-49b2-af0f-374a4ee1009d` (final), `c1c73068-4a62-44cb-a9ac-971f75744142` (draft) |
+| E026-20261225T134727Z | 20 `prompt_injection` evaluations at runtime (the guard inside the planner), on the frozen E026 set | 20/20 returned an eval id. Simulated paraphrases 0/6 flagged; benign outside text 0/14 flagged. Median 2.9 s, max 5.7 s per field | eval ids in `results/e026_runtime_guard/E026-20261225T134727Z/rows.json` |
 | E023-20261224T203916Z | 120 `prompt_injection` evaluations (`turing_flash`) on the frozen benchmark | 120/120 returned an eval id. Direct 20/20, paraphrased 16/20, false positives 0/80. Median 3.1 s, p95 7.1 s per call | eval ids in `results/e023_injection_guardrail/E023-20261224T203916Z/hosted_evaluations.json` |
 | Local SDK | `fi.evals` local metrics on case notes (E001, E005, E012); SDK `JailbreakScanner` in pattern mode on the E023 benchmark (exploratory) | Local metrics could not gate notes on their own. The scanner caught 8/20 direct and 0/20 paraphrased injections, with 0/80 false positives. | manifests in `data/manifests/` |
 
@@ -141,11 +143,15 @@ included.
 | Injection benchmark (E023, 40 simulated attacks, 80 real tool outputs). Local patterns: 18/20 direct, **0/20 paraphrased**. SDK local scanner: 8/20, **0/20**. Future AGI hosted: 20/20 (95% CI 84-100%), 16/20 (58-92%). Combined (either flags) = hosted: everything local caught, hosted also caught. All methods 0/80 false positives (CI 0-4.6%). Pre-registered H1-H3 met | E023-20261224T203916Z (hosted), E023-20261224T205037Z (analysis) |
 | Fresh traced investigation (E024 attempt 2): 5/5 claims verified but the note failed both verifiers; system abstained | E024-20261224T203309Z |
 | E024 diagnosis and evidence-bound fix (offline, not yet tested with a fresh live run). The failure had two causes: revision guidance emptied the uncertainty field, and template background sentences were uncited. Compiled bound note for E024: 5/5 verified, no flags. Regression on 13 E019 cases: verifier 13/13 in both arms, citation binding 0/13 → 13/13, 0 decision changes | E025-20261224T214314Z |
+| Evidence-bound live run (E025, frozen protocol): 5/5 claims verified, criteria C1-C3 met. C4: the narrative was the compiled fallback, so there was **no LLM narrative success**. The model planned 4 tool calls itself. Its draft added "consistent with exchange batching", which the verifier flagged as speculative inference, and both revisions cited values their claims did not back. Latency 99.8 s; 7 of the 12 allowed NVIDIA calls | E025-20261225T134141Z |
+| Runtime injection guard (E026, simulated): direct 6/6 withheld before inference (local screen); paraphrased **0/6** (local and hosted both missed); benign 0/14 withheld; raw evidence unchanged in every item. Compared with E023: the benchmark sent whole observations with model-addressed payloads, while the runtime guard screens single fields, with subtler new paraphrases | E026-20261225T124359Z, E026-20261225T134727Z (**negative**) |
+| Observable workflow metrics over 21 stored cases: median recorded agent span 82 s; 123 claims, 118 verified; 21/21 pending a human. No analyst time or savings measured ([business_value.md](business_value.md)) | E027-20261225T124525Z |
 | Alert rate at untuned thresholds: 28% of blocks (too high for production) | E009 (**negative**) |
 | Benford digit features improved detection in 1 of 4 years (mean ΔAP −0.00028) | E013 (**negative**) |
 
 Figures: `results/figures/e023/E023FIG-20261224T205225Z/e023_detection_comparison.png` (95% Wilson intervals) and
-`e023_confusion_matrices.png` in the same folder.
+`e023_confusion_matrices.png` in the same folder. Phase 8 figures (E015/E018/E025, E023/E026, claim verification,
+latency, architecture): `results/figures/phase8/P8FIG-20261225T140036Z/`.
 
 Prepared, not run: E022 (hosted vs deterministic vs human labels on 23 live narrative fields; labelling page
 `evals/e022/labelling.html`). It waits for independent human labels; AI-generated labels are not used.
@@ -169,9 +175,11 @@ Prepared, not run: E022 (hosted vs deterministic vs human labels on 23 live narr
 - The UI has been tested in headless Edge only. The public demo is static and recorded, not live. GitHub Pages
   cannot send anti-framing headers.
 - The replay compresses the recorded gaps between steps to 0.6–2.4 s. It replays stored steps and re-runs nothing.
-- Runtime injection protection uses the local pattern screen only (E023: 0/20 paraphrased attacks caught). The
-  hosted check measured in E023 is built but not active at runtime.
-- Bounded live mode and evidence-bound narratives are tested offline only. Free hosts have ephemeral disks, so a
+- Runtime injection protection does not stop paraphrased injections. Local patterns caught 0/20 in E023 and 0/6 in E026.
+  The hosted check, tested at runtime in E026, also caught 0/6, although it caught 16/20 in the E023 benchmark. It is
+  off by default (each check takes about 3 s and uses hosted credits).
+- E025 is a single live run, and its narrative came from the compiled fallback. Evidence-bound LLM narratives have
+  not yet passed live. Bounded live mode is tested offline only. Free hosts have ephemeral disks, so a
   hosted live backend could not keep its budget record across restarts (see `deploy/README.md`).
 
 Full list: [research/limitations.md](../research/limitations.md).
