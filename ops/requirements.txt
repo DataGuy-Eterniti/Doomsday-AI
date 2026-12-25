@@ -1,0 +1,7 @@
+requests
+python-dotenv
+fastapi
+uvicorn
+prometheus_client
+fi-instrumentation-otel
+agent-learning-kit==0.3.8

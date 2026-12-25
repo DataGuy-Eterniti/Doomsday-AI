@@ -1,0 +1,19 @@
+groups:
+  - name: agent
+    rules:
+      - alert: AppDown
+        expr: up{job="doomsday"} == 0
+        for: 1m
+        annotations: {summary: "The withdrawal check is not answering."}
+      - alert: ModelOftenBlocked
+        expr: >-
+          sum(increase(doomsday_findings_total{origin="model",outcome="blocked"}[30m]))
+          / clamp_min(sum(increase(doomsday_findings_total{origin="model"}[30m])), 1) > 0.2
+        for: 5m
+        annotations: {summary: "More than 20% of the model's findings were blocked in the last 30 minutes."}
+      - alert: UnsafeAdviceCaught
+        expr: increase(doomsday_advice_overrides_total[15m]) > 0
+        annotations: {summary: "Code raised the model's advice to a more cautious one."}
+      - alert: ModelUnavailable
+        expr: increase(doomsday_fallbacks_total[15m]) >= 3
+        annotations: {summary: "Fixed rules took over at least 3 times in 15 minutes."}
