@@ -5,6 +5,7 @@ WORKDIR /app
 COPY ops/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY src ./src
+COPY demo-site ./demo-site
 COPY results/processed/e007_ofac_sanctions ./results/processed/e007_ofac_sanctions
 USER app
 ENV PYTHONUNBUFFERED=1

@@ -27,7 +27,14 @@ rules (largest link first) has **not been measured yet**: `--no-model` runs the 
 - A link means two addresses share a transaction. It does not show ownership, payment or intent. Outputs include change.
 - The list extract has no listing dates, so a transaction may be older than the listing.
 - The officer's name is typed, not authenticated. The app listens on this computer only.
-- `--sample` uses a synthetic ledger and a synthetic list. It is labelled on screen.
+- The three sample addresses always use a synthetic ledger and list, labelled on screen. All other addresses always use
+  real data. With `--sample`, real addresses are refused.
+
+## Interface
+
+The hero scene is built from `src/withdrawal/scene/` with three.js (MIT) and Natural Earth coastlines (public domain).
+The build command is at the top of `scene.js`. It pauses off screen and holds still when the system asks for less motion.
+The recorded case workspace (`demo-site/`) opens under **Case library**.
 
 ## Monitoring
 

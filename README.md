@@ -9,7 +9,7 @@ sanctions list, and writes a case note with the evidence. The officer releases, 
 Eterniti Squad · Future AGI Hacks · Track 1: Real business problems
 
 ![Withdrawal check on sample data](docs/screenshots/withdrawal_check.png)
-*Sample data. The red line is a chain of transactions from the destination to an address on the sample sanctions list.*
+*The three workers of a check: the agent, the evidence gate and the Future AGI check. The globe is decoration, not data.*
 
 ## Run it
 
@@ -19,9 +19,11 @@ You need Python 3.12.
 git clone https://github.com/DataGuy-Eterniti/Doomsday-AI; cd Doomsday-AI
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m src.withdrawal --sample     # synthetic data, no keys: http://127.0.0.1:8080
-.venv\Scripts\python.exe -m src.withdrawal              # real Bitcoin data and the real sanctions list
+.venv\Scripts\python.exe -m src.withdrawal              # http://127.0.0.1:8080
 ```
+
+Any address you paste is checked with real Bitcoin data and the real sanctions list. The three sample buttons use
+made-up data and say so. Add `--sample` to run offline with the samples only.
 
 For the AI planner and Future AGI, copy `.env.example` to `.env` and add your keys. Without a model key, fixed rules plan
 the check and the note says so. On macOS or Linux, use `.venv/bin/python`.
