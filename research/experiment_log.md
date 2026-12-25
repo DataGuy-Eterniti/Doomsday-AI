@@ -910,3 +910,25 @@ because no unused alert remains locally. The plan is 16 LLM investigations, with
   - the positives are simulated.
 - **Figures:** `E023FIG-20261224T205225Z`, a comparison with intervals plus confusion matrices. It supersedes
   `E023FIG-20261224T205159Z` (footnote wording).
+
+## E025 evidence-bound narratives: offline analysis (2026-12-24)
+
+- **Run `E025-20261224T214314Z`** (`experiments/e025_evidence_bound.py analyse`). Offline only: no LLM, hosted or
+  blockchain requests. Verification thresholds were not changed.
+- **E024 diagnosis:**
+  - The E024 final note has 4 `uncited_statement` flags and an `unbound_uncertainty` flag. These are the
+    template background sentences the hosted judge also flagged.
+  - Revision 2 emptied the uncertainty field. The guidance "Delete it." caused this, and it produced
+    `missing_uncertainty_statement`.
+  - The note compiled from E024's verified claims passes the unchanged deterministic verifier (5/5,
+    `narrative_numbers=True`) and the binding check.
+- **Stored notes:** 74 notes. 61 pass the verifier and 0 pass binding, as expected, because they predate
+  citations.
+- **Deterministic regression:** 13 E019 targets (9 regression, 4 held-out).
+  - The verifier passed 13/13 in both arms.
+  - Binding passed 0/13 at baseline and 13/13 in the bound arm.
+  - 0 unsupported claims; 0 decision changes.
+  - No unused held-out ALERT exists locally.
+- **Protocol for a fresh live run:** `evals/e025/protocol.json` (plus `.sha256`). It uses the same signal as E024,
+  a budget of 12 NVIDIA / 2 hosted / 1 trace, and criteria C1–C4. A pass through the compiled fallback is
+  reported as a fallback. **Not run; needs approval.**
