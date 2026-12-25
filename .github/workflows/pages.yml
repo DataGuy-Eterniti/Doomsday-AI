@@ -27,6 +27,13 @@ jobs:
         run: |
           echo "Not confirmed; nothing is published."
           exit 1
+      # A re-run attempt finds the first attempt's artifact and can fail with duplicate github-pages artifacts.
+      # Start a fresh run from the Actions tab instead of re-running an old one.
+      - name: Require a fresh run (no re-run attempts)
+        if: ${{ github.run_attempt != '1' }}
+        run: |
+          echo "This is re-run attempt ${{ github.run_attempt }}. Start a new workflow run instead; nothing is published."
+          exit 1
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
@@ -50,5 +57,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: demo-site
+          # Unique per run and attempt, and deployed by name, so a stale artifact can never be picked up.
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
