@@ -4,18 +4,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="token" content="__TOKEN__">
 <title>DOOMSDAY AI: withdrawal check</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body>
 <header class="bar">
-  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5.2v6.1c0 5 3.3 8.7 8 10.7 4.7-2 8-5.7 8-10.7V5.2z"/><circle cx="12" cy="11.5" r="2.6"/></svg>DOOMSDAY AI</a>
-  <span id="mode" class="mode"></span>
-  <nav><a href="#check">Check</a><a href="#recent">Recent checks</a></nav>
+  <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="34" height="34"><span>DOOMSDAY AI</span></a>
+  <nav><a href="#check">Check</a><a id="nav-recent" href="#recent" hidden>Recent checks</a><a id="nav-library" href="/library/investigate/index.html" hidden>Case library</a></nav>
 </header>
 
 <main>
 <section class="hero" id="check">
-  <canvas id="map" role="img" aria-label="Map of addresses linked to the destination"></canvas>
   <div class="lead">
     <h1>Know where it goes. <span>Before it leaves.</span></h1>
     <p>Paste the withdrawal address. An agent follows its transactions, code checks every finding, and you decide.</p>
@@ -24,26 +23,35 @@
       <div class="field"><input id="address" name="address" autocomplete="off" spellcheck="false" maxlength="120"><button id="go" type="submit">Check address</button></div>
       <p id="problem" class="problem" role="alert"></p>
     </form>
-    <div id="samples" class="samples" hidden></div>
+    <div class="samples"><p>Or try one with made-up data:</p><div id="samples"></div></div>
   </div>
-  <ul id="key" class="key" hidden><li class="k-root">Destination</li><li class="k-open">Opened</li><li class="k-seen">Seen, not opened</li><li class="k-hit">Sanctions list</li></ul>
-  <div id="tip" class="tip" hidden></div>
+  <canvas id="earth" aria-hidden="true"></canvas>
 </section>
 
-<div id="work" class="work" hidden>
-  <section>
-    <h2>What the agent <span>did</span></h2>
-    <ol id="steps" class="steps" aria-live="polite"></ol>
-  </section>
-  <section id="note" class="note" hidden></section>
-</div>
+<section id="work" class="work" hidden>
+  <ol id="crew" class="crew">
+    <li data-s="agent"><img src="/static/robot-agent.webp" alt="" width="104" height="104"><div><b>Agent</b><span>Chooses where to look</span></div></li>
+    <li data-s="gate"><img src="/static/robot-gate.webp" alt="" width="104" height="104"><div><b>Evidence gate</b><span>Blocks what does not match</span></div></li>
+    <li data-s="futureagi"><img src="/static/robot-futureagi.webp" alt="" width="104" height="104"><div><b>Future AGI</b><span id="fagi">Checks the model’s wording</span></div></li>
+    <li data-s="you"><i>You</i><div><b>Decision</b><span>Release, hold or escalate</span></div></li>
+  </ol>
+  <div class="bench">
+    <div><h2>Agent at work</h2><ol id="steps" class="steps" aria-live="polite"></ol></div>
+    <div class="mapbox"><canvas id="map" role="img" aria-label="Map of addresses linked to the destination"></canvas>
+      <ul class="key"><li class="k-root">Destination</li><li class="k-open">Opened</li><li class="k-seen">Seen, not opened</li><li class="k-hit">Sanctions list</li></ul>
+      <div id="tip" class="tip" hidden></div></div>
+  </div>
+</section>
+
+<section id="note" class="note" hidden></section>
 
 <section id="recent" class="recent" hidden>
-  <h2>Recent <span>checks</span></h2>
-  <div class="scroll"><table><thead><tr><th>Address</th><th>Advice</th><th>Decision</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <h2>Recent checks</h2>
+  <div class="scroll"><table><thead><tr><th>Address</th><th>Data</th><th>Advice</th><th>Decision</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table></div>
 </section>
 </main>
-<footer>Built for Future AGI Hacks · Geek Room × Future AGI<span id="setup"></span></footer>
+<footer><span>Built for Future AGI Hacks · Geek Room × Future AGI</span><span id="setup"></span></footer>
 <script src="/static/app.js"></script>
+<script src="/static/scene.js" defer></script>
 </body>
 </html>
