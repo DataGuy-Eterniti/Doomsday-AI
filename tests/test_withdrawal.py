@@ -18,10 +18,12 @@ from src.withdrawal.web import create_app
 A = {s["key"]: s["address"] for s in SAMPLES}
 
 
-def run(address, replies=None, source=None, reviewer=None, events=None):
+def run(address, replies=None, source=None, reviewer=None, events=None, code_leads=-1):
+    """code_leads=-1: the scripted model chooses every step, so each rule can be tested on its own."""
     prov = ScriptedProvider(responses=list(replies), max_calls=12) if replies is not None else None
     emit = (lambda kind, **d: events.append((kind, d))) if events is not None else None
-    inv = Investigation(address, source or SampleSource(), sample_sanctions(), prov, emit=emit, reviewer=reviewer)
+    inv = Investigation(address, source or SampleSource(), sample_sanctions(), prov, emit=emit, reviewer=reviewer,
+                        code_leads=code_leads)
     return inv, inv.run()
 
 
@@ -246,7 +248,7 @@ def test_model_is_told_to_finish_when_nothing_can_be_opened():
     unused = check_address("1BoatSLRHtKNngkdXEeobR76b53LETtpyT")
     prov = ScriptedProvider(responses=[{"action": "open", "node": "N0"}, {"action": "finish", "advice": "release"}],
                             max_calls=12)
-    r = Investigation(unused, SampleSource(), sample_sanctions(), prov).run()
+    r = Investigation(unused, SampleSource(), sample_sanctions(), prov, code_leads=-1).run()
     assert "Nothing more can be opened" in prov.prompts[1][1]["content"]
     assert r["planner"] == "model" and "never been used" in r["advice_reason"]
 
@@ -286,9 +288,9 @@ def test_failed_hosted_check_shows_its_cause_without_keys(monkeypatch):
 
 def test_eval_set_is_fixed_and_every_case_can_be_solved():
     from src.withdrawal import evals
-    assert (len(evals.cases("dev")), len(evals.cases("heldout")), len(evals.cases("final"))) == (12, 15, 18)
+    assert (len(evals.cases("dev")), len(evals.cases("heldout")), len(evals.cases("final")), len(evals.cases("fresh"))) == (12, 15, 18, 18)
     assert not {c["root"] for c in evals.cases("dev")} & {c["root"] for c in evals.cases("heldout")}
-    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final"):
+    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final") + evals.cases("fresh"):
         lead = next(o[2][0][0] for o in c["ledger"] if o[1][0][0] == c["listed"]) if c["kind"] != "clean" else None
         inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))
         inv._open(inv.graph.nodes[0], "", "test")
@@ -304,7 +306,7 @@ def test_holding_everything_scores_nothing_on_missed_links():
     from src.withdrawal import evals
     c = next(c for c in evals.cases("dev") if c["kind"] == "funder")
     prov = ScriptedProvider(responses=[{"action": "open", "node": "N0"}, {"action": "finish", "advice": "hold"}], max_calls=12)
-    r = evals.run_case(c, prov)
+    r = evals.run_case(c, prov, code_leads=-1)
     assert not r["found"] and not r["correct"]
 
 
@@ -313,16 +315,27 @@ def test_model_is_corrected_and_stays_in_charge_after_bad_replies():
     c = next(c for c in evals.cases("dev") if c["kind"] == "funder")
     prov = ScriptedProvider(responses=[{"action": "open", "node": "N0"}, {"action": "open", "node": "N0"}, "nonsense",
                                        {"action": "finish", "advice": "release"}], max_calls=12)
-    r = evals.run_case(c, prov)
+    r = evals.run_case(c, prov, code_leads=-1)
     assert "N0 was already opened. You can open: N1" in prov.prompts[2][1]["content"]
     assert r["opened"][0] == "N0 by model" and r["opened"][1].endswith("by rules") and len(r["opened"]) == 2
     assert r["fallback_reason"] is None and len(r["rejected_replies"]) == 2 and r["found_by"] == "rules"
 
 
+def test_code_opens_the_obvious_leads_and_the_model_gets_the_rest():
+    from src.withdrawal import evals
+    c = next(c for c in evals.cases("dev") if c["kind"] == "funder")
+    prov = ScriptedProvider(responses=[{"action": "finish", "advice": "release"}], max_calls=12)
+    r = evals.run_case(c, prov)  # a model that gives up at once still cannot miss an obvious lead
+    assert r["found"] and r["found_by"] == "code" and r["planner"] == "model"
+    assert [x.split()[-1] for x in r["opened"]] == ["code"] * 4
+    first = prov.prompts[0][1]["content"]
+    assert "Opens left: 2" in first and "N0 [already opened, cannot be chosen]" in first
+
+
 def test_position_in_the_list_does_not_reveal_the_lead():
     from src.withdrawal import evals
     seen = set()
-    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final"):
+    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final") + evals.cases("fresh"):
         if c["kind"] == "clean":
             continue
         inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))

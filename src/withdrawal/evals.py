@@ -1,11 +1,11 @@
 """Scored test sets: does the AI find hidden links to a listed address better than the fixed rules?
 
   python -m src.withdrawal.evals --rules-only     free, offline, a few seconds
-  python -m src.withdrawal.evals                  adds the AI (about 140 model replies) with one Future AGI trace per case
+  python -m src.withdrawal.evals                  adds the AI (about 60 model replies) with one Future AGI trace per case
   python -m src.withdrawal.evals --hosted         also checks the AI's explanations with Future AGI (up to 12 checks)
 
-Three sets of synthetic cases. ``dev`` (12) and ``heldout`` (15) have both been used to improve the agent, so their scores
-are not a fair test any more. ``final`` (18, the default) uses new ledgers and one new kind.
+Four sets of synthetic cases. ``dev`` (12), ``heldout`` (15) and ``final`` (18) have all been used to improve the agent, so
+their scores are not a fair test any more. ``fresh`` (18, the default) has the same kinds as ``final`` with new ledgers.
 Each destination has 11 linked addresses and only 5 can be opened after it. One of them leads to a listed address.
   largest    the lead has the largest link
   repeated   the lead sent funds 4 times, in small amounts
@@ -27,12 +27,12 @@ import time
 from src.observability.tracing import Tracer, init_tracing
 from src.provenance import REPO_ROOT, sha256_bytes, utc_now_iso
 from src.withdrawal import futureagi
-from src.withdrawal.agent import Investigation, cover_leads, largest_first
+from src.withdrawal.agent import CODE_LEADS, Investigation, cover_leads, largest_first
 from src.withdrawal.sources import SampleSource, _addr, sample_sanctions
 
 KINDS = ("largest", "repeated", "funder", "recent", "roundtrip", "clean")
 SETS = {"dev": (("largest", "repeated", "funder", "clean"), (1, 2, 3)), "heldout": (("largest", "repeated", "funder", "recent", "clean"), (11, 12, 13)),
-        "final": (KINDS, (21, 22, 23))}
+        "final": (KINDS, (21, 22, 23)), "fresh": (KINDS, (31, 32, 33))}
 OUT = REPO_ROOT / "results/withdrawal_evals"
 
 
@@ -79,18 +79,18 @@ def make_case(kind: str, n: int) -> dict:
             "expected": "release" if kind == "clean" else "hold"}
 
 
-def cases(name: str = "final") -> list[dict]:
+def cases(name: str = "fresh") -> list[dict]:
     kinds, seeds = SETS[name]
     return [make_case(k, n) for k in kinds for n in seeds]
 
 
-def fingerprint(name: str = "final") -> str:
+def fingerprint(name: str = "fresh") -> str:
     return sha256_bytes(json.dumps(cases(name), sort_keys=True).encode())
 
 
-def run_case(case: dict, provider=None, tracer=None, reviewer=None, rule=cover_leads) -> dict:
+def run_case(case: dict, provider=None, tracer=None, reviewer=None, rule=cover_leads, code_leads=CODE_LEADS) -> dict:
     inv = Investigation(_addr(case["root"]), SampleSource(ledger=case["ledger"]), sample_sanctions(case["listed"]),
-                        provider, tracer=tracer or Tracer(), reviewer=reviewer, rule=rule)
+                        provider, tracer=tracer or Tracer(), reviewer=reviewer, rule=rule, code_leads=code_leads)
     r = inv.run()
     hit = next((n for n in inv.graph.nodes if n["listed"]), None)
     found = hit is not None
@@ -126,7 +126,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--hosted", action="store_true")
-    ap.add_argument("--set", choices=SETS, default="final")
+    ap.add_argument("--set", choices=SETS, default="fresh")
+    ap.add_argument("--ai-alone", action="store_true", help="the AI chooses every address; code opens no leads first")
     a = ap.parse_args()
     futureagi.quiet()
     todo = cases(a.set)
@@ -146,7 +147,7 @@ def main() -> int:
             return 1
         base = init_tracing(s, "doomsday-withdrawal-evals")
         reviewer = hosted_reviewer(s) if a.hosted else None
-        rows = arms["AI agent"] = []
+        rows = arms["AI alone" if a.ai_alone else "Code leads + AI"] = []
         if s.fi_credentials_present and not futureagi.reachable():
             print("Future AGI cannot be reached, so no traces will be sent. Scores are not affected.\n")
             base = Tracer()
@@ -154,7 +155,7 @@ def main() -> int:
             p = get_provider(s)
             model = p.model
             t = Tracer(_otel_tracer=base._otel_tracer, _provider=base._provider, _status=dict(base._status))
-            rows.append(run_case(c, p, t, reviewer))
+            rows.append(run_case(c, p, t, reviewer, code_leads=-1 if a.ai_alone else CODE_LEADS))
             t.flush()
             x = rows[-1]
             print(f"{x['case']:<11} {'found' if x['found'] else 'not found':<10} advice {x['advice']:<9} {x['planner']:<12} {x['seconds']} s"

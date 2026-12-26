@@ -5,7 +5,7 @@ One question: should this withdrawal be released now? Code is in `src/withdrawal
 ```mermaid
 flowchart LR
   P[Pasted address] --> C[Checksum check] --> S[Sanctions screening]
-  S --> M{Model chooses<br/>next address}
+  S --> L[Code opens the destination<br/>and three obvious leads] --> M{Model chooses<br/>next address}
   M -->|open| T[Read transactions<br/>screen every address] --> M
   M -->|finish: typed findings| G{Evidence gate<br/>plain code}
   G -->|does not match| B[Blocked, shown to officer]
@@ -16,9 +16,10 @@ flowchart LR
 
 ## Why an agent and not a script
 
-An address can have dozens of linked addresses, each with dozens more. A check can open only 6 of them. Choosing which
-six is the model's job. Everything that must be right every time is code. Whether the model chooses better than the fixed
-rules is what the test set below measures.
+An address can have dozens of linked addresses, each with dozens more. A check opens only 6. Code opens the
+destination and three obvious leads, so no model can skip them. The model chooses the last two, reports typed findings and
+explains them in words. Everything that must be right every time is code. Whether the model adds anything to the fixed rules
+is what the test set below measures.
 
 ## Limits
 
@@ -54,9 +55,10 @@ your real checks as replays. Officer names and decisions are never copied, and n
 |---|---|---|---|
 | `dev`, 12 cases, 25 Dec 2026 | 6 | not measured then | **3** |
 | `heldout`, 15 cases, 25 and 26 Dec 2026 | 7 | 15 (written after seeing these cases) | **6, then 7** |
-| `final`, 18 new cases | 7 | 17 | not run yet |
+| `final`, 18 cases, 26 Dec 2026 | 7 | 17 | **12** (AI chose every address) |
+| `fresh`, 18 new cases | 8 | 16 | code leads + AI: not run yet |
 
-**So far the AI has not beaten fixed rules.** What each run showed, and what changed:
+**The AI choosing alone beats "largest first" but not "cover leads".** What each run showed, and what changed:
 
 1. *First run:* the AI held all 3 clean addresses without a supporting finding. Advice now follows verified findings only, and
    a missed link no longer counts as solved because the AI said "hold".
@@ -67,7 +69,12 @@ your real checks as replays. Officer names and decisions are never copied, and n
    and every rejected reply is saved with the scores.
 4. "Cover leads" (latest funder, most transactions, largest link, in turn) now replaces "largest first" when rules must choose.
 
-`dev` and `heldout` shaped these changes, so only `final` is a fair test of the AI. "Cover leads" was written knowing four of
+5. *Fourth run:* the AI alone solved 12 of 18 and still missed plain leads. Its first rejected reply was, in every such case, an
+   address it had already opened. So code now opens the destination and three obvious leads first, and the AI chooses the last
+   two lookups, reports the findings and explains them. Opened addresses are clearly marked. `--ai-alone` measures it as before.
+
+`dev`, `heldout` and `final` shaped these changes, so only `fresh` is a fair test now. It is not a blind one: its kinds
+are known, and the AI is told to look for addresses that both sent and received funds, which is the `roundtrip` kind. "Cover leads" was written knowing four of
 its kinds. All cases were written by the authors of the agent. They compare planners and are not a detection rate.
 
 ## Monitoring
