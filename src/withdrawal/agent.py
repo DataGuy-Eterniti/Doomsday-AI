@@ -308,13 +308,13 @@ class Investigation:
         metrics.HOSTED.labels(v["status"]).inc()
         self.emit("hosted_eval", text={"passed": "Future AGI found the model's explanation supported by the evidence.",
                                        "failed": "Future AGI flagged the model's explanation, so it was withheld."}.get(
-            v["status"], "The Future AGI check failed, so the model's explanation was withheld."),
-                  why=None, said=v.get("error"))
+            v["status"], "The Future AGI check could not run, so the model's explanation was withheld."),
+                  why=None, error=v.get("error"))
         if v["status"] == "passed":
             return {"status": "shown", "text": text, "eval_id": v.get("eval_id"), "judge": v.get("reason")}
         return {"status": "withheld", "eval_id": v.get("eval_id"), "judge": v.get("reason"),
                 "reason": "Future AGI flagged it as unsupported." if v["status"] == "failed"
-                else "The Future AGI check failed, so the wording is unverified."}
+                else "The Future AGI check could not run, so the wording is unverified."}
 
     def _limits(self) -> list[str]:
         opened = [n for n in self.graph.nodes if n["opened"]]

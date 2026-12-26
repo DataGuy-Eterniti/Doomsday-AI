@@ -52,8 +52,9 @@ def diagnose() -> str | None:
     if handshake(tls12=True) is None:
         print("It works with TLS 1.2, so something on this network mishandles TLS 1.3 to this server.")
     elif not others["integrate.api.nvidia.com"]:
-        print("Other sites work, so your keys and this code are not the cause. Either Future AGI's server is down, or this\n"
-              "network, VPN or antivirus is blocking it. Try once on your phone's hotspot: if it works there, it is the network.")
+        print("Other sites work, so your keys are not the cause. Open https://api.futureagi.com in a browser on this computer.\n"
+              "'401 Unauthorized' there means the server is up and something here, often antivirus, cuts off Python.\n"
+              "If the browser fails too, try your phone's hotspot. If that works, your usual network or VPN is the cause.")
     else:
         print("Other sites fail too. Check this computer's internet connection, VPN or antivirus.")
     return problem

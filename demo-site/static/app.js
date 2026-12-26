@@ -84,6 +84,7 @@ function step(ev) {
   const cls = { fallback: "warn", override: "warn", reply_rejected: "warn", open_failed: "warn", hosted_eval: "fagi" }[ev.kind] || ((ev.listed || []).length ? "hit" : ev.kind === "gate" ? (ev.blocked ? "warn" : "ok") : "");
   const li = el("li", cls); li.append(el("div", "", ev.text));
   if (ev.why) li.append(el("small", "", (ev.by === "model" ? "Model’s reason for looking: " : "Rule: ") + ev.why));
+  if (ev.error) li.append(el("small", "", `Reason: ${ev.error}`));
   if (ev.said) { li.append(el("small", "", "The model replied:")); li.append(el("code", "", ev.said)); }
   $("steps").append(li); stage(ev.kind === "gate" || ev.kind === "override" ? "gate" : ev.kind === "hosted_eval" ? "futureagi" : "agent");
   if (ev.graph) map.place(ev.graph);

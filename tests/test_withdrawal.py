@@ -280,7 +280,7 @@ def test_failed_hosted_check_shows_its_cause_without_keys(monkeypatch):
     ev = []
     run(A["clean"], [{"action": "open", "node": "N0", "why": "N0 first"}, {"action": "finish", "advice": "hold", "why": "x"}],
         reviewer=lambda *_: v, events=ev)
-    assert next(d for k, d in ev if k == "hosted_eval")["said"] == "quota used for [key]"
+    assert next(d for k, d in ev if k == "hosted_eval")["error"] == "quota used for [key]"
     assert next(d for k, d in ev if k == "opened")["why"] == "the destination first"
 
 
