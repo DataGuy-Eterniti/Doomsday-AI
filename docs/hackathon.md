@@ -30,6 +30,11 @@ check says the evidence supports it. If that check cannot run, the explanation i
 The saved replies showed the AI trying to reopen addresses it had already opened. We marked those clearly and let code open
 the obvious leads first. The two columns use different cases, so compare each with the rules beside it.
 
+**The bug a Future AGI trace showed us.** One trace said `"advice": "hold", "model_advice": "release"`. We counted, and the AI had
+advised "release" in all 13 cases where a listed address was found. Code corrected all 13, so no officer would have seen a
+wrong one. The cause was our prompt: it never showed the AI the last link of the chain. Future AGI had also failed 16 of 18
+explanations, partly because we sent it too little evidence. Both are fixed. New scores: **not run yet**.
+
 **What we do not claim.** The AI does not find more than our better rules: both solved 16 of 18. On the `fresh` set the AI's
 own choice found 1 of the 13 links that were found; code found the others. Both missed 2 of the 3 cases where money went
 both ways. We wrote the cases ourselves, so this is not a detection rate. Full history: [withdrawal_check.md](withdrawal_check.md).
@@ -45,7 +50,7 @@ Rehearse each step on the day. The model may answer differently, so say what is 
 | 0:30 | The result, and anything blocked | "Code checks every finding. What the AI cannot prove is blocked, and we show it." |
 | 0:55 | Sample button: two steps from a listed address | "This one is made-up data. The destination looks clean, but the address that funded it leads to a listed one. You can follow the link on the map." |
 | 1:20 | Record a decision with a name and reason | "The AI never moves money. A named person decides, and the record cannot be edited." |
-| 1:35 | Future AGI: a trace whose output says `"advice": "hold", "model_advice": "release"` | "Here the AI said release. Code had found a link to a listed address, so the advice became hold. Every reply, lookup and check is traced." |
+| 1:35 | Future AGI: a trace whose output says `"advice": "hold", "model_advice": "release"` | "This trace showed us a bug. The AI said release although code had found a chain to a listed address. Code changed it to hold. We counted 13 of these, found that our prompt was hiding a link, and fixed it." |
 | 1:55 | Eval table above | "Our evals showed the AI reopening addresses it had already seen. We fixed that: from 23 wasted replies to none. It now matches our best fixed rules, and we say so plainly." |
 | 2:20 | Front page | "Follow the money, prove every claim, and leave the decision to a person." |
 

@@ -183,7 +183,7 @@
   "static/geist.woff2": "d1be403247b5ee7cb136b88a600508b6a6f5ffd8076c26d34547624fb16818ee",
   "static/graph.js": "a8316fd4d75dc783f893f99d7c0e778338a77f1465b4c0c47d052bff75b4fb80",
   "static/logo.svg": "6ee6b0ef70e94fb143960172292cb2802fbad7c6b892d6895291403aa1012859",
-  "static/recorded.js": "b79b490b791ca9e6f3b8191ad27bfbf830d941ab47fab930cfadcdcb4f6cabe4",
+  "static/recorded.js": "bbd3d5e1a63cc7974cf624a5fab7d37641f75468dee4a75984dbb89c49d75fac",
   "static/replay.js": "74cb42b0648b6e3d4d73c7b830f0e72e89066c154c4483facde4e9ced5a37a36",
   "static/robot-agent.webp": "556f6506dcb2ba20854506c0329fb513551c4b71527957992ead6287ad32c425",
   "static/robot-futureagi.webp": "7a0ef96246c8ece006a47ffd21ef6590f16b8edfa08dc1d60ad8120fb346caa9",
@@ -199,7 +199,7 @@
   "workspace/screening/index.html": "9a0d9537b3dc4e51c2b379dddfd7c4677ffe83c11c12c4a8040f9d27bc01b31b",
   "workspace/settings/index.html": "f2fcc78fbc23029fca651c3842f249d2a8110187c0ee9e59e2b3884b89e7bc05"
  },
- "joined_at_utc": "2026-12-26T07:44:22.790Z",
+ "joined_at_utc": "2026-12-26T08:16:00.976Z",
  "recorded_checks": [
   {
    "id": "sampleclean",

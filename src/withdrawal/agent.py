@@ -44,33 +44,39 @@ or
   {{"type": "path", "nodes": ["N0", "N3", "N4"]}}, {{"type": "activity", "node": "N0"}}]}}
 Only those four finding types exist. Findings that do not match the evidence are blocked and shown to the officer.
 Advice: escalate if N0 is listed; hold ONLY if a chain of links reaches a LISTED address or a lookup failed; otherwise release.
-Many small transfers, or not knowing who owns an address, are normal and are not reasons to hold."""
+So if the list of chains is not empty, the advice is never "release".
+Many small transfers, or not knowing who owns an address, are normal and are not reasons to hold.
+When you finish, "why" may only restate facts shown to you: the chain if there is one, or that none was found in the addresses
+opened. Do not call anything safe, risky, suspicious or illegal, and do not guess at owners or purposes."""
 
 
 def _view(graph: Graph, opens_left: int) -> str:
-    """What the model sees: one line per address it can open, summing up its links to opened addresses."""
+    """What the model sees: every address with its links to opened addresses, and any chain to a listed address."""
     openable = {n["id"] for n in graph.frontier(MAX_DEPTH)}
-    done, todo = [], []
+    ask = "Open one address marked [can open], or finish." if openable and opens_left else \
+        'Nothing more can be opened. Reply with "action": "finish" now.'
+    chains, known, rest = [], [], []
     for n in graph.nodes:
         facts = []
         for k in graph.links:
-            if n["id"] not in (k["src"], k["dst"]):
-                continue
-            other = k["dst"] if k["src"] == n["id"] else k["src"]
-            if n["id"] in openable or n["listed"]:
-                facts.append(f"{'sent funds TO' if k['src'] == n['id'] else 'received funds FROM'} {other} in {k['txs']} "
-                             f"transaction{'s' if k['txs'] > 1 else ''}, {btc(k['total_sats'])}, last in block {k['last_block']}")
+            if n["id"] in (k["src"], k["dst"]):
+                other = k["dst"] if k["src"] == n["id"] else k["src"]
+                if n["id"] != "N0" and (not n["opened"] or other == "N0"):
+                    facts.append(f"{'sent funds TO' if k['src'] == n['id'] else 'received funds FROM'} {other} in {k['txs']} "
+                                 f"transaction{'s' if k['txs'] > 1 else ''}, {btc(k['total_sats'])}, last in block {k['last_block']}")
+        text = "; ".join(facts)
         if n["listed"]:
-            done.append(f"{n['id']} [LISTED] " + "; ".join(facts))
+            chains.append("N0 itself is LISTED" if n["id"] == "N0" else
+                          f"{' - '.join(graph.path_to_root(n['id']))} ({n['id']} is LISTED)")
+            known.append(f"{n['id']} [LISTED] {text}")
         elif n["opened"]:
-            done.append(f"{n['id']} [already opened, cannot be chosen]")
+            known.append(f"{n['id']} [already opened, cannot be chosen] {text}")
         elif n["failed"]:
-            done.append(f"{n['id']} [lookup failed]")
+            known.append(f"{n['id']} [lookup failed] {text}")
         elif n["id"] in openable:
-            todo.append(f"{n['id']} [can open] " + "; ".join(facts))
-    ask = "Open one address marked [can open], or finish." if openable and opens_left else \
-        'Nothing more can be opened. Reply with "action": "finish" now.'
-    return f"{ask}\nOpens left: {opens_left}\nKNOWN\n" + "\n".join(done) + "\nTO CHOOSE FROM\n" + ("\n".join(todo) or "none")
+            rest.append(f"{n['id']} [{'can open' if opens_left else 'not opened'}] {text}")
+    return (f"{ask}\nOpens left: {opens_left}\nCHAINS FROM N0 TO A LISTED ADDRESS\n" + ("\n".join(chains) or "none found so far")
+            + "\nKNOWN\n" + "\n".join(known) + f"\n{'TO CHOOSE FROM' if opens_left else 'NOT OPENED'}\n" + ("\n".join(rest) or "none"))
 
 
 def _normal(reply) -> dict:
@@ -159,6 +165,7 @@ class Investigation:
         self.emit = emit or (lambda *a, **k: None)
         self.rule, self.code_leads = rule, code_leads
         self.rejected: list[dict] = []
+        self.explanation = ""
         self.reviewer = reviewer  # hosted check of the model's own explanation
         self.model_steps = self.rule_steps = 0
         self.fallback_reason: str | None = None
@@ -347,13 +354,13 @@ class Investigation:
 
     def _explain(self, reply: dict | None, accepted: list[dict]) -> dict | None:
         """The model's own words. Shown only if the hosted Future AGI check supports them; otherwise withheld."""
-        text = self._plain(str((reply or {}).get("why") or "")).strip()[:600]
+        text = self.explanation = self._plain(str((reply or {}).get("why") or "")).strip()[:600]
         if not text:
             return None
         if self.reviewer is None:
             return {"status": "withheld", "reason": "The Future AGI check is off, so the model's wording was not verified."}
         with self.tracer.span("future_agi.detect_hallucination", kind="EVALUATOR", input=text) as sp:
-            v = self.reviewer(text, "\n".join(f["text"] for f in accepted))
+            v = self.reviewer(text, self._evidence(accepted))
             sp.set_output(v)
         metrics.HOSTED.labels(v["status"]).inc()
         self.emit("hosted_eval", text={"passed": "Future AGI found the model's explanation supported by the evidence.",
@@ -365,6 +372,24 @@ class Investigation:
         return {"status": "withheld", "check": v["status"], "eval_id": v.get("eval_id"), "judge": v.get("reason"),
                 "reason": "Future AGI flagged it as unsupported." if v["status"] == "failed"
                 else "The Future AGI check could not run, so the wording is unverified."}
+
+    def _evidence(self, accepted: list[dict]) -> str:
+        """Everything code read from the transactions that the model was also shown. Until 26 Dec 2026 only the accepted
+        findings were sent, so true statements about other links were judged unsupported."""
+        name = {n["id"]: "the destination" if n["id"] == "N0" else short(n["address"]) for n in self.graph.nodes}
+        opened = [name[n["id"]] for n in self.graph.nodes if n["opened"]]
+        listed = [name[n["id"]] for n in self.graph.nodes if n["listed"]]
+        lines = [f["text"] for f in accepted]
+        lines.append(f"The destination is {short(self.graph.root)}. Opened addresses ({len(opened)}): {', '.join(opened) or 'none'}.")
+        for n in self.graph.nodes:
+            if n["listed"] and n["id"] != "N0" and (path := self.graph.path_to_root(n["id"])):
+                lines.append(f"A chain of transactions links these addresses in order: {', '.join(name[x] for x in path)}.")
+        lines.append(f"Listed addresses found: {', '.join(listed)}." if listed else
+                     "No listed address was found among the addresses seen, so no chain to one was found.")
+        lines.append('"A sent funds to B" means A funded a transaction that has an output to B.')
+        lines += [f"{name[k['src']]} sent funds to {name[k['dst']]} in {count(k['txs'], 'transaction', 'transactions')}, "
+                  f"{btc(k['total_sats'])}, last in block {k['last_block']}." for k in self.graph.links]
+        return "\n".join(lines)
 
     def _limits(self) -> list[str]:
         opened = [n for n in self.graph.nodes if n["opened"]]

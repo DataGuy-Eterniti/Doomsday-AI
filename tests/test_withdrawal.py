@@ -288,9 +288,9 @@ def test_failed_hosted_check_shows_its_cause_without_keys(monkeypatch):
 
 def test_eval_set_is_fixed_and_every_case_can_be_solved():
     from src.withdrawal import evals
-    assert (len(evals.cases("dev")), len(evals.cases("heldout")), len(evals.cases("final")), len(evals.cases("fresh"))) == (12, 15, 18, 18)
+    assert (len(evals.cases("dev")), len(evals.cases("heldout")), len(evals.cases("final")), len(evals.cases("fresh")), len(evals.cases("last"))) == (12, 15, 18, 18, 18)
     assert not {c["root"] for c in evals.cases("dev")} & {c["root"] for c in evals.cases("heldout")}
-    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final") + evals.cases("fresh"):
+    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final") + evals.cases("fresh") + evals.cases("last"):
         lead = next(o[2][0][0] for o in c["ledger"] if o[1][0][0] == c["listed"]) if c["kind"] != "clean" else None
         inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))
         inv._open(inv.graph.nodes[0], "", "test")
@@ -345,10 +345,32 @@ def test_score_table_counts_risky_advice_and_hosted_checks():
     assert "| AI explanation checked by Future AGI | - | 1 passed, 1 failed, 1 could not run |" in t
 
 
+def test_model_and_future_agi_both_see_the_whole_chain():
+    """Regression, 26 Dec 2026: the link from the opened address back to N0 was missing, and the AI said release 13 times of 13."""
+    from src.withdrawal import evals
+    c = next(c for c in evals.cases("dev") if c["kind"] == "funder")
+    prov, sent = ScriptedProvider(responses=[{"action": "finish", "advice": "hold", "why": "x"}], max_calls=12), []
+    evals.run_case(c, prov, reviewer=lambda text, ev: sent.append(ev) or {"status": "passed", "eval_id": "e"})
+    view = prov.prompts[0][1]["content"]
+    chain = view.split("LISTED ADDRESS\n")[1].split("\n")[0]
+    mid = chain.split(" - ")[1]
+    assert chain.startswith("N0 - N") and chain.endswith("is LISTED)")
+    assert f"{mid} [already opened, cannot be chosen] sent funds TO N0" in view
+    assert "links these addresses in order: the destination, " in sent[0] and sent[0].count(" sent funds to ") >= 11
+
+
+def test_view_without_opens_offers_nothing_to_open():
+    from src.withdrawal.agent import _view
+    inv = Investigation(A["clean"], SampleSource(), sample_sanctions())
+    inv._open(inv.graph.nodes[0], "", "test")
+    v = _view(inv.graph, 0)
+    assert "[can open]" not in v and "TO CHOOSE FROM" not in v and "none found so far" in v
+
+
 def test_position_in_the_list_does_not_reveal_the_lead():
     from src.withdrawal import evals
     seen = set()
-    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final") + evals.cases("fresh"):
+    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final") + evals.cases("fresh") + evals.cases("last"):
         if c["kind"] == "clean":
             continue
         inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))

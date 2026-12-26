@@ -57,6 +57,7 @@ your real checks as replays. Officer names and decisions are never copied, and n
 | `heldout`, 15 cases, 25 and 26 Dec 2026 | 7 | 15 (written after seeing these cases) | **6, then 7** |
 | `final`, 18 cases, 26 Dec 2026 | 7 | 17 | **12** (AI chose every address) |
 | `fresh`, 18 new cases | 8 | 16 | **16** (code leads + AI) |
+| `last`, 18 new cases | 6 | 16 | not run yet |
 
 **With code opening the obvious leads, the AI matches the best fixed rules (16 of 18). It does not beat them.** What each run showed, and what changed:
 
@@ -75,9 +76,15 @@ your real checks as replays. Officer names and decisions are never copied, and n
 
 6. *Fifth run:* no unusable replies (23 in the fourth run) and a median of 6.0 s per check (14.4 s before). Of the 13 links
    found, code's leads found 12 and the AI's own choice found 1. Both methods missed 2 of 3 `roundtrip` cases. We stopped
-   tuning here: more changes would fit the agent to our own test cases.
+   tuning how addresses are chosen: more changes would fit the agent to our own test cases.
 
-`dev`, `heldout` and `final` shaped these changes, so only `fresh` is a fair test now. It is not a blind one: its kinds
+7. *Sixth run, the `fresh` set again, with Future AGI checking every explanation:* same score, but two new counts were bad.
+   The AI advised "release" in all 13 cases where a listed address had been found, and code raised every one to "hold".
+   Future AGI passed only 2 of 18 explanations. Both causes were ours. The AI was shown that a listed address had paid N2, but
+   not that N2 had paid the destination. Future AGI was sent only the accepted findings, not the other links the AI had been
+   shown. Both now get the whole chain and every link, and the AI may only restate facts.
+
+`dev`, `heldout`, `final` and `fresh` shaped these changes, so only `last` is a fair test now. It is not a blind one: its kinds
 are known, and the AI is told to look for addresses that both sent and received funds, which is the `roundtrip` kind. "Cover leads" was written knowing four of
 its kinds. All cases were written by the authors of the agent. They compare planners and are not a detection rate.
 

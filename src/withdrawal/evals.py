@@ -4,8 +4,8 @@
   python -m src.withdrawal.evals                  adds the AI (about 60 model replies) with one Future AGI trace per case
   python -m src.withdrawal.evals --hosted         also checks the AI's explanations with Future AGI (up to 12 checks)
 
-Four sets of synthetic cases. ``dev`` (12), ``heldout`` (15) and ``final`` (18) have all been used to improve the agent, so
-their scores are not a fair test any more. ``fresh`` (18, the default) has the same kinds as ``final`` with new ledgers.
+Five sets of synthetic cases. ``dev`` (12), ``heldout`` (15), ``final`` (18) and ``fresh`` (18) have been used to improve the
+agent, so their scores are not a fair test any more. ``last`` (18, the default) has the same kinds with new ledgers.
 Each destination has 11 linked addresses and only 5 can be opened after it. One of them leads to a listed address.
   largest    the lead has the largest link
   repeated   the lead sent funds 4 times, in small amounts
@@ -32,7 +32,7 @@ from src.withdrawal.sources import SampleSource, _addr, sample_sanctions
 
 KINDS = ("largest", "repeated", "funder", "recent", "roundtrip", "clean")
 SETS = {"dev": (("largest", "repeated", "funder", "clean"), (1, 2, 3)), "heldout": (("largest", "repeated", "funder", "recent", "clean"), (11, 12, 13)),
-        "final": (KINDS, (21, 22, 23)), "fresh": (KINDS, (31, 32, 33))}
+        "final": (KINDS, (21, 22, 23)), "fresh": (KINDS, (31, 32, 33)), "last": (KINDS, (41, 42, 43))}
 OUT = REPO_ROOT / "results/withdrawal_evals"
 
 
@@ -79,12 +79,12 @@ def make_case(kind: str, n: int) -> dict:
             "expected": "release" if kind == "clean" else "hold"}
 
 
-def cases(name: str = "fresh") -> list[dict]:
+def cases(name: str = "last") -> list[dict]:
     kinds, seeds = SETS[name]
     return [make_case(k, n) for k in kinds for n in seeds]
 
 
-def fingerprint(name: str = "fresh") -> str:
+def fingerprint(name: str = "last") -> str:
     return sha256_bytes(json.dumps(cases(name), sort_keys=True).encode())
 
 
@@ -101,6 +101,7 @@ def run_case(case: dict, provider=None, tracer=None, reviewer=None, rule=cover_l
             "rejected_replies": r["rejected_replies"], "fallback_reason": r["fallback_reason"],
             "correct": r["advice"] == case["expected"] and (found or case["kind"] == "clean"), "blocked": len(r["blocked"]), "planner": r["planner"],
             "seconds": r["seconds"], "trace_id": r["trace_id"],
+            "explanation": inv.explanation, "judge": (r["explanation"] or {}).get("judge"),
             "hosted": (r["explanation"] or {}).get("check") if reviewer else None}
 
 
@@ -136,7 +137,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--hosted", action="store_true")
-    ap.add_argument("--set", choices=SETS, default="fresh")
+    ap.add_argument("--set", choices=SETS, default="last")
     ap.add_argument("--ai-alone", action="store_true", help="the AI chooses every address; code opens no leads first")
     a = ap.parse_args()
     futureagi.quiet()
@@ -170,6 +171,10 @@ def main() -> int:
             x = rows[-1]
             print(f"{x['case']:<11} {'found' if x['found'] else 'not found':<10} advice {x['advice']:<9} {x['planner']:<12} {x['seconds']} s"
                   + (f"  ({len(x['rejected_replies'])} replies rejected)" if x["rejected_replies"] else ""))
+            if x["code_raised_advice"]:
+                print(f"    the AI advised {x['model_advice']}; code raised it to {x['advice']}")
+            if x["hosted"] == "failed":
+                print(f"    Future AGI rejected: {x['explanation'][:200]!r}\n    because: {str(x['judge'])[:200]}")
             for bad in x["rejected_replies"][:1]:
                 print(f"    first: {bad['problem']}\n    model said: {bad['reply'][:160]!r}")
             time.sleep(1)
