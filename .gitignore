@@ -32,3 +32,7 @@ build/
 
 # staged databases for an approved container build (never committed)
 deploy/state/
+
+# local tool instructions
+CLAUDE.md
+opencode.json

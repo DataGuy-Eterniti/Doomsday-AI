@@ -64,6 +64,11 @@ explanation for reversing who paid whom, so the officer never saw it.
 
 ![Trace after the fix: advice hold, model advice escalate, with the hallucination check](docs/screenshots/futureagi_after.png)
 
+**What Future AGI caught in that check.** The AI wrote that an address *received* 0.6 BTC from the destination. It had *sent* it.
+The verdict is `failed`, and the explanation was withheld.
+
+![Future AGI hallucination check with the AI sentence, the reason and the status failed](docs/screenshots/futureagi_caught.png)
+
 **A real address on the sanctions list.** The AI advised `hold`, and code raised it to `escalate`.
 
 ![Trace of a real listed address](docs/screenshots/futureagi_listed.png)
@@ -73,6 +78,8 @@ explanation for reversing who paid whom, so the officer never saw it.
 | AI advised release although a listed address was found | 13 of 13 | **0 of 15** |
 | AI explanations that passed Future AGI | 2 of 18 | **15 of 18** |
 | Solved | 16 of 18 | **18 of 18** |
+
+![Terminal output of the last scored run: 18 of 18 solved](docs/screenshots/eval_scores.png)
 
 Details, limits and monitoring (Prometheus and Grafana): [docs/withdrawal_check.md](docs/withdrawal_check.md).
 

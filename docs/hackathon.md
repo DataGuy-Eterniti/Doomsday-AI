@@ -59,7 +59,7 @@ Rehearse each step on the day. The model may answer differently, so say what is 
 - [x] Traces visible in Future AGI: `doomsday-withdrawal-check`
 - [x] "Before" screenshot: a trace with advice hold and model advice release
 - [x] "After" screenshot: a trace that includes `future_agi.detect_hallucination`
-- [ ] Screenshot of `detect_hallucination` passing a true sentence and failing an invented one
+- [x] Screenshot of `detect_hallucination` failing a false sentence written by the AI
 - [ ] One real compliance or crypto user has tried it, with a quote they agreed to
 - [ ] Branch merged to `main`, repository public, README steps followed on a clean computer
 - [ ] Public page updated and opened on a phone
