@@ -339,7 +339,7 @@ class Investigation:
             metrics.OVERRIDES.inc()
             self.emit("override", text=f"The model advised {model_advice}. Code raised it to {advice}: {floor_why}")
         elif disagrees:
-            self.emit("override", text=f"The model advised {model_advice} but gave no finding that supports it.")
+            self.emit("override", text=f"The model advised {model_advice}. The checked evidence supports {advice}.")
         return {
             "address": self.graph.root, "source": self.source.label, "advice": advice, "model_advice": model_advice,
             "advice_overridden": overridden, "model_more_cautious": disagrees, "advice_reason": floor_why, "findings": accepted, "blocked": blocked,
@@ -393,7 +393,8 @@ class Investigation:
 
     def _limits(self) -> list[str]:
         opened = [n for n in self.graph.nodes if n["opened"]]
-        out = [f"{count(len(opened), 'address was', 'addresses were')} opened. Links more than {MAX_DEPTH} steps from the "
+        out = ["The destination itself is listed, so its links were not followed." if self.graph.nodes[0]["listed"] and not opened else
+               f"{count(len(opened), 'address was', 'addresses were')} opened. Links more than {MAX_DEPTH} steps from the "
                "destination were not checked.",
                "A link means two addresses share a transaction. It does not show who owns them or why they transacted."]
         if any((n["tx_count"] or 0) > n["txs_seen"] for n in opened):

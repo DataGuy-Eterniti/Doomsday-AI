@@ -131,7 +131,7 @@ function note(c) {
   const v = el("div", "verdict " + r.advice); v.append(el("b", "", WORDS[r.advice]));
   v.append(el("p", "", r.advice_reason || "Nothing on the sanctions list was found within the addresses checked."));
   if (r.advice_overridden) v.append(el("p", "", `The model advised “${r.model_advice}”. Code raised it.`));
-  if (r.model_more_cautious) v.append(el("p", "", `The model advised “${r.model_advice}” but gave no finding that supports it. Read its explanation before you decide.`));
+  if (r.model_more_cautious) v.append(el("p", "", `The model advised “${r.model_advice}”. The checked evidence supports “${r.advice}”.`));
   v.append(el("p", "addr", r.address)); if (r.source === "sample") v.append(el("p", "made-up", "Made-up data. This address belongs to nobody.")); n.append(v);
 
   n.append(el("h3", "", `Findings checked against the evidence (${r.findings.length})`));

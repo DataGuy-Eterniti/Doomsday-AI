@@ -1,6 +1,6 @@
-# DOOMSDAY AI: Financial Crime Intelligence
+# DOOMSDAY AI
 
-**An agent that checks where a Bitcoin withdrawal is going, and cannot make things up.**
+**DOOMSDAY AI is a Bitcoin investigator that proves what it finds.**
 
 A customer asks a crypto exchange to send Bitcoin to an address. A compliance officer has to decide whether to release
 it. Paste the address: the agent follows its transactions, screens every address it meets against the US Treasury (OFAC)
@@ -8,8 +8,13 @@ sanctions list, and writes a case note with the evidence. The officer releases, 
 
 Eterniti Squad · Future AGI Hacks · Track 1: Real business problems
 
-![Withdrawal check on sample data](docs/screenshots/withdrawal_check.png)
-*The three workers of a check: the agent, the evidence gate and the Future AGI check. The globe is decoration, not data.*
+![Front page: paste a Bitcoin address](docs/screenshots/home.png)
+
+| Following the money | The case note |
+|---|---|
+| ![Steps of a check beside a map, with a red path to a listed address](docs/screenshots/withdrawal_check.png) | ![Advice to hold, with each finding and its transactions](docs/screenshots/case_note.png) |
+
+*Made-up sample data, run offline with fixed rules. The red path is the chain to the listed address. The globe is decoration, not data.*
 
 ## Run it
 
@@ -43,6 +48,31 @@ out. Blocked findings are shown to the officer. A named person decides, once, in
 **Measured on 18 synthetic cases:** solved 18. Our best fixed rules without AI solved 16, and simple rules 6. Future AGI passed 15 of
 the AI's 18 explanations; the 3 it failed were real mistakes, and the officer never sees those. This is one run on cases we
 wrote ourselves, not a detection rate. The bug a trace revealed, and the fix: [docs/hackathon.md](docs/hackathon.md).
+
+## Traced and tested with Future AGI
+
+Every check is one trace: each lookup, each model reply, the evidence gate and the hallucination check.
+
+**The trace that showed us a bug.** The AI said `release`, but code had found a chain to a listed address and advised `hold`. We
+counted 13 such cases out of 13. Our prompt was hiding the last link of the chain from the AI.
+
+![Trace before the fix: advice hold, model advice release](docs/screenshots/futureagi_before.png)
+
+**After the fix, on a different address with the same kind of chain.** The AI advised `escalate`, more cautious than the evidence, so
+code kept `hold`. The hallucination check is now in the trace. It rejected the AI's
+explanation for reversing who paid whom, so the officer never saw it.
+
+![Trace after the fix: advice hold, model advice escalate, with the hallucination check](docs/screenshots/futureagi_after.png)
+
+**A real address on the sanctions list.** The AI advised `hold`, and code raised it to `escalate`.
+
+![Trace of a real listed address](docs/screenshots/futureagi_listed.png)
+
+| 18 synthetic cases per run | Before | After (new cases) |
+|---|---|---|
+| AI advised release although a listed address was found | 13 of 13 | **0 of 15** |
+| AI explanations that passed Future AGI | 2 of 18 | **15 of 18** |
+| Solved | 16 of 18 | **18 of 18** |
 
 Details, limits and monitoring (Prometheus and Grafana): [docs/withdrawal_check.md](docs/withdrawal_check.md).
 

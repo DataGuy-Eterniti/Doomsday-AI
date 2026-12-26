@@ -18,7 +18,7 @@ nav a:hover{background:#ffffff14;color:var(--ink)}
 main{max-width:1240px;margin:0 auto;padding:0 32px}
 .hero{position:relative;min-height:min(820px,100vh);display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:20px;align-items:center;padding:96px 0 30px}
 #earth{display:block;width:calc(100% + 90px);height:min(720px,86vh);margin-right:-90px}
-h1{font-size:clamp(42px,5.4vw,68px);line-height:1.02;letter-spacing:-.04em;margin:0 0 20px;font-weight:650;text-wrap:balance}
+h1{font-size:clamp(36px,4vw,54px);line-height:1.06;letter-spacing:-.04em;margin:0 0 20px;font-weight:650;text-wrap:balance}
 h1 span{display:block;padding-bottom:.08em;background:linear-gradient(95deg,var(--mint),#a78bfa 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:30px;letter-spacing:-.03em;line-height:1.15;margin:0 0 22px;font-weight:620}
 h3{font-size:16px;margin:30px 0 10px;font-weight:620}
@@ -117,7 +117,7 @@ footer{max-width:1240px;margin:0 auto;padding:26px 32px 40px;color:var(--soft);f
 }
 @media(max-width:620px){
  .field{flex-direction:column}.verdict,.decide{padding:22px 20px}
- .bar{gap:6px}.brand span,nav a[href="#check"]{display:none}
+ .bar{gap:4px;padding-left:12px;padding-right:12px}.bar nav{gap:0;margin-left:auto}.bar nav a{padding-left:7px;padding-right:7px;font-size:13px;white-space:nowrap}.brand span,nav a[href="#check"]{display:none}
  .crew{gap:8px;margin-bottom:28px}.crew li{flex-direction:column;text-align:center;padding:26px 8px 12px;gap:4px}.crew img{width:70px;height:70px}.crew i{margin:4px 0}.crew span{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}

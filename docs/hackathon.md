@@ -50,15 +50,15 @@ Rehearse each step on the day. The model may answer differently, so say what is 
 | 1:20 | Record a decision with a name and reason | "The AI never moves money. A named person decides, and the record cannot be edited." |
 | 1:35 | Future AGI: the saved screenshot of a trace whose output says `"advice": "hold", "model_advice": "release"` | "This trace showed us a bug. The AI said release although code had found a chain to a listed address. Code changed it to hold. We counted 13 of these, found that our prompt was hiding a link, and fixed it." |
 | 1:55 | Eval table above | "On 18 new cases, wrong release advice went from 13 to zero, and explanations passing Future AGI went from 2 to 15. The 3 it rejected were real mistakes, like reversing who paid whom. The officer never sees those." |
-| 2:20 | Front page | "Follow the money, prove every claim, and leave the decision to a person." |
+| 2:20 | Front page | "DOOMSDAY AI is a Bitcoin investigator that proves what it finds. A person makes the decision." |
 
 ## Before submitting
 
 - [ ] Team locked by 31 December, 7:29 PM Lagos time
 - [x] Traces visible in Future AGI: `doomsday-withdrawal-evals` (seen by Elijah, 26 December)
-- [ ] Traces visible in Future AGI: `doomsday-withdrawal-check`
+- [x] Traces visible in Future AGI: `doomsday-withdrawal-check`
 - [x] "Before" screenshot: a trace with advice hold and model advice release
-- [ ] "After" screenshot: a trace that includes `future_agi.detect_hallucination`
+- [x] "After" screenshot: a trace that includes `future_agi.detect_hallucination`
 - [ ] Screenshot of `detect_hallucination` passing a true sentence and failing an invented one
 - [ ] One real compliance or crypto user has tried it, with a quote they agreed to
 - [ ] Branch merged to `main`, repository public, README steps followed on a clean computer
