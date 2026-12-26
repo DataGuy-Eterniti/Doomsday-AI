@@ -56,9 +56,9 @@ your real checks as replays. Officer names and decisions are never copied, and n
 | `dev`, 12 cases, 25 Dec 2026 | 6 | not measured then | **3** |
 | `heldout`, 15 cases, 25 and 26 Dec 2026 | 7 | 15 (written after seeing these cases) | **6, then 7** |
 | `final`, 18 cases, 26 Dec 2026 | 7 | 17 | **12** (AI chose every address) |
-| `fresh`, 18 new cases | 8 | 16 | code leads + AI: not run yet |
+| `fresh`, 18 new cases | 8 | 16 | **16** (code leads + AI) |
 
-**The AI choosing alone beats "largest first" but not "cover leads".** What each run showed, and what changed:
+**With code opening the obvious leads, the AI matches the best fixed rules (16 of 18). It does not beat them.** What each run showed, and what changed:
 
 1. *First run:* the AI held all 3 clean addresses without a supporting finding. Advice now follows verified findings only, and
    a missed link no longer counts as solved because the AI said "hold".
@@ -72,6 +72,10 @@ your real checks as replays. Officer names and decisions are never copied, and n
 5. *Fourth run:* the AI alone solved 12 of 18 and still missed plain leads. Its first rejected reply was, in every such case, an
    address it had already opened. So code now opens the destination and three obvious leads first, and the AI chooses the last
    two lookups, reports the findings and explains them. Opened addresses are clearly marked. `--ai-alone` measures it as before.
+
+6. *Fifth run:* no unusable replies (23 in the fourth run) and a median of 6.0 s per check (14.4 s before). Of the 13 links
+   found, code's leads found 12 and the AI's own choice found 1. Both methods missed 2 of 3 `roundtrip` cases. We stopped
+   tuning here: more changes would fit the agent to our own test cases.
 
 `dev`, `heldout` and `final` shaped these changes, so only `fresh` is a fair test now. It is not a blind one: its kinds
 are known, and the AI is told to look for addresses that both sent and received funds, which is the `roundtrip` kind. "Cover leads" was written knowing four of

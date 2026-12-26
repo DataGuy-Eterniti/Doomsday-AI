@@ -2,6 +2,8 @@
 
 **Detect. Investigate. Verify.**
 
+> This page covers the earlier block-monitoring system. For the withdrawal check, see [hackathon.md](hackathon.md).
+
 Eterniti Squad · Future AGI Hacks · Track 1: Real Business Problems.
 
 ## 1. The business problem

@@ -32,13 +32,17 @@ the check and the note says so. On macOS or Linux, use `.venv/bin/python`.
 
 | The model does | Ordinary code does |
 |---|---|
-| Chooses which linked address to open next | Screens every address in every transaction it reads |
+| Chooses the last two addresses to open | Opens the destination and up to three obvious leads, and screens every address in every transaction it reads |
 | Submits typed findings, such as "path N0, N3, N7" | Checks each finding, fetches linking transactions again, and blocks what does not match |
 | Suggests release, hold or escalate | Never allows advice less cautious than the evidence, and treats a failed lookup as "hold" |
 | Explains itself in a sentence or two | Shows that text only if Future AGI's `detect_hallucination` check supports it |
 
 The model never writes a number, address or finding that reaches the note. Code adds any sanctions match the model left
 out. Blocked findings are shown to the officer. A named person decides, once, in an append-only log.
+
+**Measured on 18 synthetic cases:** solved 16. Simple rules solved 8, and our best fixed rules also solved 16. So the AI does
+not find more than good rules do; it investigates, reports and explains, and code keeps it honest. What the evals changed:
+[docs/hackathon.md](docs/hackathon.md).
 
 Details, limits and monitoring (Prometheus and Grafana): [docs/withdrawal_check.md](docs/withdrawal_check.md).
 
