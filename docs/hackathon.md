@@ -45,14 +45,15 @@ Rehearse each step on the day. The model may answer differently, so say what is 
 | 0:30 | The result, and anything blocked | "Code checks every finding. What the AI cannot prove is blocked, and we show it." |
 | 0:55 | Sample button: two steps from a listed address | "This one is made-up data. The destination looks clean, but the address that funded it leads to a listed one. You can follow the link on the map." |
 | 1:20 | Record a decision with a name and reason | "The AI never moves money. A named person decides, and the record cannot be edited." |
-| 1:35 | Future AGI: one full trace | "Every step is traced: each reply, each lookup, the evidence check and the hallucination check." |
+| 1:35 | Future AGI: a trace whose output says `"advice": "hold", "model_advice": "release"` | "Here the AI said release. Code had found a link to a listed address, so the advice became hold. Every reply, lookup and check is traced." |
 | 1:55 | Eval table above | "Our evals showed the AI reopening addresses it had already seen. We fixed that: from 23 wasted replies to none. It now matches our best fixed rules, and we say so plainly." |
 | 2:20 | Front page | "Follow the money, prove every claim, and leave the decision to a person." |
 
 ## Before submitting
 
 - [ ] Team locked by 31 December, 7:29 PM Lagos time
-- [ ] Traces visible in Future AGI: `doomsday-withdrawal-check` and `doomsday-withdrawal-evals`
+- [x] Traces visible in Future AGI: `doomsday-withdrawal-evals` (seen by Elijah, 26 December)
+- [ ] Traces visible in Future AGI: `doomsday-withdrawal-check`
 - [ ] Screenshot of one full trace
 - [ ] Screenshot of `detect_hallucination` passing a true sentence and failing an invented one
 - [ ] One real compliance or crypto user has tried it, with a quote they agreed to

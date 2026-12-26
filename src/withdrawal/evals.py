@@ -96,12 +96,12 @@ def run_case(case: dict, provider=None, tracer=None, reviewer=None, rule=cover_l
     found = hit is not None
     via = inv.graph.node(inv.graph.path_to_root(hit["id"])[-2]) if hit else None
     return {"case": case["id"], "kind": case["kind"], "expected": case["expected"], "advice": r["advice"],
-            "model_advice": r["model_advice"], "found": found, "found_by": via["opened_by"] if via else None,
+            "model_advice": r["model_advice"], "code_raised_advice": r["advice_overridden"], "found": found, "found_by": via["opened_by"] if via else None,
             "opened": [f"{n['id']} by {n['opened_by']}" for n in inv.graph.nodes if n.get("opened_by")],
             "rejected_replies": r["rejected_replies"], "fallback_reason": r["fallback_reason"],
             "correct": r["advice"] == case["expected"] and (found or case["kind"] == "clean"), "blocked": len(r["blocked"]), "planner": r["planner"],
             "seconds": r["seconds"], "trace_id": r["trace_id"],
-            "hosted": (r["explanation"] or {}).get("status") if reviewer else None}
+            "hosted": (r["explanation"] or {}).get("check") if reviewer else None}
 
 
 def table(arms: dict[str, list[dict]]) -> str:
@@ -118,6 +118,16 @@ def table(arms: dict[str, list[dict]]) -> str:
         lines.append(f"| {what} | " + " | ".join(cells) + " |")
     lines.append("| found by the model's own choice | " + " | ".join(
         str(sum(x["found_by"] == "model" for x in v)) if any(x["planner"] != "rules" for x in v) else "-" for v in arms.values()) + " |")
+    if any(x["model_advice"] for v in arms.values() for x in v):
+        lines.append("| AI advice too risky, raised by code | " + " | ".join(
+            str(sum(x["code_raised_advice"] for x in v)) if any(x["model_advice"] for x in v) else "-" for v in arms.values()) + " |")
+    if any(x["hosted"] for v in arms.values() for x in v):
+        cells = []
+        for v in arms.values():
+            seen = [x["hosted"] for x in v if x["hosted"]]
+            cells.append(f"{seen.count('passed')} passed, {seen.count('failed')} failed, "
+                         f"{len(seen) - seen.count('passed') - seen.count('failed')} could not run" if seen else "-")
+        lines.append("| AI explanation checked by Future AGI | " + " | ".join(cells) + " |")
     lines.append("| **solved** | " + " | ".join(f"{sum(x['correct'] for x in v)}/{len(v)}" for v in arms.values()) + " |")
     return "\n".join(lines)
 

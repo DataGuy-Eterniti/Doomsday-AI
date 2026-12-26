@@ -332,6 +332,19 @@ def test_code_opens_the_obvious_leads_and_the_model_gets_the_rest():
     assert "Opens left: 2" in first and "N0 [already opened, cannot be chosen]" in first
 
 
+def test_score_table_counts_risky_advice_and_hosted_checks():
+    from src.withdrawal import evals
+    c = next(c for c in evals.cases("dev") if c["kind"] == "funder")
+    rows = []
+    for status in ("passed", "failed", "unavailable"):
+        prov = ScriptedProvider(responses=[{"action": "finish", "advice": "release", "why": "Looks normal."}], max_calls=12)
+        rows.append(evals.run_case(c, prov, reviewer=lambda *_, s=status: {"status": s, "eval_id": None}))
+    assert all(r["advice"] == "hold" and r["model_advice"] == "release" for r in rows)
+    t = evals.table({"Rules": [evals.run_case(c)], "AI": rows})
+    assert "| AI advice too risky, raised by code | - | 3 |" in t
+    assert "| AI explanation checked by Future AGI | - | 1 passed, 1 failed, 1 could not run |" in t
+
+
 def test_position_in_the_list_does_not_reveal_the_lead():
     from src.withdrawal import evals
     seen = set()

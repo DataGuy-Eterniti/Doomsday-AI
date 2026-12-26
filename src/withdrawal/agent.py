@@ -361,8 +361,8 @@ class Investigation:
             v["status"], "The Future AGI check could not run, so the model's explanation was withheld."),
                   why=None, error=v.get("error"))
         if v["status"] == "passed":
-            return {"status": "shown", "text": text, "eval_id": v.get("eval_id"), "judge": v.get("reason")}
-        return {"status": "withheld", "eval_id": v.get("eval_id"), "judge": v.get("reason"),
+            return {"status": "shown", "check": "passed", "text": text, "eval_id": v.get("eval_id"), "judge": v.get("reason")}
+        return {"status": "withheld", "check": v["status"], "eval_id": v.get("eval_id"), "judge": v.get("reason"),
                 "reason": "Future AGI flagged it as unsupported." if v["status"] == "failed"
                 else "The Future AGI check could not run, so the wording is unverified."}
 
