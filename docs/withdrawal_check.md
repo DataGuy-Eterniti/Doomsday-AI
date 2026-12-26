@@ -57,9 +57,9 @@ your real checks as replays. Officer names and decisions are never copied, and n
 | `heldout`, 15 cases, 25 and 26 Dec 2026 | 7 | 15 (written after seeing these cases) | **6, then 7** |
 | `final`, 18 cases, 26 Dec 2026 | 7 | 17 | **12** (AI chose every address) |
 | `fresh`, 18 new cases | 8 | 16 | **16** (code leads + AI) |
-| `last`, 18 new cases | 6 | 16 | not run yet |
+| `last`, 18 cases, 26 Dec 2026 | 6 | 16 | **18** (code leads + AI) |
 
-**With code opening the obvious leads, the AI matches the best fixed rules (16 of 18). It does not beat them.** What each run showed, and what changed:
+**On the newest cases, code leads + AI solved 18 of 18 and the best fixed rules 16. That is one run and a small difference.** What each run showed, and what changed:
 
 1. *First run:* the AI held all 3 clean addresses without a supporting finding. Advice now follows verified findings only, and
    a missed link no longer counts as solved because the AI said "hold".
@@ -84,7 +84,12 @@ your real checks as replays. Officer names and decisions are never copied, and n
    not that N2 had paid the destination. Future AGI was sent only the accepted findings, not the other links the AI had been
    shown. Both now get the whole chain and every link, and the AI may only restate facts.
 
-`dev`, `heldout`, `final` and `fresh` shaped these changes, so only `last` is a fair test now. It is not a blind one: its kinds
+8. *Seventh run, on the new `last` set:* 18 of 18 solved. No risky advice (13 before), and 15 of 18 explanations passed Future
+   AGI (2 before). Its 3 failures were real errors by the AI: a reversed direction, two addresses merged into one, and a
+   listed link that did not exist. Of 15 leads, code opened 12 and the AI chose 3. Four replies were unusable, all of them
+   attempts to reopen an address.
+
+`dev`, `heldout`, `final` and `fresh` shaped these changes, so only `last` was a fair test, and only for this first run. It is not a blind one: its kinds
 are known, and the AI is told to look for addresses that both sent and received funds, which is the `roundtrip` kind. "Cover leads" was written knowing four of
 its kinds. All cases were written by the authors of the agent. They compare planners and are not a detection rate.
 

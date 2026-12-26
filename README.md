@@ -40,9 +40,9 @@ the check and the note says so. On macOS or Linux, use `.venv/bin/python`.
 The model never writes a number, address or finding that reaches the note. Code adds any sanctions match the model left
 out. Blocked findings are shown to the officer. A named person decides, once, in an append-only log.
 
-**Measured on 18 synthetic cases:** solved 16. Simple rules solved 8, and our best fixed rules also solved 16. So the AI does
-not find more than good rules do; it investigates, reports and explains, and code keeps it honest. What the evals changed:
-[docs/hackathon.md](docs/hackathon.md).
+**Measured on 18 synthetic cases:** solved 18. Our best fixed rules without AI solved 16, and simple rules 6. Future AGI passed 15 of
+the AI's 18 explanations; the 3 it failed were real mistakes, and the officer never sees those. This is one run on cases we
+wrote ourselves, not a detection rate. The bug a trace revealed, and the fix: [docs/hackathon.md](docs/hackathon.md).
 
 Details, limits and monitoring (Prometheus and Grafana): [docs/withdrawal_check.md](docs/withdrawal_check.md).
 
