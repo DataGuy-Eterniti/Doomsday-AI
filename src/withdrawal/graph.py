@@ -69,14 +69,17 @@ class Graph:
             if got:
                 found += [{"src": a, "dst": me, "value_sats": got, "tx": t} for a in dict(ins) if a != me]
             # Listed addresses anywhere in the transaction are kept, even when they are not linked to this one.
-        found.sort(key=lambda x: (not self._listed(x, me), -x["value_sats"]))
+        found.sort(key=lambda x: -x["value_sats"])
         before = len(self.nodes)
+        keep = self._keep(found, me)
+        # Ids follow the address text, so N1 is not the largest. Until 26 Dec 2026 they were sorted by amount, and a model
+        # that reads from the top ran out of lookups before it reached small but important links.
+        for a in sorted(keep):
+            self._add(a, node["depth"] + 1)
         for x in found:
             other = x["dst"] if x["src"] == me else x["src"]
-            new = other not in self._by_addr
-            if new and len(self.nodes) - before >= MAX_LINKS_PER_OPEN and not self.sanctions.lookup(other):
+            if other not in self._by_addr:
                 continue
-            self._add(other, node["depth"] + 1)
             a, b = self._by_addr[x["src"]]["id"], self._by_addr[x["dst"]]["id"]
             same = next((k for k in self.links if k["src"] == a and k["dst"] == b), None)
             if same:
@@ -93,8 +96,24 @@ class Graph:
                                    "_seen": {x["tx"]["txid"]}})
         return self.nodes[before:]
 
-    def _listed(self, x: dict, me: str) -> bool:
-        return bool(self.sanctions.lookup(x["dst"] if x["src"] == me else x["src"]))
+    def _keep(self, found: list[dict], me: str) -> set[str]:
+        """Addresses to show: every listed one, then in turn by amount, number of transactions and recency."""
+        facts: dict[str, list] = {}
+        for x in found:
+            f = facts.setdefault(x["dst"] if x["src"] == me else x["src"], [0, set(), 0])
+            f[0] = max(f[0], x["value_sats"])
+            f[1].add(x["tx"]["txid"])
+            f[2] = max(f[2], x["tx"]["status"].get("block_height") or 0)
+        keep = {a for a in facts if self.sanctions.lookup(a)}
+        rest = [a for a in facts if a not in keep and a not in self._by_addr]
+        ranks = [sorted(rest, key=lambda a: (-facts[a][0], a)), sorted(rest, key=lambda a: (-len(facts[a][1]), -facts[a][0], a)),
+                 sorted(rest, key=lambda a: (-facts[a][2], a))]
+        picked: list[str] = []
+        for row in zip(*ranks):
+            for a in row:
+                if a not in picked and len(picked) < MAX_LINKS_PER_OPEN:
+                    picked.append(a)
+        return keep | set(picked)
 
     def link(self, a: str, b: str) -> dict | None:
         """The observed link between two nodes, in either direction."""

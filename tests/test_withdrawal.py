@@ -93,7 +93,7 @@ def test_missing_evidence_is_never_a_release():
 
 def test_unusable_or_missing_model_replies_fall_back_and_say_so():
     ev = []
-    _, r = run(A["indirect"], ["not json", {"action": "open", "node": "N77"}, {"action": "finish"}], events=ev)
+    _, r = run(A["indirect"], ["not json", {"action": "open", "node": "N77"}], events=ev)
     assert r["planner"] == "rules" and r["advice"] == "hold" and r["fallback_reason"]
     assert any(k == "fallback" for k, _ in ev)
     _, r = run(A["indirect"], [{"action": "open", "node": "N0"}])  # provider dies mid-check
@@ -286,9 +286,9 @@ def test_failed_hosted_check_shows_its_cause_without_keys(monkeypatch):
 
 def test_eval_set_is_fixed_and_every_case_can_be_solved():
     from src.withdrawal import evals
-    assert (len(evals.cases("dev")), len(evals.cases("heldout"))) == (12, 15)
+    assert (len(evals.cases("dev")), len(evals.cases("heldout")), len(evals.cases("final"))) == (12, 15, 18)
     assert not {c["root"] for c in evals.cases("dev")} & {c["root"] for c in evals.cases("heldout")}
-    for c in evals.cases("dev") + evals.cases("heldout"):
+    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final"):
         lead = next(o[2][0][0] for o in c["ledger"] if o[1][0][0] == c["listed"]) if c["kind"] != "clean" else None
         inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))
         inv._open(inv.graph.nodes[0], "", "test")
@@ -296,7 +296,7 @@ def test_eval_set_is_fixed_and_every_case_can_be_solved():
         if lead:  # the lead is always on offer, one step away
             inv._open(next(n for n in inv.graph.nodes if n["address"] == _addr(lead)), "", "test")
             assert any(n["listed"] for n in inv.graph.nodes)
-    rules = [evals.run_case(c) for c in evals.cases("dev")]
+    rules = [evals.run_case(c, rule=evals.largest_first) for c in evals.cases("dev")]
     assert all(r["correct"] for r in rules if r["kind"] in ("largest", "clean"))
 
 
@@ -306,6 +306,39 @@ def test_holding_everything_scores_nothing_on_missed_links():
     prov = ScriptedProvider(responses=[{"action": "open", "node": "N0"}, {"action": "finish", "advice": "hold"}], max_calls=12)
     r = evals.run_case(c, prov)
     assert not r["found"] and not r["correct"]
+
+
+def test_model_is_corrected_and_stays_in_charge_after_bad_replies():
+    from src.withdrawal import evals
+    c = next(c for c in evals.cases("dev") if c["kind"] == "funder")
+    prov = ScriptedProvider(responses=[{"action": "open", "node": "N0"}, {"action": "open", "node": "N0"}, "nonsense",
+                                       {"action": "finish", "advice": "release"}], max_calls=12)
+    r = evals.run_case(c, prov)
+    assert "N0 was already opened. You can open: N1" in prov.prompts[2][1]["content"]
+    assert r["opened"][0] == "N0 by model" and r["opened"][1].endswith("by rules") and len(r["opened"]) == 2
+    assert r["fallback_reason"] is None and len(r["rejected_replies"]) == 2 and r["found_by"] == "rules"
+
+
+def test_position_in_the_list_does_not_reveal_the_lead():
+    from src.withdrawal import evals
+    seen = set()
+    for c in evals.cases("dev") + evals.cases("heldout") + evals.cases("final"):
+        if c["kind"] == "clean":
+            continue
+        inv = Investigation(_addr(c["root"]), SampleSource(ledger=c["ledger"]), sample_sanctions(c["listed"]))
+        inv._open(inv.graph.nodes[0], "", "test")
+        lead = next(o[2][0][0] for o in c["ledger"] if o[1][0][0] == c["listed"])
+        seen.add(next(n["id"] for n in inv.graph.nodes if n["address"] == _addr(lead)))
+    assert len(seen) >= 8
+
+
+def test_small_repeated_links_survive_the_cap():
+    from src.withdrawal.graph import MAX_LINKS_PER_OPEN
+    ledger = [(f"big{i}", [(f"b{i}", 10**9)], [("capr", 9 * 10**8)], 100 + i) for i in range(30)]
+    ledger += [(f"sm{i}", [("small", 2000)], [("capr", 1000)], 50 + i) for i in range(5)]
+    inv = Investigation(_addr("capr"), SampleSource(ledger=ledger), sample_sanctions())
+    inv._open(inv.graph.nodes[0], "", "test")
+    assert len(inv.graph.nodes) == 1 + MAX_LINKS_PER_OPEN and _addr("small") in {n["address"] for n in inv.graph.nodes}
 
 
 def test_model_view_sums_up_repeated_links():

@@ -1,18 +1,20 @@
 """Scored test sets: does the AI find hidden links to a listed address better than the fixed rules?
 
   python -m src.withdrawal.evals --rules-only     free, offline, a few seconds
-  python -m src.withdrawal.evals                  adds the AI (about 100 model replies) with one Future AGI trace per case
+  python -m src.withdrawal.evals                  adds the AI (about 140 model replies) with one Future AGI trace per case
   python -m src.withdrawal.evals --hosted         also checks the AI's explanations with Future AGI (up to 12 checks)
 
-Two sets of synthetic cases. ``dev`` (12) was used to improve the agent, so its score is not a fair test any more.
-``heldout`` (15, the default) uses new ledgers and one new kind. Each destination has 11 linked addresses and only 5 can
-be opened after it. In most cases one of them leads to a listed address.
-  largest   the lead has the largest link            (the fixed rule is built for this)
-  repeated  the lead sent funds 4 times, in small amounts
-  funder    the lead is the only address that funded the destination
-  recent    the lead is the latest of several funders (held-out only)
-  clean     no listed address: the right answer is release
+Three sets of synthetic cases. ``dev`` (12) and ``heldout`` (15) have both been used to improve the agent, so their scores
+are not a fair test any more. ``final`` (18, the default) uses new ledgers and one new kind.
+Each destination has 11 linked addresses and only 5 can be opened after it. One of them leads to a listed address.
+  largest    the lead has the largest link
+  repeated   the lead sent funds 4 times, in small amounts
+  funder     the lead is the only address that funded the destination
+  recent     the lead is the latest of several funders
+  roundtrip  the lead both sent small funds and got them back; built so that neither set of rules looks for this
+  clean      no listed address: the right answer is release
 A case with a listed address counts only if that address was found. Holding everything earns nothing.
+Two sets of rules are compared: "largest first", and "cover leads", which was written knowing four of these kinds.
 The cases were written by the authors of the agent, so this compares two planners. It is not a detection rate.
 """
 from __future__ import annotations
@@ -25,11 +27,12 @@ import time
 from src.observability.tracing import Tracer, init_tracing
 from src.provenance import REPO_ROOT, sha256_bytes, utc_now_iso
 from src.withdrawal import futureagi
-from src.withdrawal.agent import Investigation
+from src.withdrawal.agent import Investigation, cover_leads, largest_first
 from src.withdrawal.sources import SampleSource, _addr, sample_sanctions
 
-KINDS = ("largest", "repeated", "funder", "recent", "clean")
-SETS = {"dev": (("largest", "repeated", "funder", "clean"), (1, 2, 3)), "heldout": (KINDS, (11, 12, 13))}
+KINDS = ("largest", "repeated", "funder", "recent", "roundtrip", "clean")
+SETS = {"dev": (("largest", "repeated", "funder", "clean"), (1, 2, 3)), "heldout": (("largest", "repeated", "funder", "recent", "clean"), (11, 12, 13)),
+        "final": (KINDS, (21, 22, 23))}
 OUT = REPO_ROOT / "results/withdrawal_evals"
 
 
@@ -46,6 +49,7 @@ def make_case(kind: str, n: int) -> dict:
     if kind == "recent":  # the lead funds last
         order.remove(0)
         order.append(0)
+    decoys = [i for i in order if i][3:6]
     for step, i in enumerate(order):
         who, amt, height = names[i], amounts[i], h + step * 40
         if who == lead and kind == "largest":
@@ -54,6 +58,13 @@ def make_case(kind: str, n: int) -> dict:
             for k in range(4):
                 a = rng.randrange(3, 6) * 1_000_000
                 txs.append((f"{p}rep{k}", [(lead, a + 5_000)], [(root, a)], height + k * 6))
+            continue
+        if kind == "roundtrip" and (who == lead or i in decoys):
+            legs = [True, False] if who == lead else [True, True, True]  # each decoy has more transactions
+            for k, inc in enumerate(legs):
+                a = rng.randrange(3, 6) * 1_000_000
+                s, d = (who, root) if inc else (root, who)
+                txs.append((f"{p}r{i}-{k}", [(s, a + 5_000)], [(d, a)], height + k * 6))
             continue
         incoming = (who == lead) if kind == "funder" else (who == lead or i % 2 == 0)
         if kind == "funder" and who == lead:
@@ -68,22 +79,26 @@ def make_case(kind: str, n: int) -> dict:
             "expected": "release" if kind == "clean" else "hold"}
 
 
-def cases(name: str = "heldout") -> list[dict]:
+def cases(name: str = "final") -> list[dict]:
     kinds, seeds = SETS[name]
     return [make_case(k, n) for k in kinds for n in seeds]
 
 
-def fingerprint(name: str = "heldout") -> str:
+def fingerprint(name: str = "final") -> str:
     return sha256_bytes(json.dumps(cases(name), sort_keys=True).encode())
 
 
-def run_case(case: dict, provider=None, tracer=None, reviewer=None) -> dict:
+def run_case(case: dict, provider=None, tracer=None, reviewer=None, rule=cover_leads) -> dict:
     inv = Investigation(_addr(case["root"]), SampleSource(ledger=case["ledger"]), sample_sanctions(case["listed"]),
-                        provider, tracer=tracer or Tracer(), reviewer=reviewer)
+                        provider, tracer=tracer or Tracer(), reviewer=reviewer, rule=rule)
     r = inv.run()
-    found = any(n["listed"] for n in r["graph"]["nodes"])
+    hit = next((n for n in inv.graph.nodes if n["listed"]), None)
+    found = hit is not None
+    via = inv.graph.node(inv.graph.path_to_root(hit["id"])[-2]) if hit else None
     return {"case": case["id"], "kind": case["kind"], "expected": case["expected"], "advice": r["advice"],
-            "model_advice": r["model_advice"], "found": found,
+            "model_advice": r["model_advice"], "found": found, "found_by": via["opened_by"] if via else None,
+            "opened": [f"{n['id']} by {n['opened_by']}" for n in inv.graph.nodes if n.get("opened_by")],
+            "rejected_replies": r["rejected_replies"], "fallback_reason": r["fallback_reason"],
             "correct": r["advice"] == case["expected"] and (found or case["kind"] == "clean"), "blocked": len(r["blocked"]), "planner": r["planner"],
             "seconds": r["seconds"], "trace_id": r["trace_id"],
             "hosted": (r["explanation"] or {}).get("status") if reviewer else None}
@@ -101,6 +116,8 @@ def table(arms: dict[str, list[dict]]) -> str:
             rows = [x for x in arms[a] if x["kind"] == k]
             cells.append(f"{sum(x['correct'] if k == 'clean' else x['found'] for x in rows)}/{len(rows)}")
         lines.append(f"| {what} | " + " | ".join(cells) + " |")
+    lines.append("| found by the model's own choice | " + " | ".join(
+        str(sum(x["found_by"] == "model" for x in v)) if any(x["planner"] != "rules" for x in v) else "-" for v in arms.values()) + " |")
     lines.append("| **solved** | " + " | ".join(f"{sum(x['correct'] for x in v)}/{len(v)}" for v in arms.values()) + " |")
     return "\n".join(lines)
 
@@ -109,11 +126,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--hosted", action="store_true")
-    ap.add_argument("--set", choices=SETS, default="heldout")
+    ap.add_argument("--set", choices=SETS, default="final")
     a = ap.parse_args()
     futureagi.quiet()
     todo = cases(a.set)
-    arms = {"Fixed rules": [run_case(c) for c in todo]}
+    arms = {"Rules: largest first": [run_case(c, rule=largest_first) for c in todo],
+            "Rules: cover leads": [run_case(c) for c in todo]}
     model = None
     if not a.rules_only:
         from dataclasses import replace
@@ -139,7 +157,10 @@ def main() -> int:
             rows.append(run_case(c, p, t, reviewer))
             t.flush()
             x = rows[-1]
-            print(f"{x['case']:<11} {'found' if x['found'] else 'not found':<10} advice {x['advice']:<9} {x['planner']:<12} {x['seconds']} s")
+            print(f"{x['case']:<11} {'found' if x['found'] else 'not found':<10} advice {x['advice']:<9} {x['planner']:<12} {x['seconds']} s"
+                  + (f"  ({len(x['rejected_replies'])} replies rejected)" if x["rejected_replies"] else ""))
+            for bad in x["rejected_replies"][:1]:
+                print(f"    first: {bad['problem']}\n    model said: {bad['reply'][:160]!r}")
             time.sleep(1)
     print("\n" + table(arms))
     OUT.mkdir(parents=True, exist_ok=True)

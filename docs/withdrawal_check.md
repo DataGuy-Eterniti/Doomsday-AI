@@ -18,7 +18,7 @@ flowchart LR
 
 An address can have dozens of linked addresses, each with dozens more. A check can open only 6 of them. Choosing which
 six is the model's job. Everything that must be right every time is code. Whether the model chooses better than the fixed
-rules (largest link first) is what the test set below measures.
+rules is what the test set below measures.
 
 ## Limits
 
@@ -48,22 +48,27 @@ your real checks as replays. Officer names and decisions are never copied, and n
 
 `python -m src.withdrawal --check-futureagi` sends one supported and one invented sentence and prints the answers.
 
-`python -m src.withdrawal.evals` compares the AI with the fixed rules on synthetic cases, one trace per case.
+`python -m src.withdrawal.evals` compares the AI with two sets of fixed rules on synthetic cases, one trace per case.
 
-| Set | Fixed rules | AI |
-|---|---|---|
-| Development, 12 cases, first run (25 Dec 2026) | 6 solved | **3 solved** |
-| Held-out, 15 cases | 7 solved | not run yet |
+| Set | Rules: largest first | Rules: cover leads | AI |
+|---|---|---|---|
+| `dev`, 12 cases, 25 Dec 2026 | 6 | not measured then | **3** |
+| `heldout`, 15 cases, 25 and 26 Dec 2026 | 7 | 15 (written after seeing these cases) | **6, then 7** |
+| `final`, 18 new cases | 7 | 17 | not run yet |
 
-**What the first run showed, and what changed.** The AI found the listed address in 3 of 9 cases, no better than the rules,
-and advised "hold" on all 3 clean addresses without a supporting finding. So:
-- the AI now sees one summary line per address (direction, number of transactions, total, last block), not a list of links;
-- it is asked to cover different kinds of lead instead of the largest amounts;
-- advice now follows verified findings only. An unsupported "hold" is shown to the officer, but does not become the advice;
-- a missed link no longer counts as solved because the AI said "hold".
+**So far the AI has not beaten fixed rules.** What each run showed, and what changed:
 
-The development set shaped these changes, so only the held-out set is a fair test of them. The cases were written by the
-authors of the agent. They compare two planners and are not a detection rate.
+1. *First run:* the AI held all 3 clean addresses without a supporting finding. Advice now follows verified findings only, and
+   a missed link no longer counts as solved because the AI said "hold".
+2. *Second and third runs:* no `repeated` or `funder` lead was found. Addresses had been listed by amount, so those leads were
+   at or near the bottom of the list. The list now has a neutral order.
+3. *Same runs:* in 8 of 15 cases the AI was replaced by rules for the rest of the check after three unusable replies, and the
+   replies were not saved. It is now told exactly what was wrong, one step is taken by rule, and it is asked again. Every step
+   and every rejected reply is saved with the scores.
+4. "Cover leads" (latest funder, most transactions, largest link, in turn) now replaces "largest first" when rules must choose.
+
+`dev` and `heldout` shaped these changes, so only `final` is a fair test of the AI. "Cover leads" was written knowing four of
+its kinds. All cases were written by the authors of the agent. They compare planners and are not a detection rate.
 
 ## Monitoring
 

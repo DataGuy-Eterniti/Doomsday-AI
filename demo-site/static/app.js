@@ -149,7 +149,7 @@ function note(c) {
   n.append(el("h3", "", "What this check cannot tell you"));
   const u = el("ul", "plain"); r.limits.forEach(t => u.append(el("li", "", t))); n.append(u);
   n.append(c.decision ? decided(c.decision) : STATUS.recorded ? el("p", "decide said", "Recorded check. In the live app, a named officer releases, holds or escalates here.") : decide(c));
-  const p = el("p", "run", `${r.model ? "Planned by " + r.model + (r.planner === "model+rules" ? ", finished by fixed rules" : "") : "Planned by fixed rules, with no AI model"}. ${r.seconds} s, data requests: ${r.requests}, addresses screened: ${r.graph.addresses_screened}. Sanctions list: ${r.list_date || "date unknown"}. `);
+  const p = el("p", "run", `${r.model ? "Planned by " + r.model + (r.planner === "model+rules" ? ", with help from fixed rules" : "") : "Planned by fixed rules, with no AI model"}. ${r.seconds} s, data requests: ${r.requests}, addresses screened: ${r.graph.addresses_screened}. Sanctions list: ${r.list_date || "date unknown"}. `);
   if (r.trace_sent) { p.append("Future AGI trace "); p.append(el("code", "", r.trace_id)); } else if (r.trace_sent === false) p.append("Future AGI could not be reached, so no trace was sent.");
   n.append(p);
 }
