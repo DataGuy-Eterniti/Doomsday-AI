@@ -7,8 +7,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: pip install -r ops/requirements.txt pytest httpx python-multipart
       - run: python -m pytest -q tests/test_withdrawal.py
@@ -17,5 +17,5 @@ jobs:
       - run: docker build -f ops/Dockerfile -t doomsday-check .
       - name: Sample check answers inside the container
         run: |
-          docker run -d --name c -p 127.0.0.1:8080:8080 doomsday-check python -m src.withdrawal --sample --host 0.0.0.0
-          for i in $(seq 20); do curl -fs http://127.0.0.1:8080/healthz && exit 0; sleep 1; done; docker logs c; exit 1
+          docker run -d --name check -p 127.0.0.1:8080:8080 doomsday-check python -m src.withdrawal --sample --host 0.0.0.0
+          for i in $(seq 20); do curl -fs http://127.0.0.1:8080/healthz && exit 0; sleep 1; done; docker logs check; exit 1

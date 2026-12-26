@@ -54,7 +54,8 @@ Rehearse each step on the day. The model may answer differently, so say what is 
 
 ## Before submitting
 
-- [ ] Team locked by 31 December, 7:29 PM Lagos time
+- [x] Registered (teams lock automatically on 31 December, 7:29 PM Lagos time)
+- [x] First version submitted (can be edited until the deadline)
 - [x] Traces visible in Future AGI: `doomsday-withdrawal-evals` (seen by Elijah, 26 December)
 - [x] Traces visible in Future AGI: `doomsday-withdrawal-check`
 - [x] "Before" screenshot: a trace with advice hold and model advice release
