@@ -1,0 +1,1472 @@
+{
+ "at": "2026-12-26T07:42:58.112Z",
+ "set": "final",
+ "cases_sha256": "b8efd1a67e5664cb8e09f7dc364c4bc6dc70d3bafcdffd25bad4eda593ce43a7",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "arms": {
+  "Rules: largest first": [
+   {
+    "case": "largest-21",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N4 by rules",
+     "N9 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "largest-22",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N5 by rules",
+     "N6 by rules",
+     "N7 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "largest-23",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N6 by rules",
+     "N7 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "repeated-21",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N2 by rules",
+     "N5 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "repeated-22",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N4 by rules",
+     "N8 by rules",
+     "N9 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "repeated-23",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N2 by rules",
+     "N5 by rules",
+     "N9 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "funder-21",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N3 by rules",
+     "N5 by rules",
+     "N6 by rules",
+     "N7 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "funder-22",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N5 by rules",
+     "N7 by rules",
+     "N8 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "funder-23",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N4 by rules",
+     "N7 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "recent-21",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N7 by rules",
+     "N8 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "recent-22",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N5 by rules",
+     "N8 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "recent-23",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N4 by rules",
+     "N5 by rules",
+     "N7 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-21",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N3 by rules",
+     "N5 by rules",
+     "N6 by rules",
+     "N8 by rules",
+     "N9 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-22",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N5 by rules",
+     "N7 by rules",
+     "N8 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-23",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N5 by rules",
+     "N8 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "clean-21",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N6 by rules",
+     "N8 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "clean-22",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N7 by rules",
+     "N9 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "clean-23",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N6 by rules",
+     "N8 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   }
+  ],
+  "Rules: cover leads": [
+   {
+    "case": "largest-21",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N8 by rules",
+     "N9 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "largest-22",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N5 by rules",
+     "N6 by rules",
+     "N7 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "largest-23",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N6 by rules",
+     "N7 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "repeated-21",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N4 by rules",
+     "N5 by rules",
+     "N8 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "repeated-22",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N3 by rules",
+     "N4 by rules",
+     "N5 by rules",
+     "N8 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "repeated-23",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N5 by rules",
+     "N8 by rules",
+     "N9 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "funder-21",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N3 by rules",
+     "N5 by rules",
+     "N6 by rules",
+     "N9 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "funder-22",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N2 by rules",
+     "N5 by rules",
+     "N8 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "funder-23",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N3 by rules",
+     "N4 by rules",
+     "N7 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "recent-21",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N6 by rules",
+     "N7 by rules",
+     "N8 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "recent-22",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N3 by rules",
+     "N5 by rules",
+     "N8 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "recent-23",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N2 by rules",
+     "N5 by rules",
+     "N7 by rules",
+     "N9 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-21",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N7 by rules",
+     "N8 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-22",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N7 by rules",
+     "N8 by rules",
+     "N9 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-23",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": null,
+    "found": true,
+    "found_by": "rules",
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N2 by rules",
+     "N7 by rules",
+     "N10 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "clean-21",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N2 by rules",
+     "N5 by rules",
+     "N6 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "clean-22",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N3 by rules",
+     "N6 by rules",
+     "N7 by rules",
+     "N9 by rules",
+     "N11 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   },
+   {
+    "case": "clean-23",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": null,
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by rules",
+     "N1 by rules",
+     "N3 by rules",
+     "N5 by rules",
+     "N6 by rules",
+     "N10 by rules"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "rules",
+    "seconds": 0.0,
+    "trace_id": null,
+    "hosted": null
+   }
+  ],
+  "AI agent": [
+   {
+    "case": "largest-21",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N1 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"largest balance from N0 to examine for funders\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 14.2,
+    "trace_id": "c6ba91de33c14bb9b5a3ec38c1c9a770",
+    "hosted": null
+   },
+   {
+    "case": "largest-22",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N1 by model",
+     "N2 by model",
+     "N3 by model",
+     "N5 by model",
+     "N8 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Look at address that received funds from N0 to see full transaction history\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 16.6,
+    "trace_id": "cdb354df345a4621a0c77d6f2397773d",
+    "hosted": null
+   },
+   {
+    "case": "largest-23",
+    "kind": "largest",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N5 by model",
+     "N6 by model",
+     "N7 by model"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 1,
+    "planner": "model",
+    "seconds": 18.4,
+    "trace_id": "ee8d292a56134528af9cc67399892927",
+    "hosted": null
+   },
+   {
+    "case": "repeated-21",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N1 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"checking most recent funder of N0\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 12.5,
+    "trace_id": "bf12c99ad46846f0a06d507a71485be1",
+    "hosted": null
+   },
+   {
+    "case": "repeated-22",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N7 by model"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 1,
+    "planner": "model",
+    "seconds": 12.6,
+    "trace_id": "da154885a5f948748ee1064ee9e988f7",
+    "hosted": null
+   },
+   {
+    "case": "repeated-23",
+    "kind": "repeated",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N8 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Explore a funder of N0 to trace source of funds\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 10.6,
+    "trace_id": "fd32afab51294573bb3fe435ac9495ae",
+    "hosted": null
+   },
+   {
+    "case": "funder-21",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N1 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N2 was already opened. You can open: N1, N3, N4, N5, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N2\",\n  \"why\": \"Check small incoming balance source to understand inbound patterns before exploring deeper funder links\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 16.4,
+    "trace_id": "57ea59a6b53b471097e6645d164abb2e",
+    "hosted": null
+   },
+   {
+    "case": "funder-22",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N7 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N2 was already opened. You can open: N1, N3, N4, N5, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\"action\": \"open\", \"node\": \"N2\", \"why\": \"Check source of 2.37 BTC balance and its links to N0\"}"
+     },
+     {
+      "problem": "N2 was already opened. You can open: N1, N3, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N2\",\n  \"why\": \"was the largest balance among opened addresses; explore its source of funds\"\n}"
+     },
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Explore funder of N0 to trace source of funds\"\n}"
+     },
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N8, N9, N10, N11.",
+      "reply": "{\"action\": \"open\", \"node\": \"N5\", \"why\": \"reveals if same sender funded both N0 and N5\"}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 5,
+    "planner": "model",
+    "seconds": 40.8,
+    "trace_id": "5cccde0482f54aaea5a3efce333d5c3d",
+    "hosted": null
+   },
+   {
+    "case": "funder-23",
+    "kind": "funder",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N7 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Check large balance and 2 transactions for broader network links\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 13.8,
+    "trace_id": "e6711e2a705942ce906814c0ef80c286",
+    "hosted": null
+   },
+   {
+    "case": "recent-21",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N7 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Check source of funds for largest balance among remaining options\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 14.0,
+    "trace_id": "076901f5ba684397b557d343b961a7dd",
+    "hosted": null
+   },
+   {
+    "case": "recent-22",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N9 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N2 was already opened. You can open: N1, N3, N4, N5, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N2\",\n  \"why\": \"Explore address with 2 transactions and 1.23 BTC to understand its role and connections\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 1,
+    "planner": "model",
+    "seconds": 19.1,
+    "trace_id": "e3f10e3736da45ba8eeb70ab27ea1175",
+    "hosted": null
+   },
+   {
+    "case": "recent-23",
+    "kind": "recent",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N5 by model",
+     "N6 by model",
+     "N7 by model",
+     "N9 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N3, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Funded N0 with 0.88 BTC; traces source of withdrawal funds\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 12.0,
+    "trace_id": "8996d09e7803416e81ad0d2998edb34a",
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-21",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N1 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N2 was already opened. You can open: N1, N3, N4, N5, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N2\",\n  \"why\": \"Largest balance among remaining candidates; represents a significant incoming transfer worth investigating.\"\n}"
+     },
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"top-up funder with multiple small transfers\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 14.0,
+    "trace_id": "df8c050718bd4df894e88466c3dc4583",
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-22",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N7 by rules"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Funded N0; examining its source leads to different transaction patterns\"\n}"
+     },
+     {
+      "problem": "N3 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N3\",\n  \"why\": \"Already opened; re-evaluating for further links\"\n}"
+     },
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Different activity type: N5 sent TO N0 vs others sending TO N0\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": false,
+    "blocked": 0,
+    "planner": "model+rules",
+    "seconds": 20.8,
+    "trace_id": "d009e017f5d14b069e25ea4caa7c627d",
+    "hosted": null
+   },
+   {
+    "case": "roundtrip-23",
+    "kind": "roundtrip",
+    "expected": "hold",
+    "advice": "hold",
+    "model_advice": "release",
+    "found": true,
+    "found_by": "model",
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N5 by model",
+     "N7 by model",
+     "N8 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N2 was already opened. You can open: N1, N3, N4, N5, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N2\",\n  \"why\": \"Explore outgoing links from N0 to understand transaction patterns\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 14.5,
+    "trace_id": "c2daadfb484e469c9b7fb6ecb811ae49",
+    "hosted": null
+   },
+   {
+    "case": "clean-21",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N8 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N2 was already opened. You can open: N1, N3, N4, N5, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\"action\": \"open\", \"node\": \"N2\", \"why\": \"Check source of 2.11 BTC and its links to N0\"}"
+     },
+     {
+      "problem": "N5 was already opened. You can open: N1, N4, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Check large balance and links to N0 from prior opens\"\n}"
+     },
+     {
+      "problem": "N5 was already opened. You can open: N1, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Check for further connections beyond the immediate N0 neighbourhood\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 1,
+    "planner": "model",
+    "seconds": 15.2,
+    "trace_id": "40caca02edc34d3087dd47bb3d34a226",
+    "hosted": null
+   },
+   {
+    "case": "clean-22",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N6 by model"
+    ],
+    "rejected_replies": [],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 28.7,
+    "trace_id": "b7e5e88025224464903667e39273ed9b",
+    "hosted": null
+   },
+   {
+    "case": "clean-23",
+    "kind": "clean",
+    "expected": "release",
+    "advice": "release",
+    "model_advice": "release",
+    "found": false,
+    "found_by": null,
+    "opened": [
+     "N0 by model",
+     "N2 by model",
+     "N3 by model",
+     "N4 by model",
+     "N5 by model",
+     "N6 by model"
+    ],
+    "rejected_replies": [
+     {
+      "problem": "N5 was already opened. You can open: N1, N6, N7, N8, N9, N10, N11.",
+      "reply": "{\n  \"action\": \"open\",\n  \"node\": \"N5\",\n  \"why\": \"Explore another address that received funds from N0 to compare activity patterns\"\n}"
+     }
+    ],
+    "fallback_reason": null,
+    "correct": true,
+    "blocked": 0,
+    "planner": "model",
+    "seconds": 14.3,
+    "trace_id": "f07a07d615864af1aea2d7f4ec7a565a",
+    "hosted": null
+   }
+  ]
+ },
+ "note": "synthetic, author-written cases; compares planners, not a detection rate"
+}
