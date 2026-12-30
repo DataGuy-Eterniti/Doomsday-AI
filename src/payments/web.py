@@ -66,6 +66,8 @@ def add_payments(app: FastAPI, *, guard: Callable[[Request], None], token: str, 
         except Exception as exc:  # noqa: BLE001 - shown as a failed case, never as a result
             run.update(state="error", error=f"The case stopped before a result ({type(exc).__name__}). Nothing was decided.")
 
+    @app.get("/")
+    @app.get("/index.html")  # the inner pages link back to the front page by file name
     @app.get("/payment")
     @app.get("/payment.html")
     def page():

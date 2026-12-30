@@ -245,6 +245,16 @@ def test_page_asks_when_the_message_is_not_clear():
     assert wait(c, c.post("/api/payments", json={"sample": "split", "stolen": [pick]}, headers=tok).json()["id"])["state"] == "done"
 
 
+def test_front_page_is_the_stolen_payment_page():
+    c, _, _ = app()
+    for path in ("/", "/index.html", "/payment", "/payment.html"):
+        r = c.get(path)
+        assert r.status_code == 200 and "DOOMSDAY AI follows stolen money <span>and proves every step.</span>" in r.text, path
+    assert 'href="/address">Bitcoin address' in c.get("/").text
+    for path in ("/address", "/address.html"):
+        assert "Check address" in c.get(path).text and '<a href="/">Stolen payment' in c.get(path).text, path
+
+
 def test_scored_cases_are_fair():
     assert not {c["csv"] for c in evals.cases("first")} & {c["csv"] for c in evals.cases("second")}
     cs = evals.cases()

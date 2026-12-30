@@ -126,7 +126,8 @@ def main(argv: list[str] | None = None) -> int:
     import uvicorn
 
     app = build(args)
-    print(f"DOOMSDAY AI withdrawal check: http://{'127.0.0.1' if args.host == '0.0.0.0' else args.host}:{args.port}"
+    base = f"http://{'127.0.0.1' if args.host == '0.0.0.0' else args.host}:{args.port}"
+    print(f"DOOMSDAY AI stolen payment: {base}/   Bitcoin check: {base}/address"
           f"  ({'offline, sample data only' if args.sample else 'live data'})")
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
     return 0

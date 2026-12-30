@@ -96,11 +96,12 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
         finally:
             metrics.RUNNING.dec()
 
-    @app.get("/index.html")  # the inner pages link back to the front page by file name
-    @app.get("/")
-    def index():
-        return Response((STATIC / "index.html").read_text(encoding="utf-8").replace("__TOKEN__", token),
+    def bitcoin():
+        return Response((STATIC / "address.html").read_text(encoding="utf-8").replace("__TOKEN__", token),
                         media_type="text/html")
+
+    for path in ("/address", "/address.html") + (() if payments else ("/", "/index.html")):
+        app.get(path)(bitcoin)  # the front page is the stolen-payment page whenever that mode is on
 
     for folder in INNER if LIBRARY.is_dir() else ():  # recorded cases, at the same addresses as on the public site
         app.mount(folder, StaticFiles(directory=LIBRARY / folder.strip("/"), html=True, check_dir=False))
