@@ -1,56 +1,60 @@
-# Submission pack: withdrawal check
+# Submission pack: DOOMSDAY AI
 
 Eterniti Squad · Future AGI Hacks · Track 1: Real business problems. Deadline: 7 January 2027, 7:29 PM Lagos time.
 
-## In one sentence
+## Submission text (154 words)
 
-DOOMSDAY AI helps a compliance officer at a crypto exchange decide whether to release a Bitcoin withdrawal: an agent follows
-the money, code blocks anything it cannot prove, and a person makes the decision.
+DOOMSDAY AI follows stolen money and proves every step. A bank customer reports a payment they did not make, often in a short message in English or Pidgin. A fraud officer adds the company's transaction export and the customer's message. Four AI agents read the message, argue for and against holding each account, and write a summary. Code does the counting. It follows the money through every account and checks that what is still held, sent to other banks, taken as cash, spent and paid in fees adds up to the amount stolen, to the kobo. An agent's claim counts only if the file proves it. A shop that many people pay gets a call, not a block. Every case is traced in Future AGI, which also checks each summary. On 42 made-up cases that we wrote, agents and code solved all 42, and code alone solved 30. A named officer makes every decision.
 
-## How we stop it making things up
+## How it works
 
-The model never writes a fact that reaches the case note. It can only submit four kinds of finding, such as "N0 links to N3,
-which links to N7". Ordinary code checks each one against the transactions it fetched, blocks what does not match, and shows
-the officer what was blocked. Code screens every address itself, so a sanctions match does not depend on the model noticing
-it. Advice follows verified findings only. The model's own explanation appears only if Future AGI's `detect_hallucination`
-check says the evidence supports it. If that check cannot run, the explanation is withheld. A named person decides.
+Four AI agents read and argue: the Reader, the Hunter, the Defender and the Writer. Code traces the money, counts every kobo,
+and runs the Gate, which accepts a claim only if the file proves it. No agent can change an amount, name an account, or place
+or lift a hold. If the AI stops answering, code still finishes the trace, the holds and the message drafts. Details:
+[stolen_payment.md](stolen_payment.md).
 
-## What a Future AGI trace showed us, and what we fixed
+## Scores
 
-One trace said `"advice": "hold", "model_advice": "release"`. We counted, and the AI had advised "release" in **all 13** cases where
-a listed address had been found. Code corrected every one, so no officer would have seen the wrong advice. The cause was our
-prompt: it never showed the AI the last link of the chain. Future AGI had also failed 16 of 18 explanations, and we found we
-were sending it too little evidence. We fixed both, then tested on 18 new cases.
+21 cases per set. **All made-up data, written by us.** Runs of 30 December 2026, model `nvidia/nemotron-3.5-lightning-30b-a3b`.
 
-| 26 December 2026, 18 synthetic cases each | Before (`fresh` set) | After (`last` set, new cases) |
+| | `first` set | `second` set (new cases) |
 |---|---|---|
-| AI advised "release" although a listed address was found | 13 of 13 | **0 of 15** |
-| AI explanations that passed Future AGI | 2 of 18 | **15 of 18** |
-| Solved by code leads + AI | 16 of 18 | **18 of 18** |
-| Solved by our best fixed rules, no AI | 16 of 18 | 16 of 18 |
-| Solved by simple rules (largest link first) | 8 of 18 | 6 of 18 |
+| Solved, code only | 15 of 21 | 15 of 21 |
+| Solved, agents + code | **21 of 21** | **21 of 21** |
+| Message gives only a time, or an amount in words: code only / agents + code | 0 of 6 / **6 of 6** | 0 of 6 / **6 of 6** |
+| Traced the wrong payment | 0 | 0 |
+| AI claims: proved by the file / blocked by the Gate | 43 / 24 | 44 / 12 |
+| Summaries that passed Future AGI | 12 of 17 written | 15 of 18 written |
 
-**The 3 explanations it still failed were real mistakes, and none is shown to the officer:** one reversed who paid whom, one merged two
-addresses into one, and one said a clean address was linked to a listed one.
+**Limits.** Two runs, on cases we wrote ourselves, so this is not a detection rate. The extra cases solved by the agents come
+only from reading the message; the tracing and the holds are the same in both arms.
 
-**Limits.** This is one run on 18 cases that we wrote ourselves, so it is not a detection rate, and 18 against 16 is a small
-difference. It came from cases where money went both ways, a pattern the AI is told to look for. In 12 of the 15 cases with a
-listed address, the lead was opened by code, not chosen by the AI. Full history: [withdrawal_check.md](withdrawal_check.md).
+## Video script (2 min 30 s)
 
-## Video script (about 2 min 30 s)
-
-Rehearse each step on the day. The model may answer differently, so say what is on screen, not what is written here.
+Use the app at `http://127.0.0.1:8080/` with the model and Future AGI keys set, and open the made-up case **Reached an honest
+shop**. The agents may answer differently each time, so rehearse and say what is on screen, not what is written here.
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00 | Front page | "A customer wants to withdraw Bitcoin. If it goes to a sanctioned address, the exchange has a serious problem. An officer has to decide, and an AI that invents evidence makes that worse." |
-| 0:15 | Paste `123WBUDmSJv4GctdVEz6Qq6z8nXSKrJ4KX` | "This is a real address on the US sanctions list, checked live." |
-| 0:30 | The result, and anything blocked | "Code checks every finding. What the AI cannot prove is blocked, and we show it." |
-| 0:55 | Sample button: two steps from a listed address | "This one is made-up data. The destination looks clean, but the address that funded it leads to a listed one. You can follow the link on the map." |
-| 1:20 | Record a decision with a name and reason | "The AI never moves money. A named person decides, and the record cannot be edited." |
-| 1:35 | Future AGI: the saved screenshot of a trace whose output says `"advice": "hold", "model_advice": "release"` | "This trace showed us a bug. The AI said release although code had found a chain to a listed address. Code changed it to hold. We counted 13 of these, found that our prompt was hiding a link, and fixed it." |
-| 1:55 | Eval table above | "On 18 new cases, wrong release advice went from 13 to zero, and explanations passing Future AGI went from 2 to 15. The 3 it rejected were real mistakes, like reversing who paid whom. The officer never sees those." |
-| 2:20 | Front page | "DOOMSDAY AI is a Bitcoin investigator that proves what it finds. A person makes the decision." |
+| 0:00 | The front page, then the case's message: "Abeg somebody don comot 85k from my account this night. No be me send am o. Help me check where e go." | "A customer writes in Pidgin: 85k left my account and I did not send it. The fraud officer has the company's transaction export. Where is the money now?" |
+| 0:20 | The steps appearing: Reader, Hunter, Defender, Writer | "Four AI agents work the case. The Reader finds the payment the customer means. The Hunter argues for holding each account. The Defender argues that the owner may be innocent. They can open account histories, but they cannot change a number." |
+| 0:45 | The money map | "Code follows the money from the customer through every account it reached." |
+| 1:05 | "Adds up to the amount stolen" | "What is still held, what went to other banks, cash, spending and fees add up to exactly 85,000 naira. If they do not add up to the kobo, nothing is shown." |
+| 1:20 | The honest shop, with "Call the owner" | "Some of the money reached a shop that many people pay. It is not blocked. The officer calls the owner, with a limit on the amount." |
+| 1:35 | A blocked claim ("Other blocked claims") | "When an agent claims something the file does not prove, the Gate blocks it and shows it here. A blocked claim never changes a hold." If none was blocked in this run, say: "In our tests the Gate blocked 12 of 56 claims." |
+| 1:50 | Future AGI: the trace of this case | "Every case is one trace in Future AGI: each agent, each account history, the Gate, and Future AGI's check of the summary." |
+| 2:10 | The score table above | "On 42 made-up cases we wrote, agents and code solved all 42. Code alone solved 30: it cannot read a message that gives only a time, or an amount in words." |
+| 2:20 | `/address` | "The same rule runs our second mode, a Bitcoin withdrawal check. DOOMSDAY AI follows stolen money and proves every step. A person makes the decision." |
+
+## Second mode: the Bitcoin withdrawal check
+
+The Bitcoin check helps an officer at a crypto exchange decide whether to release a withdrawal. An agent follows the money,
+code blocks what it cannot prove, and code screens every address against the US sanctions (OFAC) list.
+
+A Future AGI trace showed us a bug: the AI advised "release" in all 13 cases where code had found a listed address. Code
+corrected every one, so no officer saw the wrong advice. Our prompt was hiding the last link of the chain. After the fix, on
+18 new made-up cases, wrong release advice fell from 13 of 13 to 0 of 15, and explanations passing Future AGI rose from 2 of 18
+to 15 of 18 (26 December 2026). Full history: [withdrawal_check.md](withdrawal_check.md).
 
 ## Before submitting
 
@@ -61,6 +65,7 @@ Rehearse each step on the day. The model may answer differently, so say what is 
 - [x] "Before" screenshot: a trace with advice hold and model advice release
 - [x] "After" screenshot: a trace that includes `future_agi.detect_hallucination`
 - [x] Screenshot of `detect_hallucination` failing a false sentence written by the AI
+- [ ] A trace from a stolen-payment case seen in Future AGI, with a screenshot
 - [ ] One real compliance or crypto user has tried it, with a quote they agreed to
 - [ ] Branch merged to `main`, repository public, README steps followed on a clean computer
 - [ ] Public page updated and opened on a phone
