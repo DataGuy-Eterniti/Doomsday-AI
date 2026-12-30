@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 from src.llm.providers import ScriptedProvider
 from src.observability.tracing import Tracer
 from src.payments import evals
-from src.payments.agents import Case, amounts_in
+from src.payments.agents import MAX_BAD, MAX_CALLS, MAX_HISTORIES, Case, amounts_in
 from src.payments.ledger import KIND, Ledger, LedgerError, Txn, kobo, naira, read_csv
 from src.payments.messages import drafts
 from src.payments.samples import samples
@@ -26,7 +26,7 @@ HEAD = "transaction_id,date_time,debit_account_number,credit_account_number,amou
 
 
 def case(key, replies=None, reviewer=None, **kw):
-    s, prov = S[key], ScriptedProvider(responses=replies, max_calls=16) if replies is not None else None
+    s, prov = S[key], ScriptedProvider(responses=replies, max_calls=MAX_CALLS) if replies is not None else None
     c = Case(read_csv(s["csv"]), s["account"], kw.pop("message", s["message"]), provider=prov, reviewer=reviewer, **kw)
     return c, prov
 
@@ -120,7 +120,7 @@ def test_an_agent_cannot_pick_an_amount_the_customer_never_said():
 
 def test_two_payments_that_fit_are_a_question_not_a_guess():
     k = evals.make_case("unsure", 101)
-    r = Case(read_csv(k["csv"]), k["account"], k["message"], provider=ScriptedProvider(responses=[{"payments": ["D4"]}], max_calls=16)).run()
+    r = Case(read_csv(k["csv"]), k["account"], k["message"], provider=ScriptedProvider(responses=[{"payments": ["D4"]}], max_calls=MAX_CALLS)).run()
     assert r["status"] == "choose" and "more than one payment" in r["question"] and set(k["stolen"]) < {x["id"] for x in r["choices"]}
 
 
@@ -158,6 +158,18 @@ def test_summary_that_fails_future_agi_is_withheld():
                 reviewer=lambda *_: {"status": "failed", "eval_id": "e", "reason": "no"})
     r = c.run()
     assert r["summary"]["status"] == "withheld" and "text" not in r["summary"]
+
+
+def test_agents_fit_inside_the_nvidia_call_limit():
+    """Regression, 30 Dec 2026: the limit was set to 16, so the live app and the scored test could not start on NVIDIA."""
+    from src.llm.providers import get_provider
+    from src.llm.settings import Settings
+    s = Settings(llm_provider="nvidia", llm_max_calls=MAX_CALLS, nvidia_free_endpoint_confirmed=True, _keys={"NVIDIA_API_KEY": "nvapi-placeholder-test-not-a-credential"})
+    assert get_provider(s).max_calls == MAX_CALLS
+    assert 1 + 2 * (MAX_HISTORIES + 1) + 1 + MAX_BAD <= MAX_CALLS
+    opens = [{"action": "open", "account": "A1"}, {"action": "open", "account": "A4"}, {"action": "file", "claims": []}]
+    c, prov = case("split", [{"payments": ["D2"]}, *opens, *opens, {"summary": "The customer lost ₦500,000 and A4 still holds ₦180,000 of it now."}])
+    assert c.run()["calls"] == {"used": 8, "rejected": 0} and prov.calls_made == 8
 
 
 def test_a_dead_model_still_leaves_a_full_trace():

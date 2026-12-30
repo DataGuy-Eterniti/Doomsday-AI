@@ -13,6 +13,7 @@ from dataclasses import replace
 from src.llm.providers import LLMError, get_provider
 from src.llm.settings import load_settings
 from src.observability.tracing import Tracer, init_tracing
+from src.payments.agents import MAX_CALLS
 from src.provenance import REPO_ROOT
 from src.withdrawal import futureagi
 from src.withdrawal.sources import LiveSource, SampleSource, live_sanctions, sample_sanctions
@@ -97,7 +98,7 @@ def build(args):
     store = CheckStore(args.db or REPO_ROOT / "data/state" / ("withdrawal-sample.sqlite" if args.sample
                                                               else "withdrawal.sqlite"))
 
-    more = replace(settings, llm_max_calls=16)  # four agents share one case
+    more = replace(settings, llm_max_calls=min(settings.llm_max_calls, MAX_CALLS))  # shared by the four agents
     pay_review = hosted_reviewer(settings, "Summarise a stolen-payment case for a fraud officer, using only the facts.") if hosted else None
 
     def make_payment() -> dict:

@@ -1,7 +1,7 @@
 """Scored test set for the stolen-payment agents.
 
   python -m src.payments.evals --rules-only     code only; no network
-  python -m src.payments.evals                  the four AI agents (up to about 9 model replies per case)
+  python -m src.payments.evals                  the four AI agents (about 6 model replies per case, never more than 12)
   python -m src.payments.evals --hosted         also checks each summary with Future AGI (one check per case)
 
 21 made-up cases. In each, the customer has other payments that could be confused with the stolen one.
@@ -92,7 +92,7 @@ def run_case(c: dict, provider=None, tracer=None, reviewer=None) -> dict:
     asked = r["status"] == "choose"
     found = asked if c["kind"] == "unsure" else r["status"] == "done" and set(r["stolen"]) == set(c["stolen"])
     wrong = r["status"] == "done" and set(r["stolen"]) != set(c["stolen"])
-    out = {"case": c["id"], "kind": c["kind"], "read_right": found, "acted_on_wrong_payment": wrong, "asked": asked, "calls": case.calls}
+    out = {"case": c["id"], "kind": c["kind"], "read_right": found, "acted_on_wrong_payment": wrong, "asked": asked, "calls": case.calls, "ai_off": case.ai_off or None}
     if r["status"] == "done":
         by = {case.trail.account[a["account"]]: a for a in r["actions"]}
         mine = [x for x in r["claims"] if x["by"] == "model"]
@@ -100,7 +100,7 @@ def run_case(c: dict, provider=None, tracer=None, reviewer=None) -> dict:
                    mules_held=all(by[m]["action"] == "hold" for m in c["mules"] if m in by and by[m]["most"]),
                    claims=len(mine), proved=sum(x["ok"] for x in mine), blocked=[x["text"] for x in mine if not x["ok"]],
                    summary=r["summary"].get("check") or ("written" if r["summary"].get("text") else "none"), summary_reason=r["summary"].get("judge") or r["summary"].get("reason"),
-                   seconds=r["seconds"], ai_off=r["ai_off"])
+                   seconds=r["seconds"])
     out["solved"] = bool(found and out.get("shop_protected", True) and out.get("mules_held", True))
     return out
 
@@ -115,6 +115,8 @@ def table(arms: dict[str, list[dict]]) -> str:
     row("traced the wrong payment", lambda v: sum(x["acted_on_wrong_payment"] for x in v))
     row("AI claims proved / blocked", lambda v: f"{sum(x.get('proved', 0) for x in v)} / {sum(len(x.get('blocked', [])) for x in v)}")
     row("AI replies rejected", lambda v: sum(x["calls"]["rejected"] for x in v))
+    if any(x["calls"]["used"] or (x.get("ai_off") or "").endswith("answering") for v in arms.values() for x in v):
+        row("cases where the AI stopped answering", lambda v: sum((x.get("ai_off") or "").endswith("answering") for x in v))
     if any(x.get("summary") in ("passed", "failed", "unavailable") for v in arms.values() for x in v):
         row("summary checked by Future AGI", lambda v: ", ".join(f"{sum(x.get('summary') == s for x in v)} {w}" for s, w in (("passed", "passed"), ("failed", "failed"), ("unavailable", "could not run"))))
     row("**solved**", lambda v: f"{sum(x['solved'] for x in v)}/{len(v)}")
@@ -137,7 +139,8 @@ def main() -> int:
         from src.withdrawal.__main__ import hosted_reviewer
 
         futureagi.quiet()
-        s = replace(load_settings(), llm_max_calls=MAX_CALLS)
+        s = load_settings()
+        s = replace(s, llm_max_calls=min(s.llm_max_calls, MAX_CALLS))
         base = init_tracing(s, "doomsday-payment-evals")
         if s.fi_credentials_present and not futureagi.reachable():
             print("Future AGI cannot be reached, so no traces will be sent. Scores are not affected.\n")

@@ -24,8 +24,8 @@ from src.payments.facts import AGAINST, FOR, Trail
 from src.payments.ledger import Ledger, LedgerError, Txn, naira
 from src.payments.trace import RULES, follow_all
 
-MAX_HISTORIES, MAX_BAD = 3, 2
-MAX_CALLS = 16  # per case
+MAX_HISTORIES, MAX_BAD = 2, 2
+MAX_CALLS = 12  # per case, the project's NVIDIA limit: 1 Reader + 3 Hunter + 3 Defender + 1 Writer, and 4 spare for corrections
 
 READER = """You read messages from customers of a Nigerian payment company who report stolen money. Messages may be in English, Pidgin or
 shorthand ("45k" is 45,000). You get the message and a list of payments that left this customer's account, each with an id.
