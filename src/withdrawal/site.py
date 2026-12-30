@@ -1,6 +1,6 @@
 """Join the front page and the recorded-case pages into one site (``demo-site/``).
 
-  python -m src.withdrawal.site                       front page with the three sample checks
+  python -m src.withdrawal.site                       front page (stolen payment) and the Bitcoin check with its samples
   python -m src.withdrawal.site --db data/state/withdrawal.sqlite     also adds your real checks (latest per address)
 
 The result works in the app and on GitHub Pages. It changes files only; it publishes nothing. Officer names, reasons and
@@ -29,6 +29,15 @@ ASSETS = ("app.js", "app.css", "scene.js", "theme.css", "geist.woff2", "geist-mo
           "robot-agent.webp", "robot-gate.webp", "robot-futureagi.webp")
 OLD_BANNER = re.compile(r'(<p class="banner" role="note" data-static-export>).*?(generated|exported) ([^.<]+ UTC)\..*?</p>', re.S)
 BANNER = r"\g<1>Recorded investigations, exported \g<3>. Nothing on this page runs live. Each figure comes from a stored, checksummed run.</p>"
+MOVED = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html">
+<title>DOOMSDAY AI</title>
+</head>
+<body><p data-static-export>The stolen-payment page is now the <a href="index.html">front page</a>.</p></body>
+</html>
+"""
 RECORDED_JS = """"use strict";
 /* Recorded checks for the public site. This file makes no requests. */
 const DATA = %s;
@@ -88,7 +97,7 @@ def real_checks(db: Path, limit: int = 4) -> list[dict]:
 def landing(html: str) -> str:
     html = html.replace("<head>", f"<head>{META_CSP}").replace('<meta name="token" content="__TOKEN__">\n', "")
     html = re.sub(r'(href|src)="/(static/[^"]+|investigate/[^"]+|workspace/[^"]+)"', r'\1="\2"', html)
-    html = html.replace('href="/payment"', 'href="payment.html"')
+    html = html.replace('href="/payment"', 'href="index.html"').replace('href="/address"', 'href="address.html"')
     html = html.replace('href="/"', 'href="index.html"').replace("static/favicon.svg", "static/brand/favicon.svg")
     html = html.replace("static/live.js", "static/recorded.js").replace('id="recorded" class="recorded"',
                                                                         'id="recorded" class="recorded" data-static-export')
@@ -106,6 +115,7 @@ def inner(html: str, depth: int) -> str:
                       r'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
                       r'<em style="font-style:normal">New check</em></a>', html, count=1)
         html = html.replace("Public demo · read-only", "Recorded, not live").replace("Start investigation", "Recorded cases")
+    html = html.replace(f'href="{up}index.html" title="New check"', f'href="{up}address.html" title="New check"')  # the Bitcoin check moved
     if "wordmark.svg" not in html:  # the same wordmark as on the front page
         html = re.sub(r'(<a class="brand"[^>]*>.*?</svg>)\s*<span>.*?</span>(?=\s*</a>)', rf'\1<img class="wordmark" src="{up}static/wordmark.svg" alt="DOOMSDAY AI">', html, count=1, flags=re.S)
     return OLD_BANNER.sub(BANNER, html)
@@ -114,7 +124,7 @@ def inner(html: str, depth: int) -> str:
 def build(out: Path, db: Path | None = None) -> list[str]:
     data = visuals.collect(out)
     for page in out.rglob("*.html"):
-        if page not in (out / "index.html", out / "payment.html"):
+        if page not in (out / "index.html", out / "address.html", out / "payment.html"):
             t = page.read_text(encoding="utf-8")
             t = inner(t, len(page.relative_to(out).parts) - 1)
             if page.parent.parent == out / "workspace":
@@ -127,8 +137,9 @@ def build(out: Path, db: Path | None = None) -> list[str]:
     recorded = RECORDED_JS % tuple(json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
                                    for x in (checks, payment_checks()))
     (out / "static/recorded.js").write_text(recorded, encoding="utf-8", newline="\n")
-    (out / "index.html").write_text(landing((STATIC / "index.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
-    (out / "payment.html").write_text(landing((STATIC / "payment.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    (out / "index.html").write_text(landing((STATIC / "payment.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    (out / "address.html").write_text(landing((STATIC / "address.html").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    (out / "payment.html").write_text(landing(MOVED), encoding="utf-8", newline="\n")  # old links still arrive
     demo = out / "DEMO.json"
     info = json.loads(demo.read_text(encoding="utf-8"))
     files = sorted(f for f in out.rglob("*") if f.is_file() and f != demo)

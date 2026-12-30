@@ -449,13 +449,19 @@ def test_joined_site_is_inert_and_carries_no_decisions(tmp_path):
     assert site.build(out, db) == []
     js = (out / "static/recorded.js").read_text(encoding="utf-8")
     assert '"abc"' in js and "Private" not in js and "fetch(" not in js
-    assert 'href="../index.html"' in (out / "investigate/index.html").read_text(encoding="utf-8")
+    inner = (out / "investigate/index.html").read_text(encoding="utf-8")
+    assert 'href="../index.html"' in inner and 'href="../address.html" title="New check"' in inner
+    assert "follows stolen money" in (out / "index.html").read_text(encoding="utf-8")
+    bitcoin = (out / "address.html").read_text(encoding="utf-8")
+    assert "Check address" in bitcoin and 'href="index.html">Stolen payment' in bitcoin
+    assert 'url=index.html' in (out / "payment.html").read_text(encoding="utf-8")
 
 
 def test_front_page_and_recorded_pages_share_one_address_space():
     app = create_app(make=lambda s: {}, store=CheckStore(":memory:"), sample=True, planner="x", tracing="off", hosted_eval=False)
     c = TestClient(app, base_url="http://127.0.0.1")
-    for path in ("/", "/index.html", "/investigate/index.html", "/workspace/overview/index.html", "/q-status-all/index.html",
-                 "/static/theme.css", "/static/shell.js", "/static/replay.js", "/static/brand/favicon.svg"):
+    for path in ("/", "/index.html", "/address", "/address.html", "/investigate/index.html", "/workspace/overview/index.html",
+                 "/q-status-all/index.html", "/static/theme.css", "/static/shell.js", "/static/replay.js", "/static/brand/favicon.svg"):
         assert c.get(path).status_code == 200, path
-    assert "Check address" in c.get("/index.html").text
+    assert "Check address" in c.get("/address").text
+    assert "Check address" in c.get("/index.html").text  # without the payment mode, the Bitcoin check is the front page
