@@ -182,7 +182,7 @@
   "q-status-approved/index.html": "012ac03d391825ea7a042cda98b70f914ff5e59201b5b1f8aeb90e9690ff000f",
   "q-status-dismissed/index.html": "115d3d5560786cdbbc51e53e6e1b40a83bfc015fdce1d47dc85990d21bced5a8",
   "q-status-pending/index.html": "5afdd5cb02bb718bb1bc75a3bbe723ddbd4243bf68485ceac33975d1092dd5a8",
-  "static/app.css": "f03c35dd6a5840ece47eeda8af718dcc74f77ee394750dab9fe55aa2e17b8c89",
+  "static/app.css": "5c706ee71469986b82e16f020f4eaabd0f1dd67f8101e4d682567a91d92409eb",
   "static/app.js": "6305d6e09e69a79658970915dbc6b91f7a6c8370c416a6de3773126af5d58be1",
   "static/brand/favicon.svg": "5fdc4f1c08df6c13a19f07e313d0af78670fdc2b660d96da0360a61b5d54d535",
   "static/GEIST-LICENSE.txt": "6a873c900f584109b13ae0aaf81d6e3cf0a68751a216b03f7b6c68d547057bb4",
@@ -192,7 +192,7 @@
   "static/logo.svg": "6ee6b0ef70e94fb143960172292cb2802fbad7c6b892d6895291403aa1012859",
   "static/payment.css": "cd22aeb0ff367ed98387888f23640937b15007d06b786272fbd4f145369385a0",
   "static/payment.js": "16b14096643ed5cde87197754825a378b32935c3ad9bcec93f41c305a5bd701b",
-  "static/recorded.js": "5bdc480e47b995673a5fd427820f3be02e2e91b5fa5b1d528ecd16ec80207f1e",
+  "static/recorded.js": "f186e6561989799d79d11159a8a6ae185a3ae87e7c2bdf4843fd6895b59a03cd",
   "static/replay.js": "74cb42b0648b6e3d4d73c7b830f0e72e89066c154c4483facde4e9ced5a37a36",
   "static/robot-agent.webp": "556f6506dcb2ba20854506c0329fb513551c4b71527957992ead6287ad32c425",
   "static/robot-futureagi.webp": "7a0ef96246c8ece006a47ffd21ef6590f16b8edfa08dc1d60ad8120fb346caa9",
@@ -209,7 +209,7 @@
   "workspace/screening/index.html": "abeedda7b7dba6e2cc87cc41345e3fb82640f9329fc5ff674abfc025d3fbac45",
   "workspace/settings/index.html": "1c3e0823b0be41a3a32c6528ac18094ee8fd3dd68e28274e63191ea8ed1935fa"
  },
- "joined_at_utc": "2026-12-30T22:36:33.725Z",
+ "joined_at_utc": "2026-12-30T23:31:16.302Z",
  "recorded_checks": [
   {
    "id": "sampleclean",
