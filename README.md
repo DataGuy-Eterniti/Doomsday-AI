@@ -2,21 +2,21 @@
 
 # DOOMSDAY AI
 
-**DOOMSDAY AI is a Bitcoin investigator that proves what it finds.**
+**DOOMSDAY AI follows stolen money and proves every step.**
 
-A customer asks a crypto exchange to send Bitcoin to an address. A compliance officer has to decide whether to release
-it. Paste the address: the agent follows its transactions, screens every address it meets against the US Treasury (OFAC)
-sanctions list, and writes a case note with the evidence. The officer releases, holds or escalates.
+A bank customer reports a payment they did not make: "Abeg, 85k left my account and I no send am." A fraud officer adds the
+company's transaction export and what the customer said. AI agents find the payment and argue about each account. Code follows
+the money through every account and counts every kobo. The officer sees where the money is now, which accounts to hold, and
+the proof for each step. A named officer makes the decision.
 
 Eterniti Squad · Future AGI Hacks · Track 1: Real business problems
 
-![Front page: paste a Bitcoin address](docs/screenshots/home.png)
+![Front page: add the transaction export and what the customer said](docs/screenshots/payment_home.png)
 
-| Following the money | The case note |
-|---|---|
-| ![Steps of a check beside a map, with a red path to a listed address](docs/screenshots/withdrawal_check.png) | ![Advice to hold, with each finding and its transactions](docs/screenshots/case_note.png) |
+![Money map of a made-up case, from the customer through four accounts](docs/screenshots/stolen_payment.png)
+*Made-up case, worked by code only.*
 
-*Made-up sample data, run offline with fixed rules. The red path is the chain to the listed address. The globe is decoration, not data.*
+DOOMSDAY AI has a second mode, a [Bitcoin withdrawal check](#second-mode-bitcoin-withdrawal-check), described further down.
 
 ## Run it
 
@@ -26,16 +26,84 @@ You need Python 3.12.
 git clone https://github.com/DataGuy-Eterniti/Doomsday-AI; cd Doomsday-AI
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe -m src.withdrawal              # http://127.0.0.1:8080
+.venv\Scripts\python.exe -m src.withdrawal              # stolen payment: http://127.0.0.1:8080/
+                                                         # Bitcoin check:  http://127.0.0.1:8080/address
 ```
+
+The three made-up cases on the front page need no file. To trace your own export, add a CSV file. It is read in memory and is
+not saved or uploaded. For the AI agents and Future AGI, copy `.env.example` to `.env` and add your keys. Without a model key,
+code still traces the money, finds the holds and drafts the messages. On macOS or Linux, use `.venv/bin/python`.
+
+## AI reads, code counts
+
+| Worker | Kind | Job |
+|---|---|---|
+| Reader | AI | Reads the customer's message, in English or Pidgin, and finds the payments it is about |
+| Tracer | Code | Follows the money through every account and accounts for every kobo |
+| Hunter | AI | Opens account histories and argues for a hold |
+| Defender | AI | Opens account histories and argues that the owner may be innocent |
+| Gate | Code | Accepts a claim only if the file proves it, then decides what to hold |
+| Writer | AI | Sums up the case; code checks each number, Future AGI checks the wording |
+
+**The rule that cannot be broken.** Still held + other banks + cash + spent + fees + returned + unexplained = the amount stolen.
+To the kobo, or nothing is shown.
+
+**Not blocking the wrong person.** An account that many people pay regularly, such as a shop, gets "Call the owner" with a limit
+on the amount, not a block. A narration such as "bag of rice" is a question to ask, never proof.
+
+No agent can change an amount, name an account, or place or lift a hold. Full details, privacy and limits:
+[docs/stolen_payment.md](docs/stolen_payment.md).
+
+## Scores
+
+21 cases per set. **All of them are made-up data, written by us.** Amounts are counted by code in both arms, so the test is
+about reading the message and treating accounts fairly.
+
+| | `first` set | `second` set (new cases) |
+|---|---|---|
+| Solved, code only | 15 of 21 | 15 of 21 |
+| Solved, agents + code | **21 of 21** | **21 of 21** |
+| Message gives only a time, or an amount in words: code only / agents + code | 0 of 6 / **6 of 6** | 0 of 6 / **6 of 6** |
+| Traced the wrong payment | 0 | 0 |
+| AI claims: proved by the file / blocked by the Gate | 43 / 24 | 44 / 12 |
+| Summaries that passed Future AGI | 12 of 17 written | 15 of 18 written |
+
+Both runs were on 30 December 2026, with `nvidia/nemotron-3.5-lightning-30b-a3b` on the free tier. Result files:
+`results/payment_evals/`. This is not a detection rate: two runs, on cases we wrote ourselves.
+
+## Traced and checked with Future AGI
+
+With Future AGI keys set, each case is one trace. It shows the Reader, the code that traces the money, the Hunter and Defender
+with every account history they opened, the Gate with the claims it checked, the Writer, and Future AGI's
+`detect_hallucination` check on the summary.
+
+In the first run, Future AGI failed 5 of 17 summaries. Several gave the wrong amount to the wrong account, because the Writer had
+not been told how much each receiver got. We now give the Writer and Future AGI every payment that carried stolen money. In the
+second run, on new cases, 3 of 18 failed.
+
+---
+
+# Second mode: Bitcoin withdrawal check
+
+**DOOMSDAY AI is a Bitcoin investigator that proves what it finds.** Open it at `/address` in the app, or `address.html` on the
+public page.
+
+A customer asks a crypto exchange to send Bitcoin to an address. A compliance officer has to decide whether to release
+it. Paste the address: the agent follows its transactions, screens every address it meets against the US Treasury (OFAC)
+sanctions list, and writes a case note with the evidence. The officer releases, holds or escalates.
+
+![Bitcoin check: paste an address](docs/screenshots/home.png)
+
+| Following the money | The case note |
+|---|---|
+| ![Steps of a check beside a map, with a red path to a listed address](docs/screenshots/withdrawal_check.png) | ![Advice to hold, with each finding and its transactions](docs/screenshots/case_note.png) |
+
+*Made-up sample data, run offline with fixed rules. The red path is the chain to the listed address. The globe is decoration, not data.*
 
 Any address you paste is checked with real Bitcoin data and the real sanctions list. The three sample buttons use
 made-up data and say so. Add `--sample` to run offline with the samples only.
 
-For the AI planner and Future AGI, copy `.env.example` to `.env` and add your keys. Without a model key, fixed rules plan
-the check and the note says so. On macOS or Linux, use `.venv/bin/python`.
-
-## How it avoids hallucinating
+### How it avoids hallucinating
 
 | The model does | Ordinary code does |
 |---|---|
@@ -51,16 +119,7 @@ out. Blocked findings are shown to the officer. A named person decides, once, in
 the AI's 18 explanations; the 3 it failed were real mistakes, and the officer never sees those. This is one run on cases we
 wrote ourselves, not a detection rate. The bug a trace revealed, and the fix: [docs/hackathon.md](docs/hackathon.md).
 
-## New: stolen payment
-
-A customer says "Abeg, 85k left my account and I no send am". Four AI agents and three pieces of code find the payment, follow
-the money, and show which accounts to hold. Held + other banks + cash + spent + fees must equal the amount stolen, to the kobo,
-or nothing is shown. [How it works, privacy and limits](docs/stolen_payment.md).
-
-![Money map of a made-up case, from the customer through four accounts](docs/screenshots/stolen_payment.png)
-*Made-up case, worked by code only.*
-
-## Traced and tested with Future AGI
+### Traced and tested with Future AGI
 
 Every check is one trace: each lookup, each model reply, the evidence gate and the hallucination check.
 
