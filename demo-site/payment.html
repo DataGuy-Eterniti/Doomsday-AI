@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOOMSDAY AI: stolen payment</title>
+<link rel="icon" type="image/svg+xml" href="static/brand/favicon.svg">
+<link rel="stylesheet" href="static/app.css"><link rel="stylesheet" href="static/payment.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="static/logo.svg" alt="" width="34" height="34"><img class="wordmark" src="static/wordmark.svg" alt="DOOMSDAY AI" width="119" height="24"></a>
+  <nav><a href="payment.html" class="here">Stolen payment</a><a href="index.html">Bitcoin address</a></nav>
+</header>
+<main>
+<section class="open" id="start">
+  <div class="lead">
+    <h1>Money stolen? <span>See where it is now.</span></h1>
+    <p>Add your transaction export and what the customer said. You get the accounts to hold, and proof for every step.</p>
+  </div>
+  <div class="intake" id="intake">
+    <div id="ask">
+      <label class="drop" id="drop" for="file"><b id="filename">Add your transaction export (CSV)</b><span id="filehint">The file is not saved or uploaded. The AI gets masked facts, without account numbers or the names in your file.</span></label>
+      <input id="file" type="file" accept=".csv,text/csv">
+      <label for="account">Customer’s account number</label><input id="account" autocomplete="off" maxlength="40" inputmode="numeric">
+      <label for="message">What the customer said</label><textarea id="message" rows="3" maxlength="1000" placeholder="Abeg, 45k left my account last night and I no send am."></textarea>
+      <button id="go" type="button">Trace the money</button>
+    </div>
+    <p id="problem" class="problem" role="alert"></p>
+    <p id="recorded" class="recorded" data-static-export hidden>Pick a recorded case. To trace a real export, run the app from the <a href="https://github.com/DataGuy-Eterniti/Doomsday-AI">repository</a>.</p>
+    <div class="samples"><p id="or">Or open a made-up case:</p><div id="samples"></div></div>
+  </div>
+</section>
+
+<section id="work" class="work" hidden>
+  <ol id="team" class="team">
+    <li data-w="reader"><b>Reader</b><span>Understands the message</span><em>AI</em></li>
+    <li data-w="tracer"><b>Tracer</b><span>Counts every kobo</span><em class="code">Code</em></li>
+    <li data-w="hunter"><b>Hunter</b><span>Argues for a hold</span><em>AI</em></li>
+    <li data-w="defender"><b>Defender</b><span>Argues for the owner</span><em>AI</em></li>
+    <li data-w="gate"><b>Gate</b><span>No proof, no claim</span><em class="code">Code</em></li>
+    <li data-w="writer"><b>Writer</b><span>Sums up the case</span><em>AI</em></li>
+    <li data-w="futureagi"><b>Future AGI</b><span>Checks the wording</span><em class="fagi">Eval</em></li>
+  </ol>
+  <div class="bench">
+    <div><h2>The team at work</h2><ol id="steps" class="steps" aria-live="polite"></ol></div>
+    <div class="mapbox flowbox"><div class="flowhead"><h3 id="flowtitle">Where the money went</h3><div id="rules" class="rules" role="group" aria-label="Counting rule"></div></div>
+      <div class="scroll"><svg id="flow" role="img" aria-labelledby="flowtitle"></svg></div><p id="rulenote" class="rulenote"></p></div>
+  </div>
+</section>
+<section id="choose" class="case" hidden></section>
+<section id="case" class="case" hidden></section>
+<section id="recent" class="recent" hidden>
+  <h2>Recent cases</h2>
+  <div class="scroll"><table><thead><tr><th>Payment</th><th>Data</th><th>Advice</th><th>Decision</th><th>Time</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<footer><span>Built for Future AGI Hacks · Geek Room × Future AGI</span><span id="setup"></span></footer>
+<script src="static/recorded.js"></script>
+<script src="static/payment.js"></script>
+</body>
+</html>

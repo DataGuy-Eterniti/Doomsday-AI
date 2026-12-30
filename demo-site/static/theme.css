@@ -69,3 +69,4 @@ a.hc:hover,a.ct:hover,a.sb:hover{outline:2px solid #fff;outline-offset:1px}
 details.raw{border:1px solid var(--line);border-radius:var(--r);padding:0 20px;background:var(--surface);margin-top:20px}details.raw>summary{padding:17px 0;color:var(--ink2)}details.raw[open]{padding-bottom:20px}
 .code{font-family:var(--mono);font-size:.92em;border-bottom:1px dotted var(--line2);cursor:help}
 @media(max-width:680px){.hrow{grid-template-columns:1fr;gap:4px}.hrow.axis b{display:none}.hcells,.ends{min-width:0}.hc{height:26px;border-radius:3px}.hcells{gap:2px}.sbars{gap:2px;height:150px}}
+.brand .wordmark{height:25px;width:auto;display:block}
