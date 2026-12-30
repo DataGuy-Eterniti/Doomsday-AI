@@ -1,3 +1,5 @@
+<img src="docs/screenshots/wordmark.png" alt="DOOMSDAY AI" width="420">
+
 # DOOMSDAY AI
 
 **DOOMSDAY AI is a Bitcoin investigator that proves what it finds.**
@@ -48,6 +50,15 @@ out. Blocked findings are shown to the officer. A named person decides, once, in
 **Measured on 18 synthetic cases:** solved 18. Our best fixed rules without AI solved 16, and simple rules 6. Future AGI passed 15 of
 the AI's 18 explanations; the 3 it failed were real mistakes, and the officer never sees those. This is one run on cases we
 wrote ourselves, not a detection rate. The bug a trace revealed, and the fix: [docs/hackathon.md](docs/hackathon.md).
+
+## New: stolen payment
+
+A customer says "Abeg, 85k left my account and I no send am". Four AI agents and three pieces of code find the payment, follow
+the money, and show which accounts to hold. Held + other banks + cash + spent + fees must equal the amount stolen, to the kobo,
+or nothing is shown. [How it works, privacy and limits](docs/stolen_payment.md).
+
+![Money map of a made-up case, from the customer through four accounts](docs/screenshots/stolen_payment.png)
+*Made-up case, worked by code only.*
 
 ## Traced and tested with Future AGI
 
