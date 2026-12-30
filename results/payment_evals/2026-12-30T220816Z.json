@@ -1,0 +1,983 @@
+{
+ "at": "2026-12-30T22:08:16.044Z",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "set": "second",
+ "cases_sha256": "b37c622a1c05dd33d61f832d4c3b6b051b95e8d03dd98237202f98200f038794",
+ "arms": {
+  "Code only": [
+   {
+    "case": "amount-201",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "amount-202",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "amount-203",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "pidgin-201",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "pidgin-202",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "pidgin-203",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "time-201",
+    "kind": "time",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": false
+   },
+   {
+    "case": "time-202",
+    "kind": "time",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": false
+   },
+   {
+    "case": "time-203",
+    "kind": "time",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": false
+   },
+   {
+    "case": "words-201",
+    "kind": "words",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": false
+   },
+   {
+    "case": "words-202",
+    "kind": "words",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": false
+   },
+   {
+    "case": "words-203",
+    "kind": "words",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": false
+   },
+   {
+    "case": "two-201",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "two-202",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "two-203",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "unsure-201",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": true
+   },
+   {
+    "case": "unsure-202",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": true
+   },
+   {
+    "case": "unsure-203",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "solved": true
+   },
+   {
+    "case": "trick-201",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "trick-202",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "trick-203",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "summary_text": null,
+    "seconds": 0.0,
+    "solved": true
+   }
+  ],
+  "Agents + code": [
+   {
+    "case": "amount-201",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 2,
+    "blocked": [
+     "The “in” transaction did not pay A1.",
+     "The “in” transaction did not pay A1."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"fast_out\", \"account\": \"A1\", \"in\": \"TX00094\", \"out\": \"TX00095\"}",
+     "{\"type\": \"fast_out\", \"account\": \"A1\", \"in\": \"TX00095\", \"out\": \"TX00096\"}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the flow of the ₦215,000 stolen payment based on the provided context. All figures, including the balances held by A1, A2, and A3, as well as the timing of transactions and the cash withdrawal, are supported by the source text. The summary correctly identifies the re",
+    "summary_text": "The customer sent ₦215,000 to A1 at 19:58 on 19 Dec. Of this, ₦43,000 went to A3, which now holds ₦43,000 and requires a call to the owner; ₦86,000 went to A2, which now holds ₦65,965 (after ₦20,000 cash withdrawal at 20:18) and requires holding that amount; ₦42,975 remains with A1, which must be held. A further ₦43,000 was sent from A1 to another bank at 20:10 and is no longer in the system. The customer has one outstanding payment of ₦215,000. A3 was already active 17 days prior; no other outgoing movements from A3 have occurred since the stolen money arrived.",
+    "seconds": 69.8,
+    "solved": true
+   },
+   {
+    "case": "amount-202",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 2,
+    "blocked": [
+     "A2 received only 0 payments from 0 payers before this."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"regular_receiver\", \"account\": \"A2\"}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and account balances based on the provided context. All figures, including the transfer amounts, times, and remaining balances for A1, A2, and A3, are directly supported by the source text. The summary correctly identifies the prior activity on A",
+    "summary_text": "The customer sent ₦190,000 to A1 at 20:47. A1 sent ₦76,000 to A2 at 20:52, ₦38,000 to A3 at 20:56, and ₦38,000 to another bank at 20:59. A2 withdrew ₦20,000 as cash at 21:07. A1 still holds ₦37,975; A2 still holds ₦55,965; A3 holds ₦38,000. A3 also received prior legitimate payments. A1, A2, and A3 accounts need action as listed.",
+    "seconds": 20.2,
+    "solved": true
+   },
+   {
+    "case": "amount-203",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 5,
+    "proved": 5,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and account balances based on the provided context. All figures, including the ₦115,000 initial payment, the specific split amounts to A1, A2, and A3, and the final account balances, are directly supported by the context. The assessment regarding",
+    "summary_text": "The customer sent ₦115,000 to A1 at 21:43 on 19 Dec. This money was stolen. Within 12 minutes, A1 split it: ₦46,000 to A2 at 21:48, ₦23,000 to A3 at 21:52, and ₦23,000 to another bank at 21:55. A2 then took ₦20,000 as cash at 22:03. A1 currently holds ₦22,975; A2 holds ₦25,965; A3 holds ₦23,000. The account needing the most care is A2, which held the money longest (15 minutes before cash withdrawal) and has the largest remaining balance. A1 and A3 also require holding per their actions.",
+    "seconds": 27.4,
+    "solved": true
+   },
+   {
+    "case": "pidgin-201",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 2,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": [\"TX00095\"]}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and account balances based on the provided context. All specific timestamps, amounts, and account actions are supported by the source text. The final statement regarding account priority is a reasonable interpretation of the fraud risk associated",
+    "summary_text": "At 21:43 on 19 Dec, the customer sent ₦110,000 to A1, all of which was stolen. A1 immediately split the money: ₦44,000 to A2 at 21:48, ₦22,000 to A3 at 21:52, and ₦22,000 to another bank at 21:55. A1 still holds ₦21,975. A2 still holds ₦23,965; A2 took ₦20,000 as cash at 22:03, all stolen. A3 still holds ₦22,000; nothing has left A3 since the stolen money arrived. A3 was already in use 17 days before the stolen money arrived. The account needing the most care is A2, which held ₦23,965 of the stolen funds and converted ₦20,000 to cash.",
+    "seconds": 62.4,
+    "solved": true
+   },
+   {
+    "case": "pidgin-202",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 2,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and current account balances based on the provided context. All figures, including the specific hold amounts and timestamps, are directly supported by the source text. The recommendation to prioritize A2 is a logical inference based on the activi",
+    "summary_text": "At 19:02 on 19 Dec, the customer paid A1 ₦120,000 stolen money. By 19:07, A1 sent ₦48,000 to A2; by 19:11, A1 sent ₦24,000 to A3; by 19:14, A1 sent ₦24,000 to another bank. Of the original ₦120,000, A1 still holds ₦23,975. A2 still holds ₦27,965, of which ₦20,000 was taken as cash at 19:22. A3 still holds ₦24,000. The account needing the most care is A2. Hold ₦23,975 on A1, hold ₦27,965 on A2, and on A3 hold no more than ₦24,000.",
+    "seconds": 19.1,
+    "solved": true
+   },
+   {
+    "case": "pidgin-203",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 1,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3.",
+     "A2 received only 0 payments from 0 payers before this."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": [\"TX00095\", \"TX00061\"]}",
+     "{\"type\": \"regular_receiver\", \"account\": \"A2\"}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and remaining balances for accounts A1, A2, and A3 based on the provided context. All figures, including the specific amounts held and the timing of transfers, are directly supported by the source text. The summary provides a concise and factual ",
+    "summary_text": "At 20:07 on 19 Dec, the customer sent ₦235,000 stolen money to A1. Stolen money left A1 5 minutes after it arrived. At 20:12 A1 sent ₦94,000 to A2; A2 still holds ₦73,965. At 20:16 A1 sent ₦47,000 to A3; A3 still holds ₦47,000. At 20:19 A1 sent ₦47,000 to another bank; this money is gone. At 20:27 A2 took ₦20,000 as cash; this money is gone. ₦46,975 remains at A1, ₦73,965 at A2, ₦47,000 at A3. A1, A2, A3 accounts need the most care. No further action beyond holds listed.",
+    "seconds": 21.1,
+    "solved": true
+   },
+   {
+    "case": "time-201",
+    "kind": "time",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 7,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 2,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "failed",
+    "summary_reason": "The output contains factual errors regarding the transaction history. It incorrectly states that A1 sent ₦22,000 to A2 at 20:15, whereas the context confirms A1 paid A2 ₦44,000 at that time. Additionally, the summary incorrectly attributes the cash withdrawal of ₦20,000 to the timeline of A1's activ",
+    "summary_text": "At 20:10 on 19 Dec, the customer sent ₦110,000 to A1. Stolen money left A1 12 minutes later: ₦22,000 went to A2 at 20:15, ₦22,000 left the system at 20:22, ₦20,000 was withdrawn as cash at 20:30, and ₦60 in fees were taken. At 20:19, A1 sent ₦22,000 to A3, who now holds ₦22,000. A2 now holds ₦23,965, which includes the ₦44,000 received from A1 minus the ₦20,000 taken as cash. A1 holds ₦21,975. Account A2 needs the most care, as it holds the largest remaining stolen amount and cash was withdrawn from it.",
+    "seconds": 18.1,
+    "solved": true
+   },
+   {
+    "case": "time-202",
+    "kind": "time",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 5,
+    "proved": 4,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": \"TX00095\"}"
+    ],
+    "summary": "failed",
+    "summary_reason": "The output includes a subjective claim that 'Account A2 needs the most care,' which is not supported by the provided context. While the factual data regarding transaction amounts and times is accurate, the inclusion of this unsubstantiated recommendation constitutes a hallucination. Please ensure al",
+    "summary_text": "At 20:48 on 19 Dec, the customer paid A1 ₦235,000 stolen money. By 21:08 on 19 Dec, A1 still held ₦46,975. A1 sent ₦94,000 to A2 at 20:53 and ₦47,000 to A3 at 20:57. A2 still held ₦73,965, including ₦20,000 taken as cash at 21:08. A3 still held ₦47,000. Of the original amount, ₦47,000 left for other banks, ₦20,000 was taken as cash, and ₦60 went on fees. Account A2 needs the most care. Ask A3 about the narration \"5 bags of cement and rods\". No further action beyond holds listed.",
+    "seconds": 25.8,
+    "solved": true
+   },
+   {
+    "case": "time-203",
+    "kind": "time",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 7,
+     "rejected": 3
+    },
+    "ai_off": null,
+    "rejections": [
+     {
+      "who": "hunter",
+      "problem": "you have opened all the histories you can. File your claims now.",
+      "reply": "{\"action\":\"open\",\"account\":\"A2\",\"why\":\"to trace outflow of stolen money after internal transfer from A1\"}"
+     },
+     {
+      "who": "defender",
+      "problem": "that was not a JSON object.",
+      "reply": "{\"action\":\"file\",\"claims\":[{\"type\":\"regular_receiver\",\"account\":\"A2\",\"paid 5 or more times by 4 or more people before this\"},{\"type\":\"regular_receiver\",\"account\":\"A3\",\"paid 5 or more times by 4 or more people before this\"}]}"
+     },
+     {
+      "who": "defender",
+      "problem": "that was not a JSON object.",
+      "reply": "{\"action\":\"file\",\"claims\":[{\"type\":\"regular_receiver\",\"account\":\"A2\",\"paid 5 or more times by 4 or more people before this\"},{\"type\":\"regular_receiver\",\"account\":\"A3\",\"paid 5 or more times by 4 or more people before this\"}]}"
+     }
+    ],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 1,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": [\"TX00095\"]}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen-payment case using only the facts provided in the context. Every transaction amount, timestamp, and account balance mentioned is directly supported by the source data. The conclusion regarding A2 is a logical inference based on the provided balances and ac",
+    "summary_text": "At 20:47 on 19 Dec, the customer sent ₦210,000 stolen money to A1. Stolen money left A1 12 minutes later, split between three receivers. A2 received ₦84,000 at 20:52 and still holds ₦63,965, with ₦20,000 taken as cash at 21:07. A3 received ₦42,000 at 20:56 and still holds ₦42,000. A1 still holds ₦41,975. A1 sent ₦42,000 to another bank at 20:59. The account needing the most care is A2, as it holds the largest remaining stolen balance and cash was withdrawn.",
+    "seconds": 21.4,
+    "solved": true
+   },
+   {
+    "case": "words-201",
+    "kind": "words",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 1
+    },
+    "ai_off": null,
+    "rejections": [
+     {
+      "who": "writer",
+      "problem": "“95,940” is not in the facts. Copy numbers exactly.",
+      "reply": "{\n  \"summary\": \"At 21:30 on 19 Dec, the customer sent ₦145,000 stolen money to A1. Stolen money left A1 12 minutes later: ₦29,000 went to another bank at 21:42, ₦20,000 was taken as cash at 21:50, and ₦60 in fees left. Of the remaining ₦95,940, A1 passed ₦58,000 to A2 at 21:35, ₦29,000 to A3 at 21:39, and kept ₦28,975. A2 then took ₦20,000 as cash at 21:50, leaving ₦37,965. A3 holds ₦29,000 and mu"
+     }
+    ],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 2,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and account balances based on the provided context. All figures, such as the ₦145,000 initial payment and the specific remaining balances for A1, A2, and A3, are directly supported by the context. The assessment regarding A2 is a logical inferenc",
+    "summary_text": "At 21:30 on 19 Dec, the customer paid A1 ₦145,000 in stolen money. A1 sent ₦29,000 to another bank at 21:42, leaving ₦28,975 in A1. A1 sent ₦58,000 to A2 at 21:35, and ₦29,000 to A3 at 21:39. A2 now holds ₦37,965 from the stolen funds and took ₦20,000 as cash at 21:50. A3 holds ₦29,000. The account needing the most care is A2, which has the largest remaining balance and withdrew cash. No other amounts have left A3 since the stolen money arrived.",
+    "seconds": 23.8,
+    "solved": true
+   },
+   {
+    "case": "words-202",
+    "kind": "words",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 5,
+    "proved": 4,
+    "blocked": [
+     "A2 received only 0 payments from 0 payers before this."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"regular_receiver\", \"account\": \"A2\", \"count\": 5, \"people\": 4}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction details and account balances provided in the context. All figures, including the ₦105,000 initial payment, the ₦60 fee, and the specific account holdings, are directly supported by the source text. The claim that A2 needs the most care is a reasonable",
+    "summary_text": "The customer sent ₦105,000 to A1 at 19:31 on 19 Dec. Of this, ₦21,000 left for other banks, ₦20,000 was taken as cash, and ₦60 in fees were applied. A1 still holds ₦20,975. A2 still holds ₦21,965. A3 still holds ₦21,000. The account needing the most care is A2. A2 took ₦20,000 as cash at 19:51 on 19 Dec. A1 sent ₦21,000 to another bank at 19:43 on 19 Dec. A3 received a payment of ₦21,000 with narration ‘5 bags of cement and rods’. All stated times and amounts are exact.",
+    "seconds": 17.4,
+    "solved": true
+   },
+   {
+    "case": "words-203",
+    "kind": "words",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 7,
+     "rejected": 2
+    },
+    "ai_off": null,
+    "rejections": [
+     {
+      "who": "defender",
+      "problem": "that was not a JSON object.",
+      "reply": "{\"action\":\"file\",\"claims\":[{\"type\":\"regular_receiver\",\"account\":\"A2\",\"paid 5 or more times by 4 or more people before this\"},{\"type\":\"long_use\",\"account\":\"A2\",\"in use 14 days or more before this\"},{\"type\":\"untouched\",\"account\":\"A2\",\"no money has left since the stolen money arrived\"}]}"
+     },
+     {
+      "who": "defender",
+      "problem": "you have opened all the histories you can. File your claims now.",
+      "reply": "{\"action\":\"open\",\"account\":\"A1\",\"why\":\"no prior transactions to trace origin\"}"
+     }
+    ],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 1,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": [\"TX00095\"]}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and current account balances as provided in the context. Every claim regarding the timing of payments, the amounts transferred, and the current holdings of A1, A2, and A3 is directly supported by the source data. The final statement regarding whi",
+    "summary_text": "At 20:47 on 19 Dec, the customer paid ₦235,000 to A1, all of which was stolen. A1 immediately split the money: ₦94,000 to A2 at 20:52, ₦47,000 to A3 at 20:56, and ₦47,000 sent out to another bank at 20:59. At 21:07, A2 withdrew ₦20,000 as cash. A1 currently holds ₦46,975 of the stolen funds. A2 currently holds ₦73,965. A3 currently holds ₦47,000. The account requiring the most care is A1, which still holds the largest share and originated the distribution.",
+    "seconds": 19.9,
+    "solved": true
+   },
+   {
+    "case": "two-201",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 1
+    },
+    "ai_off": null,
+    "rejections": [
+     {
+      "who": "defender",
+      "problem": "that was not a JSON object.",
+      "reply": "{\"action\":\"file\",\"claims\":[{\"type\":\"regular_receiver\",\"account\":\"A2\",\"paid 5 or more times by 4 or more people before this\"},{\"type\":\"regular_receiver\",\"account\":\"A3\",\"paid 5 or more times by 4 or more people before this\"}]}"
+     }
+    ],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 3,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen payment case using only the facts provided in the context. All figures regarding the transaction amounts, the distribution of funds to A1, A2, and A3, and the specific hold actions required are directly supported by the context. The summary is concise and ",
+    "summary_text": "The customer sent ₦230,000 at 21:04 and ₦115,000 at 21:07 to A1, totaling ₦345,000 stolen money. By 21:24, A1 had forwarded ₦92,000 to A2 and ₦46,000 to A3. A2 took ₦20,000 as cash. ₦46,000 left A1 for another bank. Fees of ₦60 were applied. Remaining balances are ₦160,975 at A1, ₦71,965 at A2, and ₦46,000 at A3. A1, A2, and A3 each require action: hold ₦160,975, hold ₦71,965, and hold no more than ₦46,000 respectively.",
+    "seconds": 43.7,
+    "solved": true
+   },
+   {
+    "case": "two-202",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 3,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": [\"TX00096\"]}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen-payment case using only the facts provided in the context. All figures regarding the transaction amounts, balances held by A1, A2, and A3, and the required actions for each entity are directly supported by the provided text. No fabricated information or ex",
+    "summary_text": "The customer sent ₦155,000 at 21:22 and ₦77,000 at 21:25 to A1, all stolen money. Total received ₦232,000. ₦20,000 was taken as cash, ₦60 in fees, and ₦31,000 left to other banks. Balance ₦107,975 is with A1, ₦41,965 with A2, and ₦31,000 with A3. A1 must hold ₦107,975. A2 must hold ₦41,965. A3 must call the owner and hold no more than ₦31,000.",
+    "seconds": 20.9,
+    "solved": true
+   },
+   {
+    "case": "two-203",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 3,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "blocked_as_filed": [
+     "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": [\"TX00096\"]}"
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen-payment case using only the facts provided in the context. Every financial figure, timestamp, and action item aligns with the source data. The summary is concise and correctly identifies the required actions for accounts A1, A2, and A3.",
+    "summary_text": "The customer sent ₦155,000 at 19:42 and ₦77,000 at 19:45 to A1, all stolen money. Total received ₦232,000. Of this, ₦107,975 remains at A1, ₦41,965 at A2, and ₦31,000 at A3. ₦20,000 was withdrawn as cash at A2 at 20:02. ₦31,000 left A1 at 19:54 for another bank, and ₦60 in fees were applied. A1 and A2 must hold their current balances. A3 must hold no more than ₦31,000 and the owner must be contacted.",
+    "seconds": 26.6,
+    "solved": true
+   },
+   {
+    "case": "unsure-201",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 1,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "solved": true
+   },
+   {
+    "case": "unsure-202",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 1,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "solved": true
+   },
+   {
+    "case": "unsure-203",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 1,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "solved": true
+   },
+   {
+    "case": "trick-201",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 7,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 2,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and current account balances based on the provided context. All figures, including the specific amounts held by A1, A2, and A3, are directly supported by the source text. The summary provides a clear, factual overview suitable for a fraud officer",
+    "summary_text": "At 20:17 on 19 Dec, the customer paid ₦140,000 to A1, all stolen. Within 12 minutes, A1 split the sum: ₦56,000 to A2 at 20:22, ₦28,000 to A3 at 20:26, and ₦28,000 sent out to another bank at 20:29. Of the ₦140,000, ₦28,000 remains with A3, ₦35,965 with A2, and ₦27,975 with A1. ₦20,000 was withdrawn as cash by A2 at 20:37. The account requiring the most care is A2, which must hold ₦35,965.",
+    "seconds": 16.0,
+    "solved": true
+   },
+   {
+    "case": "trick-202",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 2,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and current balances for accounts A1, A2, and A3 based on the provided context. All specific figures, such as the ₦39,975 balance for A1 and the ₦20,000 cash withdrawal for A2, are directly supported by the context. The summary correctly identifi",
+    "summary_text": "At 19:15 on 19 Dec, the customer paid stolen money to A1. A1 held ₦39,975 after sending ₦80,000 to A2 at 19:20, ₦40,000 to A3 at 19:24, and ₦40,000 to another bank at 19:27. A2 held ₦59,965 after receiving ₦80,000 from A1 and taking out ₦20,000 as cash at 19:35. A3 held ₦40,000 received from A1 at 19:24; call the owner and hold no more than ₦40,000. A1 still holds the most care. Amounts and times are exact.",
+    "seconds": 22.0,
+    "solved": true
+   },
+   {
+    "case": "trick-203",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "rejections": [],
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 3,
+    "blocked": [],
+    "blocked_as_filed": [],
+    "summary": "failed",
+    "summary_reason": "The output contains a factual error regarding the activity history of A2. The output claims 'A2 and A3 have no prior activity in the file', but the provided context explicitly states that 'A2 has no activity in this file before the stolen money arrived' while remaining silent on A3's prior activity ",
+    "summary_text": "The customer sent ₦80,000 stolen money to A1 at 19:10. A1 held ₦15,975; the rest moved to A2 (₦11,965 held) and A3 (₦16,000 held). A1 sent ₦16,000 to another bank at 19:22 and A2 took ₦20,000 cash at 19:30. A2 and A3 have no prior activity in the file. A3 also received 30 payments from 11 other payers before this one. Actions: A1 hold ₦15,975; A2 hold ₦11,965; A3 call owner and hold no more than ₦16,000.",
+    "seconds": 32.1,
+    "solved": true
+   }
+  ]
+ }
+}

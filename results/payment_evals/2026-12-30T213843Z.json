@@ -1,0 +1,835 @@
+{
+ "at": "2026-12-30T21:38:43.912Z",
+ "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+ "cases_sha256": "bf21e997f47d3127d3d9b4c56079a0552936d62d33a9e92c6df4df5aeea3c4b1",
+ "arms": {
+  "Code only": [
+   {
+    "case": "amount-101",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "amount-102",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "amount-103",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "pidgin-101",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "pidgin-102",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "pidgin-103",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "time-101",
+    "kind": "time",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": false
+   },
+   {
+    "case": "time-102",
+    "kind": "time",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": false
+   },
+   {
+    "case": "time-103",
+    "kind": "time",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": false
+   },
+   {
+    "case": "words-101",
+    "kind": "words",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": false
+   },
+   {
+    "case": "words-102",
+    "kind": "words",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": false
+   },
+   {
+    "case": "words-103",
+    "kind": "words",
+    "read_right": false,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": false
+   },
+   {
+    "case": "two-101",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "two-102",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "two-103",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "unsure-101",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": true
+   },
+   {
+    "case": "unsure-102",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": true
+   },
+   {
+    "case": "unsure-103",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "solved": true
+   },
+   {
+    "case": "trick-101",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "trick-102",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   },
+   {
+    "case": "trick-103",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 0,
+     "rejected": 0
+    },
+    "ai_off": "no AI model is set up",
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 0,
+    "proved": 0,
+    "blocked": [],
+    "summary": "none",
+    "summary_reason": "Not written: no AI model is set up.",
+    "seconds": 0.0,
+    "solved": true
+   }
+  ],
+  "Agents + code": [
+   {
+    "case": "amount-101",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 2,
+    "blocked": [],
+    "summary": "failed",
+    "summary_reason": "The output contains a factual error regarding the flow of funds. It states that A2 and A3 received ₦95,000 from A1, whereas the context indicates that A1 split the total amount of ₦95,000 between three receivers, meaning A2 and A3 could not have each received the full ₦95,000. Additionally, the outp",
+    "seconds": 23.4,
+    "solved": true
+   },
+   {
+    "case": "amount-102",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 6,
+    "proved": 4,
+    "blocked": [
+     "Those transactions do not show stolen money entering and leaving A1.",
+     "Those transactions do not show stolen money entering and leaving A1."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen payment case using only the facts provided in the context. All figures, timestamps, and account actions align with the source material. No fabricated information or unsupported claims were introduced.",
+    "seconds": 32.1,
+    "solved": true
+   },
+   {
+    "case": "amount-103",
+    "kind": "amount",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 2,
+    "blocked": [
+     "Those transactions do not show stolen money entering and leaving A1.",
+     "Those transactions do not show stolen money entering and leaving A1."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and account statuses based on the provided context. All figures, including the ₦105,000 transaction, the specific hold amounts for A1, A2, and A3, and the historical activity for A3, are supported by the source text. The summary correctly identif",
+    "seconds": 20.7,
+    "solved": true
+   },
+   {
+    "case": "pidgin-101",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 1,
+    "blocked": [
+     "A2 has 0 days of earlier activity in this file, fewer than 14.",
+     "A2 received only 0 payments from 0 payers before this."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and hold instructions based on the provided context. All figures, including the amounts held at A1, A2, and A3, as well as the timing of the transfers, are directly supported by the source text. The mention of prior unrelated payments for A3 is a",
+    "seconds": 20.5,
+    "solved": true
+   },
+   {
+    "case": "pidgin-102",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 3,
+    "blocked": [
+     "Money has left A2 since the stolen money arrived."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and account balances based on the provided context. All figures, including the initial payment of ₦135,000 and the subsequent distribution to accounts A1, A2, and A3, are directly supported by the source text. The summary correctly identifies the",
+    "seconds": 17.3,
+    "solved": true
+   },
+   {
+    "case": "pidgin-103",
+    "kind": "pidgin",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 3,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen-payment case using only the facts provided in the context. Every claim regarding the transaction amounts, timestamps, and account actions is supported by the source material. The summary is concise and correctly identifies the required actions for the frau",
+    "seconds": 20.7,
+    "solved": true
+   },
+   {
+    "case": "time-101",
+    "kind": "time",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 3,
+    "blocked": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the case details provided in the context, including transaction amounts, timestamps, and account actions. All claims regarding the funds held at A1, A2, and A3 are directly supported by the provided text. The summary is factual and does not introduce any external or ",
+    "seconds": 24.1,
+    "solved": true
+   },
+   {
+    "case": "time-102",
+    "kind": "time",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 2,
+    "proved": 2,
+    "blocked": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction flow and account balances based on the provided context. All figures, including the timing of the transfers and the specific amounts held in accounts A1, A2, and A3, are supported by the source text. The summary correctly identifies the actions requir",
+    "seconds": 23.3,
+    "solved": true
+   },
+   {
+    "case": "time-103",
+    "kind": "time",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 7,
+     "rejected": 2
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 5,
+    "proved": 3,
+    "blocked": [
+     "Those transactions do not show stolen money entering and leaving A1.",
+     "Those transactions do not show stolen money entering and leaving A1."
+    ],
+    "summary": "none",
+    "summary_reason": "No usable summary was written.",
+    "seconds": 26.8,
+    "solved": true
+   },
+   {
+    "case": "words-101",
+    "kind": "words",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 4,
+    "blocked": [],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction details and account statuses based on the provided context. All figures, such as the initial ₦190,000 payment and the specific amounts held by A1, A2, and A3, are directly supported by the source text. The summary correctly identifies the timing of th",
+    "seconds": 20.0,
+    "solved": true
+   },
+   {
+    "case": "words-102",
+    "kind": "words",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 1,
+    "blocked": [
+     "Those transactions do not show stolen money entering and leaving A3.",
+     "Those transactions do not show two accounts on the trail paying A3.",
+     "A1 received only 0 payments from 0 payers before this."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the transaction details and hold instructions provided in the context. Every figure, including the amounts held by A1, A2, and A3, matches the source text exactly. No fabricated information or external details were introduced.",
+    "seconds": 21.5,
+    "solved": true
+   },
+   {
+    "case": "words-103",
+    "kind": "words",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 3,
+    "blocked": [
+     "A2 sent the money to 1 receiver, not three or more."
+    ],
+    "summary": "failed",
+    "summary_reason": "The output contains a hallucination regarding the number of receivers. It states that A1 split the money among three receivers, whereas the provided context only mentions A2 and A3 as recipients of funds from A1. Please ensure that all entities mentioned in the summary are explicitly supported by th",
+    "seconds": 18.0,
+    "solved": true
+   },
+   {
+    "case": "two-101",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 1
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 2,
+    "blocked": [
+     "A1 sent the money to 2 receivers, not three or more."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen-payment case using only the facts provided in the context. Every numerical value, account identifier, and action requirement aligns with the source material. No fabricated information or external details were introduced.",
+    "seconds": 22.3,
+    "solved": true
+   },
+   {
+    "case": "two-102",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 5,
+    "proved": 4,
+    "blocked": [
+     "A1 sent the money to 2 receivers, not three or more."
+    ],
+    "summary": "failed",
+    "summary_reason": "The output claims that A2 and A3 had no prior activity in the file, but the context explicitly states that A2 had no prior activity while remaining silent on A3's prior activity. Additionally, the output claims A3 received payments over 17 days, whereas the context only states A3 was in use 17 days ",
+    "seconds": 21.7,
+    "solved": true
+   },
+   {
+    "case": "two-103",
+    "kind": "two",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 1
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 2,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3."
+    ],
+    "summary": "failed",
+    "summary_reason": "The output contains a factual contradiction regarding the timing of the second payment, stating it occurred at 19:47, whereas the context explicitly states the second payment was at 19:45. Additionally, the output claims the customer sent ₦100,000 to A2, while the context specifies the customer sent",
+    "seconds": 22.0,
+    "solved": true
+   },
+   {
+    "case": "unsure-101",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 1,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "solved": true
+   },
+   {
+    "case": "unsure-102",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 1,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "solved": true
+   },
+   {
+    "case": "unsure-103",
+    "kind": "unsure",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": true,
+    "calls": {
+     "used": 1,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "solved": true
+   },
+   {
+    "case": "trick-101",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 2,
+    "blocked": [
+     "Those transactions do not show stolen money entering and leaving A1.",
+     "Those transactions do not show stolen money entering and leaving A1."
+    ],
+    "summary": "failed",
+    "summary_reason": "The output incorrectly states that A2 and A3 received ₦190,000, whereas the context only specifies that A1 received the initial ₦190,000 from the customer. Additionally, the output claims A2 had no prior activity in the file, which is not supported by the provided context. Please ensure that the amo",
+    "seconds": 22.0,
+    "solved": true
+   },
+   {
+    "case": "trick-102",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 4,
+    "proved": 1,
+    "blocked": [
+     "Those transactions do not show two accounts on the trail paying A3.",
+     "A2 has 0 days of earlier activity in this file, fewer than 14.",
+     "A2 received only 0 payments from 0 payers before this."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen-payment case using only the facts provided in the context. Every claim regarding the transaction amounts, timestamps, and specific actions for accounts A1, A2, and A3 is directly supported by the source text. No fabricated information or external details w",
+    "seconds": 18.3,
+    "solved": true
+   },
+   {
+    "case": "trick-103",
+    "kind": "trick",
+    "read_right": true,
+    "acted_on_wrong_payment": false,
+    "asked": false,
+    "calls": {
+     "used": 8,
+     "rejected": 0
+    },
+    "ai_off": null,
+    "shop_protected": true,
+    "mules_held": true,
+    "claims": 3,
+    "proved": 1,
+    "blocked": [
+     "A2 has 0 days of earlier activity in this file, fewer than 14.",
+     "A2 received only 0 payments from 0 payers before this."
+    ],
+    "summary": "passed",
+    "summary_reason": "The output accurately summarizes the stolen-payment case using only the facts provided in the context. All figures regarding the amounts held by A1, A2, and A3, as well as the timing and transaction details, are directly supported by the context. The response remains grounded and does not introduce ",
+    "seconds": 22.5,
+    "solved": true
+   }
+  ]
+ }
+}
