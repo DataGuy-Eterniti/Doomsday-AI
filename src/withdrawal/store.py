@@ -19,7 +19,7 @@ class CheckStore:
     def __init__(self, path: Path | str):
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.lock = threading.Lock()
+        self.lock, self.path = threading.Lock(), path
         self.db = sqlite3.connect(str(path), check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript("""

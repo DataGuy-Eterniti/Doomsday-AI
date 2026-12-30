@@ -19,7 +19,7 @@ from src.withdrawal.sources import LiveSource, SampleSource, live_sanctions, sam
 from src.withdrawal.store import CheckStore
 
 
-def hosted_reviewer(settings):
+def hosted_reviewer(settings, task="Explain to a compliance officer what this address check found, using only the evidence."):
     """One Future AGI ``detect_hallucination`` call: is the model's explanation supported by the accepted findings?"""
     from fi.evals import evaluate
 
@@ -36,7 +36,7 @@ def hosted_reviewer(settings):
             return {"status": "unavailable", "eval_id": None, "error": "Future AGI's server could not be reached."}
         try:
             r = evaluate("detect_hallucination", engine="turing", model="turing_flash", output=text, context=evidence,
-                         input="Explain to a compliance officer what this address check found, using only the evidence.",
+                         input=task,
                          fi_api_key=settings.key("FI_API_KEY"), fi_secret_key=settings.key("FI_SECRET_KEY"))
             passed, eval_id = getattr(r, "passed", None), (getattr(r, "metadata", None) or {}).get("eval_id")
             reason = clean(getattr(r, "reason", None) or getattr(r, "error", None))
@@ -96,7 +96,15 @@ def build(args):
                 "tracer": Tracer(_otel_tracer=base._otel_tracer, _provider=base._provider, _status=dict(base._status))}
     store = CheckStore(args.db or REPO_ROOT / "data/state" / ("withdrawal-sample.sqlite" if args.sample
                                                               else "withdrawal.sqlite"))
-    return create_app(make=make, store=store, sample=args.sample, hosted_eval=hosted,
+
+    more = replace(settings, llm_max_calls=16)  # four agents share one case
+    pay_review = hosted_reviewer(settings, "Summarise a stolen-payment case for a fraud officer, using only the facts.") if hosted else None
+
+    def make_payment() -> dict:
+        return {"provider": None if args.no_model else get_provider(more), "reviewer": pay_review,
+                "tracer": Tracer(_otel_tracer=base._otel_tracer, _provider=base._provider, _status=dict(base._status))}
+    pay_store = CheckStore(str(store.path).replace("withdrawal", "payment")) if str(store.path) != ":memory:" else CheckStore(":memory:")
+    return create_app(payments={"make": make_payment, "store": pay_store}, make=make, store=store, sample=args.sample, hosted_eval=hosted,
                       planner=provider.model if provider else "fixed rules", tracing=base.status()["future_agi"])
 
 

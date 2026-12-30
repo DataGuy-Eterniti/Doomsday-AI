@@ -31,7 +31,8 @@ INNER = ("/investigate", "/workspace", "/cases", "/q-status-all", "/q-status-pen
 FILES = {"app.js": "application/javascript", "live.js": "application/javascript", "theme.css": "text/css",
          "shell.js": "application/javascript", "graph.js": "application/javascript", "replay.js": "application/javascript", "app.css": "text/css", "geist.woff2": "font/woff2",
          "geist-mono.woff2": "font/woff2", "scene.js": "application/javascript", "logo.svg": "image/svg+xml",
-         "favicon.svg": "image/svg+xml", "robot-agent.webp": "image/webp", "robot-gate.webp": "image/webp",
+         "favicon.svg": "image/svg+xml", "wordmark.svg": "image/svg+xml", "payment.js": "application/javascript",
+         "payment.css": "text/css", "robot-agent.webp": "image/webp", "robot-gate.webp": "image/webp",
          "robot-futureagi.webp": "image/webp"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "
        "connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'")
@@ -48,7 +49,7 @@ class DecisionIn(BaseModel):
 
 
 def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool, planner: str, tracing: str,
-               hosted_eval: bool, max_running: int = 2) -> FastAPI:
+               hosted_eval: bool, max_running: int = 2, payments: dict | None = None) -> FastAPI:
     """``make(is_sample)`` returns fresh per-check parts: source, sanctions, provider, tracer, reviewer.
 
     Built-in sample addresses always use the synthetic ledger and list; every other address uses real data. A real
@@ -167,6 +168,11 @@ def create_app(*, make: Callable[[bool], dict], store: CheckStore, sample: bool,
     @app.get("/metrics")
     def prom():
         return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+    if payments:
+        from src.payments.web import add_payments
+
+        add_payments(app, guard=guard, token=token, **payments)
 
     @app.get("/healthz")
     def healthz():
