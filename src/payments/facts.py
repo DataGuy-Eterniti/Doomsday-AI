@@ -89,8 +89,13 @@ class Trail:
         get = lambda k: self.ledger.by_id.get(self.tx.get(str(k), ""))  # noqa: E731
         if kind == "fast_out":
             i, o = get(c.get("in")), get(c.get("out"))
-            if not i or not o or i.credit != a or o.debit != a or not self.tainted(i.id) or not self.tainted(o.id):
-                return False, f"Those transactions do not show stolen money entering and leaving {label}.", []
+            for t, name in ((i, "in"), (o, "out")):
+                if not t:
+                    return False, f"The “{name}” transaction for {label} does not exist.", []
+                if (t.credit if name == "in" else t.debit) != a:
+                    return False, f"The “{name}” transaction did not {'pay' if name == 'in' else 'come from'} {label}.", []
+                if not self.tainted(t.id):
+                    return False, f"The “{name}” transaction for {label} carried no stolen money.", []
             gap = o.at - i.at
             if not timedelta(0) <= gap <= FAST:
                 return False, f"The money did not leave {label} within 60 minutes of arriving.", []

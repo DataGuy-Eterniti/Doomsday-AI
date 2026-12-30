@@ -58,10 +58,22 @@ CSV, up to 20,000 rows. Needed: `transaction_id`, `date_time`, `debit_account_nu
 
 ## Scores
 
-21 made-up cases. Amounts are counted by code in both arms, so the test is about reading the message and treating accounts fairly.
+21 made-up cases per set. Amounts are counted by code in both arms, so the test is about reading the message and treating
+accounts fairly.
 
 | | Code only | Agents + code |
 |---|---|---|
-| Solved | 15 of 21 | not run yet |
+| `first` set, 30 December 2026 | 15 of 21 | **21 of 21** |
+| Message gives only a time, or an amount in words | 0 of 6 | **6 of 6** |
+| Traced the wrong payment | 0 | 0 |
+| Summaries that passed Future AGI | - | 12 of 17 written |
+| `second` set, new cases | 15 of 21 | not run yet |
 
-Code alone cannot read a message that gives only a time, or an amount in words. That is where the AI has to earn its place.
+**What the Gate stopped.** The agents filed 67 claims. The file proved 43; the Gate blocked 24. Blocked claims never affect a hold.
+
+**What the first run showed, and what changed.** Future AGI failed 5 of 17 summaries. Several gave the wrong amount to the wrong account.
+The Writer had been told that A1 split the money between three receivers, but not how much each one got, so it guessed. The
+Writer and Future AGI now get every payment that carried stolen money, and code also checks each time in the summary.
+
+**Limits.** One run, on cases we wrote ourselves. It is not a detection rate. The six extra cases come only from reading the
+message; the tracing and the holds are the same in both arms.

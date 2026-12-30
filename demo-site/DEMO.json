@@ -190,7 +190,7 @@
   "static/logo.svg": "6ee6b0ef70e94fb143960172292cb2802fbad7c6b892d6895291403aa1012859",
   "static/payment.css": "cd22aeb0ff367ed98387888f23640937b15007d06b786272fbd4f145369385a0",
   "static/payment.js": "16b14096643ed5cde87197754825a378b32935c3ad9bcec93f41c305a5bd701b",
-  "static/recorded.js": "05048a3f8d8fd81d896fe00eeb7003352413cc801c58d384595833698994cf0d",
+  "static/recorded.js": "bbf256240aba4a5f94a52acb87ac0f6fc2b299cca5c5defdc0f032a4d05c0d83",
   "static/replay.js": "74cb42b0648b6e3d4d73c7b830f0e72e89066c154c4483facde4e9ced5a37a36",
   "static/robot-agent.webp": "556f6506dcb2ba20854506c0329fb513551c4b71527957992ead6287ad32c425",
   "static/robot-futureagi.webp": "7a0ef96246c8ece006a47ffd21ef6590f16b8edfa08dc1d60ad8120fb346caa9",
@@ -207,7 +207,7 @@
   "workspace/screening/index.html": "3e0481982b66fcb622ddfcba0667716baebf9c55bb26515b4ce277df876c7b23",
   "workspace/settings/index.html": "b2b97276a14d1fc3693b89d587638d4b133687d762e7a23b18dec0ba764b36c0"
  },
- "joined_at_utc": "2026-12-30T21:01:36.022Z",
+ "joined_at_utc": "2026-12-30T21:54:43.175Z",
  "recorded_checks": [
   {
    "id": "sampleclean",

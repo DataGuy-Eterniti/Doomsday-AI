@@ -4,7 +4,7 @@
   python -m src.payments.evals                  the four AI agents (about 6 model replies per case, never more than 12)
   python -m src.payments.evals --hosted         also checks each summary with Future AGI (one check per case)
 
-21 made-up cases. In each, the customer has other payments that could be confused with the stolen one.
+21 made-up cases per set. The "first" set (30 Dec 2026) was used to improve the agents, so "second" is the default. In each, the customer has other payments that could be confused with the stolen one.
   amount     the message gives the amount
   pidgin     Pidgin, with shorthand such as 85k
   time       no amount, only when it happened
@@ -30,7 +30,7 @@ from src.payments.samples import Book
 from src.provenance import REPO_ROOT, sha256_bytes, utc_now_iso
 
 KINDS = ("amount", "pidgin", "time", "words", "two", "unsure", "trick")
-SEEDS = (101, 102, 103)
+SETS = {"first": (101, 102, 103), "second": (201, 202, 203)}
 
 
 def in_words(n: int) -> str:
@@ -75,12 +75,12 @@ def make_case(kind: str, seed: int) -> dict:
     return {"id": f"{kind}-{seed}", "kind": kind, "csv": b.csv(), "account": victim, "message": text, "stolen": stolen, "shop": shop, "mules": [m1, m2]}
 
 
-def cases() -> list[dict]:
-    return [make_case(k, s) for k in KINDS for s in SEEDS]
+def cases(name: str = "second") -> list[dict]:
+    return [make_case(k, s) for k in KINDS for s in SETS[name]]
 
 
-def fingerprint() -> str:
-    return sha256_bytes(json.dumps(cases(), sort_keys=True).encode())
+def fingerprint(name: str = "second") -> str:
+    return sha256_bytes(json.dumps(cases(name), sort_keys=True).encode())
 
 
 def run_case(c: dict, provider=None, tracer=None, reviewer=None) -> dict:
@@ -92,14 +92,14 @@ def run_case(c: dict, provider=None, tracer=None, reviewer=None) -> dict:
     asked = r["status"] == "choose"
     found = asked if c["kind"] == "unsure" else r["status"] == "done" and set(r["stolen"]) == set(c["stolen"])
     wrong = r["status"] == "done" and set(r["stolen"]) != set(c["stolen"])
-    out = {"case": c["id"], "kind": c["kind"], "read_right": found, "acted_on_wrong_payment": wrong, "asked": asked, "calls": case.calls, "ai_off": case.ai_off or None}
+    out = {"case": c["id"], "kind": c["kind"], "read_right": found, "acted_on_wrong_payment": wrong, "asked": asked, "calls": case.calls, "ai_off": case.ai_off or None, "rejections": case.rejections}
     if r["status"] == "done":
         by = {case.trail.account[a["account"]]: a for a in r["actions"]}
         mine = [x for x in r["claims"] if x["by"] == "model"]
         out.update(shop_protected=by.get(c["shop"], {}).get("action", "call") == "call",
                    mules_held=all(by[m]["action"] == "hold" for m in c["mules"] if m in by and by[m]["most"]),
-                   claims=len(mine), proved=sum(x["ok"] for x in mine), blocked=[x["text"] for x in mine if not x["ok"]],
-                   summary=r["summary"].get("check") or ("written" if r["summary"].get("text") else "none"), summary_reason=r["summary"].get("judge") or r["summary"].get("reason"),
+                   claims=len(mine), proved=sum(x["ok"] for x in mine), blocked=[x["text"] for x in mine if not x["ok"]], blocked_as_filed=[x["filed"] for x in mine if not x["ok"]],
+                   summary=r["summary"].get("check") or ("written" if r["summary"].get("text") else "none"), summary_reason=r["summary"].get("judge") or r["summary"].get("reason"), summary_text=case.draft,
                    seconds=r["seconds"])
     out["solved"] = bool(found and out.get("shop_protected", True) and out.get("mules_held", True))
     return out
@@ -127,8 +127,10 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rules-only", action="store_true")
     ap.add_argument("--hosted", action="store_true", help="check each summary with Future AGI (uses up to 21 checks)")
+    ap.add_argument("--set", choices=SETS, default="second")
     a = ap.parse_args()
-    todo, arms = cases(), {"Code only": [run_case(c) for c in cases()]}
+    todo = cases(a.set)
+    arms = {"Code only": [run_case(c) for c in todo]}
     model = None
     if not a.rules_only:
         from src.llm.providers import get_provider
@@ -156,6 +158,8 @@ def main() -> int:
             print(f"{x['case']:<11} {'solved' if x['solved'] else 'NOT SOLVED':<10}  {'asked' if x['asked'] else 'right payment' if x['read_right'] else 'WRONG PAYMENT' if x['acted_on_wrong_payment'] else 'not read'}"
                   f"  claims {x.get('proved', 0)}/{x.get('claims', 0)}  replies {x['calls']['used']}, rejected {x['calls']['rejected']}"
                   f"  summary {x.get('summary', '-')}  {x.get('seconds', '-')} s")
+            for q in x["rejections"][:2]:
+                print(f"    rejected ({q['who']}): {q['problem']}")
             for b in x.get("blocked", [])[:3]:
                 print(f"    blocked: {b}")
             if x.get("summary") not in ("passed", None):
@@ -165,7 +169,7 @@ def main() -> int:
     print("\n" + text)
     out = REPO_ROOT / "results/payment_evals" / f"{utc_now_iso().replace(':', '').split('.')[0].rstrip('Z')}Z.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"at": utc_now_iso(), "model": model, "cases_sha256": fingerprint(), "arms": arms}, indent=1, ensure_ascii=False), encoding="utf-8")
+    out.write_text(json.dumps({"at": utc_now_iso(), "model": model, "set": a.set, "cases_sha256": fingerprint(a.set), "arms": arms}, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"\nSaved {out.relative_to(REPO_ROOT).as_posix()}")
     return 0
 

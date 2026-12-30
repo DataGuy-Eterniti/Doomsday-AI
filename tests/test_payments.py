@@ -153,6 +153,18 @@ def test_summary_with_a_made_up_number_or_accusation_is_not_used():
     assert "61,000” is not in the facts" in prov.prompts[-1][1]["content"] and r["calls"]["rejected"] == 2
 
 
+def test_writer_and_future_agi_are_told_who_received_how_much():
+    """Regression, 30 Dec 2026: the payments were not in the facts, so the Writer guessed and Future AGI failed 5 of 17 summaries."""
+    sent = []
+    c, prov = case("split", [{"payments": ["D2"]}, {"action": "file", "claims": []}, {"action": "file", "claims": []},
+                             {"summary": "The customer lost ₦500,000 at 21:07 and A4 still holds ₦180,000 of it."}, {"summary": "The customer lost ₦500,000 at 21:00 and A4 still holds ₦180,000 of it."}],
+                   reviewer=lambda text, facts: sent.append(facts) or {"status": "passed", "eval_id": "e"})
+    r = c.run()
+    assert "A1 paid A2 ₦200,000, all of it stolen money." in sent[0] and "A1 sent to another bank ₦100,000" in sent[0] and "the customer paid A1 ₦500,000" in sent[0]
+    assert "“21:07” is not in the facts" in prov.prompts[-1][1]["content"] and r["calls"]["rejected"] == 1
+    assert r["summary"]["text"].count("21:00") == 1
+
+
 def test_summary_that_fails_future_agi_is_withheld():
     c, _ = case("shop", [{"payments": ["D1"]}, {"action": "file", "claims": []}, {"action": "file", "claims": []}, {"summary": "The customer lost ₦85,000 and ₦60,000 of it is still in A2."}],
                 reviewer=lambda *_: {"status": "failed", "eval_id": "e", "reason": "no"})
@@ -234,6 +246,7 @@ def test_page_asks_when_the_message_is_not_clear():
 
 
 def test_scored_cases_are_fair():
+    assert not {c["csv"] for c in evals.cases("first")} & {c["csv"] for c in evals.cases("second")}
     cs = evals.cases()
     assert len(cs) == 21 and len({c["id"] for c in cs}) == 21 and evals.in_words(145) == "one hundred and forty-five"
     rows = [evals.run_case(c) for c in cs]
