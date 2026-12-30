@@ -58,22 +58,33 @@ CSV, up to 20,000 rows. Needed: `transaction_id`, `date_time`, `debit_account_nu
 
 ## Scores
 
-21 made-up cases per set. Amounts are counted by code in both arms, so the test is about reading the message and treating
-accounts fairly.
+21 made-up cases per set, written by us. Amounts are counted by code in both arms, so the test is about reading the
+message and treating accounts fairly. Model: `nvidia/nemotron-3.5-lightning-30b-a3b` on the free tier.
 
-| | Code only | Agents + code |
+| | `first` set | `second` set (new cases) |
 |---|---|---|
-| `first` set, 30 December 2026 | 15 of 21 | **21 of 21** |
-| Message gives only a time, or an amount in words | 0 of 6 | **6 of 6** |
+| Solved, code only | 15 of 21 | 15 of 21 |
+| Solved, agents + code | **21 of 21** | **21 of 21** |
+| Message gives only a time, or an amount in words: code only / agents + code | 0 of 6 / **6 of 6** | 0 of 6 / **6 of 6** |
 | Traced the wrong payment | 0 | 0 |
-| Summaries that passed Future AGI | - | 12 of 17 written |
-| `second` set, new cases | 15 of 21 | not run yet |
+| AI claims: proved by the file / blocked by the Gate | 43 / 24 | 44 / 12 |
+| Summaries that passed Future AGI | 12 of 17 written | 15 of 18 written |
+| Run | 30 December 2026 | 30 December 2026 |
+| Result file | `results/payment_evals/2026-12-30T213843Z.json` | `results/payment_evals/2026-12-30T220816Z.json` |
 
-**What the Gate stopped.** The agents filed 67 claims. The file proved 43; the Gate blocked 24. Blocked claims never affect a hold.
+Blocked claims never affect a hold. In the "unsure" cases the agents ask the officer instead of writing a summary.
 
 **What the first run showed, and what changed.** Future AGI failed 5 of 17 summaries. Several gave the wrong amount to the wrong account.
 The Writer had been told that A1 split the money between three receivers, but not how much each one got, so it guessed. The
 Writer and Future AGI now get every payment that carried stolen money, and code also checks each time in the summary.
 
-**Limits.** One run, on cases we wrote ourselves. It is not a detection rate. The six extra cases come only from reading the
+**What the second run showed.** The second run used new cases and the changed Writer. Agents + code solved 21 of 21 again.
+Future AGI failed 3 of 18 summaries:
+- one gave A2 the wrong amount at 20:15;
+- one said "A2 needs the most care", which the file does not support;
+- one said A2 and A3 had no earlier activity, when the file only says this for A2.
+
+The cases are different from the first set, so the two runs cannot show how much the change helped.
+
+**Limits.** Two runs, on cases we wrote ourselves. It is not a detection rate. The six extra cases come only from reading the
 message; the tracing and the holds are the same in both arms.
