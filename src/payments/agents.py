@@ -24,6 +24,8 @@ from src.payments.facts import AGAINST, FOR, Trail
 from src.payments.ledger import Ledger, LedgerError, Txn, naira
 from src.payments.trace import RULES, follow_all
 
+ACCUSES = r"\b(thief|thieves|fraudster\w*|criminal\w*|launder\w*|guilty)\b"
+
 MAX_HISTORIES, MAX_BAD = 2, 2
 MAX_CALLS = 12  # per case, the project's NVIDIA limit: 1 Reader + 3 Hunter + 3 Defender + 1 Writer, and 4 spare for corrections
 
@@ -174,7 +176,7 @@ class Case:
             return [], "Which payment did the customer report?"
         if out[0]:
             tot = sum(self.ledger.by_id[i].amount for i in out[0])
-            self.emit("reader", f"The message is about {len(out[0])} payment{'s' if len(out[0]) != 1 else ''}, {naira(tot)} in total.", why=self.plain(out[1]))
+            self.emit("reader", f"The message is about {len(out[0])} payment{'s' if len(out[0]) != 1 else ''}, {naira(tot)} in total.", why=self.reason(out[1]))
         return out
 
     # ---------------------------------------------------------------- 3. the two sides
@@ -210,7 +212,7 @@ class Case:
                     with self.tracer.span("tool.open_history", kind="TOOL", input={"account": x}, attrs={"tool.name": "open_history"}) as tool:
                         opened.append(x)
                         tool.set_output(self.history(x))
-                    self.emit(side, f"Opened the history of {x}.", why=self.plain(why), focus=x)
+                    self.emit(side, f"Opened the history of {x}.", why=self.reason(why), focus=x)
                     continue
                 claims = got[1]
                 break
@@ -228,6 +230,10 @@ class Case:
     def history(self, x: str) -> str:
         self._h = getattr(self, "_h", {})
         return self._h.setdefault(x, self.trail.history(x))
+
+    def reason(self, text: str) -> str:
+        """An agent's reason, shown to the officer. One that calls somebody a criminal is not shown."""
+        return "" if re.search(ACCUSES, text, re.I) else self.plain(text)
 
     def plain(self, text: str) -> str:
         """Replace short transaction labels with something a person can look up."""
@@ -280,7 +286,7 @@ class Case:
             for tok in re.findall(token, text):
                 if tok.rstrip(",") not in allowed:
                     raise ValueError(f"“{tok.rstrip(',')}” is not in the facts. Copy numbers exactly.")
-            if w := re.search(r"\b(thief|thieves|fraudster|criminal|launder\w*|guilty)\b", text, re.I):
+            if w := re.search(ACCUSES, text, re.I):
                 raise ValueError(f"do not use the word “{w.group()}”. Nobody has been found guilty of anything.")
             return text
         with self.tracer.span("agent.writer", kind="AGENT", input=facts) as sp:

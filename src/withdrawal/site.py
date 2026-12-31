@@ -13,18 +13,19 @@ import json
 import re
 from pathlib import Path
 
-from src.provenance import REPO_ROOT, sha256_file, utc_now_iso
+from src.provenance import REPO_ROOT, sha256_bytes, sha256_file, utc_now_iso
 from src.ui.export_static import META_CSP, check_site
 from src.payments.agents import Case
 from src.payments.ledger import read_csv
 from src.payments.messages import drafts
 from src.payments.samples import samples
-from src.withdrawal import visuals
+from src.withdrawal import futureagi, visuals
 from src.withdrawal.agent import Investigation
 from src.withdrawal.sources import SAMPLES, SampleSource, sample_sanctions
 from src.withdrawal.store import CheckStore
 
 STATIC = Path(__file__).parent / "static"
+RUNS = REPO_ROOT / "results/payment_recorded.json"  # written by python -m src.withdrawal --record
 ASSETS = ("app.js", "app.css", "scene.js", "theme.css", "geist.woff2", "geist-mono.woff2", "GEIST-LICENSE.txt", "logo.svg", "wordmark.svg", "wordmark-title.svg", "payment.js", "payment.css",
           "robot-agent.webp", "robot-gate.webp", "robot-futureagi.webp")
 OLD_BANNER = re.compile(r'(<p class="banner" role="note" data-static-export>).*?(generated|exported) ([^.<]+ UTC)\..*?</p>', re.S)
@@ -71,14 +72,48 @@ def sample_checks() -> list[dict]:
     return out
 
 
+def case_sha(s: dict) -> str:
+    return sha256_bytes("\n".join((s["csv"], s["account"], s["message"])).encode())
+
+
+def record(make, path: Path = RUNS) -> int:
+    """Run each made-up case once with the live agents and keep the result, whatever it says. Incomplete runs are not kept."""
+    kept, missed = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}, 0
+    for s in samples():
+        ev: list[dict] = []
+        parts = make()
+        r = Case(read_csv(s["csv"]), s["account"], s["message"], emit=lambda who, text, ev=ev, **d: ev.append({"n": len(ev), "who": who, "text": text, **d}), **parts).run()
+        if r["status"] != "done" or not r["model"] or r["ai_off"] or r["summary"].get("check") not in ("passed", "failed"):
+            missed += 1
+            why = r.get("question") or r.get("ai_off") or r.get("summary", {}).get("reason")
+            print(f"  not kept  {s['title']}: {why}")
+            continue
+        if r["trace_id"]:
+            r["trace_sent"] = futureagi.reachable()
+            if r["trace_sent"]:
+                parts["tracer"].flush()
+        bad = sum(not c["ok"] for c in r["claims"])
+        kept[s["key"]] = {"case_sha256": case_sha(s), "at": utc_now_iso(), "result": r | {"made_up": True, "events": ev}}
+        print(f"  recorded  {s['title']}: {len(r['claims']) - bad} claims proved, {bad} blocked, summary {r['summary']['check']}, {r['seconds']} s")
+    path.write_text(json.dumps(kept, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    return missed
+
+
 def payment_checks() -> list[dict]:
-    """The made-up stolen-payment cases, worked by code only. Their account numbers belong to nobody."""
-    out = []
+    """The made-up stolen-payment cases. Their account numbers belong to nobody.
+
+    A live run saved by ``python -m src.withdrawal --record`` is replayed if its case has not changed. If not, code works the case."""
+    out, live = [], json.loads(RUNS.read_text(encoding="utf-8")) if RUNS.is_file() else {}
     for s in samples():
         ev: list[dict] = []
         case = Case(read_csv(s["csv"]), s["account"], s["message"], emit=lambda who, text, ev=ev, **d: ev.append({"n": len(ev), "who": who, "text": text, **d}))
-        r = case.run() | {"made_up": True, "events": ev}
-        out.append({"id": s["key"], "title": s["title"], "at": utc_now_iso(), "result": r, "drafts": drafts(case.trail, r["actions"])})
+        r, at = case.run() | {"made_up": True, "events": ev}, utc_now_iso()
+        saved = live.get(s["key"])
+        if saved and saved["case_sha256"] == case_sha(s) and saved["result"]["stolen"] == r["stolen"]:
+            r, at = saved["result"], saved["at"]
+        said = {"who": "customer", "text": f"“{s['message']}”"}
+        r["events"] = [{**e, "n": n} for n, e in enumerate([said, *r["events"]])]
+        out.append({"id": s["key"], "title": s["title"], "at": at, "result": r, "drafts": drafts(case.trail, r["actions"])})
     return out
 
 

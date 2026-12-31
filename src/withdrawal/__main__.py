@@ -105,6 +105,13 @@ def build(args):
         return {"provider": None if args.no_model else get_provider(more), "reviewer": pay_review,
                 "tracer": Tracer(_otel_tracer=base._otel_tracer, _provider=base._provider, _status=dict(base._status))}
     pay_store = CheckStore(str(store.path).replace("withdrawal", "payment")) if str(store.path) != ":memory:" else CheckStore(":memory:")
+    if args.record:
+        if args.no_model or not hosted:
+            print("Recording needs the model key and the Future AGI keys in .env.")
+            return 1
+        from src.withdrawal import site
+        print("Running the three made-up cases with the live agents. This takes a minute or two.")
+        return site.record(make_payment)
     return create_app(payments={"make": make_payment, "store": pay_store}, make=make, store=store, sample=args.sample, hosted_eval=hosted,
                       planner=provider.model if provider else "fixed rules", tracing=base.status()["future_agi"])
 
@@ -116,6 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-model", action="store_true", help="plan with fixed rules even if a model key is set")
     ap.add_argument("--no-hosted-eval", action="store_true", help="skip the Future AGI check (one call per check)")
     ap.add_argument("--check-futureagi", action="store_true", help="test the Future AGI connection (2 checks) and exit")
+    ap.add_argument("--record", action="store_true", help="run the three made-up payment cases live, save them for the public page, and exit")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--db", default=None)
@@ -126,6 +134,8 @@ def main(argv: list[str] | None = None) -> int:
     import uvicorn
 
     app = build(args)
+    if args.record:
+        return 1 if app else 0
     base = f"http://{'127.0.0.1' if args.host == '0.0.0.0' else args.host}:{args.port}"
     print(f"DOOMSDAY AI stolen payment: {base}/   Bitcoin check: {base}/address"
           f"  ({'offline, sample data only' if args.sample else 'live data'})")

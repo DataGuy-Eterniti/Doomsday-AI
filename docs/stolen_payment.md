@@ -56,6 +56,12 @@ CSV, up to 20,000 rows. Needed: `transaction_id`, `date_time`, `debit_account_nu
 - It is not connected to NIBSS or to any live system, places no holds and sends nothing.
 - All test data is made up by the authors. It has not been tested on a real export.
 
+## The public page
+
+`python -m src.withdrawal --record` runs the three made-up cases once with the live agents and Future AGI, and saves the results in
+`results/payment_recorded.json`, whatever they say. Runs the AI did not finish are not saved. `python -m src.withdrawal.site` then puts
+them on the public page. A case with no saved run is worked by code only, and the page says so.
+
 ## Scores
 
 21 made-up cases per set, written by us. Amounts are counted by code in both arms, so the test is about reading the

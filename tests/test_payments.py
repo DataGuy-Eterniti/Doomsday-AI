@@ -262,3 +262,32 @@ def test_scored_cases_are_fair():
     rows = [evals.run_case(c) for c in cs]
     assert sum(r["acted_on_wrong_payment"] for r in rows) == 0
     assert {r["kind"] for r in rows if not r["solved"]} == {"time", "words"}  # what plain code cannot read
+
+
+def test_public_page_replays_the_live_run_and_ignores_it_when_the_case_changes(tmp_path, monkeypatch):
+    from src.withdrawal import site
+    end = [{"action": "open", "account": "A1", "why": "a hub in a laundering network"}, {"action": "file", "claims": []}, {"action": "open", "account": "A1", "why": "to see who pays it"}, {"action": "file", "claims": []}]
+    replies = iter([[{"payments": [d]}, *end, {"summary": f"The customer lost {lost}, and this file shows where that money went next."}]
+                    for d, lost in (("D2", "₦500,000"), ("D1", "₦85,000"))] + [[]])
+    path = tmp_path / "runs.json"
+    make = lambda: {"provider": ScriptedProvider(responses=next(replies), max_calls=MAX_CALLS), "reviewer": lambda t, f: {"status": "failed", "eval_id": "e"}, "tracer": Tracer()}  # noqa: E731
+    assert site.record(make, path) == 1  # the third had no model replies, so it is not kept
+    text = path.read_text(encoding="utf-8")
+    assert set(json.loads(text)) == {"split", "shop"} and not any(a in text for s in S.values() for a in re.findall(r"\b\d{10}\b", s["csv"]))
+    monkeypatch.setattr(site, "RUNS", path)
+    split, shop, gone = site.payment_checks()
+    assert split["result"]["model"] and shop["result"]["model"] and not gone["result"]["model"]
+    assert [e["who"] for e in shop["result"]["events"][:2]] == ["customer", "reader"] and "85k" in shop["result"]["events"][0]["text"]
+    assert [e["n"] for e in shop["result"]["events"]] == list(range(len(shop["result"]["events"])))
+    assert "to see who pays it" in text and "laundering" not in text  # nobody on the trail has been found guilty
+    d = json.loads(text)
+    d["shop"]["case_sha256"] = "0"
+    path.write_text(json.dumps(d), encoding="utf-8")
+    assert not site.payment_checks()[1]["result"]["model"]
+
+
+def test_styles_ask_for_fonts_beside_them():
+    """Regression, 31 Dec 2026: /static/geist.woff2 does not exist on the public page, which lives under /Doomsday-AI/."""
+    from src.withdrawal.web import STATIC
+    for f in STATIC.glob("*.css"):
+        assert "url(/" not in f.read_text(encoding="utf-8"), f.name
