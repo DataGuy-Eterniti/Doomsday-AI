@@ -1,0 +1,2083 @@
+{
+ "split": {
+  "case_sha256": "6a731dde0fb32b534c429409276aa829a5bb5f47694bb18020c2ed58030b9d63",
+  "at": "2026-12-31T21:03:21.750Z",
+  "result": {
+   "status": "done",
+   "kind": "payment",
+   "address": "Payment TX00071",
+   "advice": "hold",
+   "source": "payment",
+   "stolen": [
+    "TX00071"
+   ],
+   "customer": "6596",
+   "total": 50000000,
+   "reported": [
+    {
+     "id": "TX00071",
+     "at": "2026-12-21T21:00:00",
+     "amount": 50000000
+    }
+   ],
+   "until": "2026-12-21T21:31:00",
+   "since": "2026-12-01T14:35:00",
+   "flow": {
+    "accounts": [
+     {
+      "id": "C",
+      "last4": "6596",
+      "hop": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "id": "A1",
+      "last4": "7180",
+      "hop": 1,
+      "least": 994000,
+      "most": 994000
+     },
+     {
+      "id": "A2",
+      "last4": "4218",
+      "hop": 2,
+      "least": 8000000,
+      "most": 8000000
+     },
+     {
+      "id": "A3",
+      "last4": "0078",
+      "hop": 2,
+      "least": 3996500,
+      "most": 3996500
+     },
+     {
+      "id": "A4",
+      "last4": "3122",
+      "hop": 3,
+      "least": 18000000,
+      "most": 18000000
+     }
+    ],
+    "rules": [
+     {
+      "key": "fifo",
+      "name": "First in, first out",
+      "total": 50000000,
+      "ends": {
+       "bank": 10000000,
+       "cash": 9000000,
+       "spent": 0,
+       "fees": 9500,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 994000,
+       "A2": 8000000,
+       "A3": 3996500,
+       "A4": 18000000
+      },
+      "moves": [
+       {
+        "txn": "TX00071",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 50000000
+       },
+       {
+        "txn": "TX00072",
+        "at": "2026-12-21T21:03:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 20000000
+       },
+       {
+        "txn": "TX00073",
+        "at": "2026-12-21T21:04:00",
+        "from": "A1",
+        "to": "A3",
+        "end": false,
+        "stolen": 15000000
+       },
+       {
+        "txn": "TX00074",
+        "at": "2026-12-21T21:06:00",
+        "from": "A1",
+        "to": "bank",
+        "end": true,
+        "stolen": 10000000
+       },
+       {
+        "txn": "TX00076",
+        "at": "2026-12-21T21:09:00",
+        "from": "A2",
+        "to": "A4",
+        "end": false,
+        "stolen": 12000000
+       },
+       {
+        "txn": "TX00077",
+        "at": "2026-12-21T21:11:00",
+        "from": "A3",
+        "to": "A4",
+        "end": false,
+        "stolen": 6000000
+       },
+       {
+        "txn": "TX00075",
+        "at": "2026-12-21T21:19:00",
+        "from": "A1",
+        "to": "cash",
+        "end": true,
+        "stolen": 4000000
+       },
+       {
+        "txn": "TX00078",
+        "at": "2026-12-21T21:31:00",
+        "from": "A3",
+        "to": "cash",
+        "end": true,
+        "stolen": 5000000
+       }
+      ],
+      "gaps": []
+     },
+     {
+      "key": "lifo",
+      "name": "Last in, first out",
+      "total": 50000000,
+      "ends": {
+       "bank": 10000000,
+       "cash": 9000000,
+       "spent": 0,
+       "fees": 9500,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 994000,
+       "A2": 8000000,
+       "A3": 3996500,
+       "A4": 18000000
+      },
+      "moves": [
+       {
+        "txn": "TX00071",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 50000000
+       },
+       {
+        "txn": "TX00072",
+        "at": "2026-12-21T21:03:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 20000000
+       },
+       {
+        "txn": "TX00073",
+        "at": "2026-12-21T21:04:00",
+        "from": "A1",
+        "to": "A3",
+        "end": false,
+        "stolen": 15000000
+       },
+       {
+        "txn": "TX00074",
+        "at": "2026-12-21T21:06:00",
+        "from": "A1",
+        "to": "bank",
+        "end": true,
+        "stolen": 10000000
+       },
+       {
+        "txn": "TX00076",
+        "at": "2026-12-21T21:09:00",
+        "from": "A2",
+        "to": "A4",
+        "end": false,
+        "stolen": 12000000
+       },
+       {
+        "txn": "TX00077",
+        "at": "2026-12-21T21:11:00",
+        "from": "A3",
+        "to": "A4",
+        "end": false,
+        "stolen": 6000000
+       },
+       {
+        "txn": "TX00075",
+        "at": "2026-12-21T21:19:00",
+        "from": "A1",
+        "to": "cash",
+        "end": true,
+        "stolen": 4000000
+       },
+       {
+        "txn": "TX00078",
+        "at": "2026-12-21T21:31:00",
+        "from": "A3",
+        "to": "cash",
+        "end": true,
+        "stolen": 5000000
+       }
+      ],
+      "gaps": []
+     },
+     {
+      "key": "shares",
+      "name": "Equal shares",
+      "total": 50000000,
+      "ends": {
+       "bank": 10000000,
+       "cash": 9000000,
+       "spent": 0,
+       "fees": 9500,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 994000,
+       "A2": 8000000,
+       "A3": 3996500,
+       "A4": 18000000
+      },
+      "moves": [
+       {
+        "txn": "TX00071",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 50000000
+       },
+       {
+        "txn": "TX00072",
+        "at": "2026-12-21T21:03:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 20000000
+       },
+       {
+        "txn": "TX00073",
+        "at": "2026-12-21T21:04:00",
+        "from": "A1",
+        "to": "A3",
+        "end": false,
+        "stolen": 15000000
+       },
+       {
+        "txn": "TX00074",
+        "at": "2026-12-21T21:06:00",
+        "from": "A1",
+        "to": "bank",
+        "end": true,
+        "stolen": 10000000
+       },
+       {
+        "txn": "TX00076",
+        "at": "2026-12-21T21:09:00",
+        "from": "A2",
+        "to": "A4",
+        "end": false,
+        "stolen": 12000000
+       },
+       {
+        "txn": "TX00077",
+        "at": "2026-12-21T21:11:00",
+        "from": "A3",
+        "to": "A4",
+        "end": false,
+        "stolen": 6000000
+       },
+       {
+        "txn": "TX00075",
+        "at": "2026-12-21T21:19:00",
+        "from": "A1",
+        "to": "cash",
+        "end": true,
+        "stolen": 4000000
+       },
+       {
+        "txn": "TX00078",
+        "at": "2026-12-21T21:31:00",
+        "from": "A3",
+        "to": "cash",
+        "end": true,
+        "stolen": 5000000
+       }
+      ],
+      "gaps": []
+     }
+    ]
+   },
+   "actions": [
+    {
+     "account": "A1",
+     "least": 994000,
+     "most": 994000,
+     "action": "hold",
+     "title": "Hold ₦9,940 now",
+     "why": "It behaves like an account used to pass stolen money on."
+    },
+    {
+     "account": "A2",
+     "least": 8000000,
+     "most": 8000000,
+     "action": "hold",
+     "title": "Hold ₦80,000 now",
+     "why": "It behaves like an account used to pass stolen money on."
+    },
+    {
+     "account": "A3",
+     "least": 3996500,
+     "most": 3996500,
+     "action": "hold",
+     "title": "Hold ₦39,965 now",
+     "why": "It behaves like an account used to pass stolen money on."
+    },
+    {
+     "account": "A4",
+     "least": 18000000,
+     "most": 18000000,
+     "action": "hold",
+     "title": "Hold ₦180,000 now",
+     "why": "It behaves like an account used to pass stolen money on."
+    }
+   ],
+   "claims": [
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": true,
+     "text": "Stolen money left A1 6 minutes after it arrived.",
+     "txns": [
+      "TX00071",
+      "TX00074"
+     ],
+     "type": "fast_out",
+     "account": "A1",
+     "filed": "{\"type\": \"fast_out\", \"account\": \"A1\", \"in\": \"TX00071\", \"out\": \"TX00074\"}"
+    },
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": false,
+     "text": "The “in” transaction did not pay A1.",
+     "txns": [],
+     "type": "fast_out",
+     "account": "A1",
+     "filed": "{\"type\": \"fast_out\", \"account\": \"A1\", \"in\": \"TX00072\", \"out\": \"TX00073\"}"
+    },
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": false,
+     "text": "The “in” transaction did not pay A1.",
+     "txns": [],
+     "type": "fast_out",
+     "account": "A1",
+     "filed": "{\"type\": \"fast_out\", \"account\": \"A1\", \"in\": \"TX00073\", \"out\": \"TX00075\"}"
+    },
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": false,
+     "text": "Those transactions do not all carry stolen money out of A4 within 60 minutes.",
+     "txns": [],
+     "type": "fan_out",
+     "account": "A4",
+     "filed": "{\"type\": \"fan_out\", \"account\": \"A4\", \"outs\": [\"TX00076\", \"TX00077\"]}"
+    },
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": false,
+     "text": "Those transactions do not show two accounts on the trail paying A2.",
+     "txns": [],
+     "type": "collects",
+     "account": "A2",
+     "filed": "{\"type\": \"collects\", \"account\": \"A2\", \"ins\": [\"TX00076\"]}"
+    },
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": false,
+     "text": "Those transactions do not show two accounts on the trail paying A3.",
+     "txns": [],
+     "type": "collects",
+     "account": "A3",
+     "filed": "{\"type\": \"collects\", \"account\": \"A3\", \"ins\": [\"TX00077\"]}"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A1 split the money between 4 receivers within 19 minutes.",
+     "txns": [
+      "TX00072",
+      "TX00073",
+      "TX00074",
+      "TX00075"
+     ],
+     "type": "fan_out",
+     "account": "A1"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A1 has no activity in this file before the stolen money arrived.",
+     "txns": [
+      "TX00071"
+     ],
+     "type": "first_use",
+     "account": "A1"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "Stolen money left A2 6 minutes after it arrived.",
+     "txns": [
+      "TX00072",
+      "TX00076"
+     ],
+     "type": "fast_out",
+     "account": "A2"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A2 has no activity in this file before the stolen money arrived.",
+     "txns": [
+      "TX00072"
+     ],
+     "type": "first_use",
+     "account": "A2"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "Stolen money left A3 7 minutes after it arrived.",
+     "txns": [
+      "TX00073",
+      "TX00077"
+     ],
+     "type": "fast_out",
+     "account": "A3"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A3 has no activity in this file before the stolen money arrived.",
+     "txns": [
+      "TX00073"
+     ],
+     "type": "first_use",
+     "account": "A3"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A4 has no activity in this file before the stolen money arrived.",
+     "txns": [
+      "TX00076"
+     ],
+     "type": "first_use",
+     "account": "A4"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A4 collected stolen money from 2 accounts on the trail.",
+     "txns": [
+      "TX00076",
+      "TX00077"
+     ],
+     "type": "collects",
+     "account": "A4"
+    },
+    {
+     "side": "defender",
+     "by": "code",
+     "ok": true,
+     "text": "Nothing has left A4 since the stolen money arrived.",
+     "txns": [
+      "TX00076"
+     ],
+     "type": "untouched",
+     "account": "A4"
+    }
+   ],
+   "facts": "The customer reported 1 payment, ₦500,000 in total: ₦500,000 at 21:00 on 21 Dec.\nThe file ends at 21:31 on 21 Dec.\n₦100,000 left for other banks.\n₦90,000 was taken out as cash.\n₦95 went on fees.\nA1 received stolen money from the customer at 21:00 and still holds ₦9,940 of it. Action for A1: Hold ₦9,940 now.\nA2 received stolen money from A1 at 21:03 and still holds ₦80,000 of it. Action for A2: Hold ₦80,000 now.\nA3 received stolen money from A1 at 21:04 and still holds ₦39,965 of it. Action for A3: Hold ₦39,965 now.\nA4 received stolen money from A2 at 21:09 and still holds ₦180,000 of it. Action for A4: Hold ₦180,000 now.\nAt 21:00 on 21 Dec, the customer paid A1 ₦500,000, all of it stolen money.\nAt 21:03 on 21 Dec, A1 paid A2 ₦200,000, all of it stolen money.\nAt 21:04 on 21 Dec, A1 paid A3 ₦150,000, all of it stolen money.\nAt 21:06 on 21 Dec, A1 sent to another bank ₦100,000, all of it stolen money.\nAt 21:09 on 21 Dec, A2 paid A4 ₦120,000, all of it stolen money.\nAt 21:11 on 21 Dec, A3 paid A4 ₦60,000, all of it stolen money.\nAt 21:19 on 21 Dec, A1 took out as cash ₦40,000, all of it stolen money.\nAt 21:31 on 21 Dec, A3 took out as cash ₦50,000, all of it stolen money.\nStolen money left A1 6 minutes after it arrived.\nA1 split the money between 4 receivers within 19 minutes.\nA1 has no activity in this file before the stolen money arrived.\nStolen money left A2 6 minutes after it arrived.\nA2 has no activity in this file before the stolen money arrived.\nStolen money left A3 7 minutes after it arrived.\nA3 has no activity in this file before the stolen money arrived.\nA4 has no activity in this file before the stolen money arrived.\nA4 collected stolen money from 2 accounts on the trail.\nNothing has left A4 since the stolen money arrived.",
+   "summary": {
+    "check": "passed",
+    "eval_id": "6d019d9a-9433-455e-b740-8ff98dac222d",
+    "judge": "The output accurately summarizes the transaction flow and current account balances based on the provided context. All specific dates, times, amounts, and account identifiers are consistent with the source material. The final assessment regarding A4 is a logical inference derived directly from the pr",
+    "status": "shown",
+    "text": "On 21 Dec at 21:00, the customer sent ₦500,000 stolen money to A1. A1 forwarded ₦200,000 to A2 at 21:03, ₦150,000 to A3 at 21:04, and ₦100,000 to another bank at 21:06. A2 sent ₦120,000 to A4 at 21:09, and A3 sent ₦60,000 to A4 at 21:11. A1 withdrew ₦40,000 cash at 21:19; A3 withdrew ₦50,000 cash at 21:31. Currently, A1 holds ₦9,940, A2 holds ₦80,000, A3 holds ₦39,965, and A4 holds ₦180,000. The account needing the most care is A4, holding the largest remaining balance of ₦180,000."
+   },
+   "limits": [
+    "Only this file was read: 01 Dec to 21 Dec 2026, 21:31. Money may have moved since.",
+    "When stolen money mixes with other money, no one can say which naira is which. Three counting rules are used, and differences are shown.",
+    "Money that left for another bank cannot be followed from here. That bank has to continue the trace.",
+    "A proven claim describes what an account did. It does not show who owns it or what they knew."
+   ],
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ai_off": null,
+   "calls": {
+    "used": 7,
+    "rejected": 2
+   },
+   "trace_id": "4318a119fb82425eb4e748fed87e644f",
+   "seconds": 27.1,
+   "trace_sent": true,
+   "made_up": true,
+   "events": [
+    {
+     "n": 0,
+     "who": "reader",
+     "text": "The message is about 1 payment, ₦500,000 in total.",
+     "why": "Message states ₦500,000 left 'around 9pm', which matches D2 (₦500,000 at 21:00)."
+    },
+    {
+     "n": 1,
+     "who": "tracer",
+     "text": "Followed ₦500,000 through 4 accounts. Every kobo is accounted for.",
+     "flow": {
+      "accounts": [
+       {
+        "id": "C",
+        "last4": "6596",
+        "hop": 0,
+        "least": 0,
+        "most": 0
+       },
+       {
+        "id": "A1",
+        "last4": "7180",
+        "hop": 1,
+        "least": 994000,
+        "most": 994000
+       },
+       {
+        "id": "A2",
+        "last4": "4218",
+        "hop": 2,
+        "least": 8000000,
+        "most": 8000000
+       },
+       {
+        "id": "A3",
+        "last4": "0078",
+        "hop": 2,
+        "least": 3996500,
+        "most": 3996500
+       },
+       {
+        "id": "A4",
+        "last4": "3122",
+        "hop": 3,
+        "least": 18000000,
+        "most": 18000000
+       }
+      ],
+      "rules": [
+       {
+        "key": "fifo",
+        "name": "First in, first out",
+        "total": 50000000,
+        "ends": {
+         "bank": 10000000,
+         "cash": 9000000,
+         "spent": 0,
+         "fees": 9500,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 994000,
+         "A2": 8000000,
+         "A3": 3996500,
+         "A4": 18000000
+        },
+        "moves": [
+         {
+          "txn": "TX00071",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 50000000
+         },
+         {
+          "txn": "TX00072",
+          "at": "2026-12-21T21:03:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 20000000
+         },
+         {
+          "txn": "TX00073",
+          "at": "2026-12-21T21:04:00",
+          "from": "A1",
+          "to": "A3",
+          "end": false,
+          "stolen": 15000000
+         },
+         {
+          "txn": "TX00074",
+          "at": "2026-12-21T21:06:00",
+          "from": "A1",
+          "to": "bank",
+          "end": true,
+          "stolen": 10000000
+         },
+         {
+          "txn": "TX00076",
+          "at": "2026-12-21T21:09:00",
+          "from": "A2",
+          "to": "A4",
+          "end": false,
+          "stolen": 12000000
+         },
+         {
+          "txn": "TX00077",
+          "at": "2026-12-21T21:11:00",
+          "from": "A3",
+          "to": "A4",
+          "end": false,
+          "stolen": 6000000
+         },
+         {
+          "txn": "TX00075",
+          "at": "2026-12-21T21:19:00",
+          "from": "A1",
+          "to": "cash",
+          "end": true,
+          "stolen": 4000000
+         },
+         {
+          "txn": "TX00078",
+          "at": "2026-12-21T21:31:00",
+          "from": "A3",
+          "to": "cash",
+          "end": true,
+          "stolen": 5000000
+         }
+        ],
+        "gaps": []
+       },
+       {
+        "key": "lifo",
+        "name": "Last in, first out",
+        "total": 50000000,
+        "ends": {
+         "bank": 10000000,
+         "cash": 9000000,
+         "spent": 0,
+         "fees": 9500,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 994000,
+         "A2": 8000000,
+         "A3": 3996500,
+         "A4": 18000000
+        },
+        "moves": [
+         {
+          "txn": "TX00071",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 50000000
+         },
+         {
+          "txn": "TX00072",
+          "at": "2026-12-21T21:03:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 20000000
+         },
+         {
+          "txn": "TX00073",
+          "at": "2026-12-21T21:04:00",
+          "from": "A1",
+          "to": "A3",
+          "end": false,
+          "stolen": 15000000
+         },
+         {
+          "txn": "TX00074",
+          "at": "2026-12-21T21:06:00",
+          "from": "A1",
+          "to": "bank",
+          "end": true,
+          "stolen": 10000000
+         },
+         {
+          "txn": "TX00076",
+          "at": "2026-12-21T21:09:00",
+          "from": "A2",
+          "to": "A4",
+          "end": false,
+          "stolen": 12000000
+         },
+         {
+          "txn": "TX00077",
+          "at": "2026-12-21T21:11:00",
+          "from": "A3",
+          "to": "A4",
+          "end": false,
+          "stolen": 6000000
+         },
+         {
+          "txn": "TX00075",
+          "at": "2026-12-21T21:19:00",
+          "from": "A1",
+          "to": "cash",
+          "end": true,
+          "stolen": 4000000
+         },
+         {
+          "txn": "TX00078",
+          "at": "2026-12-21T21:31:00",
+          "from": "A3",
+          "to": "cash",
+          "end": true,
+          "stolen": 5000000
+         }
+        ],
+        "gaps": []
+       },
+       {
+        "key": "shares",
+        "name": "Equal shares",
+        "total": 50000000,
+        "ends": {
+         "bank": 10000000,
+         "cash": 9000000,
+         "spent": 0,
+         "fees": 9500,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 994000,
+         "A2": 8000000,
+         "A3": 3996500,
+         "A4": 18000000
+        },
+        "moves": [
+         {
+          "txn": "TX00071",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 50000000
+         },
+         {
+          "txn": "TX00072",
+          "at": "2026-12-21T21:03:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 20000000
+         },
+         {
+          "txn": "TX00073",
+          "at": "2026-12-21T21:04:00",
+          "from": "A1",
+          "to": "A3",
+          "end": false,
+          "stolen": 15000000
+         },
+         {
+          "txn": "TX00074",
+          "at": "2026-12-21T21:06:00",
+          "from": "A1",
+          "to": "bank",
+          "end": true,
+          "stolen": 10000000
+         },
+         {
+          "txn": "TX00076",
+          "at": "2026-12-21T21:09:00",
+          "from": "A2",
+          "to": "A4",
+          "end": false,
+          "stolen": 12000000
+         },
+         {
+          "txn": "TX00077",
+          "at": "2026-12-21T21:11:00",
+          "from": "A3",
+          "to": "A4",
+          "end": false,
+          "stolen": 6000000
+         },
+         {
+          "txn": "TX00075",
+          "at": "2026-12-21T21:19:00",
+          "from": "A1",
+          "to": "cash",
+          "end": true,
+          "stolen": 4000000
+         },
+         {
+          "txn": "TX00078",
+          "at": "2026-12-21T21:31:00",
+          "from": "A3",
+          "to": "cash",
+          "end": true,
+          "stolen": 5000000
+         }
+        ],
+        "gaps": []
+       }
+      ]
+     },
+     "tone": "ok"
+    },
+    {
+     "n": 2,
+     "who": "hunter",
+     "text": "Opened the history of A1.",
+     "why": "First account on trail, earliest timestamp, must verify if money moved",
+     "focus": "A1"
+    },
+    {
+     "n": 3,
+     "who": "hunter",
+     "text": "Opened the history of A4.",
+     "why": "largest balance and second latest arrival time; likely collector or final stop",
+     "focus": "A4"
+    },
+    {
+     "n": 4,
+     "who": "hunter",
+     "text": "Filed 6 claims."
+    },
+    {
+     "n": 5,
+     "who": "defender",
+     "text": "Opened the history of A1.",
+     "why": "search for 5+ incoming payments from distinct people",
+     "focus": "A1"
+    },
+    {
+     "n": 6,
+     "who": "defender",
+     "text": "Opened the history of A3.",
+     "why": "Review transaction history to identify honest activity patterns",
+     "focus": "A3"
+    },
+    {
+     "n": 7,
+     "who": "defender",
+     "text": "Reply not used: that was not a JSON object.",
+     "tone": "warn"
+    },
+    {
+     "n": 8,
+     "who": "defender",
+     "text": "Reply not used: that was not a JSON object.",
+     "tone": "warn"
+    },
+    {
+     "n": 9,
+     "who": "defender",
+     "text": "Filed no claims. The file gave nothing to argue."
+    },
+    {
+     "n": 10,
+     "who": "gate",
+     "text": "10 claims proved, 5 blocked.",
+     "tone": "warn"
+    },
+    {
+     "n": 11,
+     "who": "writer",
+     "text": "Wrote the case summary. Code found every number and account in the facts."
+    },
+    {
+     "n": 12,
+     "who": "futureagi",
+     "text": "The summary is supported by the facts.",
+     "tone": "ok"
+    }
+   ]
+  }
+ },
+ "shop": {
+  "case_sha256": "0aee1f416ebece679b7b5f2a7dfefe12eb7ba18d936aa000e878bfe1b2e75b92",
+  "at": "2026-12-31T21:03:43.032Z",
+  "result": {
+   "status": "done",
+   "kind": "payment",
+   "address": "Payment TX00104",
+   "advice": "hold",
+   "source": "payment",
+   "stolen": [
+    "TX00104"
+   ],
+   "customer": "9030",
+   "total": 8500000,
+   "reported": [
+    {
+     "id": "TX00104",
+     "at": "2026-12-21T21:00:00",
+     "amount": 8500000
+    }
+   ],
+   "until": "2026-12-21T21:40:00",
+   "since": "2026-12-01T09:32:00",
+   "flow": {
+    "accounts": [
+     {
+      "id": "C",
+      "last4": "9030",
+      "hop": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "id": "A1",
+      "last4": "9286",
+      "hop": 1,
+      "least": 496500,
+      "most": 496500
+     },
+     {
+      "id": "A2",
+      "last4": "8745",
+      "hop": 2,
+      "least": 6000000,
+      "most": 6000000
+     }
+    ],
+    "rules": [
+     {
+      "key": "fifo",
+      "name": "First in, first out",
+      "total": 8500000,
+      "ends": {
+       "bank": 0,
+       "cash": 2000000,
+       "spent": 0,
+       "fees": 3500,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 496500,
+       "A2": 6000000
+      },
+      "moves": [
+       {
+        "txn": "TX00104",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 8500000
+       },
+       {
+        "txn": "TX00105",
+        "at": "2026-12-21T21:14:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 6000000
+       },
+       {
+        "txn": "TX00106",
+        "at": "2026-12-21T21:22:00",
+        "from": "A1",
+        "to": "cash",
+        "end": true,
+        "stolen": 2000000
+       }
+      ],
+      "gaps": []
+     },
+     {
+      "key": "lifo",
+      "name": "Last in, first out",
+      "total": 8500000,
+      "ends": {
+       "bank": 0,
+       "cash": 2000000,
+       "spent": 0,
+       "fees": 3500,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 496500,
+       "A2": 6000000
+      },
+      "moves": [
+       {
+        "txn": "TX00104",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 8500000
+       },
+       {
+        "txn": "TX00105",
+        "at": "2026-12-21T21:14:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 6000000
+       },
+       {
+        "txn": "TX00106",
+        "at": "2026-12-21T21:22:00",
+        "from": "A1",
+        "to": "cash",
+        "end": true,
+        "stolen": 2000000
+       }
+      ],
+      "gaps": []
+     },
+     {
+      "key": "shares",
+      "name": "Equal shares",
+      "total": 8500000,
+      "ends": {
+       "bank": 0,
+       "cash": 2000000,
+       "spent": 0,
+       "fees": 3500,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 496500,
+       "A2": 6000000
+      },
+      "moves": [
+       {
+        "txn": "TX00104",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 8500000
+       },
+       {
+        "txn": "TX00105",
+        "at": "2026-12-21T21:14:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 6000000
+       },
+       {
+        "txn": "TX00106",
+        "at": "2026-12-21T21:22:00",
+        "from": "A1",
+        "to": "cash",
+        "end": true,
+        "stolen": 2000000
+       }
+      ],
+      "gaps": []
+     }
+    ]
+   },
+   "actions": [
+    {
+     "account": "A1",
+     "least": 496500,
+     "most": 496500,
+     "action": "hold",
+     "title": "Hold ₦4,965 now",
+     "why": "It behaves like an account used to pass stolen money on."
+    },
+    {
+     "account": "A2",
+     "least": 6000000,
+     "most": 6000000,
+     "action": "call",
+     "title": "Call the owner. Hold no more than ₦60,000",
+     "why": "This looks like someone who is paid regularly, such as a shop. Do not block the whole account."
+    }
+   ],
+   "claims": [
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": true,
+     "text": "Stolen money left A1 14 minutes after it arrived.",
+     "txns": [
+      "TX00104",
+      "TX00105"
+     ],
+     "type": "fast_out",
+     "account": "A1",
+     "filed": "{\"type\": \"fast_out\", \"account\": \"A1\", \"in\": \"TX00104\", \"out\": \"TX00105\"}"
+    },
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": true,
+     "text": "A1 has no activity in this file before the stolen money arrived.",
+     "txns": [
+      "TX00104"
+     ],
+     "type": "first_use",
+     "account": "A1",
+     "filed": "{\"type\": \"first_use\", \"account\": \"A1\"}"
+    },
+    {
+     "side": "defender",
+     "by": "model",
+     "ok": true,
+     "text": "A2 received 34 payments from 12 different payers before this.",
+     "txns": [
+      "TX00075",
+      "TX00094",
+      "TX00081"
+     ],
+     "type": "regular_receiver",
+     "account": "A2",
+     "filed": "{\"type\": \"regular_receiver\", \"account\": \"A2\"}"
+    },
+    {
+     "side": "defender",
+     "by": "code",
+     "ok": true,
+     "text": "A2 was already in use 20 days before the stolen money arrived.",
+     "txns": [
+      "TX00071"
+     ],
+     "type": "long_use",
+     "account": "A2"
+    },
+    {
+     "side": "defender",
+     "by": "code",
+     "ok": true,
+     "text": "Nothing has left A2 since the stolen money arrived.",
+     "txns": [
+      "TX00105"
+     ],
+     "type": "untouched",
+     "account": "A2"
+    }
+   ],
+   "facts": "The customer reported 1 payment, ₦85,000 in total: ₦85,000 at 21:00 on 21 Dec.\nThe file ends at 21:40 on 21 Dec.\n₦20,000 was taken out as cash.\n₦35 went on fees.\nA1 received stolen money from the customer at 21:00 and still holds ₦4,965 of it. Action for A1: Hold ₦4,965 now.\nA2 received stolen money from A1 at 21:14 and still holds ₦60,000 of it. Action for A2: Call the owner. Hold no more than ₦60,000.\nAt 21:00 on 21 Dec, the customer paid A1 ₦85,000, all of it stolen money.\nAt 21:14 on 21 Dec, A1 paid A2 ₦60,000, all of it stolen money.\nAt 21:22 on 21 Dec, A1 took out as cash ₦20,000, all of it stolen money.\nStolen money left A1 14 minutes after it arrived.\nA1 has no activity in this file before the stolen money arrived.\nA2 received 34 payments from 12 different payers before this.\nA2 was already in use 20 days before the stolen money arrived.\nNothing has left A2 since the stolen money arrived.",
+   "summary": {
+    "check": "passed",
+    "eval_id": "f2baec00-c888-4b94-a460-960cd2edf572",
+    "judge": "The output accurately summarizes the stolen payment case using only the facts provided in the context. All figures, such as the ₦85,000 initial payment, the ₦20,000 cash withdrawal, the ₦35 in fees, and the specific holdings of A1 and A2, are directly supported by the context. The timeline and histo",
+    "status": "shown",
+    "text": "At 21:00 on 21 Dec, the customer sent ₦85,000 stolen money to A1. Stolen money left A1 14 minutes later: ₦20,000 taken as cash and ₦35 in fees. ₦4,965 remains with A1; ₦60,000 was sent to A2 and is still held there. A2 received the stolen money 14 minutes after it arrived at A1 and has held it with no other outflow since. A2 was already active 20 days prior and received 34 prior payments from 12 other payers. A1 currently holds ₦4,965 of stolen money; A2 currently holds ₦60,000 of stolen money. Action for A1: Hold ₦4,965 now. Action for A2: Call the owner. Hold no more than ₦60,000."
+   },
+   "limits": [
+    "Only this file was read: 01 Dec to 21 Dec 2026, 21:40. Money may have moved since.",
+    "When stolen money mixes with other money, no one can say which naira is which. Three counting rules are used, and differences are shown.",
+    "A proven claim describes what an account did. It does not show who owns it or what they knew."
+   ],
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ai_off": null,
+   "calls": {
+    "used": 8,
+    "rejected": 0
+   },
+   "trace_id": "322bb06ca6b04eee91ce6fca4bf9197b",
+   "seconds": 20.9,
+   "trace_sent": true,
+   "made_up": true,
+   "events": [
+    {
+     "n": 0,
+     "who": "reader",
+     "text": "The message is about 1 payment, ₦85,000 in total.",
+     "why": "Amount and timing match customer report"
+    },
+    {
+     "n": 1,
+     "who": "tracer",
+     "text": "Followed ₦85,000 through 2 accounts. Every kobo is accounted for.",
+     "flow": {
+      "accounts": [
+       {
+        "id": "C",
+        "last4": "9030",
+        "hop": 0,
+        "least": 0,
+        "most": 0
+       },
+       {
+        "id": "A1",
+        "last4": "9286",
+        "hop": 1,
+        "least": 496500,
+        "most": 496500
+       },
+       {
+        "id": "A2",
+        "last4": "8745",
+        "hop": 2,
+        "least": 6000000,
+        "most": 6000000
+       }
+      ],
+      "rules": [
+       {
+        "key": "fifo",
+        "name": "First in, first out",
+        "total": 8500000,
+        "ends": {
+         "bank": 0,
+         "cash": 2000000,
+         "spent": 0,
+         "fees": 3500,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 496500,
+         "A2": 6000000
+        },
+        "moves": [
+         {
+          "txn": "TX00104",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 8500000
+         },
+         {
+          "txn": "TX00105",
+          "at": "2026-12-21T21:14:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 6000000
+         },
+         {
+          "txn": "TX00106",
+          "at": "2026-12-21T21:22:00",
+          "from": "A1",
+          "to": "cash",
+          "end": true,
+          "stolen": 2000000
+         }
+        ],
+        "gaps": []
+       },
+       {
+        "key": "lifo",
+        "name": "Last in, first out",
+        "total": 8500000,
+        "ends": {
+         "bank": 0,
+         "cash": 2000000,
+         "spent": 0,
+         "fees": 3500,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 496500,
+         "A2": 6000000
+        },
+        "moves": [
+         {
+          "txn": "TX00104",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 8500000
+         },
+         {
+          "txn": "TX00105",
+          "at": "2026-12-21T21:14:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 6000000
+         },
+         {
+          "txn": "TX00106",
+          "at": "2026-12-21T21:22:00",
+          "from": "A1",
+          "to": "cash",
+          "end": true,
+          "stolen": 2000000
+         }
+        ],
+        "gaps": []
+       },
+       {
+        "key": "shares",
+        "name": "Equal shares",
+        "total": 8500000,
+        "ends": {
+         "bank": 0,
+         "cash": 2000000,
+         "spent": 0,
+         "fees": 3500,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 496500,
+         "A2": 6000000
+        },
+        "moves": [
+         {
+          "txn": "TX00104",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 8500000
+         },
+         {
+          "txn": "TX00105",
+          "at": "2026-12-21T21:14:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 6000000
+         },
+         {
+          "txn": "TX00106",
+          "at": "2026-12-21T21:22:00",
+          "from": "A1",
+          "to": "cash",
+          "end": true,
+          "stolen": 2000000
+         }
+        ],
+        "gaps": []
+       }
+      ]
+     },
+     "tone": "ok"
+    },
+    {
+     "n": 2,
+     "who": "hunter",
+     "text": "Opened the history of A1.",
+     "why": "Verify timing and destination of initial stolen money movement",
+     "focus": "A1"
+    },
+    {
+     "n": 3,
+     "who": "hunter",
+     "text": "Opened the history of A2.",
+     "why": "",
+     "focus": "A2"
+    },
+    {
+     "n": 4,
+     "who": "hunter",
+     "text": "Filed 2 claims."
+    },
+    {
+     "n": 5,
+     "who": "defender",
+     "text": "Opened the history of A1.",
+     "why": "Verify if stolen funds left A1 before being passed on",
+     "focus": "A1"
+    },
+    {
+     "n": 6,
+     "who": "defender",
+     "text": "Opened the history of A2.",
+     "why": "to check transaction volume and patterns",
+     "focus": "A2"
+    },
+    {
+     "n": 7,
+     "who": "defender",
+     "text": "Filed 1 claim."
+    },
+    {
+     "n": 8,
+     "who": "gate",
+     "text": "5 claims proved, 0 blocked.",
+     "tone": "ok"
+    },
+    {
+     "n": 9,
+     "who": "writer",
+     "text": "Wrote the case summary. Code found every number and account in the facts."
+    },
+    {
+     "n": 10,
+     "who": "futureagi",
+     "text": "The summary is supported by the facts.",
+     "tone": "ok"
+    }
+   ]
+  }
+ },
+ "gone": {
+  "case_sha256": "b47b048afe68c48a3461abcaca4f0674f1dd995a28c65743f0a98e45eb794a7c",
+  "at": "2026-12-31T21:03:57.695Z",
+  "result": {
+   "status": "done",
+   "kind": "payment",
+   "address": "Payment TX00070, TX00071",
+   "advice": "hold",
+   "source": "payment",
+   "stolen": [
+    "TX00070",
+    "TX00071"
+   ],
+   "customer": "0190",
+   "total": 20000000,
+   "reported": [
+    {
+     "id": "TX00070",
+     "at": "2026-12-21T21:00:00",
+     "amount": 12000000
+    },
+    {
+     "id": "TX00071",
+     "at": "2026-12-21T21:02:00",
+     "amount": 8000000
+    }
+   ],
+   "until": "2026-12-21T21:12:00",
+   "since": "2026-12-01T19:12:00",
+   "flow": {
+    "accounts": [
+     {
+      "id": "C",
+      "last4": "0190",
+      "hop": 0,
+      "least": 0,
+      "most": 0
+     },
+     {
+      "id": "A1",
+      "last4": "5365",
+      "hop": 1,
+      "least": 497500,
+      "most": 797500
+     },
+     {
+      "id": "A2",
+      "last4": "5900",
+      "hop": 2,
+      "least": 1475370,
+      "most": 1497500
+     }
+    ],
+    "rules": [
+     {
+      "key": "fifo",
+      "name": "First in, first out",
+      "total": 20000000,
+      "ends": {
+       "bank": 17700000,
+       "cash": 0,
+       "spent": 0,
+       "fees": 5000,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 797500,
+       "A2": 1497500
+      },
+      "moves": [
+       {
+        "txn": "TX00070",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 12000000
+       },
+       {
+        "txn": "TX00071",
+        "at": "2026-12-21T21:02:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 8000000
+       },
+       {
+        "txn": "TX00072",
+        "at": "2026-12-21T21:05:00",
+        "from": "A1",
+        "to": "bank",
+        "end": true,
+        "stolen": 14700000
+       },
+       {
+        "txn": "TX00073",
+        "at": "2026-12-21T21:07:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 4500000
+       },
+       {
+        "txn": "TX00074",
+        "at": "2026-12-21T21:12:00",
+        "from": "A2",
+        "to": "bank",
+        "end": true,
+        "stolen": 3000000
+       }
+      ],
+      "gaps": []
+     },
+     {
+      "key": "lifo",
+      "name": "Last in, first out",
+      "total": 20000000,
+      "ends": {
+       "bank": 18000000,
+       "cash": 0,
+       "spent": 0,
+       "fees": 5000,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 497500,
+       "A2": 1497500
+      },
+      "moves": [
+       {
+        "txn": "TX00070",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 12000000
+       },
+       {
+        "txn": "TX00071",
+        "at": "2026-12-21T21:02:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 8000000
+       },
+       {
+        "txn": "TX00072",
+        "at": "2026-12-21T21:05:00",
+        "from": "A1",
+        "to": "bank",
+        "end": true,
+        "stolen": 15000000
+       },
+       {
+        "txn": "TX00073",
+        "at": "2026-12-21T21:07:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 4500000
+       },
+       {
+        "txn": "TX00074",
+        "at": "2026-12-21T21:12:00",
+        "from": "A2",
+        "to": "bank",
+        "end": true,
+        "stolen": 3000000
+       }
+      ],
+      "gaps": []
+     },
+     {
+      "key": "shares",
+      "name": "Equal shares",
+      "total": 20000000,
+      "ends": {
+       "bank": 17733989,
+       "cash": 0,
+       "spent": 0,
+       "fees": 4926,
+       "returned": 0,
+       "unrecorded": 0,
+       "unknown": 0
+      },
+      "held": {
+       "A1": 785715,
+       "A2": 1475370
+      },
+      "moves": [
+       {
+        "txn": "TX00070",
+        "at": "2026-12-21T21:00:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 12000000
+       },
+       {
+        "txn": "TX00071",
+        "at": "2026-12-21T21:02:00",
+        "from": "C",
+        "to": "A1",
+        "end": false,
+        "stolen": 8000000
+       },
+       {
+        "txn": "TX00072",
+        "at": "2026-12-21T21:05:00",
+        "from": "A1",
+        "to": "bank",
+        "end": true,
+        "stolen": 14778325
+       },
+       {
+        "txn": "TX00073",
+        "at": "2026-12-21T21:07:00",
+        "from": "A1",
+        "to": "A2",
+        "end": false,
+        "stolen": 4433497
+       },
+       {
+        "txn": "TX00074",
+        "at": "2026-12-21T21:12:00",
+        "from": "A2",
+        "to": "bank",
+        "end": true,
+        "stolen": 2955664
+       }
+      ],
+      "gaps": []
+     }
+    ]
+   },
+   "actions": [
+    {
+     "account": "A1",
+     "least": 497500,
+     "most": 797500,
+     "action": "hold",
+     "title": "Hold ₦4,975 now",
+     "why": "It behaves like an account used to pass stolen money on. Up to ₦7,975 is possible, but the three counting rules do not agree on the rest."
+    },
+    {
+     "account": "A2",
+     "least": 1475370,
+     "most": 1497500,
+     "action": "hold",
+     "title": "Hold ₦14,753.70 now",
+     "why": "It behaves like an account used to pass stolen money on. Up to ₦14,975 is possible, but the three counting rules do not agree on the rest."
+    }
+   ],
+   "claims": [
+    {
+     "side": "hunter",
+     "by": "model",
+     "ok": true,
+     "text": "Stolen money left A1 7 minutes after it arrived.",
+     "txns": [
+      "TX00070",
+      "TX00073"
+     ],
+     "type": "fast_out",
+     "account": "A1",
+     "filed": "{\"type\": \"fast_out\", \"account\": \"A1\", \"in\": \"TX00070\", \"out\": \"TX00073\"}"
+    },
+    {
+     "side": "defender",
+     "by": "model",
+     "ok": false,
+     "text": "A2 received no payments before this.",
+     "txns": [],
+     "type": "regular_receiver",
+     "account": "A2",
+     "filed": "{\"type\": \"regular_receiver\", \"account\": \"A2\", \"paid\": 5, \"from_people\": 4}"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A1 has no activity in this file before the stolen money arrived.",
+     "txns": [
+      "TX00070"
+     ],
+     "type": "first_use",
+     "account": "A1"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "Stolen money left A2 5 minutes after it arrived.",
+     "txns": [
+      "TX00073",
+      "TX00074"
+     ],
+     "type": "fast_out",
+     "account": "A2"
+    },
+    {
+     "side": "hunter",
+     "by": "code",
+     "ok": true,
+     "text": "A2 has no activity in this file before the stolen money arrived.",
+     "txns": [
+      "TX00073"
+     ],
+     "type": "first_use",
+     "account": "A2"
+    }
+   ],
+   "facts": "The customer reported 2 payments, ₦200,000 in total: ₦120,000 at 21:00 on 21 Dec, ₦80,000 at 21:02 on 21 Dec.\nThe file ends at 21:12 on 21 Dec.\nBetween ₦177,000 and ₦180,000 left for other banks.\nBetween ₦49.26 and ₦50 went on fees.\nA1 received stolen money from the customer at 21:00 and still holds between ₦4,975 and ₦7,975 of it. Action for A1: Hold ₦4,975 now.\nA2 received stolen money from A1 at 21:07 and still holds between ₦14,753.70 and ₦14,975 of it. Action for A2: Hold ₦14,753.70 now.\nAt 21:00 on 21 Dec, the customer paid A1 ₦120,000, all of it stolen money.\nAt 21:02 on 21 Dec, the customer paid A1 ₦80,000, all of it stolen money.\nAt 21:05 on 21 Dec, A1 sent to another bank ₦150,000, between ₦147,000 and ₦150,000 of it stolen money.\nAt 21:07 on 21 Dec, A1 paid A2 ₦45,000, between ₦44,334.97 and ₦45,000 of it stolen money.\nAt 21:12 on 21 Dec, A2 sent to another bank ₦30,000, between ₦29,556.64 and ₦30,000 of it stolen money.\nStolen money left A1 7 minutes after it arrived.\nA1 has no activity in this file before the stolen money arrived.\nStolen money left A2 5 minutes after it arrived.\nA2 has no activity in this file before the stolen money arrived.",
+   "summary": {
+    "check": "passed",
+    "eval_id": "2d272be7-fc3c-4a71-a020-6a62c37a72a9",
+    "judge": "The output accurately summarizes the transaction timeline and hold instructions based on the provided context. All specific figures, such as the ₦120,000 and ₦80,000 payments and the specific hold amounts of ₦4,975 and ₦14,753.70, are directly supported by the source text. The claim that A2 needs th",
+    "status": "shown",
+    "text": "The customer sent two payments to A1: ₦120,000 at 21:00 and ₦80,000 at 21:02, all stolen money. A1 held ₦4,975 and forwarded ₦150,000 to another bank at 21:05, and ₦45,000 to A2 at 21:07. A2 held ₦14,753.70 and sent ₦30,000 to another bank at 21:12. Stolen money left A1 7 minutes after arrival and A2 5 minutes after arrival. The account needing the most care is A2. Hold ₦4,975 in A1 and ₦14,753.70 in A2 now."
+   },
+   "limits": [
+    "Only this file was read: 01 Dec to 21 Dec 2026, 21:12. Money may have moved since.",
+    "When stolen money mixes with other money, no one can say which naira is which. Three counting rules are used, and differences are shown.",
+    "Money that left for another bank cannot be followed from here. That bank has to continue the trace.",
+    "A proven claim describes what an account did. It does not show who owns it or what they knew."
+   ],
+   "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "ai_off": null,
+   "calls": {
+    "used": 8,
+    "rejected": 0
+   },
+   "trace_id": "892205dbc9dc4b38a06b60c7375ff721",
+   "seconds": 14.4,
+   "trace_sent": true,
+   "made_up": true,
+   "events": [
+    {
+     "n": 0,
+     "who": "reader",
+     "text": "The message is about 2 payments, ₦200,000 in total.",
+     "why": "Customer reports two debits they do not know about occurring two minutes apart, matching the amounts and timing of D1 and D2."
+    },
+    {
+     "n": 1,
+     "who": "tracer",
+     "text": "Followed ₦200,000 through 2 accounts. Every kobo is accounted for.",
+     "flow": {
+      "accounts": [
+       {
+        "id": "C",
+        "last4": "0190",
+        "hop": 0,
+        "least": 0,
+        "most": 0
+       },
+       {
+        "id": "A1",
+        "last4": "5365",
+        "hop": 1,
+        "least": 497500,
+        "most": 797500
+       },
+       {
+        "id": "A2",
+        "last4": "5900",
+        "hop": 2,
+        "least": 1475370,
+        "most": 1497500
+       }
+      ],
+      "rules": [
+       {
+        "key": "fifo",
+        "name": "First in, first out",
+        "total": 20000000,
+        "ends": {
+         "bank": 17700000,
+         "cash": 0,
+         "spent": 0,
+         "fees": 5000,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 797500,
+         "A2": 1497500
+        },
+        "moves": [
+         {
+          "txn": "TX00070",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 12000000
+         },
+         {
+          "txn": "TX00071",
+          "at": "2026-12-21T21:02:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 8000000
+         },
+         {
+          "txn": "TX00072",
+          "at": "2026-12-21T21:05:00",
+          "from": "A1",
+          "to": "bank",
+          "end": true,
+          "stolen": 14700000
+         },
+         {
+          "txn": "TX00073",
+          "at": "2026-12-21T21:07:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 4500000
+         },
+         {
+          "txn": "TX00074",
+          "at": "2026-12-21T21:12:00",
+          "from": "A2",
+          "to": "bank",
+          "end": true,
+          "stolen": 3000000
+         }
+        ],
+        "gaps": []
+       },
+       {
+        "key": "lifo",
+        "name": "Last in, first out",
+        "total": 20000000,
+        "ends": {
+         "bank": 18000000,
+         "cash": 0,
+         "spent": 0,
+         "fees": 5000,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 497500,
+         "A2": 1497500
+        },
+        "moves": [
+         {
+          "txn": "TX00070",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 12000000
+         },
+         {
+          "txn": "TX00071",
+          "at": "2026-12-21T21:02:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 8000000
+         },
+         {
+          "txn": "TX00072",
+          "at": "2026-12-21T21:05:00",
+          "from": "A1",
+          "to": "bank",
+          "end": true,
+          "stolen": 15000000
+         },
+         {
+          "txn": "TX00073",
+          "at": "2026-12-21T21:07:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 4500000
+         },
+         {
+          "txn": "TX00074",
+          "at": "2026-12-21T21:12:00",
+          "from": "A2",
+          "to": "bank",
+          "end": true,
+          "stolen": 3000000
+         }
+        ],
+        "gaps": []
+       },
+       {
+        "key": "shares",
+        "name": "Equal shares",
+        "total": 20000000,
+        "ends": {
+         "bank": 17733989,
+         "cash": 0,
+         "spent": 0,
+         "fees": 4926,
+         "returned": 0,
+         "unrecorded": 0,
+         "unknown": 0
+        },
+        "held": {
+         "A1": 785715,
+         "A2": 1475370
+        },
+        "moves": [
+         {
+          "txn": "TX00070",
+          "at": "2026-12-21T21:00:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 12000000
+         },
+         {
+          "txn": "TX00071",
+          "at": "2026-12-21T21:02:00",
+          "from": "C",
+          "to": "A1",
+          "end": false,
+          "stolen": 8000000
+         },
+         {
+          "txn": "TX00072",
+          "at": "2026-12-21T21:05:00",
+          "from": "A1",
+          "to": "bank",
+          "end": true,
+          "stolen": 14778325
+         },
+         {
+          "txn": "TX00073",
+          "at": "2026-12-21T21:07:00",
+          "from": "A1",
+          "to": "A2",
+          "end": false,
+          "stolen": 4433497
+         },
+         {
+          "txn": "TX00074",
+          "at": "2026-12-21T21:12:00",
+          "from": "A2",
+          "to": "bank",
+          "end": true,
+          "stolen": 2955664
+         }
+        ],
+        "gaps": []
+       }
+      ]
+     },
+     "tone": "ok"
+    },
+    {
+     "n": 2,
+     "who": "hunter",
+     "text": "Opened the history of A1.",
+     "why": "Verify timing and destination of initial stolen money movement",
+     "focus": "A1"
+    },
+    {
+     "n": 3,
+     "who": "hunter",
+     "text": "Opened the history of A2.",
+     "why": "to trace final destination of stolen funds",
+     "focus": "A2"
+    },
+    {
+     "n": 4,
+     "who": "hunter",
+     "text": "Filed 1 claim."
+    },
+    {
+     "n": 5,
+     "who": "defender",
+     "text": "Opened the history of A1.",
+     "why": "Verify regular payments and duration of use to establish honest receipt",
+     "focus": "A1"
+    },
+    {
+     "n": 6,
+     "who": "defender",
+     "text": "Opened the history of A2.",
+     "why": "to check payment patterns and narration details before defending",
+     "focus": "A2"
+    },
+    {
+     "n": 7,
+     "who": "defender",
+     "text": "Filed 1 claim."
+    },
+    {
+     "n": 8,
+     "who": "gate",
+     "text": "4 claims proved, 1 blocked.",
+     "tone": "warn"
+    },
+    {
+     "n": 9,
+     "who": "writer",
+     "text": "Wrote the case summary. Code found every number and account in the facts."
+    },
+    {
+     "n": 10,
+     "who": "futureagi",
+     "text": "The summary is supported by the facts.",
+     "tone": "ok"
+    }
+   ]
+  }
+ }
+}
