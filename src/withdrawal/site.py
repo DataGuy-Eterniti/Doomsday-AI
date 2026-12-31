@@ -25,7 +25,7 @@ from src.withdrawal.sources import SAMPLES, SampleSource, sample_sanctions
 from src.withdrawal.store import CheckStore
 
 STATIC = Path(__file__).parent / "static"
-ASSETS = ("app.js", "app.css", "scene.js", "theme.css", "geist.woff2", "geist-mono.woff2", "GEIST-LICENSE.txt", "logo.svg", "wordmark.svg", "payment.js", "payment.css",
+ASSETS = ("app.js", "app.css", "scene.js", "theme.css", "geist.woff2", "geist-mono.woff2", "GEIST-LICENSE.txt", "logo.svg", "wordmark.svg", "wordmark-title.svg", "payment.js", "payment.css",
           "robot-agent.webp", "robot-gate.webp", "robot-futureagi.webp")
 OLD_BANNER = re.compile(r'(<p class="banner" role="note" data-static-export>).*?(generated|exported) ([^.<]+ UTC)\..*?</p>', re.S)
 BANNER = r"\g<1>Recorded investigations, exported \g<3>. Nothing on this page runs live. Each figure comes from a stored, checksummed run.</p>"

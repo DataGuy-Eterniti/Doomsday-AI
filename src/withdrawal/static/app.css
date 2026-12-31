@@ -12,7 +12,7 @@ a{color:inherit}
  padding:8px 12px 8px 12px;border:1px solid #ffffff1f;border-radius:16px;background:#101d1be0;backdrop-filter:blur(14px)}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;text-decoration:none;white-space:nowrap}
 .brand img{display:block}
-.wordmark{height:22px;width:auto}
+.wordmark{height:19px;width:auto}
 nav .here{color:var(--ink);background:#ffffff14}
 nav{margin-left:auto;display:flex;gap:4px}
 nav a{padding:7px 12px;border-radius:9px;text-decoration:none;color:var(--soft);font-size:14px;white-space:nowrap}
@@ -123,3 +123,5 @@ footer{max-width:1240px;margin:0 auto;padding:26px 32px 40px;color:var(--soft);f
  .crew{gap:8px;margin-bottom:28px}.crew li{flex-direction:column;text-align:center;padding:26px 8px 12px;gap:4px}.crew img{width:70px;height:70px}.crew i{margin:4px 0}.crew span{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+@media(max-width:560px){.bar .wordmark{height:13px}}
+@media(max-width:385px){.bar .wordmark{display:none}.bar .brand img:first-child{display:block}}

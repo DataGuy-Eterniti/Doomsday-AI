@@ -31,7 +31,7 @@ INNER = ("/investigate", "/workspace", "/cases", "/q-status-all", "/q-status-pen
 FILES = {"app.js": "application/javascript", "live.js": "application/javascript", "theme.css": "text/css",
          "shell.js": "application/javascript", "graph.js": "application/javascript", "replay.js": "application/javascript", "app.css": "text/css", "geist.woff2": "font/woff2",
          "geist-mono.woff2": "font/woff2", "scene.js": "application/javascript", "logo.svg": "image/svg+xml",
-         "favicon.svg": "image/svg+xml", "wordmark.svg": "image/svg+xml", "payment.js": "application/javascript",
+         "favicon.svg": "image/svg+xml", "wordmark.svg": "image/svg+xml", "wordmark-title.svg": "image/svg+xml", "payment.js": "application/javascript",
          "payment.css": "text/css", "robot-agent.webp": "image/webp", "robot-gate.webp": "image/webp",
          "robot-futureagi.webp": "image/webp"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; "

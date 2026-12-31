@@ -120,6 +120,8 @@ class Trail:
         paid = [t for t in before if t.credit == a]
         if kind == "regular_receiver":
             n, m = len(paid), len({t.debit for t in paid})
+            if n == 0:
+                return False, f"{label} received no payments before this.", []
             if n < 5 or m < 4:
                 return False, f"{label} received only {n} payment{'s' if n != 1 else ''} from {m} payer{'s' if m != 1 else ''} before this.", []
             return True, f"{label} received {n} payments from {m} different payers before this.", [t.id for t in paid[-3:]]
