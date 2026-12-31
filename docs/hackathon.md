@@ -65,7 +65,7 @@ to 15 of 18 (26 December 2026). Full history: [withdrawal_check.md](withdrawal_c
 - [x] "Before" screenshot: a trace with advice hold and model advice release
 - [x] "After" screenshot: a trace that includes `future_agi.detect_hallucination`
 - [x] Screenshot of `detect_hallucination` failing a false sentence written by the AI
-- [ ] A trace from a stolen-payment case seen in Future AGI, with a screenshot
+- [x] A trace from a stolen-payment case seen in Future AGI, with a screenshot (31 December)
 - [ ] One real compliance or crypto user has tried it, with a quote they agreed to
 - [ ] Branch merged to `main`, repository public, README steps followed on a clean computer
 - [ ] Public page updated and opened on a phone

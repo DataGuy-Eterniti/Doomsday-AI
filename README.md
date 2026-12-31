@@ -1,4 +1,4 @@
-<img src="docs/screenshots/wordmark.png" alt="DOOMSDAY AI" width="420">
+<img src="docs/screenshots/wordmark.png" alt="DOOMSDAY AI" width="640">
 
 # DOOMSDAY AI
 
@@ -13,8 +13,11 @@ Eterniti Squad · Future AGI Hacks · Track 1: Real business problems
 
 ![Front page: add the transaction export and what the customer said](docs/screenshots/payment_home.png)
 
-![Money map of a made-up case, from the customer through four accounts](docs/screenshots/stolen_payment.png)
-*Made-up case, worked by code only.*
+![Live run: the agents at work beside the money map](docs/screenshots/payment_live.png)
+*Live run on a made-up case, 31 December 2026: ₦500,000 followed through four accounts, with ₦309,905 still there to hold.*
+
+![Accounts to hold, with the case for a hold, the case for the owner, and a blocked claim](docs/screenshots/payment_accounts.png)
+*Each account gets both sides. Here the Defender filed a claim the file did not support, so the Gate blocked it.*
 
 DOOMSDAY AI has a second mode, a [Bitcoin withdrawal check](#second-mode-bitcoin-withdrawal-check), described further down.
 
@@ -76,6 +79,12 @@ Both runs were on 30 December 2026, with `nvidia/nemotron-3.5-lightning-30b-a3b`
 With Future AGI keys set, each case is one trace. It shows the Reader, the code that traces the money, the Hunter and Defender
 with every account history they opened, the Gate with the claims it checked, the Writer, and Future AGI's
 `detect_hallucination` check on the summary.
+
+![Future AGI trace of the live run: each agent, the Gate and the hallucination check](docs/screenshots/futureagi_payment.png)
+
+In this live run the Writer said the wrong account held the most money. Every number in its summary was real, so our own number
+check passed it. Future AGI's check did not, and the officer never saw that summary. The holds were not affected, because code
+decides them.
 
 In the first run, Future AGI failed 5 of 17 summaries. Several gave the wrong amount to the wrong account, because the Writer had
 not been told how much each receiver got. We now give the Writer and Future AGI every payment that carried stolen money. In the
