@@ -184,7 +184,7 @@
   "q-status-dismissed/index.html": "115d3d5560786cdbbc51e53e6e1b40a83bfc015fdce1d47dc85990d21bced5a8",
   "q-status-pending/index.html": "5afdd5cb02bb718bb1bc75a3bbe723ddbd4243bf68485ceac33975d1092dd5a8",
   "static/GEIST-LICENSE.txt": "6a873c900f584109b13ae0aaf81d6e3cf0a68751a216b03f7b6c68d547057bb4",
-  "static/app.css": "4d38c1f98963022635d5b8df200be36f3e1029ecb203283c6be301bf53971bae",
+  "static/app.css": "9f8c9cfdd9a11f141209a97e2b31a33a8dd7fd391e8f4e7b6f114e75668af642",
   "static/app.js": "6305d6e09e69a79658970915dbc6b91f7a6c8370c416a6de3773126af5d58be1",
   "static/brand/favicon.svg": "5fdc4f1c08df6c13a19f07e313d0af78670fdc2b660d96da0360a61b5d54d535",
   "static/geist-mono.woff2": "c78bb3035ab0693ebba08f31d5eb6c98afd7aedc587a8d5d46f2d9d6e5d80c9c",
@@ -192,8 +192,8 @@
   "static/graph.js": "a8316fd4d75dc783f893f99d7c0e778338a77f1465b4c0c47d052bff75b4fb80",
   "static/logo.svg": "6ee6b0ef70e94fb143960172292cb2802fbad7c6b892d6895291403aa1012859",
   "static/payment.css": "fb792f050aff622f0597f634963956e59f5b242cc01d3c191cf8e768a9d48b77",
-  "static/payment.js": "16b14096643ed5cde87197754825a378b32935c3ad9bcec93f41c305a5bd701b",
-  "static/recorded.js": "e2a1f075aac7b01b8f0913d4339c1727ca45f0bfd05f7257ec040927e42286d8",
+  "static/payment.js": "790e2ecf00c8f740698eca4ad250b7a821a6b669c776fe5bee5b6c1c8678eca5",
+  "static/recorded.js": "96690aef2010a5fd22f82f2772298c51bcbb6fc109833e90f823cfdf625b9c27",
   "static/replay.js": "74cb42b0648b6e3d4d73c7b830f0e72e89066c154c4483facde4e9ced5a37a36",
   "static/robot-agent.webp": "556f6506dcb2ba20854506c0329fb513551c4b71527957992ead6287ad32c425",
   "static/robot-futureagi.webp": "7a0ef96246c8ece006a47ffd21ef6590f16b8edfa08dc1d60ad8120fb346caa9",
@@ -211,7 +211,7 @@
   "workspace/screening/index.html": "abeedda7b7dba6e2cc87cc41345e3fb82640f9329fc5ff674abfc025d3fbac45",
   "workspace/settings/index.html": "1c3e0823b0be41a3a32c6528ac18094ee8fd3dd68e28274e63191ea8ed1935fa"
  },
- "joined_at_utc": "2026-12-31T09:15:16.173Z",
+ "joined_at_utc": "2026-12-31T10:38:31.535Z",
  "recorded_checks": [
   {
    "id": "sampleclean",

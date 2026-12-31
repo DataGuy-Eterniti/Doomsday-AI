@@ -1,5 +1,5 @@
-@font-face{font-family:Geist;src:url(/static/geist.woff2) format("woff2");font-weight:100 900}
-@font-face{font-family:"Geist Mono";src:url(/static/geist-mono.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(geist-mono.woff2) format("woff2");font-weight:100 900}
 :root{color-scheme:dark;--bg:#070b0c;--panel:#0e1716;--line:#20302d;--ink:#f1f6f4;--soft:#a3b3ae;--brand:#4dae88;--mint:#7ff0c3;--violet:#a78bfa;
  --green:#6fe0b4;--amber:#fbbf24;--red:#fb7185;--mono:"Geist Mono",ui-monospace,monospace}
 *{box-sizing:border-box}

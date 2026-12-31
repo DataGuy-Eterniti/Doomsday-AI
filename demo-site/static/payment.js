@@ -52,8 +52,8 @@ function drawFlow() {
 /* ---- the team ---- */
 function stage(who, off = []) { const at = ORDER.indexOf(who); for (const li of $("team").children) { const i = ORDER.indexOf(li.dataset.w); li.className = off.includes(li.dataset.w) ? "off" : i === at ? "now" : i < at || at < 0 ? "was" : ""; } }
 function step(ev) {
-  const li = el("li", ev.who === "futureagi" ? "fagi" : ev.tone || ""), d = el("div"); d.append(el("span", "by", NAMES[ev.who])); d.append(ev.text); li.append(d);
-  if (ev.why) li.append(el("small", "", "Its reason: " + ev.why)); $("steps").append(li); stage(ev.who); if (ev.flow) { flow = ev.flow; drawFlow(); } return li;
+  const li = el("li", ev.who === "futureagi" ? "fagi" : ev.tone || ""), d = el("div"); d.append(el("span", "by", NAMES[ev.who] || "Customer")); d.append(ev.text); li.append(d);
+  if (ev.why) li.append(el("small", "", "Its reason: " + ev.why)); $("steps").append(li); if (NAMES[ev.who]) stage(ev.who); if (ev.flow) { flow = ev.flow; drawFlow(); } return li;
 }
 function begin() { $("steps").replaceChildren(); $("case").hidden = $("choose").hidden = true; $("work").hidden = false; $("problem").textContent = ""; flow = last = null; rule = "fifo"; drawFlow(); stage("reader"); }
 const busy = on => { $("go").disabled = on; $("go").textContent = on ? "Tracing…" : "Trace the money"; };
